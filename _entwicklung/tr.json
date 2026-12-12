@@ -9846,5 +9846,301 @@
 "شرح التعبئة بالأرقام": [
 "Ausfüllen Schritt für Schritt",
 "How to fill it in, step by step"
+],
+"هذا هو النموذج الأوروبي الرسمي لرخصة القيادة. الرخصة الألمانية مكتوب عليها Führerschein، لكن أرقام الخانات نفسها في كل دول الاتحاد الأوروبي.": [
+"Das ist das offizielle EU-Muster des Führerscheins. Auf dem deutschen Führerschein steht „Führerschein“, aber die Feldnummern sind in allen EU-Ländern gleich.",
+"This is the official EU model of the driving licence. The German licence says \"Führerschein\", but the field numbers are the same in all EU countries."
+],
+"اسم العائلة": [
+"Familienname",
+"Surname"
+],
+"الاسم الأول": [
+"Vorname",
+"First name"
+],
+"تاريخ ومكان الميلاد": [
+"Geburtsdatum und Geburtsort",
+"Date and place of birth"
+],
+"تاريخ الإصدار": [
+"Ausstellungsdatum",
+"Date of issue"
+],
+"تاريخ انتهاء الصلاحية": [
+"Ablaufdatum",
+"Expiry date"
+],
+"الجهة التي أصدرت الرخصة": [
+"Ausstellende Behörde",
+"Issuing authority"
+],
+"رقم إداري إضافي": [
+"Zusätzliche Verwaltungsnummer",
+"Additional administrative number"
+],
+"اختياري.": [
+"Optional.",
+"Optional."
+],
+"رقم الرخصة": [
+"Führerscheinnummer",
+"Licence number"
+],
+"الصورة": [
+"Lichtbild",
+"Photo"
+],
+"التوقيع": [
+"Unterschrift",
+"Signature"
+],
+"مكان السكن": [
+"Wohnort",
+"Place of residence"
+],
+"الفئات المسموحة": [
+"Erlaubte Klassen",
+"Licence categories"
+],
+"مثل C وCE.": [
+"Z. B. C und CE.",
+"E.g. C and CE."
+],
+"تاريخ منح كل فئة": [
+"Erteilungsdatum je Klasse",
+"Date of issue per category"
+],
+"تاريخ انتهاء كل فئة": [
+"Ablaufdatum je Klasse",
+"Expiry date per category"
+],
+"فئات الشاحنات C وCE تنتهي بعد 5 سنوات ويجب تجديدها.": [
+"Die Lkw-Klassen C und CE laufen nach 5 Jahren ab und müssen verlängert werden.",
+"The truck categories C and CE expire after 5 years and must be renewed."
+],
+"القيود والرموز": [
+"Beschränkungen und Schlüsselzahlen",
+"Restrictions and codes"
+],
+"مثلاً الرمز 95: يعني أنك تملك تأهيل السائق المحترف، ومعه تاريخ انتهائه.": [
+"Z. B. Schlüsselzahl 95: Du hast die Berufskraftfahrer-Qualifikation, mit Ablaufdatum.",
+"E.g. code 95: you hold the professional driver qualification, with its expiry date."
+],
+"خانة لدولة الإقامة": [
+"Feld für den Wohnsitzstaat",
+"Field for the country of residence"
+],
+"تضيف فيها دولة أخرى معلومات عند الحاجة.": [
+"Hier kann ein anderer Staat bei Bedarf Angaben eintragen.",
+"Another country can add information here if needed."
+],
+"ملاحظات إدارية": [
+"Verwaltungsvermerke",
+"Administrative notes"
+],
+"هذا هو النموذج الأوروبي الرسمي لبطاقة السائق. على البطاقة الألمانية مكتوب FAHRERKARTE، لكن الأرقام نفسها.": [
+"Das ist das offizielle EU-Muster der Fahrerkarte. Auf der deutschen Karte steht FAHRERKARTE, aber die Nummern sind gleich.",
+"This is the official EU model of the driver card. The German card says FAHRERKARTE, but the numbers are the same."
+],
+"تاريخ الميلاد": [
+"Geburtsdatum",
+"Date of birth"
+],
+"صالحة من": [
+"Gültig ab",
+"Valid from"
+],
+"صالحة حتى": [
+"Gültig bis",
+"Valid until"
+],
+"البطاقة صالحة 5 سنوات. اطلب البطاقة الجديدة قبل انتهائها بوقت كافٍ.": [
+"Die Karte ist 5 Jahre gültig. Beantrage die neue Karte rechtzeitig vor Ablauf.",
+"The card is valid for 5 years. Apply for the new card in good time before it expires."
+],
+"الجهة التي أصدرت البطاقة": [
+"Ausstellende Behörde der Karte",
+"Authority that issued the card"
+],
+"رقم رخصة القيادة": [
+"Führerscheinnummer",
+"Driving licence number"
+],
+"رقم البطاقة": [
+"Kartennummer",
+"Card number"
+],
+"العنوان": [
+"Anschrift",
+"Address"
+],
+"هذا هو النموذج الرسمي (لونه الحقيقي أزرق فاتح). تصدره الجهة المختصة للشركة، وفي الشاحنة يجب أن تكون نسخة مصدّقة منه.": [
+"Das ist das offizielle Muster (in Wirklichkeit hellblau). Die zuständige Behörde stellt es der Firma aus; im Lkw muss eine beglaubigte Kopie sein.",
+"This is the official model (actually light blue). The competent authority issues it to the company; a certified copy must be in the truck."
+],
+"لألمانيا.": [
+"für Deutschland.",
+"for Germany."
+],
+"الجهة المصدرة": [
+"Ausstellende Behörde",
+"Issuing authority"
+],
+"رقم الرخصة أو رقم النسخة المصدّقة": [
+"Lizenznummer oder Nummer der beglaubigten Kopie",
+"Licence number or number of the certified copy"
+],
+"في الشاحنة: النسخة المصدّقة.": [
+"Im Lkw: die beglaubigte Kopie.",
+"In the truck: the certified copy."
+],
+"اسم الشركة وعنوانها": [
+"Name und Anschrift der Firma",
+"Company name and address"
+],
+"يجب أن يطابق الشركة التي تعمل لها.": [
+"Muss zu der Firma passen, für die du fährst.",
+"Must match the company you drive for."
+],
+"ملاحظات خاصة": [
+"Besondere Bemerkungen",
+"Special remarks"
+],
+"مدة الصلاحية": [
+"Gültigkeit",
+"Validity"
+],
+"تأكد أنها لم تنتهِ.": [
+"Prüfe, dass sie nicht abgelaufen ist.",
+"Check that it has not expired."
+],
+"مكان وتاريخ الإصدار": [
+"Ort und Datum der Ausstellung",
+"Place and date of issue"
+],
+"توقيع وختم الجهة": [
+"Unterschrift und Siegel der Behörde",
+"Signature and seal of the authority"
+],
+"بدون ختم لا تصلح.": [
+"Ohne Siegel ungültig.",
+"Not valid without a seal."
+],
+"هذا هو النموذج الرسمي (لونه الحقيقي وردي). يحتاجه السائق الذي ليس من دولة في الاتحاد الأوروبي وتشغّله شركة أوروبية. تحمل معك النسخة الأصلية. الخانات الصفراء هي بياناتك، فتأكد أنها صحيحة.": [
+"Das ist das offizielle Muster (in Wirklichkeit rosa). Es braucht ein Fahrer, der nicht aus einem EU-Land kommt und bei einer EU-Firma fährt. Du führst das Original mit. Die gelben Felder sind deine Daten – prüfe, dass sie stimmen.",
+"This is the official model (actually pink). It is needed by a driver who is not from an EU country and drives for an EU company. You carry the original. The yellow boxes are your data – check that they are correct."
+],
+"رقم الشهادة": [
+"Nummer der Bescheinigung",
+"Attestation number"
+],
+"تاريخ ومكان ميلادك": [
+"Dein Geburtsdatum und Geburtsort",
+"Your date and place of birth"
+],
+"جنسيتك": [
+"Deine Staatsangehörigkeit",
+"Your nationality"
+],
+"نوع ورقم وثيقة الهوية": [
+"Art und Nummer des Ausweisdokuments",
+"Type and number of the identity document"
+],
+"هوية أو جواز سفر.": [
+"Ausweis oder Reisepass.",
+"ID card or passport."
+],
+"تاريخ ومكان إصدار الوثيقة": [
+"Datum und Ort der Ausstellung des Dokuments",
+"Date and place of issue of the document"
+],
+"تاريخ ومكان إصدار الرخصة": [
+"Datum und Ort der Ausstellung des Führerscheins",
+"Date and place of issue of the licence"
+],
+"رقم الضمان الاجتماعي": [
+"Sozialversicherungsnummer",
+"Social security number"
+],
+"الدولة التي تعمل حسب قوانينها": [
+"Staat, nach dessen Vorschriften du beschäftigt bist",
+"Country under whose rules you are employed"
+],
+"هذا هو النموذج الرسمي (لونه الحقيقي أخضر فاتح مع نقش). تملؤه الشركة وتختمه الجمارك. أنت تتأكد فقط أنه موجود ومختوم ومطابق للبضاعة.": [
+"Das ist das offizielle Muster (in Wirklichkeit hellgrün mit Muster). Die Firma füllt es aus, der Zoll stempelt es. Du prüfst nur, dass es da ist, gestempelt ist und zur Ware passt.",
+"This is the official model (actually light green with a pattern). The company fills it in and customs stamps it. You only check that it is there, stamped and matches the goods."
+],
+"المصدّر": [
+"Ausführer",
+"Exporter"
+],
+"الاسم والعنوان الكامل.": [
+"Vollständiger Name und Anschrift.",
+"Full name and address."
+],
+"الدول المعنية": [
+"Betroffene Länder",
+"Countries concerned"
+],
+"مثلاً: الاتحاد الأوروبي وسويسرا.": [
+"Z. B. EU und Schweiz.",
+"E.g. EU and Switzerland."
+],
+"بلد منشأ البضاعة": [
+"Ursprungsland der Ware",
+"Country of origin of the goods"
+],
+"بلد الوجهة": [
+"Bestimmungsland",
+"Country of destination"
+],
+"معلومات النقل": [
+"Angaben zur Beförderung",
+"Transport details"
+],
+"ملاحظات": [
+"Bemerkungen",
+"Remarks"
+],
+"الطرود ووصف البضاعة": [
+"Packstücke und Warenbezeichnung",
+"Packages and description of goods"
+],
+"العلامات، العدد، النوع.": [
+"Zeichen, Anzahl, Art.",
+"Marks, number, kind."
+],
+"الفواتير": [
+"Rechnungen",
+"Invoices"
+],
+"ختم الجمارك": [
+"Zollstempel",
+"Customs stamp"
+],
+"مهم: بدون ختم لا قيمة للشهادة.": [
+"Wichtig: Ohne Stempel ist die Bescheinigung wertlos.",
+"Important: without a stamp the certificate is worthless."
+],
+"تصريح المصدّر وتوقيعه": [
+"Erklärung und Unterschrift des Ausführers",
+"Exporter's declaration and signature"
+],
+"المصدر: الجريدة الرسمية للاتحاد الأوروبي،": [
+"Quelle: Amtsblatt der Europäischen Union,",
+"Source: Official Journal of the European Union,"
+],
+"الاتحاد الأوروبي، EUR-Lex. الأرقام الحمراء والألوان أضافها التطبيق للتوضيح.": [
+"Europäische Union, EUR-Lex. Rote Nummern und Farben von der App zur Erklärung ergänzt.",
+"European Union, EUR-Lex. Red numbers and colours added by the app for explanation."
+],
+"النموذج الرسمي بالأرقام": [
+"Offizielles Formular mit Nummern",
+"Official form with numbers"
+],
+"هذا هو النموذج الرسمي الحقيقي. الأرقام الحمراء هي أرقام النموذج نفسه، والخانات الصفراء تخصك أنت. كل الخانات تُملأ قبل بدء الرحلة، مع توقيع أصلي من الشركة ومنك.": [
+"Das ist das echte offizielle Formular. Die roten Nummern sind die Nummern des Formulars selbst, die gelben Felder betreffen dich. Alle Felder werden vor Fahrtantritt ausgefüllt, mit Originalunterschrift der Firma und von dir.",
+"This is the real official form. The red numbers are the form's own numbers, and the yellow boxes concern you. All boxes are filled in before the journey, with original signatures from the company and you."
 ]
 }
