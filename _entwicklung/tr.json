@@ -10526,5 +10526,533 @@
 "بداية طريق اتحادي عليه رسوم الطرق (Maut). في ألمانيا تدفع الشاحنات فوق 3.5 طن الرسوم على الطرق السريعة والطرق الاتحادية.": [
 "Beginn einer Bundesstraße mit Maut. In Deutschland zahlen Lkw über 3,5 t Maut auf Autobahnen und Bundesstraßen.",
 "Start of a federal road with toll. In Germany trucks over 3.5 t pay toll on motorways and federal roads."
+],
+"دورات باقية، وبطاقة FQN تنتهي بعد": [
+"Module fehlen noch, und der FQN läuft ab in",
+"modules still missing, and the FQN expires in"
+],
+"كانت هناك قاعدة تُلزم الشاحنة بالعودة إلى بلد الشركة كل 8 أسابيع، لكن محكمة العدل الأوروبية ألغتها في 2024.": [
+"Früher mussten Lkw alle 8 Wochen in das Land der Firma zurückkehren; der Europäische Gerichtshof hat diese Regel 2024 aufgehoben.",
+"Trucks used to have to return to the company's country every 8 weeks; the European Court of Justice annulled this rule in 2024."
+],
+"القيادة الاقتصادية": [
+"Wirtschaftliches Fahren",
+"Economical driving"
+],
+"قوانين النقل والسوق": [
+"Transportrecht und Markt",
+"Transport law and market"
+],
+"الصحة واللياقة": [
+"Gesundheit und Fitness",
+"Health and fitness"
+],
+"الأمن ومنع السرقة": [
+"Sicherheit und Diebstahlschutz",
+"Security and theft prevention"
+],
+"القيادة الآمنة والاقتصادية": [
+"Sicheres und wirtschaftliches Fahren",
+"Safe and economical driving"
+],
+"تطبيق القوانين": [
+"Anwendung der Vorschriften",
+"Application of regulations"
+],
+"الصحة والأمن والطوارئ": [
+"Gesundheit, Sicherheit und Notfälle",
+"Health, security and emergencies"
+],
+"ما حد الكحول العام للسائق في ألمانيا (فوق 21 سنة وبعد فترة التجربة)؟": [
+"Was ist die allgemeine Promillegrenze für Fahrer in Deutschland (über 21 und nach der Probezeit)?",
+"What is the general alcohol limit for drivers in Germany (over 21 and after the probation period)?"
+],
+"في الألف": [
+"Promille",
+"per mille"
+],
+"في الألف مخالفة. ومن 0.3 في الألف مع علامات قيادة غير آمنة تصبح جريمة. شركات كثيرة تطلب 0.0.": [
+"Promille ist eine Ordnungswidrigkeit. Ab 0,3 Promille mit Anzeichen unsicheren Fahrens ist es eine Straftat. Viele Firmen verlangen 0,0.",
+"per mille is an administrative offence. From 0.3 per mille with signs of unsafe driving it is a criminal offence. Many companies require 0.0."
+],
+"سائق عمره أقل من 21 سنة أو في فترة التجربة: ما حد الكحول؟": [
+"Fahrer unter 21 oder in der Probezeit: Was ist die Promillegrenze?",
+"Driver under 21 or in the probation period: what is the alcohol limit?"
+],
+"ممنوع الكحول نهائياً: 0.0 في الألف.": [
+"Absolutes Alkoholverbot: 0,0 Promille.",
+"Absolute alcohol ban: 0.0 per mille."
+],
+"تشعر بالنعاس أثناء القيادة. ما الأفضل؟": [
+"Du wirst beim Fahren müde. Was ist am besten?",
+"You get sleepy while driving. What is best?"
+],
+"تفتح النافذة وترفع صوت الموسيقى": [
+"Fenster öffnen und Musik lauter machen",
+"Open the window and turn up the music"
+],
+"تشرب قهوة وتتابع": [
+"Kaffee trinken und weiterfahren",
+"Drink coffee and keep driving"
+],
+"تتوقف في مكان آمن وتنام قليلاً (10–20 دقيقة)": [
+"An einem sicheren Ort anhalten und kurz schlafen (10–20 Minuten)",
+"Stop at a safe place and take a short nap (10–20 minutes)"
+],
+"النافذة والموسيقى لا تنفع إلا دقائق. الحل الوحيد الآمن هو التوقف والنوم.": [
+"Fenster und Musik helfen nur wenige Minuten. Die einzige sichere Lösung ist anhalten und schlafen.",
+"Window and music only help for a few minutes. The only safe solution is to stop and sleep."
+],
+"متى يكون خطر النعاس أعلى؟": [
+"Wann ist die Gefahr von Müdigkeit am größten?",
+"When is the risk of sleepiness highest?"
+],
+"بين 2 و6 صباحاً، وبعد الظهر": [
+"Zwischen 2 und 6 Uhr morgens sowie am frühen Nachmittag",
+"Between 2 and 6 a.m. and in the early afternoon"
+],
+"بين 8 و10 صباحاً": [
+"Zwischen 8 und 10 Uhr morgens",
+"Between 8 and 10 a.m."
+],
+"بين 18 و20 مساءً": [
+"Zwischen 18 und 20 Uhr abends",
+"Between 6 and 8 p.m."
+],
+"الجسم يميل للنوم ليلاً بين 2 و6 صباحاً، وأيضاً بعد الظهر.": [
+"Der Körper neigt nachts zwischen 2 und 6 Uhr zum Schlaf, und auch am Nachmittag.",
+"The body tends to sleep at night between 2 and 6 a.m., and also in the afternoon."
+],
+"كيف ترفع حملاً ثقيلاً بشكل صحيح؟": [
+"Wie hebst du eine schwere Last richtig?",
+"How do you lift a heavy load correctly?"
+],
+"بظهر مستقيم وثني الركبتين": [
+"Mit geradem Rücken und gebeugten Knien",
+"With a straight back and bent knees"
+],
+"بانحناء الظهر والساقان مستقيمتان": [
+"Mit rundem Rücken und gestreckten Beinen",
+"With a rounded back and straight legs"
+],
+"بسرعة مع لف الجسم": [
+"Schnell und mit Drehung des Körpers",
+"Quickly while twisting your body"
+],
+"الظهر مستقيم والقوة من الساقين، والحمل قريب من الجسم.": [
+"Rücken gerade, Kraft aus den Beinen, Last nah am Körper.",
+"Back straight, power from the legs, load close to the body."
+],
+"كيف تنزل من الكابينة بأمان؟": [
+"Wie steigst du sicher aus der Kabine?",
+"How do you get out of the cab safely?"
+],
+"تقفز للأسفل": [
+"Herunterspringen",
+"Jump down"
+],
+"ووجهك نحو الكابينة، ودائماً 3 نقاط تماس": [
+"Mit dem Gesicht zur Kabine, immer mit 3 Kontaktpunkten",
+"Facing the cab, always with 3 points of contact"
+],
+"وظهرك نحو الكابينة": [
+"Mit dem Rücken zur Kabine",
+"With your back to the cab"
+],
+"يدان وقدم أو قدمان ويد دائماً على الدرج والمقابض. القفز يسبب إصابات كثيرة.": [
+"Immer zwei Hände und ein Fuß oder zwei Füße und eine Hand an Stufen und Griffen. Springen verursacht viele Verletzungen.",
+"Always two hands and one foot or two feet and one hand on steps and handles. Jumping causes many injuries."
+],
+"تأخذ دواءً للحساسية قد يسبب النعاس. ماذا تفعل؟": [
+"Du nimmst ein Allergiemittel, das müde machen kann. Was tust du?",
+"You take an allergy medicine that can make you sleepy. What do you do?"
+],
+"لا مشكلة": [
+"Kein Problem",
+"No problem"
+],
+"تقرأ النشرة وتسأل الطبيب أو الصيدلي، وقد لا تستطيع القيادة": [
+"Beipackzettel lesen und Arzt oder Apotheker fragen; eventuell darfst du nicht fahren",
+"Read the leaflet and ask the doctor or pharmacist; you may not be allowed to drive"
+],
+"تأخذ نصف الكمية وتقود": [
+"Die halbe Menge nehmen und fahren",
+"Take half the dose and drive"
+],
+"بعض الأدوية تؤثر على القيادة مثل الكحول. القيادة تحت تأثيرها قد تكون مخالفة.": [
+"Manche Medikamente wirken auf das Fahren wie Alkohol. Unter ihrem Einfluss zu fahren kann eine Ordnungswidrigkeit sein.",
+"Some medicines affect driving like alcohol. Driving under their influence can be an offence."
+],
+"ما الأكل المناسب في يوم قيادة طويل؟": [
+"Was ist das richtige Essen an einem langen Fahrtag?",
+"What is the right food on a long driving day?"
+],
+"وجبات كبيرة دسمة": [
+"Große, fettige Mahlzeiten",
+"Large, fatty meals"
+],
+"وجبات صغيرة متعددة وماء كافٍ": [
+"Mehrere kleine Mahlzeiten und genug Wasser",
+"Several small meals and enough water"
+],
+"لا أكل حتى نهاية اليوم": [
+"Nichts essen bis zum Feierabend",
+"Eat nothing until the end of the day"
+],
+"الوجبات الثقيلة تسبب النعاس، وقلة الماء تضعف التركيز.": [
+"Schwere Mahlzeiten machen müde, und zu wenig Wasser schwächt die Konzentration.",
+"Heavy meals make you sleepy, and too little water weakens concentration."
+],
+"تخاف أن يختبئ أشخاص في شاحنتك، مثلاً قبل بريطانيا. ماذا تفعل؟": [
+"Du befürchtest, dass sich Personen in deinem Lkw verstecken, z. B. vor Großbritannien. Was tust du?",
+"You fear that people are hiding in your truck, e.g. before Great Britain. What do you do?"
+],
+"تفحص الشاحنة بعد كل توقف وقبل الحدود، وتقفلها دائماً": [
+"Den Lkw nach jedem Halt und vor der Grenze prüfen und immer abschließen",
+"Check the truck after every stop and before the border, and always lock it"
+],
+"تفحصها مرة في الأسبوع": [
+"Einmal pro Woche prüfen",
+"Check once a week"
+],
+"افحص الأقفال والختم والستائر والسقف وأسفل الشاحنة بعد كل توقف.": [
+"Prüfe Schlösser, Plombe, Planen, Dach und Unterboden nach jedem Halt.",
+"Check locks, seal, curtains, roof and underside after every stop."
+],
+"وجدت أشخاصاً مختبئين في الحمولة. ماذا تفعل؟": [
+"Du findest versteckte Personen in der Ladung. Was tust du?",
+"You find people hidden in the load. What do you do?"
+],
+"تطلب منهم النزول وتتابع": [
+"Sie bitten auszusteigen und weiterfahren",
+"Ask them to get out and drive on"
+],
+"تبقى هادئاً وتتصل بالشرطة فوراً (110 أو 112)": [
+"Ruhig bleiben und sofort die Polizei rufen (110 oder 112)",
+"Stay calm and call the police immediately (110 or 112)"
+],
+"تتجاهل الأمر": [
+"Ignorieren",
+"Ignore it"
+],
+"لا تتصرف وحدك. الشرطة تتولى الأمر، ثم أبلغ شركتك.": [
+"Handle nicht allein. Die Polizei übernimmt, danach die Firma informieren.",
+"Do not act alone. The police take over; then inform your company."
+],
+"أين تقضي الليل بأمان مع حمولة ثمينة؟": [
+"Wo verbringst du die Nacht sicher mit wertvoller Ladung?",
+"Where do you spend the night safely with valuable cargo?"
+],
+"في موقف مراقب أو آمن": [
+"Auf einem bewachten oder gesicherten Parkplatz",
+"In a guarded or secured car park"
+],
+"في موقف معزول": [
+"Auf einem abgelegenen Parkplatz",
+"In a remote car park"
+],
+"على كتف الطريق السريع": [
+"Auf dem Seitenstreifen der Autobahn",
+"On the motorway hard shoulder"
+],
+"المواقف الآمنة فيها كاميرات وسور. كتف الطريق السريع ممنوع للوقوف إلا للطوارئ.": [
+"Sichere Parkplätze haben Kameras und Zaun. Auf dem Seitenstreifen ist Halten nur im Notfall erlaubt.",
+"Secure car parks have cameras and a fence. Stopping on the hard shoulder is only allowed in emergencies."
+],
+"ما الذي يساعد ضد سرقة الحمولة ليلاً؟": [
+"Was hilft nachts gegen Ladungsdiebstahl?",
+"What helps against cargo theft at night?"
+],
+"ركن الشاحنة والأبواب الخلفية ملاصقة لجدار أو شاحنة أخرى": [
+"Den Lkw mit den Hecktüren dicht an eine Wand oder einen anderen Lkw parken",
+"Park the truck with the rear doors close to a wall or another truck"
+],
+"ترك الأبواب مفتوحة لكي يرى اللص أنها فارغة": [
+"Die Türen offen lassen, damit der Dieb sieht, dass er leer ist",
+"Leave the doors open so the thief sees it is empty"
+],
+"ترك المفتاح في الكابينة": [
+"Den Schlüssel in der Kabine lassen",
+"Leave the key in the cab"
+],
+"إذا لم تُفتح الأبواب، يصعب على اللص الوصول للحمولة.": [
+"Wenn die Türen nicht aufgehen, kommt der Dieb schwer an die Ladung.",
+"If the doors cannot open, it is hard for the thief to reach the load."
+],
+"سيارة بدون علامات واضحة توقفك، والسائق يقول إنه شرطي. ماذا تفعل؟": [
+"Ein Auto ohne klare Kennzeichnung hält dich an; der Fahrer sagt, er sei Polizist. Was tust du?",
+"A car without clear markings stops you; the driver says he is a police officer. What do you do?"
+],
+"تفتح الباب فوراً": [
+"Sofort die Tür öffnen",
+"Open the door immediately"
+],
+"تبقى في الكابينة المقفلة وتتصل بالرقم 110 للتأكد": [
+"In der verschlossenen Kabine bleiben und zur Sicherheit 110 anrufen",
+"Stay in the locked cab and call 110 to check"
+],
+"تعطيه الأوراق والمفاتيح": [
+"Ihm Papiere und Schlüssel geben",
+"Give him the papers and keys"
+],
+"الشرطة الحقيقية تقبل أن تتأكد. اطلب رؤية بطاقة الشرطة من خلف الزجاج.": [
+"Echte Polizei akzeptiert, dass du dich vergewisserst. Lass dir den Dienstausweis hinter der Scheibe zeigen.",
+"Real police accept that you check. Ask to see the police ID through the window."
+],
+"عند التسليم الختم (Plombe) على الحمولة مكسور. ماذا تفعل؟": [
+"Bei der Ablieferung ist die Plombe an der Ladung gebrochen. Was tust du?",
+"On delivery the seal on the load is broken. What do you do?"
+],
+"توقّع بدون ملاحظة": [
+"Ohne Vermerk unterschreiben",
+"Sign without a note"
+],
+"تكتب ملاحظة في بوليصة CMR خانة 18، وتصوّر، وتبلغ الشركة": [
+"Vermerk im CMR-Feld 18 eintragen, fotografieren und die Firma informieren",
+"Write a note in CMR box 18, take photos and inform your company"
+],
+"تزيل الختم كلياً": [
+"Die Plombe ganz entfernen",
+"Remove the seal completely"
+],
+"الملاحظة المكتوبة تحميك إذا نقصت البضاعة.": [
+"Der schriftliche Vermerk schützt dich, wenn Ware fehlt.",
+"The written note protects you if goods are missing."
+],
+"وجدت في الصباح الستارة الجانبية مقطوعة. ماذا تفعل؟": [
+"Morgens ist die Seitenplane aufgeschlitzt. Was tust du?",
+"In the morning the side curtain is slashed. What do you do?"
+],
+"تتابع الرحلة": [
+"Weiterfahren",
+"Drive on"
+],
+"تصوّر وتتصل بالشرطة وبالشركة قبل أن تتحرك": [
+"Fotografieren und Polizei und Firma anrufen, bevor du losfährst",
+"Take photos and call the police and your company before moving"
+],
+"تصلحها بنفسك": [
+"Selbst reparieren",
+"Repair it yourself"
+],
+"قد تكون الحمولة سُرقت أو دخلها أشخاص. لا تتحرك قبل التوثيق.": [
+"Vielleicht wurde Ladung gestohlen oder es sind Personen eingestiegen. Erst dokumentieren, dann bewegen.",
+"Maybe cargo was stolen or people got in. Document first, then move."
+],
+"في أي منطقة من عداد الدوران تقود لتوفير الوقود؟": [
+"In welchem Bereich des Drehzahlmessers fährst du sparsam?",
+"In which area of the rev counter do you drive economically?"
+],
+"المنطقة الخضراء": [
+"Im grünen Bereich",
+"In the green area"
+],
+"دوران عالٍ دائماً": [
+"Immer hohe Drehzahl",
+"Always high revs"
+],
+"أقل دوران ممكن حتى لو اهتز المحرك": [
+"Möglichst niedrige Drehzahl, auch wenn der Motor ruckelt",
+"As low revs as possible, even if the engine judders"
+],
+"في المنطقة الخضراء يعطي المحرك أكبر قوة بأقل وقود.": [
+"Im grünen Bereich hat der Motor die meiste Kraft bei wenig Kraftstoff.",
+"In the green area the engine has the most power for little fuel."
+],
+"ماذا تعني القيادة الاستباقية؟": [
+"Was bedeutet vorausschauendes Fahren?",
+"What does anticipatory driving mean?"
+],
+"تنظر بعيداً للأمام وتستغل حركة الشاحنة بدون فرامل غير ضرورية": [
+"Weit nach vorne schauen und den Schwung nutzen, ohne unnötig zu bremsen",
+"Look far ahead and use the momentum without braking unnecessarily"
+],
+"تضغط على الفرامل في آخر لحظة": [
+"Im letzten Moment bremsen",
+"Brake at the last moment"
+],
+"تغيّر السرعة كثيراً": [
+"Oft schalten",
+"Change gear often"
+],
+"كل فرملة غير ضرورية تضيّع وقوداً.": [
+"Jede unnötige Bremsung kostet Kraftstoff.",
+"Every unnecessary braking wastes fuel."
+],
+"ماذا يسبب ضغط الإطارات المنخفض؟": [
+"Was verursacht zu niedriger Reifendruck?",
+"What does low tyre pressure cause?"
+],
+"استهلاك وقود أقل": [
+"Weniger Verbrauch",
+"Lower consumption"
+],
+"استهلاك أكثر وتآكل أسرع وخطر انفجار الإطار": [
+"Mehr Verbrauch, schnelleren Verschleiß und Gefahr eines Reifenplatzers",
+"Higher consumption, faster wear and risk of a tyre blowout"
+],
+"افحص الضغط بانتظام والإطارات باردة.": [
+"Prüfe den Druck regelmäßig bei kalten Reifen.",
+"Check the pressure regularly with cold tyres."
+],
+"ترك المحرك يعمل بلا داعٍ أثناء الانتظار في ألمانيا:": [
+"Den Motor beim Warten unnötig laufen lassen ist in Deutschland:",
+"Leaving the engine running unnecessarily while waiting in Germany is:"
+],
+"مسموح": [
+"Erlaubt",
+"Allowed"
+],
+"ممنوع، وقد تدفع غرامة": [
+"Verboten, es kann ein Bußgeld geben",
+"Prohibited, you can be fined"
+],
+"مسموح لمدة ساعة": [
+"Eine Stunde erlaubt",
+"Allowed for one hour"
+],
+"قانون المرور الألماني يمنع ترك المحرك يعمل بلا داعٍ.": [
+"Die StVO verbietet, Motoren unnötig laufen zu lassen.",
+"The road traffic regulations prohibit leaving engines running unnecessarily."
+],
+"مثبت السرعة على طريق مستوٍ:": [
+"Tempomat auf ebener Strecke:",
+"Cruise control on a flat road:"
+],
+"يزيد الاستهلاك": [
+"Erhöht den Verbrauch",
+"Increases consumption"
+],
+"يساعد على قيادة منتظمة وتوفير الوقود": [
+"Hilft gleichmäßig und sparsam zu fahren",
+"Helps you drive steadily and economically"
+],
+"ممنوع للشاحنات": [
+"Für Lkw verboten",
+"Prohibited for trucks"
+],
+"السرعة المنتظمة توفر الوقود. في الطرق الجبلية والزحام انتبه أكثر.": [
+"Gleichmäßiges Tempo spart Kraftstoff. Im Gebirge und im Stau besonders aufpassen.",
+"A steady speed saves fuel. Take extra care in mountains and traffic jams."
+],
+"ستارة مرتخية أو غطاء غير مشدود:": [
+"Lockere Plane oder nicht gespannte Abdeckung:",
+"Loose curtain or untensioned cover:"
+],
+"لا تأثير لهما": [
+"Haben keinen Einfluss",
+"Have no effect"
+],
+"يزيدان مقاومة الهواء والاستهلاك": [
+"Erhöhen Luftwiderstand und Verbrauch",
+"Increase air resistance and consumption"
+],
+"يقللان الاستهلاك": [
+"Senken den Verbrauch",
+"Reduce consumption"
+],
+"شد الستائر والأغطية يقلل مقاومة الهواء، وهو أيضاً أكثر أماناً.": [
+"Gespannte Planen und Abdeckungen verringern den Luftwiderstand und sind auch sicherer.",
+"Tensioned curtains and covers reduce air resistance and are also safer."
+],
+"الحمولة الزائدة:": [
+"Überladung:",
+"Overloading:"
+],
+"تزيد الاستهلاك وتضر الفرامل والطريق، وهي ممنوعة": [
+"Erhöht den Verbrauch, schadet Bremsen und Straße und ist verboten",
+"Increases consumption, damages brakes and road, and is prohibited"
+],
+"لا تؤثر": [
+"Hat keinen Einfluss",
+"Has no effect"
+],
+"تقلل الاستهلاك": [
+"Senkt den Verbrauch",
+"Reduces consumption"
+],
+"فوق الوزن المسموح غرامة، وقد يُمنع متابعة السير.": [
+"Über dem zulässigen Gewicht gibt es ein Bußgeld, und die Weiterfahrt kann untersagt werden.",
+"Above the permitted weight there is a fine, and onward travel can be prohibited."
+],
+"في ألمانيا، النقل التجاري للبضائع يحتاج ترخيصاً (Erlaubnis) للمركبات:": [
+"In Deutschland braucht gewerblicher Güterkraftverkehr eine Erlaubnis für Fahrzeuge:",
+"In Germany, commercial goods transport needs a licence for vehicles:"
+],
+"فوق 2.5 طن": [
+"Über 2,5 t",
+"Over 2.5 t"
+],
+"فوق 3.5 طن. وفي النقل الدولي تحتاج المركبات من 2.5 إلى 3.5 طن أيضاً رخصة الاتحاد الأوروبي.": [
+"Über 3,5 t. Im grenzüberschreitenden Verkehr brauchen auch Fahrzeuge von 2,5 bis 3,5 t eine EU-Lizenz.",
+"Over 3.5 t. In cross-border transport, vehicles from 2.5 to 3.5 t also need an EU licence."
+],
+"بعد 3 عمليات كابوتاج خلال 7 أيام، متى يُسمح بكابوتاج جديد في نفس البلد بنفس الشاحنة؟": [
+"Nach 3 Kabotagefahrten in 7 Tagen: Wann ist neue Kabotage im selben Land mit demselben Lkw erlaubt?",
+"After 3 cabotage operations in 7 days: when is new cabotage in the same country with the same truck allowed?"
+],
+"بعد يوم": [
+"Nach einem Tag",
+"After one day"
+],
+"بعد 4 أيام": [
+"Nach 4 Tagen",
+"After 4 days"
+],
+"بعد أسبوعين": [
+"Nach zwei Wochen",
+"After two weeks"
+],
+"أيام بعد آخر عملية كابوتاج في هذا البلد.": [
+"Tage nach der letzten Kabotagefahrt in diesem Land.",
+"days after the last cabotage operation in that country."
+],
+"مسؤولية الناقل حسب CMR عند فقدان البضاعة محدودة بـ:": [
+"Die Haftung des Frachtführers nach CMR bei Verlust der Ware ist begrenzt auf:",
+"The carrier's liability under CMR for loss of goods is limited to:"
+],
+"وحدة حقوق سحب خاصة لكل كيلوغرام": [
+"Sonderziehungsrechte je Kilogramm",
+"Special Drawing Rights per kilogram"
+],
+"يورو لكل طرد": [
+"Euro je Packstück",
+"euros per package"
+],
+"بدون حد": [
+"Unbegrenzt",
+"Unlimited"
+],
+"وحدة حقوق السحب الخاصة (SZR) وحدة حساب دولية. ويمكن رفع الحد إذا كُتبت قيمة البضاعة في البوليصة.": [
+"Das Sonderziehungsrecht (SZR) ist eine internationale Rechnungseinheit. Die Grenze kann erhöht werden, wenn ein Warenwert im Frachtbrief eingetragen wird.",
+"The Special Drawing Right (SDR) is an international unit of account. The limit can be raised if a value of the goods is entered in the consignment note."
+],
+"شركة تنقل بضائعها الخاصة بشاحناتها (Werkverkehr):": [
+"Eine Firma befördert ihre eigenen Waren mit eigenen Lkw (Werkverkehr):",
+"A company carries its own goods with its own trucks (own-account transport):"
+],
+"تحتاج ترخيص النقل التجاري": [
+"Braucht eine Güterkraftverkehrserlaubnis",
+"Needs a commercial transport licence"
+],
+"لا تحتاج ترخيصاً، لكن يجب تسجيلها لدى المكتب الاتحادي BALM للمركبات فوق 3.5 طن": [
+"Braucht keine Erlaubnis, muss sich aber für Fahrzeuge über 3,5 t beim BALM anmelden",
+"Needs no licence, but must register with BALM for vehicles over 3.5 t"
+],
+"لا تحتاج أي شيء": [
+"Braucht gar nichts",
+"Needs nothing at all"
+],
+"النقل للحساب الخاص بدون ترخيص، مع تسجيل لدى BALM.": [
+"Werkverkehr ist erlaubnisfrei, mit Anmeldung beim BALM.",
+"Own-account transport needs no licence, but must be registered with BALM."
+],
+"المواضيع مرتبة حسب أبواب امتحان IHK الثلاثة.": [
+"Die Themen sind nach den drei Bereichen der IHK-Prüfung geordnet.",
+"The topics are arranged by the three parts of the IHK exam."
+],
+"سؤالاً عن القيادة والراحة ووقت العمل والتاكوغراف والمرور واللافتات والحمولة والأوراق والمواد الخطرة والطوارئ والصحة والأمن والقيادة الاقتصادية وقوانين النقل. اختر الموضوع وعدد الأسئلة، والأسئلة عشوائية مع الشرح. مفيد للتحضير لامتحان السائق المهني.": [
+"Fragen zu Lenk- und Ruhezeiten, Arbeitszeit, Fahrtenschreiber, Verkehr, Verkehrszeichen, Ladung, Papieren, Gefahrgut, Notfall, Gesundheit, Sicherheit, wirtschaftliches Fahren und Transportrecht. Wähle Thema und Anzahl der Fragen; die Fragen kommen zufällig mit Erklärung. Hilfreich zur Vorbereitung auf die Berufskraftfahrer-Prüfung.",
+"questions on driving and rest times, working time, tachograph, traffic, signs, loading, papers, dangerous goods, emergencies, health, security, economical driving and transport law. Choose a topic and the number of questions; questions come in random order with explanations. Useful for preparing the professional driver exam."
 ]
 }
