@@ -10142,5 +10142,61 @@
 "هذا هو النموذج الرسمي الحقيقي. الأرقام الحمراء هي أرقام النموذج نفسه، والخانات الصفراء تخصك أنت. كل الخانات تُملأ قبل بدء الرحلة، مع توقيع أصلي من الشركة ومنك.": [
 "Das ist das echte offizielle Formular. Die roten Nummern sind die Nummern des Formulars selbst, die gelben Felder betreffen dich. Alle Felder werden vor Fahrtantritt ausgefüllt, mit Originalunterschrift der Firma und von dir.",
 "This is the real official form. The red numbers are the form's own numbers, and the yellow boxes concern you. All boxes are filled in before the journey, with original signatures from the company and you."
+],
+"هذا هو النموذج الألماني الرسمي لرخصة القيادة، من قانون رخص القيادة الألماني. خانة 8 (مكان السكن) غير موجودة في الرخصة الألمانية.": [
+"Das ist das offizielle deutsche Muster des Führerscheins aus der Fahrerlaubnis-Verordnung. Feld 8 (Wohnort) gibt es im deutschen Führerschein nicht.",
+"This is the official German model of the driving licence from the Driving Licence Ordinance. Field 8 (place of residence) does not exist on the German licence."
+],
+"مع اللقب العلمي إن وُجد.": [
+"Mit Doktorgrad, falls vorhanden.",
+"With doctoral degree, if any."
+],
+"تاريخ انتهاء صلاحية الوثيقة": [
+"Ablaufdatum des Dokuments",
+"Expiry date of the document"
+],
+"الوثيقة نفسها صالحة 15 سنة.": [
+"Das Dokument selbst ist 15 Jahre gültig.",
+"The document itself is valid for 15 years."
+],
+"الفئات": [
+"Klassen",
+"Categories"
+],
+"الفئات التي لا تملكها عليها خط.": [
+"Klassen, die du nicht hast, sind durchgestrichen.",
+"Categories you do not hold are crossed out."
+],
+"قد يكون مكتوباً في خانة 14، وعندها تجد في خانة 10 العلامة *).": [
+"Kann auch in Feld 14 stehen; dann steht in Feld 10 das Zeichen *).",
+"May also be in field 14; then field 10 shows the mark *)."
+],
+"خانة لدولة أخرى": [
+"Feld für einen anderen Staat",
+"Field for another country"
+],
+"إذا انتقلت للسكن في دولة أوروبية أخرى.": [
+"Wenn du in ein anderes EU-Land umziehst.",
+"If you move to another EU country."
+],
+"تاريخ المنح": [
+"Erteilungsdatum",
+"Date of issue"
+],
+"بديل لخانة 10.": [
+"Ersatz für Feld 10.",
+"Alternative to field 10."
+],
+"، gesetze-im-internet.de. نموذج رسمي ألماني.": [
+", gesetze-im-internet.de. Offizielles deutsches Muster.",
+", gesetze-im-internet.de. Official German model."
+],
+"الاتحاد الأوروبي، EUR-Lex.": [
+"Europäische Union, EUR-Lex.",
+"European Union, EUR-Lex."
+],
+"الأرقام الحمراء والألوان أضافها التطبيق للتوضيح.": [
+"Rote Nummern und Farben von der App zur Erklärung ergänzt.",
+"Red numbers and colours added by the app for explanation."
 ]
 }
