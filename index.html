@@ -616,21 +616,32 @@ function setMode(m){autoRest();if(ISW(m)&&T.restFrom){const g=Date.now()-T.restF
   else if(!T.split&&b>=15*M){T.split=true}}
  if(m==='off')T.offAt=now;T.mode=m;T.since=m==='off'?0:now;store.set('lkw-timer',T);wtSync();render()}
 function resetDay(at){wtSync();try{const dm=cur().d/M;if(dm>0){const k=ymd(new Date(T.start||T.lastW||at||Date.now()));const r=WK.days[k]||{};r.d=Math.round((+r.d||0)+dm);WK.days[k]=r;const ks=Object.keys(WK.days).sort();while(ks.length>60)delete WK.days[ks.shift()];store.set('lkw-week',WK)}}catch(e){}T={mode:'off',since:0,cont:0,day:0,split:false,ext:false,brk:0,wc:0,wd:0,av:0,wp:0,pend:0,start:0,lastW:0,restFrom:at||0,al:{}};store.set('lkw-timer',T);if(!at)render()}
+/*KEEP*/function durTxt(ms){const t=Math.max(1,Math.round(Math.abs(ms)/M)),h=Math.floor(t/60),m=t%60;
+ if(LANG==='de'){const p=[];if(h)p.push(h+(h===1?' Stunde':' Stunden'));if(m)p.push(m+(m===1?' Minute':' Minuten'));return p.join(' und ')}
+ if(LANG==='en'){const p=[];if(h)p.push(h+(h===1?' hour':' hours'));if(m)p.push(m+(m===1?' minute':' minutes'));return p.join(' and ')}
+ const ah=h===1?'ساعة':h===2?'ساعتان':h<=10?h+' ساعات':h+' ساعة',am=m===1?'دقيقة':m===2?'دقيقتان':m<=10?m+' دقائق':m+' دقيقة';
+ return[h?ah:'',m?am:''].filter(Boolean).join(' و')}/*/KEEP*/
+function overHTML(L){if(!ISW(T.mode))return'';const o=[];
+ if(T.mode==='drive'&&L.dl<0)o.push(`<b>⚠ تجاوزت وقت القيادة اليومي (${T.ext?10:9} ساعات)</b><br>مدة التجاوز: ${durTxt(L.dl)}. توقّف في أقرب مكان آمن وابدأ الراحة اليومية.`);
+ else if(L.c>4.5*H)o.push(`<b>⚠ تقود فوق الوقت المسموح به</b><br>قدت أكثر من 4.5 ساعات بدون استراحة كافية. مدة التجاوز: ${durTxt(L.cl)}. توقّف في أقرب مكان آمن وخذ استراحة 45 دقيقة.`);
+ if(L.wl<0)o.push(`<b>⚠ تعمل أكثر من 6 ساعات بدون استراحة</b><br>مدة التجاوز: ${durTxt(L.wl)}. خذ استراحة الآن (15 دقيقة على الأقل).`);
+ if(L.wdl<0)o.push(`<b>⚠ تجاوزت وقت العمل اليومي (10 ساعات)</b><br>مدة التجاوز: ${durTxt(L.wdl)}.`);
+ return o.map(x=>`<p class="tip" style="background:color-mix(in srgb,var(--red) 16%,transparent);border-color:var(--red)">${x}</p>`).join('')}
 const fmt=ms=>{const neg=ms<=-M;ms=Math.abs(ms);const h=Math.floor(ms/H),m=Math.floor(ms%H/M);return(neg?'-':'')+h+':'+String(m).padStart(2,'0')};
 function timerHTML(){const L=lims(),{c,d,b,wc,wd}=L;
  const cls=x=>x<0?'bad':x<30*M?'warn':'';const pc=(v,m)=>Math.max(0,Math.min(100,v/m*100));
  const st={drive:'تقود الآن',work:'عمل آخر',avail:'استعداد / انتظار',break:'في استراحة',off:'متوقف'}[T.mode]||'متوقف';
  const workBinds=wd>0&&L.wl<L.cl,bl=workBinds?L.wl:L.cl;
- let hint=[];if(T.mode==='break'){const need=T.split?30:45;hint.push(b>=need*M?'القيادة: الاستراحة كافية ✓ (العدّاد يبدأ من جديد)':`القيادة: ${fmt(b)} من ${need} دقيقة`+(T.split?'':' (أو 15 الآن و30 لاحقاً)'));
+ let hint=[];if(T.mode==='break'){const need=T.split?30:45;hint.push(b>=need*M?'استراحة القيادة كافية ✓ (عدّاد القيادة يبدأ من جديد)':`استراحة القيادة: ${fmt(b)} من ${need} دقيقة`+(T.split?'':' (أو 15 الآن و30 لاحقاً)'));
   if(wd>0)hint.push(b>=15*M?'قانون العمل: تُحسب استراحة ✓ (عدّاد 6 ساعات يبدأ من جديد)':'قانون العمل: تُحسب الاستراحة بعد 15 دقيقة')}
  else if(T.split)hint.push('أخذت الجزء الأول من استراحة القيادة. تحتاج 30 دقيقة قبل نهاية 4.5 ساعة قيادة.');
  if(T.mode!=='break'&&L.needP&&L.wp<L.needP)hint.push(`قانون العمل: مع ${fmt(wd)} عمل اليوم تحتاج ${L.needP/M} دقيقة استراحة بالمجموع. أخذت ${Math.round(L.wp/M)} دقيقة.`);
  if(T.mode==='avail')hint.push('الاستعداد: انتظار مدته معروفة مسبقاً. لا يُحسب عملاً ولا استراحة.');
  return`<div class="card" id="timer"><div class="row" style="justify-content:space-between;align-items:center"><span class="status">${st}</span><span class="mut">ساعة القيادة والعمل</span></div>
- <div class="gauge"><div class="g ${cls(bl)}"><span class="mut">حتى الاستراحة${wd>0?(workBinds?' (قانون العمل)':' (القيادة)'):''}</span><b>${fmt(bl)}</b><div class="bar"><i style="width:${workBinds?pc(wc,6*H):pc(c,4.5*H)}%"></i></div></div>
- <div class="g ${cls(L.dl)}"><span class="mut">باقي القيادة اليوم (${T.ext?10:9} س)</span><b>${fmt(L.dl)}</b><div class="bar"><i style="width:${pc(d,L.dayMax)}%"></i></div></div></div>
+ <div class="gauge"><div class="g ${cls(bl)}"><span class="mut">${bl<0?'تجاوزت الحد':'حتى الاستراحة'}${wd>0?(workBinds?' (قانون العمل)':' (القيادة)'):''}</span><b>${bl<0?'+'+fmt(-bl):fmt(bl)}</b><div class="bar"><i style="width:${workBinds?pc(wc,6*H):pc(c,4.5*H)}%"></i></div></div>
+ <div class="g ${cls(L.dl)}"><span class="mut">${L.dl<0?'تجاوزت القيادة اليومية':'باقي القيادة اليوم'} (${T.ext?10:9} س)</span><b>${L.dl<0?'+'+fmt(-L.dl):fmt(L.dl)}</b><div class="bar"><i style="width:${pc(d,L.dayMax)}%"></i></div></div></div>
  <table class="mini" style="margin-top:8px"><tbody><tr><td>قيادة منذ آخر استراحة</td><td class="num"><bdi dir="ltr">${fmt(c)} / 4:30</bdi></td></tr><tr><td>عمل متواصل (مع القيادة)</td><td class="num"><bdi dir="ltr">${fmt(wc)} / 6:00</bdi></td></tr><tr><td>وقت العمل اليوم</td><td class="num"><bdi dir="ltr">${fmt(wd)} / 10:00</bdi></td></tr></tbody></table>
- ${parkAlert()}${hint.map(x=>`<p class="tip">${x}</p>`).join('')}
+ ${overHTML(L)}${parkAlert()}${hint.map(x=>`<p class="tip">${x}</p>`).join('')}
  <div class="two"><button class="btn pri" data-m="drive" aria-pressed="${T.mode==='drive'}">▶ قيادة</button><button class="btn" data-m="work" aria-pressed="${T.mode==='work'}">⚒ عمل آخر</button></div>
  <div class="row" style="margin-top:8px"><button class="btn yel" data-m="break" aria-pressed="${T.mode==='break'}">استراحة</button><button class="btn" data-m="avail" aria-pressed="${T.mode==='avail'}">انتظار (استعداد)</button><button class="btn" data-m="off">توقف</button></div>
  <div class="row" style="margin-top:8px"><button class="btn" id="ext">${T.ext?'يوم 10 ساعات ✓':'يوم 10 ساعات'} <span class="mut" style="font-size:13px">(${Math.min(2,typeof weekStats==='function'?weekStats().ext:0)}/2)</span></button><button class="btn" id="rst">يوم جديد</button></div>
@@ -871,7 +882,7 @@ const PARKTIPS=[
  'افحص الستارة والأختام بعد الراحة. عند السرقة اتصل بـ 110 ولا تلمس شيئاً.'];
 const kmLeft=ms=>Math.max(0,Math.round(ms/H*(PL.v||65)));
 function parkAlert(){const{c,d}=cur(),cl=4.5*H-c,dl=(T.ext?10:9)*H-d,m=Math.min(cl,dl);
- if(T.mode!=='drive'||m>45*M)return'';const which=dl<=cl?'نهاية يوم القيادة':'الاستراحة';
+ if(T.mode!=='drive'||m>45*M||m<0)return'';const which=dl<=cl?'نهاية يوم القيادة':'الاستراحة';
  return`<a href="#park" class="tip" style="display:block;text-decoration:none;color:inherit;background:color-mix(in srgb,var(--red) 16%,transparent);border-color:var(--red)"><b>باقي ${fmt(m)} حتى ${which}</b><br>حوالي ${kmLeft(m)} كم. ابدأ البحث عن موقف الآن ←</a>`}
 function vPark(){const{c,d}=cur(),cl=4.5*H-c,dl=(T.ext?10:9)*H-d;return`<h2>المواقف</h2>
  <div class="card"><h3>كم أستطيع أن أقود بعد؟</h3><div class="two"><div class="res"><span class="mut">حتى الاستراحة</span><div class="big">${kmLeft(cl)} كم</div><span class="mut">${fmt(cl)}</span></div><div class="res"><span class="mut">حتى نهاية اليوم</span><div class="big">${kmLeft(dl)} كم</div><span class="mut">${fmt(dl)}</span></div></div>
