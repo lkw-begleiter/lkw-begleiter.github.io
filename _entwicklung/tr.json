@@ -10486,5 +10486,45 @@
 "رقم المادة": [
 "UN-Nummer",
 "UN number"
+],
+"انتهاء بطاقة تأهيل السائق (FQN)": [
+"Ablauf des Fahrerqualifizierungsnachweises (FQN)",
+"Expiry of the driver qualification card (FQN)"
+],
+"دورات، وبطاقة FQN تنتهي بعد": [
+"Module, und der FQN läuft ab in",
+"modules, and the FQN expires in"
+],
+"دورات التدريب لتجديد بطاقة": [
+"Weiterbildungsmodule zur Verlängerung des",
+"Training modules to renew the"
+],
+"يُمنع تجاوز المركبات الآلية التي لها أكثر من مسارين، مثل السيارات والشاحنات والحافلات، والدراجات النارية مع عربة جانبية. أما تجاوز الدراجات الهوائية والنارية العادية فمسموح. المنع يشمل كل السائقين، ومنهم سائقو الشاحنات.": [
+"Verboten ist das Überholen von mehrspurigen Kraftfahrzeugen wie Pkw, Lkw und Bussen sowie von Krafträdern mit Beiwagen. Fahrräder und einspurige Krafträder dürfen überholt werden. Das Verbot gilt für alle Fahrer, auch für Lkw-Fahrer.",
+"Overtaking multi-track motor vehicles such as cars, trucks and buses, and motorcycles with sidecar, is prohibited. Bicycles and single-track motorcycles may be overtaken. The ban applies to all drivers, including truck drivers."
+],
+"نهاية كل حدود السرعة وكل منع للتجاوز وُضع قبلها على هذا الطريق. بعدها تعود السرعات العامة، وللشاحنة حدودها القانونية الخاصة.": [
+"Ende aller vorher angeordneten Geschwindigkeitsbeschränkungen und Überholverbote auf dieser Strecke. Danach gelten wieder die allgemeinen Geschwindigkeiten, für den Lkw seine eigenen gesetzlichen Grenzen.",
+"End of all speed limits and overtaking bans previously set on this road. After it the general speed limits apply again, and the truck has its own legal limits."
+],
+"يُمنع دخول كل المركبات. يُسمح بدفع الدراجة الهوائية. وإذا وُجدت تحتها لوحة إضافية فهي تحدد من يُسمح له بالدخول.": [
+"Verbot für alle Fahrzeuge. Fahrräder dürfen geschoben werden. Ein Zusatzzeichen darunter bestimmt, wer trotzdem einfahren darf.",
+"All vehicles are prohibited. Bicycles may be pushed. An additional plate below states who may enter anyway."
+],
+"لوحة إضافية تحت لافتة منع: يُسمح بالمرور فقط لمن له عمل على هذا الطريق، مثل التحميل أو التفريغ عند شركة فيه. المرور العابر ممنوع.": [
+"Zusatzzeichen unter einem Verbotszeichen: Durchfahrt nur für den, der an dieser Straße etwas zu erledigen hat, z. B. Be- oder Entladen bei einer Firma dort. Durchgangsverkehr ist verboten.",
+"Additional plate under a prohibition sign: access only for those with business on this road, e.g. loading or unloading at a company there. Through traffic is prohibited."
+],
+"لوحة إضافية تحت لافتة منع: يُسمح بالمرور فقط لتسليم البضائع أو استلامها.": [
+"Zusatzzeichen unter einem Verbotszeichen: Durchfahrt nur zum Liefern oder Abholen von Waren.",
+"Additional plate under a prohibition sign: access only to deliver or collect goods."
+],
+"منطقة حماية مياه الشرب. إذا كنت تحمل مواد ملوِّثة للمياه فقُد بحذر خاص. وغالباً تجد هنا أيضاً اللافتة 269.": [
+"Trinkwasserschutzgebiet. Wenn du wassergefährdende Stoffe geladen hast, fahre besonders vorsichtig. Oft steht hier auch Zeichen 269.",
+"Drinking water protection area. If you carry water-polluting substances, drive with special care. Sign 269 is often found here too."
+],
+"بداية طريق اتحادي عليه رسوم الطرق (Maut). في ألمانيا تدفع الشاحنات فوق 3.5 طن الرسوم على الطرق السريعة والطرق الاتحادية.": [
+"Beginn einer Bundesstraße mit Maut. In Deutschland zahlen Lkw über 3,5 t Maut auf Autobahnen und Bundesstraßen.",
+"Start of a federal road with toll. In Germany trucks over 3.5 t pay toll on motorways and federal roads."
 ]
 }
