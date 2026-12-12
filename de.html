@@ -158,7 +158,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v)
  lief:['paper','#fff','Lieferschein','Frachtbrief'],liz:['paper','#fff','Erlaubnis','EU-Lizenz'],adr:['orange','#ff8a1f','33','1203'],
  cmr:['paper','#fde2e2','CMR','Frachtbrief'],glz:['paper','#e5eefc','Gemeinschafts-','lizenz'],fb:['paper','#fff','Fahrer-','bescheinigung'],
  imi:['qr','#fff','IMI',''],a1:['paper','#fff','A1','Bescheinigung'],obu:['obu','#2b333d','OBU','EETS'],
- mrn:['paper','#fff','MRN','Ausfuhr'],t1:['paper','#fff','T1','NCTS'],inv:['paper','#fff','Rechnung','Packliste'],eur1:['paper','#e9f5e1','EUR.1','A.TR'],
+ unf:['paper','#e5eefc','Unfall-','bericht'],mrn:['paper','#fff','MRN','Ausfuhr'],t1:['paper','#fff','T1','NCTS'],inv:['paper','#fff','Rechnung','Packliste'],eur1:['paper','#e9f5e1','EUR.1','A.TR'],
  gmr:['qr','#fff','GMR',''],lsva:['round','#d52b1e','CH',''],cemt:['paper','#fff7d6','CEMT',''],gk:['paper','#cfe8c6','Grüne','Karte'],pass:['pass','#7a1f2b','PASS',''],ees:['ees','#0b4f9c','EES','']}[k];
  if(!T)return'';const[t,c,a,b]=T;let g='';
  if(t==='card'||t==='chip')g=`<rect x="3" y="12" width="58" height="38" rx="4" fill="${c}" stroke="#666"/><rect x="8" y="24" width="14" height="18" rx="2" fill="#bbb"/><text x="26" y="22" font-size="6.5" font-weight="700" fill="#333">${a}</text><rect x="26" y="28" width="28" height="2.5" fill="#999"/><rect x="26" y="34" width="22" height="2.5" fill="#999"/><rect x="26" y="40" width="25" height="2.5" fill="#999"/>`+(t==='chip'?`<rect x="8" y="16" width="0" height="0"/><rect x="44" y="40" width="11" height="8" rx="1.5" fill="#d4af37"/><rect x="3" y="12" width="58" height="7" rx="3" fill="#0b4f9c"/><text x="6" y="17.5" font-size="5" font-weight="700" fill="#fff">${a}</text>`:'');
@@ -216,12 +216,39 @@ fb:['Das ist das offizielle Muster (in Wirklichkeit rosa). Es braucht ein Fahrer
 eur1:['Das ist das offizielle Muster (in Wirklichkeit hellgrün mit Muster). Die Firma füllt es aus, der Zoll stempelt es. Du prüfst nur, dass es da ist, gestempelt ist und zur Ware passt.',[['1','Ausführer','Vollständiger Name und Anschrift.'],['2','Betroffene Länder','Z. B. EU und Schweiz.'],['3','Empfänger','Optional.'],['4','Ursprungsland der Ware',''],['5','Bestimmungsland',''],['6','Angaben zur Beförderung','Optional.'],['7','Bemerkungen',''],['8','Packstücke und Warenbezeichnung','Zeichen, Anzahl, Art.'],['9','Zulässiges Gesamtgewicht',''],['10','Rechnungen','Optional.'],['11','Zollstempel','Wichtig: Ohne Stempel ist die Bescheinigung wertlos.'],['12','Erklärung und Unterschrift des Ausführers','']]]};
 const realFig=k=>`<figure class="realdoc"><img src="${RIMG[k]}" alt="" loading="lazy"><figcaption>${k==='fs'?`Quelle: ${D(RSRC[k])}, gesetze-im-internet.de. Offizielles deutsches Muster.`:`Quelle: Amtsblatt der Europäischen Union, ${D(RSRC[k])}. © Europäische Union, EUR-Lex.`} Rote Nummern und Farben von der App zur Erklärung ergänzt.</figcaption></figure>`;
 const realHTML=k=>{const R=REAL[k];return`<details class="realx"><summary>📄 Offizielles Formular mit Nummern</summary><div><p>${R[0]}</p>${realFig(k)}${R[1].map(f=>`<div class="field"><div class="n${f[0].length>2?' sm':''}">${f[0]}</div><div><b>${f[1]}</b>${f[2]?`<br><span class="mut">${f[2]}</span>`:''}</div></div>`).join('')}</div></details>`};
-const DICO={de:[['fs','fk','id','rec'],['zb','hu','kal'],['lief','liz','adr']],eu:[['cmr','glz','fb','imi','a1','obu'],[]],world:[['mrn','t1','inv','eur1','gmr','lsva'],['cemt','gk','pass','ees']]};
-const DGUIDE={lief:1,cmr:0,rec:2};
+/*KEEP*/const FORM_UNF=`<svg direction="ltr" viewBox="0 0 320 420" width="100%" style="max-width:520px;display:block;margin:8px auto;font-family:Arial,sans-serif;direction:ltr;background:#fff;border:1px solid #ccc;border-radius:6px" role="img" aria-label="Unfallbericht">
+<text x="160" y="14" font-size="9" font-weight="700" text-anchor="middle">EUROPÄISCHER UNFALLBERICHT</text>
+${FBX(6,20,70,30,1,'Datum, Zeit')}${FBX(78,20,110,30,2,'Ort')}${FBX(190,20,124,30,3,'Verletzte?')}
+${FBX(6,52,150,26,4,'Andere Sachschäden')}${FBX(160,52,154,26,5,'Zeugen')}
+<rect x="6" y="82" width="104" height="14" fill="#cfe0f7"/><text x="58" y="92" font-size="8" font-weight="700" text-anchor="middle">Fahrzeug A</text>
+<rect x="210" y="82" width="104" height="14" fill="#fff2a8"/><text x="262" y="92" font-size="8" font-weight="700" text-anchor="middle">Fahrzeug B</text>
+${[6,7,8,9].map((n,i)=>FBX(6,98+i*40,104,38,n,['Versicherungsnehmer','Fahrzeug','Versicherung','Fahrer'][i])+FBX(210,98+i*40,104,38,n,['Versicherungsnehmer','Fahrzeug','Versicherung','Fahrer'][i])).join('')}
+${FBX(6,258,104,40,10,'Anstoßpunkt')}${FBX(210,258,104,40,10,'Anstoßpunkt')}
+${FBX(6,300,104,28,11,'Sichtbare Schäden')}${FBX(210,300,104,28,11,'Sichtbare Schäden')}
+${FBX(114,98,92,200,12,'Umstände')}
+<g font-size="5.5" fill="#333">${Array.from({length:17},(_,i)=>`<rect x="119" y="${116+i*10.5}" width="6" height="6" fill="#fff" stroke="#555"/><rect x="195" y="${116+i*10.5}" width="6" height="6" fill="#fff" stroke="#555"/><text x="160" y="${121+i*10.5}" text-anchor="middle">${i+1}</text>`).join('')}</g>
+${FBX(114,300,92,58,13,'Skizze')}
+${FBX(6,330,104,28,14,'Bemerkungen')}${FBX(210,330,104,28,14,'Bemerkungen')}
+${FBX(6,362,308,52,15,'Unterschriften beider Fahrer',1)}
+</svg>`;
+const FORM_ADRP=`<svg direction="ltr" viewBox="0 0 320 250" width="100%" style="max-width:520px;display:block;margin:8px auto;font-family:Arial,sans-serif;direction:ltr;background:#fff;border:1px solid #ccc;border-radius:6px" role="img" aria-label="Beförderungspapier">
+<text x="160" y="16" font-size="10" font-weight="700" text-anchor="middle">BEFÖRDERUNGSPAPIER (Beispiel)</text>
+${FBX(6,24,152,40,'g','Absender')}${FBX(162,24,152,40,'h','Empfänger')}
+<rect x="6" y="70" width="308" height="92" fill="#fff4c2" stroke="#333"/>
+<text x="14" y="86" font-size="7" fill="#555">Reihenfolge a – b – c – d – k ohne andere Angaben dazwischen:</text>
+<g font-size="11" font-weight="700" font-family="Courier New,monospace"><text x="14" y="112">UN 1203</text><text x="76" y="112">BENZIN,</text><text x="134" y="112">3,</text><text x="156" y="112">II,</text><text x="184" y="112">(D/E)</text></g>
+<g>${[['a',40],['b',100],['c',140],['d',166],['k',204]].map(([l,x])=>`<circle cx="${x}" cy="128" r="7" fill="#c62828"/><text x="${x}" y="131" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">${l}</text>`).join('')}</g>
+<text x="14" y="152" font-size="9" font-family="Courier New,monospace">20 Fässer · 4000 l</text>
+<circle cx="140" cy="149" r="7" fill="#c62828"/><text x="140" y="152" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">e</text><circle cx="156" cy="149" r="7" fill="#c62828"/><text x="156" y="152" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">f</text>
+${FBX(6,168,308,30,'i','Sondervereinbarung (nur wenn vorhanden)')}
+${FBX(6,202,308,42,'+','Bei Freistellung 1.1.3.6: Gesamtmenge je Beförderungskategorie und berechneter Wert')}
+</svg>`;/*/KEEP*/
+const DICO={de:[['fs','fk','id','rec'],['zb','hu','kal'],['lief','liz','adr'],['unf']],eu:[['cmr','glz','fb','imi','a1','obu'],[]],world:[['mrn','t1','inv','eur1','gmr','lsva'],['cemt','gk','pass','ees']]};
+const DGUIDE={lief:1,cmr:0,rec:2,unf:5,adr:6};
 const DOCS={
 de:{name:'Innerhalb Deutschlands',intro:'Gewerblicher Güterverkehr mit Lkw über 3,5 t nur innerhalb Deutschlands.',groups:[
  {t:'Papiere des Fahrers',items:[
-  ['Führerschein',D('Führerschein')+' Klasse C oder CE mit Schlüsselzahl 95 als Nachweis der Berufskraftfahrerqualifikation (oder Fahrerqualifizierungsnachweis). Weiterbildung: 35 Stunden alle 5 Jahre.'],
+  ['Führerschein',D('Führerschein')+' Klasse C oder CE, mit Schlüsselzahl 95 als Nachweis der Berufskraftfahrer-Qualifikation. Seit 23.05.2021 steht die 95 im '+D('Fahrerqualifizierungsnachweis (FQN)')+'; eine alte 95 im Führerschein bleibt bis zu ihrem Ablaufdatum gültig. Weiterbildung 35 Stunden alle 5 Jahre.'],
   ['Fahrerkarte für den Fahrtenschreiber',D('Fahrerkarte')+' Persönlich, niemals verleihen. Vor der ersten Fahrt einstecken und während der ganzen Schicht stecken lassen.'],
   ['Personalausweis oder Reisepass',D('Personalausweis / Reisepass')+' sowie Aufenthaltstitel, falls nötig.'],
   ['Fahrtaufzeichnungen',' Daten des laufenden Tages und der vorangegangenen 56 Tage (auf der Karte sowie Ausdrucke oder handschriftliche Aufzeichnungen, falls vorhanden).']]},
@@ -232,7 +259,9 @@ de:{name:'Innerhalb Deutschlands',intro:'Gewerblicher Güterverkehr mit Lkw übe
  {t:'Ladungs- und Unternehmenspapiere',items:[
   ['Begleitpapier / Frachtbrief',D('Begleitpapier / Frachtbrief / Lieferschein')+' Enthält: Absender, Empfänger, Be- und Entladeort, Art und Gewicht der Ware. Das deutsche Recht '+D('§7 GüKG')+' verlangt es im gewerblichen Güterverkehr.'],
   ['Transporterlaubnis',D('Erlaubnis / EU-Lizenz')+' Beglaubigte Kopie der Erlaubnis des Unternehmens im Fahrzeug.'],
-  ['Gefahrgutpapiere (falls vorhanden)',D('ADR')+': Beförderungspapier, schriftliche Weisungen '+D('schriftliche Weisungen')+', ADR-Schulungsbescheinigung des Fahrers und Pflichtausrüstung.']]}
+  ['Gefahrgutpapiere (falls vorhanden)',D('ADR')+': Beförderungspapier, schriftliche Weisungen '+D('schriftliche Weisungen')+', ADR-Schulungsbescheinigung des Fahrers und Pflichtausrüstung.']]},
+ {t:'Bei einem Unfall',items:[
+  ['Europäischer Unfallbericht',D('Europäischer Unfallbericht')+' Immer ein leeres Exemplar in der Kabine haben. Beide Fahrer füllen ihn nach einem Unfall mit Sachschaden gemeinsam aus. Er ist kein Schuldanerkenntnis, sondern eine Beschreibung des Hergangs.']]}
 ]},
 eu:{name:'Innerhalb der EU',intro:'Alles aus dem Bereich Deutschland, dazu:',groups:[
  {t:'Zusätzliche Papiere',items:[
@@ -292,6 +321,14 @@ const ATT=[
  ['12','Beginn des Zeitraums','Uhrzeit/Tag/Monat/Jahr: ab wann du nicht gefahren bist.'],['13','Ende des Zeitraums','Uhrzeit/Tag/Monat/Jahr: bis wann.'],
  ['14–19','Grund','Nur ein Kästchen ankreuzen: 14 Krankheitsurlaub, 15 Erholungsurlaub, 16 Urlaub oder Ruhezeit, 17 Fahrzeug außerhalb der Verordnung gelenkt, 18 andere Arbeit als Lenken, 19 Bereitschaft.'],
  ['20','Ort, Datum und Unterschrift der Firma','Originalunterschrift der Firma.'],['21','Deine Bestätigung','Du bestätigst, dass du in diesem Zeitraum kein Fahrzeug gelenkt hast, das unter die Verordnung fällt.'],['22','Dein Ort, Datum und Unterschrift','Deine Originalunterschrift.']];
+const UNF=[
+ ['1','Datum und Uhrzeit des Unfalls',''],['2','Unfallort','Land, Ort, Straße und Hausnummer oder Kilometerstein.'],['3','Gibt es Verletzte?','Auch bei leichten Verletzungen. Wenn ja: 112.'],['4','Andere Sachschäden','An anderen Fahrzeugen als A und B oder an Gegenständen wie Leitplanke oder Mast.'],['5','Zeugen','Name, Anschrift und Telefon.'],
+ ['6','Versicherungsnehmer','Beim Firmen-Lkw: Name und Anschrift der Firma.'],['7','Fahrzeug','Typ, Kennzeichen, Zulassungsland. Auch der Anhänger.'],['8','Versicherung','Name, Vertragsnummer und Grüne Karte, falls vorhanden. Steht in den Fahrzeugpapieren.'],['9','Fahrer','Dein Name, deine Anschrift, Führerscheinnummer, Klasse und Gültigkeit.'],
+ ['10','Anstoßpunkt','Zeichne einen Pfeil auf die Stelle des ersten Anstoßes.'],['11','Sichtbare Schäden','Die Schäden, die du an deinem Fahrzeug siehst.'],['12','Umstände','Jeden zutreffenden Umstand ankreuzen (von 17), z. B. war geparkt, fuhr rückwärts, wechselte die Spur. Dann unten die Anzahl der Kreuze eintragen.'],
+ ['13','Unfallskizze','Straßen, Fahrtrichtung von A und B mit Pfeilen, ihre Position beim Zusammenstoß, Verkehrszeichen und Straßennamen.'],['14','Feedback','Deine Meinung oder alles, was noch nicht erwähnt ist.'],['15','Unterschriften der Fahrer','Jeder Fahrer unterschreibt.']];
+const ADRP=[
+ ['a','UN-Nummer','Mit den Buchstaben UN davor, z. B. UN 1203.'],['b','Offizielle Benennung des Stoffes','Z. B. BENZIN.'],['c','Gefahrzettelnummer','Z. B. 3. Nebengefahren stehen in Klammern.'],['d','Verpackungsgruppe','Falls zugeordnet: I, II oder III.'],['k','Tunnelbeschränkungscode','In Großbuchstaben in Klammern, z. B. (D/E). Hat der Stoff keinen Code, steht (-).'],
+ ['e','Anzahl und Art der Versandstücke','Z. B. 20 Fässer.'],['f','Gesamtmenge','Je Stoff: Liter oder Kilogramm.'],['g','Absender','Name und Anschrift.'],['h','Empfänger','Name und Anschrift.'],['i','Sondervereinbarung','Nur wenn nach einer Sondervereinbarung befördert wird.']];
 const GUIDES=[
  ['CMR Schritt für Schritt ausfüllen',`<p>Meist füllt der Absender den Frachtbrief aus; deine Aufgabe ist Prüfen und Unterschreiben. Die Feldnummern können je nach Vordruck leicht abweichen.</p>${FORM_CMR}<p class="mut" style="font-size:13px">Vereinfachte Darstellung eines CMR-Frachtbriefs. Die gelben Felder sind für dich am wichtigsten. Das echte Formular kann etwas anders aussehen, aber die Feldnummern sind gleich.</p><div id="cmr"></div>
  <div class="tip"><b>Beispiele für Feld 18:</b><br>${D('Ladung verplombt übernommen, Inhalt nicht überprüfbar')}<br>Ware verplombt, Inhalt nicht geprüft.<br>${D('2 Paletten Folie beschädigt')}<br>Bei 2 Paletten ist die Folie beschädigt.<br>${D('Anzahl nicht überprüfbar')}<br>Anzahl der Packstücke nicht prüfbar.</div>
@@ -299,7 +336,9 @@ const GUIDES=[
  ['Was gehört in das deutsche Begleitpapier',`${FORM_LIEF}<p class="mut" style="font-size:13px">Beispiel. In Deutschland gibt es kein einheitliches Formular, aber diese Angaben müssen enthalten sein. Die Zahlen in der Zeichnung entsprechen der Liste.</p><ol><li>Name und Anschrift von Absender und Empfänger.</li><li>Be- und Entladeort und Datum.</li><li>Art der Ware, Anzahl der Packstücke, Gewicht.</li><li>Kennzeichen von Lkw und Anhänger.</li><li>Unterschrift des Empfängers bei Ablieferung.</li></ol><p class="mut">Meist reicht ein ${D('Lieferschein')} des Unternehmens, wenn diese Angaben enthalten sind.</p>`],
  ['Tage ohne Fahrtätigkeit (Urlaub, Krankheit)',`<p>Am besten: beim Einstecken der Karte im Tachographen manuell nachtragen ${D('Nachtrag')}, dann das Ruhezeit-Symbol oder "unbekannt".</p><p>Alternative: EU-Formular ${D('Bescheinigung über Tätigkeiten')} wird von Unternehmen und dir unterschrieben und maschinell oder am Computer ausgefüllt, nicht handschriftlich.</p>${realFig('att')}<p class="mut" style="font-size:13px">Das ist das echte offizielle Formular. Die roten Nummern sind die Nummern des Formulars selbst, die gelben Felder betreffen dich. Alle Felder werden vor Fahrtantritt ausgefüllt, mit Originalunterschrift der Firma und von dir.</p><div id="att"></div>`],
  ['Entsendemeldung IMI',`<ol><li>Das Unternehmen gibt sie über das europäische IMI-Portal vor Arbeitsbeginn im Land ab.</li><li>Du bekommst eine PDF-Kopie oder einen QR-Code.</li><li>Bewahre sie auf dem Handy oder ausgedruckt bei den Tachographen-Aufzeichnungen auf.</li><li>Im bilateralen Verkehr (von/nach dem Sitzland des Unternehmens) meist nicht nötig.</li></ol>`],
- ['Versandschein T1 an der Grenze',`<ol><li>Prüfe, dass die MRN auf dem Dokument zur Ladung passt.</li><li>Prüfe die Zollverschlüsse und ihre Nummern.</li><li>Lege es beim Zollamt an der Abgangs- und Bestimmungsstelle vor.</li><li>Ändere die vorgeschriebene Route nicht und überschreite die Frist nicht.</li></ol>`]];
+ ['Versandschein T1 an der Grenze',`<ol><li>Prüfe, dass die MRN auf dem Dokument zur Ladung passt.</li><li>Prüfe die Zollverschlüsse und ihre Nummern.</li><li>Lege es beim Zollamt an der Abgangs- und Bestimmungsstelle vor.</li><li>Ändere die vorgeschriebene Route nicht und überschreite die Frist nicht.</li></ol>`],
+ ['So füllst du den Europäischen Unfallbericht aus',`${FORM_UNF}<p class="mut" style="font-size:13px">Vereinfachte Darstellung. Das echte Formular hat eine blaue Spalte für Fahrzeug A und eine gelbe für Fahrzeug B; Anordnung und Nummern der Felder sind in allen Sprachen gleich.</p><div id="unf"></div><div class="tip"><b>Wichtig:</b><ul><li>Ein Formular für zwei Fahrzeuge; jeder Fahrer füllt seine Spalte aus.</li><li>Der Bericht ist kein Schuldanerkenntnis, sondern eine Beschreibung des Hergangs.</li><li>Wenn du mit dem Geschriebenen nicht einverstanden bist, unterschreibe nicht oder schreibe deine Sicht in Feld 14.</li><li>Nach der Unterschrift nichts mehr ändern. Jeder Fahrer nimmt ein Exemplar.</li><li>Schäden und Unfallort fotografieren und sofort die Firma informieren.</li><li>Bei Verletzten: zuerst 112 anrufen.</li></ul></div>`],
+ ['Was im Beförderungspapier für Gefahrgut stehen muss',`<p>${D('Beförderungspapier')} Wird vom Absender ausgestellt. Du prüfst vor der Abfahrt, dass es vorhanden ist und zur Ladung und zu den orangefarbenen Tafeln passt.</p>${FORM_ADRP}<p class="mut" style="font-size:13px">Beispiel. Es gibt kein einheitliches Formular, aber diese Angaben sind Pflicht nach ${D('ADR 5.4.1.1.1')}.</p><div id="adrp"></div><div class="tip">Zusammen mit diesem Papier müssen in der Kabine sein: die schriftlichen Weisungen ${D('schriftliche Weisungen')}, die ADR-Bescheinigung des Fahrers und ein Lichtbildausweis für jede Person im Lkw.</div>`]];
 
 const LAWS=[
  {t:'Lenk- und Ruhezeiten',s:D('VO (EG) 561/2006'),rows:[
@@ -1116,7 +1155,7 @@ let delArm=false;
 const MTTYPES=[['sz','Sattelzugmaschine + Auflieger',16.5],['gz','Lkw + Anhänger',18.75],['solo','Solo-Lkw',12]];
 function vehClass(){return MT.zgg>7500?'h':MT.zgg>3500?'m':'l'}
 const DATES=[['hu','Hauptuntersuchung HU'],['sp','Sicherheitsprüfung SP'],['tacho','Kalibrierung Fahrtenschreiber']];
-const DDATES=[['card','Ablauf Fahrerkarte'],['c95','Ablauf Schlüsselzahl 95'],['lic','Ablauf Führerschein C/CE']];
+const DDATES=[['card','Ablauf Fahrerkarte'],['c95','Ablauf Schlüsselzahl 95'],['lic','Ablauf Führerschein C/CE'],['adr','Ablauf der Bescheinigung ADR']];
 function mtWarn(){const W=[],t=MTTYPES.find(x=>x[0]===MT.type)||MTTYPES[0],wmax=MT.cool?2.60:2.55;
  if(MT.h>4)W.push(['bad',`Höhe ${MT.h} m ist höher als die in Deutschland erlaubten 4,00 m: Du brauchst eine Ausnahmegenehmigung.`]);
  if(MT.w>wmax)W.push(['bad',`Breite ${MT.w} m ist mehr als ${wmax} m erlaubt.`]);
@@ -1139,7 +1178,10 @@ function vMyTruck(){return`<h2>Mein Lkw</h2><p class="mut">Gib die Daten deines 
  <div class="two">${mfield('zgg','Zulässiges Gesamtgewicht kg','100')}${mfield('leer','Leergewicht kg','100')}</div>
  <label class="chk"><input type="checkbox" data-mt="cool" ${MT.cool?'checked':''}><span>Kühlfahrzeug (erlaubte Breite 2,60 m)</span></label></div>
  <div class="card"><h3>Termine dieses Lkw</h3><p class="mut">30 Tage vor jedem Termin erscheint ein Hinweis.</p>${DATES.map(([k,n])=>`<label class="f">${n}<input type="date" data-mt="${k}" value="${esc(MT[k]||'')}"></label>`).join('')}</div>
- <div class="card"><h3>Termine des Fahrers</h3><p class="mut">Diese gelten für dich und bleiben bei jedem Lkw gleich.</p>${DDATES.map(([k,n])=>`<label class="f">${n}<input type="date" data-drv="${k}" value="${esc(DRV[k]||'')}"></label>`).join('')}</div>`}
+ <div class="card"><h3>Termine des Fahrers</h3><p class="mut">Diese gelten für dich und bleiben bei jedem Lkw gleich.</p>${DDATES.map(([k,n])=>`<label class="f">${n}<input type="date" data-drv="${k}" value="${esc(DRV[k]||'')}"></label>`).join('')}<p class="mut" style="font-size:13px">Die ADR-Bescheinigung ist 5 Jahre gültig.</p></div>
+ <div class="card" id="modcard">${modHTML()}</div>`}
+function modHTML(){const M=(DRV.mods||[]).slice(0,5);while(M.length<5)M.push('');const n=M.filter(Boolean).length;let w='';if(DRV.c95&&n<5){const d=Math.round((new Date(DRV.c95)-new Date())/864e5);if(d<=365)w=`<p class="tip">Noch ${5-n} Module, und die 95 läuft ab in ${Math.max(d,0)} Tagen.</p>`}
+ return`<h3>Weiterbildungsmodule für die 95</h3><p class="mut">Die Weiterbildung umfasst 35 Stunden alle 5 Jahre, aufgeteilt in Module von mindestens 7 Stunden, ohne Prüfung. Trage das Datum jedes abgeschlossenen Moduls ein.</p><div class="bar"><i style="width:${n*20}%"></i></div><p><b>${n} von 5 Modulen · ${n*7} von 35 Stunden</b></p>${w}${M.map((v,i)=>`<label class="f">Modul ${i+1}<input type="date" data-drvm="${i}" value="${esc(v)}"></label>`).join('')}<p class="mut" style="font-size:13px">Die Schulungsstätten melden jedes Modul an das Register beim ${D('Kraftfahrt-Bundesamt (BQR)')}; dort kannst du deinen Weiterbildungsstand einsehen.</p>`}
 function truckChips(){return`<div class="seg" style="flex-wrap:wrap">${TRUCKS.map(t=>`<button data-truck="${t.id}" aria-pressed="${t.id===MT.id}">${esc(t.plate||'ohne Kennzeichen')}</button>`).join('')}<button data-truck="new">+ Neuer Lkw</button></div>`}
 function mtApply(){CA.zgg=+MT.zgg||CA.zgg;CA.leer=+MT.leer||CA.leer;store.set('lkw-calc',CA);TR.veh=vehClass();store.set('lkw-trip',TR)}
 function banForMe(){const t=(MT.zgg/1000).toLocaleString('de-DE');return MT.zgg>7500||MT.type==='gz'?`<p class="tip">Dein Lkw ${t} t${MT.type==='gz'?' mit Anhänger':''}: Das Sonn- und Feiertagsfahrverbot in Deutschland gilt für dich.</p>`:`<p class="tip">Dein Lkw ${t} t ohne Anhänger: Das Sonntagsfahrverbot in Deutschland gilt nicht für dich. Prüfe die Regeln anderer Länder.</p>`}
@@ -1309,7 +1351,7 @@ let lastRoute='';
 function render(){const r=route();if(r!==lastRoute&&speaking!==null)stopSpeak();
  if(r===lastRoute&&$('#timer')&&(r==='home'||r==='drive')){$('#timer').outerHTML=timerHTML();return}
  $('#app').innerHTML=VIEWS[r]();setTimeout(()=>phHydrate($('#app')),0);
- if(r==='docs'){const fl=a=>a.map(f=>`<div class="field"><div class="n${f[0].length>2?' sm':''}">${f[0]}</div><div><b>${f[1]}</b><br><span class="mut">${f[2]}</span></div></div>`).join('');const c=$('#cmr');if(c)c.innerHTML=fl(CMR);const t=$('#att');if(t)t.innerHTML=fl(ATT)}
+ if(r==='docs'){const fl=a=>a.map(f=>`<div class="field"><div class="n${f[0].length>2?' sm':''}">${f[0]}</div><div><b>${f[1]}</b><br><span class="mut">${f[2]}</span></div></div>`).join('');const c=$('#cmr');if(c)c.innerHTML=fl(CMR);const t=$('#att');if(t)t.innerHTML=fl(ATT);const u=$('#unf');if(u)u.innerHTML=fl(UNF);const a=$('#adrp');if(a)a.innerHTML=fl(ADRP)}
  if(r==='ai'){drawChat();if(dict)$('#mic').classList.remove('hide')}
  $('#tabs').innerHTML=TABS.map(t=>`<a href="#${t[0]}" ${t[0]===r?'aria-current="page"':''}>${ico(t[0])}${t[1]}</a>`).join('');
  $('#back').classList.toggle('hide',r==='home');document.querySelector('header .sign').style.display=r==='home'?'':'none';
@@ -1384,7 +1426,7 @@ function wkSet(t){if(t.dataset.wd){const k=t.dataset.wd,r=WK.days[k]||{};const v
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&(t.dataset.wd||t.dataset.wr)||t.id==='lwend'||t.id==='lwh')wkSet(t)});
 function mtSet(t){if(t.dataset.drv){DRV[t.dataset.drv]=t.value;store.set('lkw-driver',DRV);const s=$('#mtsum');if(s)s.innerHTML=mtSummary();return}const k=t.dataset.mt;MT[k]=t.type==='checkbox'?t.checked:(t.type==='number'?(+t.value||0):t.value);saveTrucks();if(k==='plate'){const c=$('#trchips');if(c)c.innerHTML=truckChips()}mtApply();const s=$('#mtsum');if(s)s.innerHTML=mtSummary()}
 document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.mt&&e.target.type!=='checkbox'&&e.target.tagName!=='SELECT'){mtSet(e.target);return}});
-document.addEventListener('change',e=>{if(e.target.dataset&&(e.target.dataset.mt||e.target.dataset.drv)&&(e.target.type==='checkbox'||e.target.tagName==='SELECT'||e.target.type==='date'))mtSet(e.target)});
+document.addEventListener('change',e=>{const m=e.target.dataset&&e.target.dataset.drvm;if(m!==undefined){DRV.mods=(DRV.mods||[]).slice(0,5);while(DRV.mods.length<5)DRV.mods.push('');DRV.mods[+m]=e.target.value;store.set('lkw-driver',DRV);const c=$('#modcard');if(c)c.innerHTML=modHTML();return}if(e.target.dataset&&(e.target.dataset.mt||e.target.dataset.drv)&&(e.target.type==='checkbox'||e.target.tagName==='SELECT'||e.target.type==='date'))mtSet(e.target)});
 document.addEventListener('input',e=>{const t=e.target,id=t.id;
  if(id==='q')$('#res').innerHTML=searchAll(t.value);
  else if(id==='gq')$('#gl').innerHTML=glossRows(t.value);

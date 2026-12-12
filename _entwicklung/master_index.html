@@ -154,7 +154,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v)
  lief:['paper','#fff','Lieferschein','Frachtbrief'],liz:['paper','#fff','Erlaubnis','EU-Lizenz'],adr:['orange','#ff8a1f','33','1203'],
  cmr:['paper','#fde2e2','CMR','Frachtbrief'],glz:['paper','#e5eefc','Gemeinschafts-','lizenz'],fb:['paper','#fff','Fahrer-','bescheinigung'],
  imi:['qr','#fff','IMI',''],a1:['paper','#fff','A1','Bescheinigung'],obu:['obu','#2b333d','OBU','EETS'],
- mrn:['paper','#fff','MRN','Ausfuhr'],t1:['paper','#fff','T1','NCTS'],inv:['paper','#fff','Rechnung','Packliste'],eur1:['paper','#e9f5e1','EUR.1','A.TR'],
+ unf:['paper','#e5eefc','Unfall-','bericht'],mrn:['paper','#fff','MRN','Ausfuhr'],t1:['paper','#fff','T1','NCTS'],inv:['paper','#fff','Rechnung','Packliste'],eur1:['paper','#e9f5e1','EUR.1','A.TR'],
  gmr:['qr','#fff','GMR',''],lsva:['round','#d52b1e','CH',''],cemt:['paper','#fff7d6','CEMT',''],gk:['paper','#cfe8c6','Grüne','Karte'],pass:['pass','#7a1f2b','PASS',''],ees:['ees','#0b4f9c','EES','']}[k];
  if(!T)return'';const[t,c,a,b]=T;let g='';
  if(t==='card'||t==='chip')g=`<rect x="3" y="12" width="58" height="38" rx="4" fill="${c}" stroke="#666"/><rect x="8" y="24" width="14" height="18" rx="2" fill="#bbb"/><text x="26" y="22" font-size="6.5" font-weight="700" fill="#333">${a}</text><rect x="26" y="28" width="28" height="2.5" fill="#999"/><rect x="26" y="34" width="22" height="2.5" fill="#999"/><rect x="26" y="40" width="25" height="2.5" fill="#999"/>`+(t==='chip'?`<rect x="8" y="16" width="0" height="0"/><rect x="44" y="40" width="11" height="8" rx="1.5" fill="#d4af37"/><rect x="3" y="12" width="58" height="7" rx="3" fill="#0b4f9c"/><text x="6" y="17.5" font-size="5" font-weight="700" fill="#fff">${a}</text>`:'');
@@ -212,12 +212,39 @@ fb:['هذا هو النموذج الرسمي (لونه الحقيقي وردي).
 eur1:['هذا هو النموذج الرسمي (لونه الحقيقي أخضر فاتح مع نقش). تملؤه الشركة وتختمه الجمارك. أنت تتأكد فقط أنه موجود ومختوم ومطابق للبضاعة.',[['1','المصدّر','الاسم والعنوان الكامل.'],['2','الدول المعنية','مثلاً: الاتحاد الأوروبي وسويسرا.'],['3','المستلم','اختياري.'],['4','بلد منشأ البضاعة',''],['5','بلد الوجهة',''],['6','معلومات النقل','اختياري.'],['7','ملاحظات',''],['8','الطرود ووصف البضاعة','العلامات، العدد، النوع.'],['9','الوزن الإجمالي',''],['10','الفواتير','اختياري.'],['11','ختم الجمارك','مهم: بدون ختم لا قيمة للشهادة.'],['12','تصريح المصدّر وتوقيعه','']]]};
 const realFig=k=>`<figure class="realdoc"><img src="${RIMG[k]}" alt="" loading="lazy"><figcaption>${k==='fs'?`المصدر: ${D(RSRC[k])}، gesetze-im-internet.de. نموذج رسمي ألماني.`:`المصدر: الجريدة الرسمية للاتحاد الأوروبي، ${D(RSRC[k])}. © الاتحاد الأوروبي، EUR-Lex.`} الأرقام الحمراء والألوان أضافها التطبيق للتوضيح.</figcaption></figure>`;
 const realHTML=k=>{const R=REAL[k];return`<details class="realx"><summary>📄 النموذج الرسمي بالأرقام</summary><div><p>${R[0]}</p>${realFig(k)}${R[1].map(f=>`<div class="field"><div class="n${f[0].length>2?' sm':''}">${f[0]}</div><div><b>${f[1]}</b>${f[2]?`<br><span class="mut">${f[2]}</span>`:''}</div></div>`).join('')}</div></details>`};
-const DICO={de:[['fs','fk','id','rec'],['zb','hu','kal'],['lief','liz','adr']],eu:[['cmr','glz','fb','imi','a1','obu'],[]],world:[['mrn','t1','inv','eur1','gmr','lsva'],['cemt','gk','pass','ees']]};
-const DGUIDE={lief:1,cmr:0,rec:2};
+/*KEEP*/const FORM_UNF=`<svg direction="ltr" viewBox="0 0 320 420" width="100%" style="max-width:520px;display:block;margin:8px auto;font-family:Arial,sans-serif;direction:ltr;background:#fff;border:1px solid #ccc;border-radius:6px" role="img" aria-label="Unfallbericht">
+<text x="160" y="14" font-size="9" font-weight="700" text-anchor="middle">EUROPÄISCHER UNFALLBERICHT</text>
+${FBX(6,20,70,30,1,'Datum, Zeit')}${FBX(78,20,110,30,2,'Ort')}${FBX(190,20,124,30,3,'Verletzte?')}
+${FBX(6,52,150,26,4,'Andere Sachschäden')}${FBX(160,52,154,26,5,'Zeugen')}
+<rect x="6" y="82" width="104" height="14" fill="#cfe0f7"/><text x="58" y="92" font-size="8" font-weight="700" text-anchor="middle">Fahrzeug A</text>
+<rect x="210" y="82" width="104" height="14" fill="#fff2a8"/><text x="262" y="92" font-size="8" font-weight="700" text-anchor="middle">Fahrzeug B</text>
+${[6,7,8,9].map((n,i)=>FBX(6,98+i*40,104,38,n,['Versicherungsnehmer','Fahrzeug','Versicherung','Fahrer'][i])+FBX(210,98+i*40,104,38,n,['Versicherungsnehmer','Fahrzeug','Versicherung','Fahrer'][i])).join('')}
+${FBX(6,258,104,40,10,'Anstoßpunkt')}${FBX(210,258,104,40,10,'Anstoßpunkt')}
+${FBX(6,300,104,28,11,'Sichtbare Schäden')}${FBX(210,300,104,28,11,'Sichtbare Schäden')}
+${FBX(114,98,92,200,12,'Umstände')}
+<g font-size="5.5" fill="#333">${Array.from({length:17},(_,i)=>`<rect x="119" y="${116+i*10.5}" width="6" height="6" fill="#fff" stroke="#555"/><rect x="195" y="${116+i*10.5}" width="6" height="6" fill="#fff" stroke="#555"/><text x="160" y="${121+i*10.5}" text-anchor="middle">${i+1}</text>`).join('')}</g>
+${FBX(114,300,92,58,13,'Skizze')}
+${FBX(6,330,104,28,14,'Bemerkungen')}${FBX(210,330,104,28,14,'Bemerkungen')}
+${FBX(6,362,308,52,15,'Unterschriften beider Fahrer',1)}
+</svg>`;
+const FORM_ADRP=`<svg direction="ltr" viewBox="0 0 320 250" width="100%" style="max-width:520px;display:block;margin:8px auto;font-family:Arial,sans-serif;direction:ltr;background:#fff;border:1px solid #ccc;border-radius:6px" role="img" aria-label="Beförderungspapier">
+<text x="160" y="16" font-size="10" font-weight="700" text-anchor="middle">BEFÖRDERUNGSPAPIER (Beispiel)</text>
+${FBX(6,24,152,40,'g','Absender')}${FBX(162,24,152,40,'h','Empfänger')}
+<rect x="6" y="70" width="308" height="92" fill="#fff4c2" stroke="#333"/>
+<text x="14" y="86" font-size="7" fill="#555">Reihenfolge a – b – c – d – k ohne andere Angaben dazwischen:</text>
+<g font-size="11" font-weight="700" font-family="Courier New,monospace"><text x="14" y="112">UN 1203</text><text x="76" y="112">BENZIN,</text><text x="134" y="112">3,</text><text x="156" y="112">II,</text><text x="184" y="112">(D/E)</text></g>
+<g>${[['a',40],['b',100],['c',140],['d',166],['k',204]].map(([l,x])=>`<circle cx="${x}" cy="128" r="7" fill="#c62828"/><text x="${x}" y="131" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">${l}</text>`).join('')}</g>
+<text x="14" y="152" font-size="9" font-family="Courier New,monospace">20 Fässer · 4000 l</text>
+<circle cx="140" cy="149" r="7" fill="#c62828"/><text x="140" y="152" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">e</text><circle cx="156" cy="149" r="7" fill="#c62828"/><text x="156" y="152" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">f</text>
+${FBX(6,168,308,30,'i','Sondervereinbarung (nur wenn vorhanden)')}
+${FBX(6,202,308,42,'+','Bei Freistellung 1.1.3.6: Gesamtmenge je Beförderungskategorie und berechneter Wert')}
+</svg>`;/*/KEEP*/
+const DICO={de:[['fs','fk','id','rec'],['zb','hu','kal'],['lief','liz','adr'],['unf']],eu:[['cmr','glz','fb','imi','a1','obu'],[]],world:[['mrn','t1','inv','eur1','gmr','lsva'],['cemt','gk','pass','ees']]};
+const DGUIDE={lief:1,cmr:0,rec:2,unf:5,adr:6};
 const DOCS={
 de:{name:'داخل ألمانيا',intro:'نقل تجاري للبضائع بشاحنة فوق 3.5 طن داخل ألمانيا فقط.',groups:[
  {t:'أوراق السائق',items:[
-  ['رخصة القيادة',D('Führerschein')+' فئة C أو CE، مع الرمز 95 الذي يثبت الكفاءة المهنية (أو بطاقة السائق المؤهل). التدريب المستمر 35 ساعة كل 5 سنوات.'],
+  ['رخصة القيادة',D('Führerschein')+' فئة C أو CE، مع الرمز 95 الذي يثبت الكفاءة المهنية. منذ 23.05.2021 يُكتب الرمز 95 في بطاقة تأهيل السائق '+D('Fahrerqualifizierungsnachweis (FQN)')+'، والرمز القديم في الرخصة يبقى صالحاً حتى تاريخ انتهائه. التدريب المستمر 35 ساعة كل 5 سنوات.'],
   ['بطاقة السائق للتاكوغراف',D('Fahrerkarte')+' شخصية، لا تُعار أبداً. تُدخل قبل أول حركة وتبقى طوال الوردية.'],
   ['هوية أو جواز سفر',D('Personalausweis / Reisepass')+' وتصريح الإقامة لمن يحتاجه.'],
   ['سجلات القيادة',' بيانات اليوم الحالي و56 يوماً قبله (على البطاقة، ومطبوعات أو أوراق يدوية إن وُجدت).']]},
@@ -228,7 +255,9 @@ de:{name:'داخل ألمانيا',intro:'نقل تجاري للبضائع بش�
  {t:'أوراق الحمولة والشركة',items:[
   ['ورقة مرافقة / بوليصة شحن',D('Begleitpapier / Frachtbrief / Lieferschein')+' تذكر: المرسل، المستلم، مكان التحميل والتفريغ، نوع البضاعة ووزنها. القانون الألماني '+D('§7 GüKG')+' يطلبها في النقل التجاري.'],
   ['ترخيص النقل',D('Erlaubnis / EU-Lizenz')+' نسخة مصدّقة من ترخيص الشركة داخل المركبة.'],
-  ['أوراق المواد الخطرة (إن وجدت)',D('ADR')+': وثيقة النقل، التعليمات المكتوبة '+D('schriftliche Weisungen')+'، شهادة ADR للسائق، والمعدات الإلزامية.']]}
+  ['أوراق المواد الخطرة (إن وجدت)',D('ADR')+': وثيقة النقل، التعليمات المكتوبة '+D('schriftliche Weisungen')+'، شهادة ADR للسائق، والمعدات الإلزامية.']]},
+ {t:'عند الحادث',items:[
+  ['تقرير الحادث الأوروبي',D('Europäischer Unfallbericht')+' احمل نسخة فارغة دائماً في الكابينة. يملؤه السائقان معاً بعد حادث بأضرار مادية. ليس اعترافاً بالذنب، بل وصف لما حدث.']]}
 ]},
 eu:{name:'داخل الاتحاد الأوروبي',intro:'كل ما في قسم ألمانيا، يضاف إليه:',groups:[
  {t:'أوراق إضافية',items:[
@@ -288,6 +317,14 @@ const ATT=[
  ['12','بداية الفترة','الساعة/اليوم/الشهر/السنة: من متى لم تقد.'],['13','نهاية الفترة','الساعة/اليوم/الشهر/السنة: حتى متى.'],
  ['14–19','السبب','ضع علامة في مربع واحد فقط: 14 إجازة مرضية، 15 إجازة سنوية، 16 إجازة أو راحة، 17 قدت مركبة لا يشملها القانون، 18 عمل آخر غير القيادة، 19 استعداد.'],
  ['20','مكان وتاريخ وتوقيع الشركة','توقيع أصلي من الشركة.'],['21','تأكيدك','تؤكد أنك لم تقد مركبة يشملها القانون خلال هذه الفترة.'],['22','مكانك وتاريخك وتوقيعك','توقيعك الأصلي.']];
+const UNF=[
+ ['1','تاريخ ووقت الحادث',''],['2','مكان الحادث','البلد، المدينة، الشارع ورقم البيت أو علامة الكيلومتر.'],['3','هل يوجد جرحى؟','حتى لو كانت الإصابة خفيفة. إذا نعم: 112.'],['4','أضرار أخرى','على مركبات أخرى غير A وB، أو على أشياء مثل حاجز أو عمود.'],['5','الشهود','الاسم والعنوان والهاتف.'],
+ ['6','صاحب التأمين','في شاحنة الشركة: اسم الشركة وعنوانها.'],['7','المركبة','النوع، رقم اللوحة، بلد التسجيل. والمقطورة أيضاً.'],['8','شركة التأمين','الاسم، رقم العقد، والبطاقة الخضراء إن وُجدت. تجدها في أوراق الشاحنة.'],['9','السائق','اسمك، عنوانك، رقم رخصتك وفئتها وتاريخ صلاحيتها.'],
+ ['10','نقطة الاصطدام','ارسم سهماً على المكان الذي حدث فيه أول اصطدام.'],['11','الأضرار الظاهرة','ما تراه من أضرار على مركبتك.'],['12','الظروف','ضع علامة على كل حالة صحيحة (من 17 حالة)، مثل: كان متوقفاً، كان يرجع للخلف، غيّر المسار. ثم اكتب في الأسفل عدد العلامات.'],
+ ['13','رسم الحادث','الطرق، اتجاه A وB بأسهم، مكانهما لحظة الاصطدام، اللافتات وأسماء الشوارع.'],['14','ملاحظاتك','رأيك أو أي شيء لم يُذكر.'],['15','توقيع السائقين','كل سائق يوقّع.']];
+const ADRP=[
+ ['a','رقم المادة','مع الحرفين UN قبله، مثلاً UN 1203.'],['b','الاسم الرسمي للمادة','مثلاً BENZIN.'],['c','رقم ملصق الخطر','مثلاً 3. إذا وُجدت أخطار إضافية تُكتب بين قوسين.'],['d','مجموعة التعبئة','إن وُجدت: I أو II أو III.'],['k','رمز الأنفاق','بأحرف كبيرة بين قوسين، مثلاً (D/E). إذا لم يكن للمادة رمز يُكتب (-).'],
+ ['e','عدد الطرود ونوعها','مثلاً 20 برميلاً.'],['f','الكمية الإجمالية','لكل مادة: لتر أو كيلوغرام.'],['g','المرسل','الاسم والعنوان.'],['h','المستلم','الاسم والعنوان.'],['i','اتفاق خاص','فقط إذا كان النقل حسب اتفاق خاص.']];
 const GUIDES=[
  ['كيف تملأ CMR خطوة بخطوة',`<p>عادةً تُعدّ الشركة المرسلة البوليصة، ودورك أن تتحقق وتوقّع. ترقيم الخانات قد يختلف قليلاً حسب المطبعة.</p>${FORM_CMR}<p class="mut" style="font-size:13px">رسم توضيحي مبسّط لبوليصة CMR. الخانات الملوّنة بالأصفر هي الأهم لك. الشكل الحقيقي قد يختلف قليلاً، لكن أرقام الخانات نفسها.</p><div id="cmr"></div>
  <div class="tip"><b>أمثلة لخانة 18:</b><br>${D('Ladung verplombt übernommen, Inhalt nicht überprüfbar')}<br>البضاعة مختومة، لم يُفحص المحتوى.<br>${D('2 Paletten Folie beschädigt')}<br>باليتان غلافهما البلاستيكي ممزّق.<br>${D('Anzahl nicht überprüfbar')}<br>لم يُتح عدّ الطرود.</div>
@@ -295,7 +332,9 @@ const GUIDES=[
  ['ماذا تكتب في ورقة المرافقة الألمانية',`${FORM_LIEF}<p class="mut" style="font-size:13px">مثال توضيحي. لا يوجد نموذج موحّد في ألمانيا، لكن هذه المعلومات يجب أن تكون موجودة. الأرقام في الرسم هي نفس الأرقام في القائمة.</p><ol><li>اسم وعنوان المرسل والمستلم.</li><li>مكان التحميل والتفريغ والتاريخ.</li><li>نوع البضاعة، عدد الطرود، الوزن.</li><li>رقم لوحة الشاحنة والمقطورة.</li><li>توقيع المستلم عند التسليم.</li></ol><p class="mut">غالباً يكفي ${D('Lieferschein')} من الشركة إذا احتوى هذه المعلومات.</p>`],
  ['الأيام التي لم تقد فيها (إجازة، مرض)',`<p>الأفضل: أدخلها يدوياً في التاكوغراف عند إدخال البطاقة ${D('Nachtrag')}، ثم اختر رمز الراحة أو "غير معروف".</p><p>البديل: نموذج الاتحاد الأوروبي ${D('Bescheinigung über Tätigkeiten')} توقّعه الشركة وأنت، ويُملأ بالآلة أو الحاسوب لا بخط اليد.</p>${realFig('att')}<p class="mut" style="font-size:13px">هذا هو النموذج الرسمي الحقيقي. الأرقام الحمراء هي أرقام النموذج نفسه، والخانات الصفراء تخصك أنت. كل الخانات تُملأ قبل بدء الرحلة، مع توقيع أصلي من الشركة ومنك.</p><div id="att"></div>`],
  ['إعلان الإيفاد IMI',`<ol><li>الشركة تقدّمه عبر بوابة IMI الأوروبية قبل بدء العمل في البلد.</li><li>تحصل أنت على نسخة PDF أو رمز QR.</li><li>احتفظ بها على الهاتف أو مطبوعة مع سجلات التاكوغراف.</li><li>في النقل الثنائي (من/إلى بلد الشركة) لا حاجة لها عادةً.</li></ol>`],
- ['وثيقة العبور T1 عند الحدود',`<ol><li>تحقق أن رقم MRN على الوثيقة يطابق الحمولة.</li><li>تحقق من سلامة الأختام وأرقامها.</li><li>قدّمها في مكتب الجمارك عند الدخول والخروج من نقطة العبور.</li><li>لا تغيّر المسار المحدد ولا تتجاوز المهلة المكتوبة.</li></ol>`]];
+ ['وثيقة العبور T1 عند الحدود',`<ol><li>تحقق أن رقم MRN على الوثيقة يطابق الحمولة.</li><li>تحقق من سلامة الأختام وأرقامها.</li><li>قدّمها في مكتب الجمارك عند الدخول والخروج من نقطة العبور.</li><li>لا تغيّر المسار المحدد ولا تتجاوز المهلة المكتوبة.</li></ol>`],
+ ['كيف تملأ تقرير الحادث الأوروبي',`${FORM_UNF}<p class="mut" style="font-size:13px">رسم توضيحي مبسّط. النموذج الحقيقي فيه عمود أزرق للمركبة A وعمود أصفر للمركبة B، وترتيب الخانات وأرقامها واحد في كل اللغات.</p><div id="unf"></div><div class="tip"><b>مهم:</b><ul><li>ورقة واحدة لمركبتين، وكل سائق يملأ عموده.</li><li>التقرير ليس اعترافاً بالذنب، بل وصف لما حدث.</li><li>إذا لم توافق على ما كُتب فلا توقّع، أو اكتب رأيك في الخانة 14.</li><li>بعد التوقيع لا تغيّر شيئاً. كل سائق يأخذ نسخة.</li><li>صوّر الأضرار والمكان، وأبلغ شركتك فوراً.</li><li>عند وجود جرحى: اتصل بالرقم 112 أولاً.</li></ul></div>`],
+ ['ماذا يجب أن يكون في ورقة نقل المواد الخطرة',`<p>${D('Beförderungspapier')} يكتبه المرسل. أنت تتحقق قبل الانطلاق أنه موجود وأنه مطابق للحمولة وللوحات البرتقالية.</p>${FORM_ADRP}<p class="mut" style="font-size:13px">مثال توضيحي. لا يوجد نموذج موحّد، لكن هذه المعلومات إلزامية حسب ${D('ADR 5.4.1.1.1')}.</p><div id="adrp"></div><div class="tip">مع هذه الورقة يجب أن يكون في الكابينة: التعليمات المكتوبة ${D('schriftliche Weisungen')}، وشهادة ADR للسائق، وهوية بصورة لكل شخص في الشاحنة.</div>`]];
 
 const LAWS=[
  {t:'أوقات القيادة والراحة',s:D('VO (EG) 561/2006'),rows:[
@@ -1112,7 +1151,7 @@ let delArm=false;
 const MTTYPES=[['sz','رأس قاطر + نصف مقطورة',16.5],['gz','شاحنة + مقطورة',18.75],['solo','شاحنة منفردة',12]];
 function vehClass(){return MT.zgg>7500?'h':MT.zgg>3500?'m':'l'}
 const DATES=[['hu','الفحص الفني HU'],['sp','الفحص الأمني SP'],['tacho','معايرة التاكوغراف']];
-const DDATES=[['card','انتهاء بطاقة السائق'],['c95','انتهاء الرمز 95'],['lic','انتهاء رخصة C/CE']];
+const DDATES=[['card','انتهاء بطاقة السائق'],['c95','انتهاء الرمز 95'],['lic','انتهاء رخصة C/CE'],['adr','انتهاء شهادة ADR']];
 function mtWarn(){const W=[],t=MTTYPES.find(x=>x[0]===MT.type)||MTTYPES[0],wmax=MT.cool?2.60:2.55;
  if(MT.h>4)W.push(['bad',`الارتفاع ${MT.h} م أكبر من 4.00 م المسموح في ألمانيا: تحتاج تصريح نقل استثنائي.`]);
  if(MT.w>wmax)W.push(['bad',`العرض ${MT.w} م أكبر من ${wmax} م المسموح.`]);
@@ -1135,7 +1174,10 @@ function vMyTruck(){return`<h2>شاحنتي</h2><p class="mut">أدخل بيان
  <div class="two">${mfield('zgg','الوزن الإجمالي المسموح كغ','100')}${mfield('leer','الوزن فارغاً كغ','100')}</div>
  <label class="chk"><input type="checkbox" data-mt="cool" ${MT.cool?'checked':''}><span>شاحنة مبردة (العرض المسموح 2.60 م)</span></label></div>
  <div class="card"><h3>تواريخ هذه الشاحنة</h3><p class="mut">يظهر تنبيه قبل 30 يوماً من كل موعد.</p>${DATES.map(([k,n])=>`<label class="f">${n}<input type="date" data-mt="${k}" value="${esc(MT[k]||'')}"></label>`).join('')}</div>
- <div class="card"><h3>تواريخ السائق</h3><p class="mut">هذه لك أنت، وتبقى نفسها مع كل الشاحنات.</p>${DDATES.map(([k,n])=>`<label class="f">${n}<input type="date" data-drv="${k}" value="${esc(DRV[k]||'')}"></label>`).join('')}</div>`}
+ <div class="card"><h3>تواريخ السائق</h3><p class="mut">هذه لك أنت، وتبقى نفسها مع كل الشاحنات.</p>${DDATES.map(([k,n])=>`<label class="f">${n}<input type="date" data-drv="${k}" value="${esc(DRV[k]||'')}"></label>`).join('')}<p class="mut" style="font-size:13px">شهادة ADR صالحة 5 سنوات.</p></div>
+ <div class="card" id="modcard">${modHTML()}</div>`}
+function modHTML(){const M=(DRV.mods||[]).slice(0,5);while(M.length<5)M.push('');const n=M.filter(Boolean).length;let w='';if(DRV.c95&&n<5){const d=Math.round((new Date(DRV.c95)-new Date())/864e5);if(d<=365)w=`<p class="tip">باقي ${5-n} دورات، والرمز 95 ينتهي بعد ${Math.max(d,0)} يوماً.</p>`}
+ return`<h3>دورات التدريب للرمز 95</h3><p class="mut">التدريب 35 ساعة كل 5 سنوات، مقسّمة إلى دورات لا تقل كل منها عن 7 ساعات، وبدون امتحان. سجّل تاريخ كل دورة أنهيتها.</p><div class="bar"><i style="width:${n*20}%"></i></div><p><b>${n} من 5 دورات · ${n*7} من 35 ساعة</b></p>${w}${M.map((v,i)=>`<label class="f">الدورة ${i+1}<input type="date" data-drvm="${i}" value="${esc(v)}"></label>`).join('')}<p class="mut" style="font-size:13px">مدارس التدريب تسجّل كل دورة في سجل ${D('Kraftfahrt-Bundesamt (BQR)')}، وتستطيع أن ترى هناك حالة تدريبك.</p>`}
 function truckChips(){return`<div class="seg" style="flex-wrap:wrap">${TRUCKS.map(t=>`<button data-truck="${t.id}" aria-pressed="${t.id===MT.id}">${esc(t.plate||'بدون لوحة')}</button>`).join('')}<button data-truck="new">+ شاحنة جديدة</button></div>`}
 function mtApply(){CA.zgg=+MT.zgg||CA.zgg;CA.leer=+MT.leer||CA.leer;store.set('lkw-calc',CA);TR.veh=vehClass();store.set('lkw-trip',TR)}
 function banForMe(){const t=(MT.zgg/1000).toLocaleString('de-DE');return MT.zgg>7500||MT.type==='gz'?`<p class="tip">شاحنتك ${t} طن${MT.type==='gz'?' مع مقطورة':''}: حظر الأحد والأعياد في ألمانيا يشملك.</p>`:`<p class="tip">شاحنتك ${t} طن بدون مقطورة: حظر الأحد في ألمانيا لا يشملك. تحقق من قواعد الدول الأخرى.</p>`}
@@ -1305,7 +1347,7 @@ let lastRoute='';
 function render(){const r=route();if(r!==lastRoute&&speaking!==null)stopSpeak();
  if(r===lastRoute&&$('#timer')&&(r==='home'||r==='drive')){$('#timer').outerHTML=timerHTML();return}
  $('#app').innerHTML=VIEWS[r]();setTimeout(()=>phHydrate($('#app')),0);
- if(r==='docs'){const fl=a=>a.map(f=>`<div class="field"><div class="n${f[0].length>2?' sm':''}">${f[0]}</div><div><b>${f[1]}</b><br><span class="mut">${f[2]}</span></div></div>`).join('');const c=$('#cmr');if(c)c.innerHTML=fl(CMR);const t=$('#att');if(t)t.innerHTML=fl(ATT)}
+ if(r==='docs'){const fl=a=>a.map(f=>`<div class="field"><div class="n${f[0].length>2?' sm':''}">${f[0]}</div><div><b>${f[1]}</b><br><span class="mut">${f[2]}</span></div></div>`).join('');const c=$('#cmr');if(c)c.innerHTML=fl(CMR);const t=$('#att');if(t)t.innerHTML=fl(ATT);const u=$('#unf');if(u)u.innerHTML=fl(UNF);const a=$('#adrp');if(a)a.innerHTML=fl(ADRP)}
  if(r==='ai'){drawChat();if(dict)$('#mic').classList.remove('hide')}
  $('#tabs').innerHTML=TABS.map(t=>`<a href="#${t[0]}" ${t[0]===r?'aria-current="page"':''}>${ico(t[0])}${t[1]}</a>`).join('');
  $('#back').classList.toggle('hide',r==='home');document.querySelector('header .sign').style.display=r==='home'?'':'none';
@@ -1380,7 +1422,7 @@ function wkSet(t){if(t.dataset.wd){const k=t.dataset.wd,r=WK.days[k]||{};const v
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&(t.dataset.wd||t.dataset.wr)||t.id==='lwend'||t.id==='lwh')wkSet(t)});
 function mtSet(t){if(t.dataset.drv){DRV[t.dataset.drv]=t.value;store.set('lkw-driver',DRV);const s=$('#mtsum');if(s)s.innerHTML=mtSummary();return}const k=t.dataset.mt;MT[k]=t.type==='checkbox'?t.checked:(t.type==='number'?(+t.value||0):t.value);saveTrucks();if(k==='plate'){const c=$('#trchips');if(c)c.innerHTML=truckChips()}mtApply();const s=$('#mtsum');if(s)s.innerHTML=mtSummary()}
 document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.mt&&e.target.type!=='checkbox'&&e.target.tagName!=='SELECT'){mtSet(e.target);return}});
-document.addEventListener('change',e=>{if(e.target.dataset&&(e.target.dataset.mt||e.target.dataset.drv)&&(e.target.type==='checkbox'||e.target.tagName==='SELECT'||e.target.type==='date'))mtSet(e.target)});
+document.addEventListener('change',e=>{const m=e.target.dataset&&e.target.dataset.drvm;if(m!==undefined){DRV.mods=(DRV.mods||[]).slice(0,5);while(DRV.mods.length<5)DRV.mods.push('');DRV.mods[+m]=e.target.value;store.set('lkw-driver',DRV);const c=$('#modcard');if(c)c.innerHTML=modHTML();return}if(e.target.dataset&&(e.target.dataset.mt||e.target.dataset.drv)&&(e.target.type==='checkbox'||e.target.tagName==='SELECT'||e.target.type==='date'))mtSet(e.target)});
 document.addEventListener('input',e=>{const t=e.target,id=t.id;
  if(id==='q')$('#res').innerHTML=searchAll(t.value);
  else if(id==='gq')$('#gl').innerHTML=glossRows(t.value);

@@ -10198,5 +10198,293 @@
 "الأرقام الحمراء والألوان أضافها التطبيق للتوضيح.": [
 "Rote Nummern und Farben von der App zur Erklärung ergänzt.",
 "Red numbers and colours added by the app for explanation."
+],
+"فئة C أو CE، مع الرمز 95 الذي يثبت الكفاءة المهنية. منذ 23.05.2021 يُكتب الرمز 95 في بطاقة تأهيل السائق": [
+"Klasse C oder CE, mit Schlüsselzahl 95 als Nachweis der Berufskraftfahrer-Qualifikation. Seit 23.05.2021 steht die 95 im",
+"Category C or CE, with code 95 as proof of the professional driver qualification. Since 23.05.2021 code 95 is shown in the"
+],
+"، والرمز القديم في الرخصة يبقى صالحاً حتى تاريخ انتهائه. التدريب المستمر 35 ساعة كل 5 سنوات.": [
+"; eine alte 95 im Führerschein bleibt bis zu ihrem Ablaufdatum gültig. Weiterbildung 35 Stunden alle 5 Jahre.",
+"; an old code 95 in the licence stays valid until its expiry date. Periodic training 35 hours every 5 years."
+],
+"عند الحادث": [
+"Bei einem Unfall",
+"In case of an accident"
+],
+"تقرير الحادث الأوروبي": [
+"Europäischer Unfallbericht",
+"European accident statement"
+],
+"احمل نسخة فارغة دائماً في الكابينة. يملؤه السائقان معاً بعد حادث بأضرار مادية. ليس اعترافاً بالذنب، بل وصف لما حدث.": [
+"Immer ein leeres Exemplar in der Kabine haben. Beide Fahrer füllen ihn nach einem Unfall mit Sachschaden gemeinsam aus. Er ist kein Schuldanerkenntnis, sondern eine Beschreibung des Hergangs.",
+"Always keep a blank copy in the cab. Both drivers fill it in together after an accident with material damage. It is not an admission of guilt, but a description of what happened."
+],
+"تاريخ ووقت الحادث": [
+"Datum und Uhrzeit des Unfalls",
+"Date and time of the accident"
+],
+"مكان الحادث": [
+"Unfallort",
+"Place of the accident"
+],
+"البلد، المدينة، الشارع ورقم البيت أو علامة الكيلومتر.": [
+"Land, Ort, Straße und Hausnummer oder Kilometerstein.",
+"Country, town, street and house number or kilometre marker."
+],
+"هل يوجد جرحى؟": [
+"Gibt es Verletzte?",
+"Are there injured persons?"
+],
+"حتى لو كانت الإصابة خفيفة. إذا نعم: 112.": [
+"Auch bei leichten Verletzungen. Wenn ja: 112.",
+"Even if the injuries are minor. If yes: 112."
+],
+"أضرار أخرى": [
+"Andere Sachschäden",
+"Other material damage"
+],
+"على مركبات أخرى غير A وB، أو على أشياء مثل حاجز أو عمود.": [
+"An anderen Fahrzeugen als A und B oder an Gegenständen wie Leitplanke oder Mast.",
+"To vehicles other than A and B, or to objects such as a guardrail or pole."
+],
+"الشهود": [
+"Zeugen",
+"Witnesses"
+],
+"الاسم والعنوان والهاتف.": [
+"Name, Anschrift und Telefon.",
+"Name, address and telephone."
+],
+"صاحب التأمين": [
+"Versicherungsnehmer",
+"Policyholder"
+],
+"في شاحنة الشركة: اسم الشركة وعنوانها.": [
+"Beim Firmen-Lkw: Name und Anschrift der Firma.",
+"For a company truck: name and address of the company."
+],
+"النوع، رقم اللوحة، بلد التسجيل. والمقطورة أيضاً.": [
+"Typ, Kennzeichen, Zulassungsland. Auch der Anhänger.",
+"Type, registration number, country of registration. The trailer too."
+],
+"شركة التأمين": [
+"Versicherung",
+"Insurance company"
+],
+"الاسم، رقم العقد، والبطاقة الخضراء إن وُجدت. تجدها في أوراق الشاحنة.": [
+"Name, Vertragsnummer und Grüne Karte, falls vorhanden. Steht in den Fahrzeugpapieren.",
+"Name, policy number and Green Card, if any. You find it in the vehicle papers."
+],
+"اسمك، عنوانك، رقم رخصتك وفئتها وتاريخ صلاحيتها.": [
+"Dein Name, deine Anschrift, Führerscheinnummer, Klasse und Gültigkeit.",
+"Your name, your address, licence number, category and validity."
+],
+"نقطة الاصطدام": [
+"Anstoßpunkt",
+"Point of impact"
+],
+"ارسم سهماً على المكان الذي حدث فيه أول اصطدام.": [
+"Zeichne einen Pfeil auf die Stelle des ersten Anstoßes.",
+"Draw an arrow to the point of first impact."
+],
+"الأضرار الظاهرة": [
+"Sichtbare Schäden",
+"Visible damage"
+],
+"ما تراه من أضرار على مركبتك.": [
+"Die Schäden, die du an deinem Fahrzeug siehst.",
+"The damage you can see on your vehicle."
+],
+"الظروف": [
+"Umstände",
+"Circumstances"
+],
+"ضع علامة على كل حالة صحيحة (من 17 حالة)، مثل: كان متوقفاً، كان يرجع للخلف، غيّر المسار. ثم اكتب في الأسفل عدد العلامات.": [
+"Jeden zutreffenden Umstand ankreuzen (von 17), z. B. war geparkt, fuhr rückwärts, wechselte die Spur. Dann unten die Anzahl der Kreuze eintragen.",
+"Tick every circumstance that applies (out of 17), e.g. was parked, was reversing, was changing lanes. Then write the number of ticks at the bottom."
+],
+"رسم الحادث": [
+"Unfallskizze",
+"Sketch of the accident"
+],
+"الطرق، اتجاه A وB بأسهم، مكانهما لحظة الاصطدام، اللافتات وأسماء الشوارع.": [
+"Straßen, Fahrtrichtung von A und B mit Pfeilen, ihre Position beim Zusammenstoß, Verkehrszeichen und Straßennamen.",
+"Roads, direction of A and B with arrows, their position at the moment of impact, traffic signs and street names."
+],
+"رأيك أو أي شيء لم يُذكر.": [
+"Deine Meinung oder alles, was noch nicht erwähnt ist.",
+"Your opinion or anything not yet mentioned."
+],
+"توقيع السائقين": [
+"Unterschriften der Fahrer",
+"Signatures of the drivers"
+],
+"كل سائق يوقّع.": [
+"Jeder Fahrer unterschreibt.",
+"Each driver signs."
+],
+"مع الحرفين UN قبله، مثلاً UN 1203.": [
+"Mit den Buchstaben UN davor, z. B. UN 1203.",
+"With the letters UN in front, e.g. UN 1203."
+],
+"الاسم الرسمي للمادة": [
+"Offizielle Benennung des Stoffes",
+"Proper shipping name"
+],
+"مثلاً BENZIN.": [
+"Z. B. BENZIN.",
+"E.g. BENZIN (petrol)."
+],
+"رقم ملصق الخطر": [
+"Gefahrzettelnummer",
+"Hazard label number"
+],
+"مثلاً 3. إذا وُجدت أخطار إضافية تُكتب بين قوسين.": [
+"Z. B. 3. Nebengefahren stehen in Klammern.",
+"E.g. 3. Subsidiary hazards are written in brackets."
+],
+"مجموعة التعبئة": [
+"Verpackungsgruppe",
+"Packing group"
+],
+"إن وُجدت: I أو II أو III.": [
+"Falls zugeordnet: I, II oder III.",
+"If assigned: I, II or III."
+],
+"رمز الأنفاق": [
+"Tunnelbeschränkungscode",
+"Tunnel restriction code"
+],
+"بأحرف كبيرة بين قوسين، مثلاً (D/E). إذا لم يكن للمادة رمز يُكتب (-).": [
+"In Großbuchstaben in Klammern, z. B. (D/E). Hat der Stoff keinen Code, steht (-).",
+"In capital letters in brackets, e.g. (D/E). If the substance has no code, (-) is written."
+],
+"عدد الطرود ونوعها": [
+"Anzahl und Art der Versandstücke",
+"Number and kind of packages"
+],
+"مثلاً 20 برميلاً.": [
+"Z. B. 20 Fässer.",
+"E.g. 20 drums."
+],
+"الكمية الإجمالية": [
+"Gesamtmenge",
+"Total quantity"
+],
+"لكل مادة: لتر أو كيلوغرام.": [
+"Je Stoff: Liter oder Kilogramm.",
+"Per substance: litres or kilograms."
+],
+"الاسم والعنوان.": [
+"Name und Anschrift.",
+"Name and address."
+],
+"اتفاق خاص": [
+"Sondervereinbarung",
+"Special agreement"
+],
+"فقط إذا كان النقل حسب اتفاق خاص.": [
+"Nur wenn nach einer Sondervereinbarung befördert wird.",
+"Only if carried under a special agreement."
+],
+"كيف تملأ تقرير الحادث الأوروبي": [
+"So füllst du den Europäischen Unfallbericht aus",
+"How to fill in the European accident statement"
+],
+"رسم توضيحي مبسّط. النموذج الحقيقي فيه عمود أزرق للمركبة A وعمود أصفر للمركبة B، وترتيب الخانات وأرقامها واحد في كل اللغات.": [
+"Vereinfachte Darstellung. Das echte Formular hat eine blaue Spalte für Fahrzeug A und eine gelbe für Fahrzeug B; Anordnung und Nummern der Felder sind in allen Sprachen gleich.",
+"Simplified drawing. The real form has a blue column for vehicle A and a yellow one for vehicle B; the layout and numbers of the boxes are the same in all languages."
+],
+"ورقة واحدة لمركبتين، وكل سائق يملأ عموده.": [
+"Ein Formular für zwei Fahrzeuge; jeder Fahrer füllt seine Spalte aus.",
+"One form for two vehicles; each driver fills in his column."
+],
+"التقرير ليس اعترافاً بالذنب، بل وصف لما حدث.": [
+"Der Bericht ist kein Schuldanerkenntnis, sondern eine Beschreibung des Hergangs.",
+"The statement is not an admission of guilt, but a description of what happened."
+],
+"إذا لم توافق على ما كُتب فلا توقّع، أو اكتب رأيك في الخانة 14.": [
+"Wenn du mit dem Geschriebenen nicht einverstanden bist, unterschreibe nicht oder schreibe deine Sicht in Feld 14.",
+"If you do not agree with what is written, do not sign, or write your view in box 14."
+],
+"بعد التوقيع لا تغيّر شيئاً. كل سائق يأخذ نسخة.": [
+"Nach der Unterschrift nichts mehr ändern. Jeder Fahrer nimmt ein Exemplar.",
+"Change nothing after signing. Each driver takes a copy."
+],
+"صوّر الأضرار والمكان، وأبلغ شركتك فوراً.": [
+"Schäden und Unfallort fotografieren und sofort die Firma informieren.",
+"Photograph the damage and the scene and inform your company immediately."
+],
+"عند وجود جرحى: اتصل بالرقم 112 أولاً.": [
+"Bei Verletzten: zuerst 112 anrufen.",
+"If anyone is injured: call 112 first."
+],
+"ماذا يجب أن يكون في ورقة نقل المواد الخطرة": [
+"Was im Beförderungspapier für Gefahrgut stehen muss",
+"What must be in the dangerous goods transport document"
+],
+"يكتبه المرسل. أنت تتحقق قبل الانطلاق أنه موجود وأنه مطابق للحمولة وللوحات البرتقالية.": [
+"Wird vom Absender ausgestellt. Du prüfst vor der Abfahrt, dass es vorhanden ist und zur Ladung und zu den orangefarbenen Tafeln passt.",
+"Issued by the consignor. Before departure you check that it is there and matches the load and the orange plates."
+],
+"مثال توضيحي. لا يوجد نموذج موحّد، لكن هذه المعلومات إلزامية حسب": [
+"Beispiel. Es gibt kein einheitliches Formular, aber diese Angaben sind Pflicht nach",
+"Example. There is no standard form, but this information is mandatory under"
+],
+"مع هذه الورقة يجب أن يكون في الكابينة: التعليمات المكتوبة": [
+"Zusammen mit diesem Papier müssen in der Kabine sein: die schriftlichen Weisungen",
+"Together with this document the cab must contain: the instructions in writing"
+],
+"، وشهادة ADR للسائق، وهوية بصورة لكل شخص في الشاحنة.": [
+", die ADR-Bescheinigung des Fahrers und ein Lichtbildausweis für jede Person im Lkw.",
+", the driver's ADR certificate and a photo ID for each person in the truck."
+],
+"انتهاء شهادة": [
+"Ablauf der Bescheinigung",
+"Expiry of the certificate"
+],
+"شهادة ADR صالحة 5 سنوات.": [
+"Die ADR-Bescheinigung ist 5 Jahre gültig.",
+"The ADR certificate is valid for 5 years."
+],
+"دورات، والرمز 95 ينتهي بعد": [
+"Module, und die 95 läuft ab in",
+"modules, and code 95 expires in"
+],
+"يوماً.": [
+"Tagen.",
+"days."
+],
+"دورات التدريب للرمز 95": [
+"Weiterbildungsmodule für die 95",
+"Training modules for code 95"
+],
+"التدريب 35 ساعة كل 5 سنوات، مقسّمة إلى دورات لا تقل كل منها عن 7 ساعات، وبدون امتحان. سجّل تاريخ كل دورة أنهيتها.": [
+"Die Weiterbildung umfasst 35 Stunden alle 5 Jahre, aufgeteilt in Module von mindestens 7 Stunden, ohne Prüfung. Trage das Datum jedes abgeschlossenen Moduls ein.",
+"The training is 35 hours every 5 years, split into modules of at least 7 hours, with no exam. Enter the date of each completed module."
+],
+"من 5 دورات": [
+"von 5 Modulen",
+"of 5 modules"
+],
+"من 35 ساعة": [
+"von 35 Stunden",
+"of 35 hours"
+],
+"الدورة": [
+"Modul",
+"Module"
+],
+"مدارس التدريب تسجّل كل دورة في سجل": [
+"Die Schulungsstätten melden jedes Modul an das Register beim",
+"Training centres report each module to the register at the"
+],
+"، وتستطيع أن ترى هناك حالة تدريبك.": [
+"; dort kannst du deinen Weiterbildungsstand einsehen.",
+"; you can see your training status there."
+],
+"رقم المادة": [
+"UN-Nummer",
+"UN number"
 ]
 }
