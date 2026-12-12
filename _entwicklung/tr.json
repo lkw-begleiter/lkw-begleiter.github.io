@@ -9678,5 +9678,173 @@
 "صور اللافتات: Wikimedia Commons (ملكية عامة).": [
 "Bilder der Verkehrszeichen: Wikimedia Commons (gemeinfrei).",
 "Sign images: Wikimedia Commons (public domain)."
+],
+"من يدفع التكاليف": [
+"Wer die Kosten zahlt",
+"Who pays the costs"
+],
+"جدول يوزّع تكاليف النقل بين المرسل والمستلم. تملؤه الشركة عادةً.": [
+"Tabelle, die die Frachtkosten zwischen Absender und Empfänger aufteilt. Füllt meist die Firma aus.",
+"Table that splits the freight costs between sender and consignee. Usually filled in by the company."
+],
+"مكان وتاريخ التحرير": [
+"Ort und Datum der Ausstellung",
+"Place and date of issue"
+],
+"أين ومتى كُتبت البوليصة.": [
+"Wo und wann der Frachtbrief ausgestellt wurde.",
+"Where and when the consignment note was issued."
+],
+"توقيع المرسل": [
+"Unterschrift des Absenders",
+"Sender's signature"
+],
+"توقيع الشركة المرسلة مع ختمها.": [
+"Unterschrift und Stempel der absendenden Firma.",
+"Signature and stamp of the sending company."
+],
+"اسم الشركة": [
+"Name des Unternehmens",
+"Name of the company"
+],
+"الاسم الكامل للشركة التي تعمل لديها.": [
+"Vollständiger Name der Firma, bei der du arbeitest.",
+"Full name of the company you work for."
+],
+"عنوان الشركة": [
+"Anschrift des Unternehmens",
+"Company address"
+],
+"الشارع، الرمز البريدي، المدينة، البلد.": [
+"Straße, PLZ, Ort, Land.",
+"Street, postcode, city, country."
+],
+"الهاتف": [
+"Telefon",
+"Telephone"
+],
+"مع رمز الدولة، مثلاً +49.": [
+"Mit Ländervorwahl, z. B. +49.",
+"With country code, e.g. +49."
+],
+"الفاكس": [
+"Fax",
+"Fax"
+],
+"البريد الإلكتروني": [
+"E-Mail",
+"Email"
+],
+"بريد الشركة.": [
+"E-Mail der Firma.",
+"Company email."
+],
+"اسم من يملأ النموذج": [
+"Name der Person, die das Formular ausfüllt",
+"Name of the person filling in the form"
+],
+"الشخص المسؤول في الشركة.": [
+"Die verantwortliche Person in der Firma.",
+"The responsible person in the company."
+],
+"وظيفته": [
+"Funktion",
+"Position"
+],
+"مثلاً: مدير النقل أو المسؤول عن السائقين.": [
+"Z. B. Disponent oder Fuhrparkleiter.",
+"E.g. dispatcher or fleet manager."
+],
+"اسمك": [
+"Dein Name",
+"Your name"
+],
+"اسمك الكامل كما في الهوية.": [
+"Dein vollständiger Name wie im Ausweis.",
+"Your full name as in your ID."
+],
+"تاريخ ميلادك": [
+"Dein Geburtsdatum",
+"Your date of birth"
+],
+"يوم/شهر/سنة.": [
+"Tag/Monat/Jahr.",
+"Day/month/year."
+],
+"رقم الرخصة أو الهوية أو الجواز": [
+"Nummer von Führerschein, Ausweis oder Pass",
+"Driving licence, ID or passport number"
+],
+"رقم وثيقة واحدة منها.": [
+"Die Nummer eines dieser Dokumente.",
+"The number of one of these documents."
+],
+"تاريخ بدء عملك في الشركة": [
+"Seit wann du im Unternehmen arbeitest",
+"When you started at the company"
+],
+"بداية الفترة": [
+"Beginn des Zeitraums",
+"Start of the period"
+],
+"الساعة/اليوم/الشهر/السنة: من متى لم تقد.": [
+"Uhrzeit/Tag/Monat/Jahr: ab wann du nicht gefahren bist.",
+"Time/day/month/year: from when you did not drive."
+],
+"نهاية الفترة": [
+"Ende des Zeitraums",
+"End of the period"
+],
+"الساعة/اليوم/الشهر/السنة: حتى متى.": [
+"Uhrzeit/Tag/Monat/Jahr: bis wann.",
+"Time/day/month/year: until when."
+],
+"السبب": [
+"Grund",
+"Reason"
+],
+"ضع علامة في مربع واحد فقط: 14 إجازة مرضية، 15 إجازة سنوية، 16 إجازة أو راحة، 17 قدت مركبة لا يشملها القانون، 18 عمل آخر غير القيادة، 19 استعداد.": [
+"Nur ein Kästchen ankreuzen: 14 Krankheitsurlaub, 15 Erholungsurlaub, 16 Urlaub oder Ruhezeit, 17 Fahrzeug außerhalb der Verordnung gelenkt, 18 andere Arbeit als Lenken, 19 Bereitschaft.",
+"Tick only one box: 14 sick leave, 15 annual leave, 16 leave or rest, 17 drove a vehicle outside the regulation, 18 work other than driving, 19 availability."
+],
+"مكان وتاريخ وتوقيع الشركة": [
+"Ort, Datum und Unterschrift der Firma",
+"Company's place, date and signature"
+],
+"توقيع أصلي من الشركة.": [
+"Originalunterschrift der Firma.",
+"Original signature of the company."
+],
+"تأكيدك": [
+"Deine Bestätigung",
+"Your confirmation"
+],
+"تؤكد أنك لم تقد مركبة يشملها القانون خلال هذه الفترة.": [
+"Du bestätigst, dass du in diesem Zeitraum kein Fahrzeug gelenkt hast, das unter die Verordnung fällt.",
+"You confirm that you did not drive a vehicle covered by the regulation during this period."
+],
+"مكانك وتاريخك وتوقيعك": [
+"Dein Ort, Datum und Unterschrift",
+"Your place, date and signature"
+],
+"توقيعك الأصلي.": [
+"Deine Originalunterschrift.",
+"Your original signature."
+],
+"رسم توضيحي مبسّط لبوليصة CMR. الخانات الملوّنة بالأصفر هي الأهم لك. الشكل الحقيقي قد يختلف قليلاً، لكن أرقام الخانات نفسها.": [
+"Vereinfachte Darstellung eines CMR-Frachtbriefs. Die gelben Felder sind für dich am wichtigsten. Das echte Formular kann etwas anders aussehen, aber die Feldnummern sind gleich.",
+"Simplified drawing of a CMR consignment note. The yellow boxes matter most to you. The real form may look slightly different, but the box numbers are the same."
+],
+"مثال توضيحي. لا يوجد نموذج موحّد في ألمانيا، لكن هذه المعلومات يجب أن تكون موجودة. الأرقام في الرسم هي نفس الأرقام في القائمة.": [
+"Beispiel. In Deutschland gibt es kein einheitliches Formular, aber diese Angaben müssen enthalten sein. Die Zahlen in der Zeichnung entsprechen der Liste.",
+"Example. There is no standard form in Germany, but this information must be included. The numbers in the drawing match the list."
+],
+"رسم توضيحي مبسّط للنموذج الأوروبي. الخانات الصفراء تخصك أنت. كل الخانات تُملأ قبل بدء الرحلة، مع توقيع أصلي من الشركة ومنك.": [
+"Vereinfachte Darstellung des EU-Formblatts. Die gelben Felder betreffen dich. Alle Felder werden vor Fahrtantritt ausgefüllt, mit Originalunterschrift der Firma und von dir.",
+"Simplified drawing of the EU form. The yellow boxes concern you. All boxes are filled in before the journey, with original signatures from the company and you."
+],
+"شرح التعبئة بالأرقام": [
+"Ausfüllen Schritt für Schritt",
+"How to fill it in, step by step"
 ]
 }

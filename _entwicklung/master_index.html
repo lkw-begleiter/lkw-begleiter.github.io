@@ -75,6 +75,7 @@ nav.tabs a[aria-current=page]{color:var(--blue2);font-weight:700}
 input[type=search]{width:100%;font:inherit;font-size:16px;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .chk{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
 .chk input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--blue)}
+.field .n.sm{font-size:12px;letter-spacing:-.3px;white-space:nowrap}.dsum{display:flex;align-items:center;gap:10px}.dthumb{flex:0 0 auto}.gobtn{margin-top:6px}
 .field{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .field .n{width:40px;height:40px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700}
 .tip{border-inline-start:4px solid var(--yel);padding:8px 12px;background:color-mix(in srgb,var(--yel) 12%,transparent);border-radius:8px;margin:8px 0}
@@ -146,6 +147,65 @@ const SITE=!!window.LKW_SITE;
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 /* ===================== DATA ===================== */
+/* ===================== DOCUMENT PICTURES & FORM DRAWINGS ===================== */
+/*KEEP*/const DOCI=(k)=>{const T={
+ fs:['card','#f2c4d2','FÜHRERSCHEIN','D'],fk:['chip','#ffffff','FAHRERKARTE','D'],id:['card','#d9e7f2','AUSWEIS','D'],rec:['paper','#fff','TACHO','56 Tage'],
+ zb:['paper','#dff0d8','Zulassungs-','bescheinigung'],hu:['round','#f3c300','HU',''],kal:['tag','#fff','§57b','Kalibrierung'],
+ lief:['paper','#fff','Lieferschein','Frachtbrief'],liz:['paper','#fff','Erlaubnis','EU-Lizenz'],adr:['orange','#ff8a1f','33','1203'],
+ cmr:['paper','#fde2e2','CMR','Frachtbrief'],glz:['paper','#e5eefc','Gemeinschafts-','lizenz'],fb:['paper','#fff','Fahrer-','bescheinigung'],
+ imi:['qr','#fff','IMI',''],a1:['paper','#fff','A1','Bescheinigung'],obu:['obu','#2b333d','OBU','EETS'],
+ mrn:['paper','#fff','MRN','Ausfuhr'],t1:['paper','#fff','T1','NCTS'],inv:['paper','#fff','Rechnung','Packliste'],eur1:['paper','#e9f5e1','EUR.1','A.TR'],
+ gmr:['qr','#fff','GMR',''],lsva:['round','#d52b1e','CH',''],cemt:['paper','#fff7d6','CEMT',''],gk:['paper','#cfe8c6','Grüne','Karte'],pass:['pass','#7a1f2b','PASS',''],ees:['ees','#0b4f9c','EES','']}[k];
+ if(!T)return'';const[t,c,a,b]=T;let g='';
+ if(t==='card'||t==='chip')g=`<rect x="3" y="12" width="58" height="38" rx="4" fill="${c}" stroke="#666"/><rect x="8" y="24" width="14" height="18" rx="2" fill="#bbb"/><text x="26" y="22" font-size="6.5" font-weight="700" fill="#333">${a}</text><rect x="26" y="28" width="28" height="2.5" fill="#999"/><rect x="26" y="34" width="22" height="2.5" fill="#999"/><rect x="26" y="40" width="25" height="2.5" fill="#999"/>`+(t==='chip'?`<rect x="8" y="16" width="0" height="0"/><rect x="44" y="40" width="11" height="8" rx="1.5" fill="#d4af37"/><rect x="3" y="12" width="58" height="7" rx="3" fill="#0b4f9c"/><text x="6" y="17.5" font-size="5" font-weight="700" fill="#fff">${a}</text>`:'');
+ else if(t==='paper')g=`<path d="M14 4h28l10 10v46H14z" fill="${c}" stroke="#666"/><path d="M42 4v10h10" fill="none" stroke="#666"/><text x="33" y="25" font-size="${a.length>6?6:9}" font-weight="700" text-anchor="middle" fill="#222">${a}</text><text x="33" y="33" font-size="5.5" text-anchor="middle" fill="#444">${b}</text><rect x="19" y="39" width="28" height="2" fill="#aaa"/><rect x="19" y="44" width="28" height="2" fill="#aaa"/><rect x="19" y="49" width="20" height="2" fill="#aaa"/>`;
+ else if(t==='round')g=`<circle cx="32" cy="32" r="24" fill="${c}" stroke="#555" stroke-width="2"/><text x="32" y="37" font-size="14" font-weight="700" text-anchor="middle" fill="${c==='#d52b1e'?'#fff':'#222'}">${a}</text>`;
+ else if(t==='tag')g=`<rect x="8" y="16" width="48" height="32" rx="3" fill="#fff" stroke="#555" stroke-width="1.5"/><rect x="8" y="16" width="48" height="8" rx="3" fill="#0b4f9c"/><text x="32" y="36" font-size="9" font-weight="700" text-anchor="middle" fill="#222">${a}</text><text x="32" y="44" font-size="5.5" text-anchor="middle" fill="#444">${b}</text>`;
+ else if(t==='orange')g=`<rect x="6" y="14" width="52" height="36" rx="2" fill="${c}" stroke="#111" stroke-width="2.5"/><line x1="6" y1="32" x2="58" y2="32" stroke="#111" stroke-width="2.5"/><text x="32" y="29" font-size="12" font-weight="700" text-anchor="middle">${a}</text><text x="32" y="46" font-size="12" font-weight="700" text-anchor="middle">${b}</text>`;
+ else if(t==='qr')g=`<rect x="10" y="6" width="44" height="52" rx="3" fill="#fff" stroke="#666"/><text x="32" y="17" font-size="8" font-weight="700" text-anchor="middle">${a}</text><g fill="#111"><rect x="20" y="22" width="9" height="9"/><rect x="35" y="22" width="9" height="9"/><rect x="20" y="37" width="9" height="9"/><rect x="33" y="35" width="4" height="4"/><rect x="39" y="41" width="5" height="5"/><rect x="33" y="44" width="4" height="4"/></g>`;
+ else if(t==='obu')g=`<rect x="8" y="18" width="48" height="28" rx="6" fill="${c}"/><rect x="14" y="24" width="24" height="10" rx="2" fill="#7fd1ff"/><circle cx="47" cy="29" r="3.5" fill="#3ddc84"/><text x="26" y="42" font-size="6" fill="#fff" text-anchor="middle">${a}</text>`;
+ else if(t==='pass')g=`<rect x="14" y="6" width="36" height="52" rx="3" fill="${c}"/><circle cx="32" cy="27" r="8" fill="none" stroke="#d4af37" stroke-width="1.5"/><text x="32" y="48" font-size="7" font-weight="700" text-anchor="middle" fill="#d4af37">${a}</text>`;
+ else if(t==='ees')g=`<rect x="6" y="10" width="52" height="44" rx="4" fill="#fff" stroke="#666"/><circle cx="22" cy="30" r="9" fill="none" stroke="${c}" stroke-width="2"/><path d="M18 28c2-4 6-4 8 0M17 33c3 3 7 3 10 0" fill="none" stroke="${c}" stroke-width="1.3"/><rect x="36" y="22" width="16" height="18" rx="3" fill="none" stroke="${c}" stroke-width="2"/><text x="32" y="51" font-size="6.5" font-weight="700" text-anchor="middle" fill="${c}">${a}</text>`;
+ return`<svg direction="ltr" class="dthumb" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true" style="font-family:Arial,sans-serif;direction:ltr">${g}</svg>`};
+/* numbered box helper for form drawings */
+const FBX=(x,y,w,h,n,t,hl)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${hl?'#fff4c2':'#fff'}" stroke="#333" stroke-width="1"/><circle cx="${x+9}" cy="${y+9}" r="7" fill="#c62828"/><text x="${x+9}" y="${y+12}" font-size="${String(n).length>1?7:8.5}" font-weight="700" fill="#fff" text-anchor="middle">${n}</text><text x="${x+19}" y="${y+12}" font-size="6.5" fill="#333">${t}</text>`;
+const FORM_CMR=`<svg direction="ltr" viewBox="0 0 320 430" width="100%" style="max-width:520px;display:block;margin:8px auto;font-family:Arial,sans-serif;direction:ltr;background:#fff;border:1px solid #ccc;border-radius:6px" role="img" aria-label="CMR">
+<rect x="0" y="0" width="320" height="430" fill="#fde9e9"/>
+${FBX(6,6,150,44,1,'Absender')}${FBX(6,52,150,40,2,'Empfänger')}${FBX(6,94,150,28,3,'Auslieferungsort des Gutes')}${FBX(6,124,150,28,4,'Ort und Tag der Übernahme')}${FBX(6,154,150,26,5,'Beigefügte Dokumente')}
+<rect x="160" y="6" width="154" height="44" fill="#fff" stroke="#333"/><text x="237" y="24" font-size="10" font-weight="700" text-anchor="middle" fill="#c62828">CMR</text><text x="237" y="38" font-size="7" text-anchor="middle" fill="#333">Internationaler Frachtbrief</text>
+${FBX(160,52,154,44,16,'Frachtführer')}${FBX(160,98,154,30,17,'Nachfolgende Frachtführer')}${FBX(160,130,154,50,18,'Vorbehalte und Bemerkungen',1)}
+${FBX(6,184,40,80,6,'')}${FBX(48,184,34,80,7,'')}${FBX(84,184,40,80,8,'')}${FBX(126,184,80,80,9,'')}${FBX(208,184,32,80,10,'')}${FBX(242,184,36,80,11,'')}${FBX(280,184,34,80,12,'')}
+<g font-size="5.6" fill="#333"><text x="8" y="210">Kennzeichen</text><text x="50" y="210">Anzahl</text><text x="86" y="210">Verpackung</text><text x="128" y="210">Bezeichnung des Gutes</text><text x="210" y="210">Statistik</text><text x="244" y="210">Gewicht kg</text><text x="282" y="210">Umfang m³</text></g>
+${FBX(6,268,150,40,13,'Anweisungen des Absenders')}${FBX(160,268,154,40,19,'Besondere Vereinbarungen')}
+${FBX(6,310,150,28,14,'Frankatur')}${FBX(160,310,154,40,20,'Zu zahlen vom')}${FBX(6,340,150,22,15,'Nachnahme')}
+${FBX(6,364,308,18,21,'Ausgefertigt in … am …')}
+${FBX(6,384,100,40,22,'Absender')}${FBX(110,384,100,40,23,'Frachtführer')}${FBX(214,384,100,40,24,'Gut empfangen',1)}
+</svg>`;
+const FORM_ATT=`<svg direction="ltr" viewBox="0 0 320 470" width="100%" style="max-width:520px;display:block;margin:8px auto;font-family:Arial,sans-serif;direction:ltr;background:#fff;border:1px solid #ccc;border-radius:6px" role="img" aria-label="Bescheinigung von Tätigkeiten">
+<text x="160" y="16" font-size="9" font-weight="700" text-anchor="middle">BESCHEINIGUNG VON TÄTIGKEITEN</text><text x="160" y="27" font-size="6.5" text-anchor="middle" fill="#555">(VO (EG) Nr. 561/2006 oder AETR)</text>
+<rect x="6" y="33" width="308" height="13" fill="#e8eef6"/><text x="10" y="42.5" font-size="7" font-weight="700">Vom Unternehmen auszufüllen</text>
+${FBX(6,48,308,20,1,'Name des Unternehmens')}${FBX(6,70,308,20,2,'Straße, PLZ, Ort, Land')}${FBX(6,92,100,20,3,'Telefon')}${FBX(108,92,100,20,4,'Fax')}${FBX(210,92,104,20,5,'E-Mail')}
+${FBX(6,116,200,20,6,'Name (Unterzeichner)')}${FBX(210,116,104,20,7,'Funktion')}
+<text x="10" y="146" font-size="6.5" fill="#555">erkläre, dass der Fahrer / die Fahrerin:</text>
+${FBX(6,150,200,20,8,'Name des Fahrers',1)}${FBX(210,150,104,20,9,'Geburtsdatum',1)}${FBX(6,172,308,20,10,'Nr. Führerschein / Ausweis / Pass',1)}${FBX(6,194,308,20,11,'im Unternehmen tätig seit')}
+${FBX(6,218,152,22,12,'von (Uhrzeit/Tag/Monat/Jahr)',1)}${FBX(162,218,152,22,13,'bis (Uhrzeit/Tag/Monat/Jahr)',1)}
+${[14,15,16,17,18,19].map((n,i)=>FBX(6,244+i*21,308,19,n,['Krankheitsurlaub','Erholungsurlaub','Urlaub oder Ruhezeit','Fahrzeug außerhalb der VO gelenkt','andere Arbeit als Lenken','Bereitschaft'][i])+`<rect x="292" y="${248+i*21}" width="11" height="11" fill="#fff" stroke="#333"/>`).join('')}
+${FBX(6,372,308,24,20,'Ort, Datum, Unterschrift (Unternehmen)')}
+<rect x="6" y="400" width="308" height="13" fill="#e8eef6"/><text x="10" y="409.5" font-size="7" font-weight="700">Vom Fahrer auszufüllen</text>
+${FBX(6,415,308,22,21,'Bestätigung: in diesem Zeitraum nicht gefahren',1)}${FBX(6,439,308,26,22,'Ort, Datum, Unterschrift (Fahrer)',1)}
+</svg>`;
+const FORM_LIEF=`<svg direction="ltr" viewBox="0 0 320 250" width="100%" style="max-width:520px;display:block;margin:8px auto;font-family:Arial,sans-serif;direction:ltr;background:#fff;border:1px solid #ccc;border-radius:6px" role="img" aria-label="Lieferschein">
+<text x="160" y="16" font-size="10" font-weight="700" text-anchor="middle">LIEFERSCHEIN / FRACHTBRIEF</text>
+${FBX(6,24,152,46,1,'Absender')}${FBX(162,24,152,46,1,'Empfänger')}
+${FBX(6,74,152,36,2,'Beladeort, Datum')}${FBX(162,74,152,36,2,'Entladeort')}
+${FBX(6,114,308,58,3,'Ware · Anzahl · Gewicht')}
+<g font-size="6" fill="#555"><text x="24" y="140">Paletten / Packstücke</text><text x="150" y="140">Bezeichnung</text><text x="260" y="140">kg</text></g>
+${FBX(6,176,308,22,4,'Kennzeichen Lkw / Anhänger')}
+${FBX(6,202,152,42,5,'Unterschrift Empfänger',1)}<rect x="162" y="202" width="152" height="42" fill="#fff" stroke="#333"/><text x="170" y="214" font-size="6.5" fill="#333">Datum / Uhrzeit</text>
+</svg>`;/*/KEEP*/
+
+const DICO={de:[['fs','fk','id','rec'],['zb','hu','kal'],['lief','liz','adr']],eu:[['cmr','glz','fb','imi','a1','obu'],[]],world:[['mrn','t1','inv','eur1','gmr','lsva'],['cemt','gk','pass','ees']]};
+const DGUIDE={lief:1,cmr:0,rec:2};
 const DOCS={
 de:{name:'داخل ألمانيا',intro:'نقل تجاري للبضائع بشاحنة فوق 3.5 طن داخل ألمانيا فقط.',groups:[
  {t:'أوراق السائق',items:[
@@ -207,16 +267,25 @@ const CMR=[
  ['17','الناقلون اللاحقون','إذا تسلّم شخص آخر الحمولة بعدك.'],
  ['18','تحفظات وملاحظات الناقل','أهم خانة لك. اكتب أي ضرر أو نقص أو أن البضاعة مختومة ولم تتمكن من فحصها.'],
  ['19','اتفاقات خاصة','مثل مواعيد التسليم.'],
- ['21–22','مكان وتاريخ التحرير وتوقيع المرسل','مع ختم الشركة.'],
+ ['20','من يدفع التكاليف','جدول يوزّع تكاليف النقل بين المرسل والمستلم. تملؤه الشركة عادةً.'],
+ ['21','مكان وتاريخ التحرير','أين ومتى كُتبت البوليصة.'],
+ ['22','توقيع المرسل','توقيع الشركة المرسلة مع ختمها.'],
  ['23','توقيع الناقل','توقيعك بعد التحقق.'],
  ['24','استلام البضاعة','توقيع المستلم وختمه مع التاريخ والساعة. لا تغادر بدونه.']];
 
+const ATT=[
+ ['1','اسم الشركة','الاسم الكامل للشركة التي تعمل لديها.'],['2','عنوان الشركة','الشارع، الرمز البريدي، المدينة، البلد.'],['3','الهاتف','مع رمز الدولة، مثلاً +49.'],['4','الفاكس','إن وُجد.'],['5','البريد الإلكتروني','بريد الشركة.'],
+ ['6','اسم من يملأ النموذج','الشخص المسؤول في الشركة.'],['7','وظيفته','مثلاً: مدير النقل أو المسؤول عن السائقين.'],
+ ['8','اسمك','اسمك الكامل كما في الهوية.'],['9','تاريخ ميلادك','يوم/شهر/سنة.'],['10','رقم الرخصة أو الهوية أو الجواز','رقم وثيقة واحدة منها.'],['11','تاريخ بدء عملك في الشركة','يوم/شهر/سنة.'],
+ ['12','بداية الفترة','الساعة/اليوم/الشهر/السنة: من متى لم تقد.'],['13','نهاية الفترة','الساعة/اليوم/الشهر/السنة: حتى متى.'],
+ ['14–19','السبب','ضع علامة في مربع واحد فقط: 14 إجازة مرضية، 15 إجازة سنوية، 16 إجازة أو راحة، 17 قدت مركبة لا يشملها القانون، 18 عمل آخر غير القيادة، 19 استعداد.'],
+ ['20','مكان وتاريخ وتوقيع الشركة','توقيع أصلي من الشركة.'],['21','تأكيدك','تؤكد أنك لم تقد مركبة يشملها القانون خلال هذه الفترة.'],['22','مكانك وتاريخك وتوقيعك','توقيعك الأصلي.']];
 const GUIDES=[
- ['كيف تملأ CMR خطوة بخطوة',`<p>عادةً تُعدّ الشركة المرسلة البوليصة، ودورك أن تتحقق وتوقّع. ترقيم الخانات قد يختلف قليلاً حسب المطبعة.</p><div id="cmr"></div>
+ ['كيف تملأ CMR خطوة بخطوة',`<p>عادةً تُعدّ الشركة المرسلة البوليصة، ودورك أن تتحقق وتوقّع. ترقيم الخانات قد يختلف قليلاً حسب المطبعة.</p>${FORM_CMR}<p class="mut" style="font-size:13px">رسم توضيحي مبسّط لبوليصة CMR. الخانات الملوّنة بالأصفر هي الأهم لك. الشكل الحقيقي قد يختلف قليلاً، لكن أرقام الخانات نفسها.</p><div id="cmr"></div>
  <div class="tip"><b>أمثلة لخانة 18:</b><br>${D('Ladung verplombt übernommen, Inhalt nicht überprüfbar')}<br>البضاعة مختومة، لم يُفحص المحتوى.<br>${D('2 Paletten Folie beschädigt')}<br>باليتان غلافهما البلاستيكي ممزّق.<br>${D('Anzahl nicht überprüfbar')}<br>لم يُتح عدّ الطرود.</div>
  <p><b>النسخ:</b> الأولى (حمراء) للمرسل، الثانية (زرقاء) للمستلم، الثالثة (خضراء) للناقل، وقد توجد رابعة.</p>`],
- ['ماذا تكتب في ورقة المرافقة الألمانية',`<ol><li>اسم وعنوان المرسل والمستلم.</li><li>مكان التحميل والتفريغ والتاريخ.</li><li>نوع البضاعة، عدد الطرود، الوزن.</li><li>رقم لوحة الشاحنة والمقطورة.</li><li>توقيع المستلم عند التسليم.</li></ol><p class="mut">غالباً يكفي ${D('Lieferschein')} من الشركة إذا احتوى هذه المعلومات.</p>`],
- ['الأيام التي لم تقد فيها (إجازة، مرض)',`<p>الأفضل: أدخلها يدوياً في التاكوغراف عند إدخال البطاقة ${D('Nachtrag')}، ثم اختر رمز الراحة أو "غير معروف".</p><p>البديل: نموذج الاتحاد الأوروبي ${D('Bescheinigung über Tätigkeiten')} توقّعه الشركة وأنت، ويُملأ بالآلة أو الحاسوب لا بخط اليد.</p>`],
+ ['ماذا تكتب في ورقة المرافقة الألمانية',`${FORM_LIEF}<p class="mut" style="font-size:13px">مثال توضيحي. لا يوجد نموذج موحّد في ألمانيا، لكن هذه المعلومات يجب أن تكون موجودة. الأرقام في الرسم هي نفس الأرقام في القائمة.</p><ol><li>اسم وعنوان المرسل والمستلم.</li><li>مكان التحميل والتفريغ والتاريخ.</li><li>نوع البضاعة، عدد الطرود، الوزن.</li><li>رقم لوحة الشاحنة والمقطورة.</li><li>توقيع المستلم عند التسليم.</li></ol><p class="mut">غالباً يكفي ${D('Lieferschein')} من الشركة إذا احتوى هذه المعلومات.</p>`],
+ ['الأيام التي لم تقد فيها (إجازة، مرض)',`<p>الأفضل: أدخلها يدوياً في التاكوغراف عند إدخال البطاقة ${D('Nachtrag')}، ثم اختر رمز الراحة أو "غير معروف".</p><p>البديل: نموذج الاتحاد الأوروبي ${D('Bescheinigung über Tätigkeiten')} توقّعه الشركة وأنت، ويُملأ بالآلة أو الحاسوب لا بخط اليد.</p>${FORM_ATT}<p class="mut" style="font-size:13px">رسم توضيحي مبسّط للنموذج الأوروبي. الخانات الصفراء تخصك أنت. كل الخانات تُملأ قبل بدء الرحلة، مع توقيع أصلي من الشركة ومنك.</p><div id="att"></div>`],
  ['إعلان الإيفاد IMI',`<ol><li>الشركة تقدّمه عبر بوابة IMI الأوروبية قبل بدء العمل في البلد.</li><li>تحصل أنت على نسخة PDF أو رمز QR.</li><li>احتفظ بها على الهاتف أو مطبوعة مع سجلات التاكوغراف.</li><li>في النقل الثنائي (من/إلى بلد الشركة) لا حاجة لها عادةً.</li></ol>`],
  ['وثيقة العبور T1 عند الحدود',`<ol><li>تحقق أن رقم MRN على الوثيقة يطابق الحمولة.</li><li>تحقق من سلامة الأختام وأرقامها.</li><li>قدّمها في مكتب الجمارك عند الدخول والخروج من نقطة العبور.</li><li>لا تغيّر المسار المحدد ولا تتجاوز المهلة المكتوبة.</li></ol>`]];
 
@@ -813,8 +882,8 @@ async function askAi(q){q=q.trim();if(!q||aiBusy)return;if(!sampleFn){$('#aiinfo
 function vDocs(){const S=DOCS[docScope];return`<h2>الأوراق المطلوبة</h2>
  <div class="seg">${Object.entries(DOCS).map(([k,v])=>`<button data-scope="${k}" aria-pressed="${k===docScope}">${v.name}</button>`).join('')}</div>
  <p class="mut">${S.intro}</p>
- ${S.groups.map(g=>`<div class="card"><h3>${g.t}</h3>${g.items.map(i=>`<details><summary>${i[0]}</summary><div><p>${i[1]}</p></div></details>`).join('')}</div>`).join('')}
- <h2>كيف تملأ الأوراق</h2>${GUIDES.map((g,i)=>`<details ${i===0&&docScope!=='de'?'open':''}><summary>${g[0]}</summary><div>${g[1]}</div></details>`).join('')}`}
+ ${S.groups.map((g,gi)=>`<div class="card"><h3>${g.t}</h3>${g.items.map((i,ii)=>{const k=(DICO[docScope][gi]||[])[ii]||'';return`<details><summary><span class="dsum">${DOCI(k)}<span>${i[0]}</span></span></summary><div><p>${i[1]}</p>${k in DGUIDE?`<button class="btn gobtn" data-guide="${DGUIDE[k]}">↓ شرح التعبئة بالأرقام</button>`:''}</div></details>`}).join('')}</div>`).join('')}
+ <h2>كيف تملأ الأوراق</h2>${GUIDES.map((g,i)=>`<details data-g="${i}" ${i===0&&docScope!=='de'?'open':''}><summary>${g[0]}</summary><div>${g[1]}</div></details>`).join('')}`}
 
 function vLaws(){return`<h2>القوانين الأساسية</h2><p class="mut">ملخص للقواعد في ألمانيا والاتحاد الأوروبي. تحقق دائماً من النص الرسمي عند الشك.</p>
  ${LAWS.map(l=>`<div class="card"><h3>${l.t}</h3>${l.s?`<p class="mut">${l.s}</p>`:''}<table class="stack"><thead><tr><th>القاعدة</th><th>الحد</th><th>ملاحظة</th></tr></thead><tbody>${l.rows.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>`).join('')}`}
@@ -1228,7 +1297,7 @@ let lastRoute='';
 function render(){const r=route();if(r!==lastRoute&&speaking!==null)stopSpeak();
  if(r===lastRoute&&$('#timer')&&(r==='home'||r==='drive')){$('#timer').outerHTML=timerHTML();return}
  $('#app').innerHTML=VIEWS[r]();setTimeout(()=>phHydrate($('#app')),0);
- if(r==='docs'){const c=$('#cmr');if(c)c.innerHTML=CMR.map(f=>`<div class="field"><div class="n">${f[0]}</div><div><b>${f[1]}</b><br><span class="mut">${f[2]}</span></div></div>`).join('')}
+ if(r==='docs'){const fl=a=>a.map(f=>`<div class="field"><div class="n${f[0].length>2?' sm':''}">${f[0]}</div><div><b>${f[1]}</b><br><span class="mut">${f[2]}</span></div></div>`).join('');const c=$('#cmr');if(c)c.innerHTML=fl(CMR);const t=$('#att');if(t)t.innerHTML=fl(ATT)}
  if(r==='ai'){drawChat();if(dict)$('#mic').classList.remove('hide')}
  $('#tabs').innerHTML=TABS.map(t=>`<a href="#${t[0]}" ${t[0]===r?'aria-current="page"':''}>${ico(t[0])}${t[1]}</a>`).join('');
  $('#back').classList.toggle('hide',r==='home');document.querySelector('header .sign').style.display=r==='home'?'':'none';
@@ -1244,6 +1313,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.dataset.m){setMode(b.dataset.m);return}
  if(b.id==='ext'){if(!T.ext){const used=weekStats().ext-(cur().d>540*M?1:0);if(used>=2){sayNote('استخدمت يومي 10 ساعات هذا الأسبوع. اليوم حدك 9 ساعات.');return}}T.ext=!T.ext;store.set('lkw-timer',T);render();return}
  if(b.id==='rst'){resetDay();return}
+ if(b.dataset&&b.dataset.guide!==undefined){const d=document.querySelector(`details[data-g="${b.dataset.guide}"]`);if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}return}
  if(b.id==='wakebtn'){const on=!store.get('lkw-wake',false);if(on){wakeOn().then(ok=>{if(ok){store.set('lkw-wake',true);render()}else{const m=$('#wakemsg');if(m)m.textContent='هذه الميزة لا تعمل هنا. تعمل في التطبيق المثبّت من موقعك وفي متصفح Chrome الحديث.'}})}else{store.set('lkw-wake',false);wakeOff();render()}return}
  if(b.dataset.scope){docScope=b.dataset.scope;store.set('lkw-scope',docScope);lastRoute='';render();window.scrollTo(0,0);return}
  if(b.id==='chkr'){chk={};store.set('lkw-chk',chk);lastRoute='';render();return}
