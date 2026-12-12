@@ -597,9 +597,14 @@ let actx=null;
 function beep(){try{if(!actx)return;const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=880;g.gain.setValueAtTime(.0001,actx.currentTime);g.gain.exponentialRampToValueAtTime(.4,actx.currentTime+.05);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+.6);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.65);setTimeout(()=>{try{const o2=actx.createOscillator();o2.frequency.value=660;o2.connect(g);o2.start();o2.stop(actx.currentTime+.4)}catch(e){}},700)}catch(e){}}
 function alertCheck(){if(!ISW(T.mode)||!store.get('lkw-alert',true))return;const L=lims(),cand=[['w',L.wl,'work break (6 hours of continuous work)'],['x',L.wdl,'end of daily working time (10 hours)']];
  if(T.mode==='drive')cand.push(['c',L.cl,'driving break'],['d',L.dl,'end of daily driving']);cand.sort((a,b)=>a[1]-b[1]);const[k0,m,which]=cand[0];
- T.al=T.al||{};const key=k0+':'+[30,15,0].find(x=>m<=x*M);if(m>30*M||T.al[key])return;T.al[key]=1;store.set('lkw-timer',T);
- beep();try{navigator.vibrate&&navigator.vibrate([400,200,400])}catch(e){}const msg=m<=0?`Time is up: ${which}! Stop at the nearest safe place.`:`Only ${fmt(m)} until ${which}.`;sayNote(msg);setTimeout(()=>sayAlert(msg),1300)}
+ T.al=T.al||{};const ob=m<0?Math.floor(-m/(15*M)):0;const key=ob>=1?k0+':o'+ob:k0+':'+[30,15,0].find(x=>m<=x*M);if(m>30*M||T.al[key])return;T.al[key]=1;store.set('lkw-timer',T);
+ beep();try{navigator.vibrate&&navigator.vibrate([400,200,400])}catch(e){}const msg=ob>=1?`You are still over the permitted time (${which}). Exceeded by: ${durTxt(m)}. Stop at the nearest safe place.`:m<=0?`Time is up: ${which}! Stop at the nearest safe place.`:`Only ${fmt(m)} until ${which}.`;sayNote(msg);setTimeout(()=>sayAlert(msg),1300)}
 setInterval(alertCheck,20000);
+let wlock=null;
+async function wakeOn(){try{if(!('wakeLock' in navigator))throw 0;wlock=await navigator.wakeLock.request('screen');wlock.addEventListener('release',()=>{wlock=null;const b=document.getElementById('wakebtn');if(b&&document.visibilityState==='visible'&&store.get('lkw-wake',false))wakeOn()});return true}catch(e){wlock=null;return false}}
+function wakeOff(){try{wlock&&wlock.release()}catch(e){}wlock=null}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&store.get('lkw-wake',false)&&!wlock)wakeOn()});
+if(store.get('lkw-wake',false))wakeOn();
 const ldt=ts=>{const d=new Date(ts);return ymd(d)+'T'+d.toTimeString().slice(0,5)};
 function autoRest(){try{const now=Date.now();let from=0;
  if(T.mode==='break'&&T.since)from=T.since;else if(T.mode==='off'&&T.offAt)from=T.offAt;else if(T.mode==='off'&&T.restFrom)from=T.restFrom;
@@ -645,6 +650,8 @@ function timerHTML(){const L=lims(),{c,d,b,wc,wd}=L;
  <div class="two"><button class="btn pri" data-m="drive" aria-pressed="${T.mode==='drive'}">▶ Drive</button><button class="btn" data-m="work" aria-pressed="${T.mode==='work'}">⚒ Other work</button></div>
  <div class="row" style="margin-top:8px"><button class="btn yel" data-m="break" aria-pressed="${T.mode==='break'}">Break</button><button class="btn" data-m="avail" aria-pressed="${T.mode==='avail'}">Waiting (availability)</button><button class="btn" data-m="off">Stop</button></div>
  <div class="row" style="margin-top:8px"><button class="btn" id="ext">${T.ext?'10-hour day ✓':'10-hour day'} <span class="mut" style="font-size:13px">(${Math.min(2,typeof weekStats==='function'?weekStats().ext:0)}/2)</span></button><button class="btn" id="rst">New day</button></div>
+ <button class="btn" id="wakebtn" aria-pressed="${store.get('lkw-wake',false)}" style="width:100%;margin-top:8px">${store.get('lkw-wake',false)?'🔆 Screen stays on ✓':'🔅 Keep screen on'}</button>
+ <p class="mut" id="wakemsg" style="margin:4px 0 0;font-size:13px">${store.get('lkw-wake',false)?'Put the phone in a fixed holder and don\'t touch it while driving. The screen uses more battery.':''}</p>
  <p class="mut" style="margin-top:8px">«Other work»: loading, unloading, checks, paperwork. «Waiting (availability)»: waiting whose length is known in advance. The limit reached first applies. A helper only; the tachograph is the legal record.</p></div>`}
 
 /* ===================== VIEWS ===================== */
@@ -669,7 +676,7 @@ function discHTML(){return`<div class="card" id="disc"><h3>Limits of the informa
  <li>What is binding is always: the official legal text, the tachograph record, the road signs and the instructions of your company and the authorities.</li>
  <li>The app does not replace legal or tax advice.</li></ul>
  <p>Found wrong or outdated information? <a href="#feedback">Tell us on the feedback page</a>.</p></div>`}
-const BAKSKIP=['lkw-welcome','lkw-lang','lkw-fs','lkw-alert','lkw-voice','lkw-first','lkw-bak','lkw-baksnooze','lkw-chk','lkw-chk-day','lkw-ctry','lkw-quiz','lkw-fb','lkw-fn'];
+const BAKSKIP=['lkw-wake','lkw-welcome','lkw-lang','lkw-fs','lkw-alert','lkw-voice','lkw-first','lkw-bak','lkw-baksnooze','lkw-chk','lkw-chk-day','lkw-ctry','lkw-quiz','lkw-fb','lkw-fn'];
 if(!store.get('lkw-first',0))store.set('lkw-first',Date.now());
 function hasUserData(){try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('lkw-')&&!BAKSKIP.includes(k))return true}}catch(e){}return false}
 function bakDue(){const last=Math.max(store.get('lkw-bak',0),store.get('lkw-baksnooze',0),store.get('lkw-first',Date.now()));return hasUserData()&&Date.now()-last>14*864e5}
@@ -1241,6 +1248,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.dataset.m){setMode(b.dataset.m);return}
  if(b.id==='ext'){if(!T.ext){const used=weekStats().ext-(cur().d>540*M?1:0);if(used>=2){sayNote('You have already used two 10-hour days this week. Today your limit is 9 hours.');return}}T.ext=!T.ext;store.set('lkw-timer',T);render();return}
  if(b.id==='rst'){resetDay();return}
+ if(b.id==='wakebtn'){const on=!store.get('lkw-wake',false);if(on){wakeOn().then(ok=>{if(ok){store.set('lkw-wake',true);render()}else{const m=$('#wakemsg');if(m)m.textContent='This feature doesn\'t work here. It works in the installed app from your website and in an up-to-date Chrome browser.'}})}else{store.set('lkw-wake',false);wakeOff();render()}return}
  if(b.dataset.scope){docScope=b.dataset.scope;store.set('lkw-scope',docScope);lastRoute='';render();window.scrollTo(0,0);return}
  if(b.id==='chkr'){chk={};store.set('lkw-chk',chk);lastRoute='';render();return}
  if(b.dataset.qcat){QZ.cat=b.dataset.qcat;store.set('lkw-quiz',QZ);document.querySelectorAll('[data-qcat]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.qcat===QZ.cat));return}
