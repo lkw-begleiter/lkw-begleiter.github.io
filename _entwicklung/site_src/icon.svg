@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" fill="#0b4f9c"/><g transform="translate(0,-48)">
+<rect x="0" y="352" width="512" height="70" fill="#2b333d"/>
+<g fill="#f6c400"><rect x="40" y="382" width="70" height="10" rx="5"/><rect x="170" y="382" width="70" height="10" rx="5"/><rect x="300" y="382" width="70" height="10" rx="5"/><rect x="430" y="382" width="70" height="10" rx="5"/></g>
+<rect x="96" y="196" width="210" height="136" rx="10" fill="#ffffff"/>
+<path d="M314 228h62l42 50v54h-104z" fill="#f6c400"/>
+<rect x="334" y="242" width="40" height="34" rx="5" fill="#0b4f9c"/>
+<g fill="#111"><circle cx="150" cy="344" r="26"/><circle cx="250" cy="344" r="26"/><circle cx="370" cy="344" r="26"/></g>
+<g fill="#9aa8ba"><circle cx="150" cy="344" r="10"/><circle cx="250" cy="344" r="10"/><circle cx="370" cy="344" r="10"/></g>
+<text x="201" y="282" font-family="DejaVu Sans,Arial,sans-serif" font-size="58" font-weight="700" fill="#0b4f9c" text-anchor="middle">LKW</text>
+</g></svg>
