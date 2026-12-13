@@ -66,6 +66,7 @@ nav.tabs a svg{width:22px;height:22px}
 nav.tabs a[aria-current=page]{color:var(--blue2);font-weight:700}
 .road{background:#2b333d;border-radius:14px;overflow:hidden;margin:0 0 12px;height:120px;position:relative}
 .road svg{position:absolute;inset:0;width:100%;height:100%}
+.mini td.num{white-space:nowrap}
 .gauge{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
 .g{border-radius:12px;padding:12px;background:color-mix(in srgb,var(--blue2) 9%,transparent)}
 .g b{display:block;font-size:clamp(26px,8vw,38px);line-height:1.1;unicode-bidi:plaintext;text-align:start;font-variant-numeric:tabular-nums}
@@ -729,9 +730,13 @@ function vQuiz(){const pc=c=>QZ.best[c]!=null?` ${Math.round(QZ.best[c]*100)}%`:
 const H=3600e3,M=60e3;
 let T=store.get('lkw-timer',{mode:'off',since:0,cont:0,day:0,split:false,ext:false,brk:0});
 function cur(){const now=Date.now(),el=T.since?now-T.since:0;let c=T.cont,d=T.day,b=0,wc=T.wc||0,wd=T.wd||0,av=T.av||0;
- if(T.mode==='drive'){c+=el;d+=el;wc+=el;wd+=el}else if(T.mode==='work'){wc+=el;wd+=el}else if(T.mode==='avail'){av+=el}else if(T.mode==='break'){b=el;if(b>=45*M||(T.split&&b>=30*M))c=0;if(b>=15*M)wc=0}
+ if(T.mode==='drive'){c+=el;d+=el;wc+=el;wd+=el}else if(T.mode==='work'){wc+=el;wd+=el}else if(T.mode==='avail'){av+=el}else if(T.mode==='break'){b=restEl(now);if(b>=45*M||(T.split&&b>=30*M))c=0;if(b>=15*M)wc=0}
  return{c,d,b,wc,wd,av,wp:T.wp||0}}
 const ISW=m=>m==='drive'||m==='work';
+/* rest helpers: start of the current rest, rest time without ferry/train interruptions (EU 561/2006 Art. 9) */
+function restStart(){return T.mode==='break'?T.since:T.mode==='off'?(T.restFrom||T.offAt||0):0}
+function restEl(now){const rs=restStart();if(!rs)return 0;return Math.max(0,now-rs-(T.ft||0)-(T.fi?now-T.fi:0))}
+function ferryOK(){return(T.fn||0)<=2&&(T.ft||0)+(T.fi?Date.now()-T.fi:0)<=H}
 /* limits: EU 561/2006 (driving) + ArbZG §4/§21a (work) */
 function lims(){const x=cur(),dayMax=(T.ext?10:9)*H;return{...x,cl:4.5*H-x.c,dl:dayMax-x.d,wl:6*H-x.wc,wdl:10*H-x.wd,dayMax,
  needP:x.wd>9*H?45*M:x.wd>6*H?30*M:0}}
@@ -750,21 +755,34 @@ function wakeOff(){try{wlock&&wlock.release()}catch(e){}wlock=null}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&store.get('lkw-wake',false)&&!wlock)wakeOn()});
 if(store.get('lkw-wake',false))wakeOn();
 const ldt=ts=>{const d=new Date(ts);return ymd(d)+'T'+d.toTimeString().slice(0,5)};
-function autoRest(){try{const now=Date.now();let from=0;
- if(T.mode==='break'&&T.since)from=T.since;else if(T.mode==='off'&&T.offAt)from=T.offAt;else if(T.mode==='off'&&T.restFrom)from=T.restFrom;
- if(!from)return false;const gap=now-from;
+function autoRest(){try{const now=Date.now();if(T.fi)return false;const from=restStart();
+ if(!from||(T.mode==='off'&&!T.offAt&&!T.restFrom))return false;const gap=restEl(now);
  if(gap>=9*H&&(T.day>0||T.wd>0||T.mode==='break')){resetDay(from);T.restFrom=from;store.set('lkw-timer',T);return true}
  return false}catch(e){return false}}
-function setMode(m){autoRest();if(ISW(m)&&T.restFrom){const g=Date.now()-T.restFrom;if(g>=24*H){WK.lw={end:ldt(Date.now()),h:Math.floor(g/H)};store.set('lkw-week',WK);sayNote(`Weekly rest recorded automatically: ${Math.floor(g/H)} hours.`)}else if(g>=9*H)sayNote(`Daily rest recorded automatically: ${fmt(g)}. A new day has started.`);T.restFrom=0}try{if(!actx&&store.get('lkw-alert',true)){const A=window.AudioContext||window.webkitAudioContext;if(A)actx=new A()}if(actx&&actx.state==='suspended')actx.resume()}catch(e){}const now=Date.now(),{c,d,b,wc,wd,av}=cur();T.cont=c;T.day=d;T.wc=wc;T.wd=wd;T.av=av;
+function ferryEnd(){if(!T.fi)return;T.ft=(T.ft||0)+(Date.now()-T.fi);T.fi=0;store.set('lkw-timer',T)}
+function setMode(m){ferryEnd();autoRest();const carry=ISW(m)?(T.ft||0):0;
+ if(ISW(m)&&T.restFrom){const g=restEl(Date.now());
+  if(g>=24*H){WK.lw={end:ldt(Date.now()),h:Math.floor(g/H)};store.set('lkw-week',WK);sayNote(`Weekly rest recorded automatically: ${Math.floor(g/H)} hours.`)}
+  else if(g>=9*H){const fOK=!(T.fn>0)||(ferryOK()&&g>=11*H);const ty=g>=11*H?'n':T.psp3?'s':'r';
+   try{if(ty==='r')WK.rr=(WK.rr||[]).concat([{t:Date.now(),k:T.pk}]).slice(-30);if(T.pk){const r=WK.days[T.pk]||{},rank={n:1,s:2,r:3};if(!r.r||(r.ra&&rank[ty]>=rank[r.r])){r.r=ty;r.ra=1;WK.days[T.pk]=r}}store.set('lkw-week',WK)}catch(e){}
+   const red=weekStats().red;
+   sayNote(`Daily rest recorded automatically: ${fmt(g)}. `+(ty==='n'?'Regular rest.':ty==='s'?'Split rest (3 + 9).':`Reduced rest, ${red} of 3 since the last weekly rest.`)+(fOK?'':' Note: the interruptions of the rest on the ferry or train did not meet the conditions.')+' A new day has started.')}
+  T.restFrom=0;T.fer=false;T.fn=0;T.ft=0;T.fi1=0}
+ try{if(!actx&&store.get('lkw-alert',true)){const A=window.AudioContext||window.webkitAudioContext;if(A)actx=new A()}if(actx&&actx.state==='suspended')actx.resume()}catch(e){}const now=Date.now(),{c,d,b,wc,wd,av}=cur();T.cont=c;T.day=d;T.wc=wc;T.wd=wd;T.av=av;
  if(ISW(T.mode))T.lastW=now;
- if(T.mode==='break'&&b>=15*M){T.pend=(T.pend||0)+b;T.al=Object.fromEntries(Object.entries(T.al||{}).filter(([k])=>k[0]!=='w'))}
+ /* a stop of 15 minutes or more counts like a break */
+ const gap=T.mode==='break'?b:(T.mode==='off'&&T.offAt&&(T.day>0||T.wd>0)?restEl(now):0);
+ if(gap>=15*M){T.pend=(T.pend||0)+gap;T.al=Object.fromEntries(Object.entries(T.al||{}).filter(([k])=>k[0]!=='w'))}
  if(ISW(m)){if(!T.start)T.start=now;if(T.pend){T.wp=(T.wp||0)+T.pend;T.wc=0;T.pend=0}}
- if(T.mode==='break'){
-  if(b>=45*M){T.cont=0;T.split=false;T.al={}}
-  else if(T.split&&b>=30*M){T.cont=0;T.split=false;T.al={}}
-  else if(!T.split&&b>=15*M){T.split=true}}
+ if(T.mode==='break'||T.mode==='off'){
+  if(gap>=3*H&&gap<9*H&&ISW(m))T.sp3=true;
+  if(gap>=45*M){T.cont=0;T.split=false;T.al={}}
+  else if(T.split&&gap>=30*M){T.cont=0;T.split=false;T.al={}}
+  else if(!T.split&&gap>=15*M){T.split=true}}
+ /* ferry/train interruptions (driving on or off) are counted as driving, to be safe */
+ if(ISW(m)){if(carry){T.cont+=carry;T.day+=carry;T.wc+=carry;T.wd+=carry}T.fer=false;T.fn=0;T.ft=0;T.fi1=0}
  if(m==='off')T.offAt=now;T.mode=m;T.since=m==='off'?0:now;store.set('lkw-timer',T);wtSync();render()}
-function resetDay(at){wtSync();try{const dm=cur().d/M;if(dm>0){const k=ymd(new Date(T.start||T.lastW||at||Date.now()));const r=WK.days[k]||{};r.d=Math.round((+r.d||0)+dm);WK.days[k]=r;const ks=Object.keys(WK.days).sort();while(ks.length>60)delete WK.days[ks.shift()];store.set('lkw-week',WK)}}catch(e){}T={mode:'off',since:0,cont:0,day:0,split:false,ext:false,brk:0,wc:0,wd:0,av:0,wp:0,pend:0,start:0,lastW:0,restFrom:at||0,al:{}};store.set('lkw-timer',T);if(!at)render()}
+function resetDay(at){wtSync();try{const dm=cur().d/M;if(dm>0){const k=ymd(new Date(T.start||T.lastW||at||Date.now()));const r=WK.days[k]||{};r.d=Math.round((+r.d||0)+dm);r.au=1;WK.days[k]=r;WK.per=(WK.per||[]).concat([{s:T.start||T.lastW||at||Date.now(),d:Math.round(dm)}]).slice(-60);const ks=Object.keys(WK.days).sort();while(ks.length>60)delete WK.days[ks.shift()];store.set('lkw-week',WK)}}catch(e){}const keep=at?{fer:T.fer,fn:T.fn,ft:T.ft,fi1:T.fi1}:{};const pk=ymd(new Date(T.start||T.lastW||at||Date.now())),psp3=!!T.sp3;T={mode:'off',since:0,cont:0,day:0,split:false,ext:false,brk:0,wc:0,wd:0,av:0,wp:0,pend:0,start:0,lastW:0,restFrom:at||0,al:{},pk,psp3,...keep};store.set('lkw-timer',T);if(!at)render()}
 /*KEEP*/function durTxt(ms){const t=Math.max(1,Math.floor(Math.abs(ms)/M)),h=Math.floor(t/60),m=t%60;
  if(LANG==='de'){const p=[];if(h)p.push(h+(h===1?' Stunde':' Stunden'));if(m)p.push(m+(m===1?' Minute':' Minuten'));return p.join(' und ')}
  if(LANG==='en'){const p=[];if(h)p.push(h+(h===1?' hour':' hours'));if(m)p.push(m+(m===1?' minute':' minutes'));return p.join(' and ')}
@@ -773,7 +791,9 @@ function resetDay(at){wtSync();try{const dm=cur().d/M;if(dm>0){const k=ymd(new D
 function restDL(){if(!T.start)return null;const n=Date.now();return{a:T.start+13*H,b:T.start+15*H,n}}
 function overHTML(L){if(!ISW(T.mode))return'';const o=[];const R=restDL();
  if(R&&R.n>R.b)o.push(`<b>⚠ The 24-hour period has ended</b><br>You had to start your daily rest before <bdi dir="ltr">${hm(R.b)}</bdi>. Stop at the nearest safe place and start your daily rest.`);
- else if(R&&R.n>R.a)o.push(`<b>⚠ A regular daily rest (11 hours) is no longer possible in time</b><br>Only the reduced rest (9 hours) is left, and it must start before <bdi dir="ltr">${hm(R.b)}</bdi>. The reduced rest is allowed only 3 times between two weekly rests.`);
+ else if(R&&R.n>R.a&&!T.sp3){const red=weekStats().red;
+  if(red>=3)o.push(`<b>⚠ The time for a regular daily rest (11 hours) has passed</b><br>A reduced rest is not allowed now. Taken since the last weekly rest: ${red} of 3. Stop at the nearest safe place and start your daily rest.`);
+  else o.push(`<b>⚠ A regular daily rest (11 hours) is no longer possible in time</b><br>Only the reduced rest (9 hours) is left, and it must start before <bdi dir="ltr">${hm(R.b)}</bdi>. Used: ${red} of 3 reduced rests since the last weekly rest.`)}
  if(T.mode==='drive'&&L.dl<0)o.push(`<b>⚠ Daily driving time exceeded (${T.ext?10:9} hours)</b><br>Exceeded by: ${durTxt(L.dl)}. Stop at the nearest safe place and start your daily rest.`);
  else if(L.c>4.5*H)o.push(`<b>⚠ You are driving beyond the permitted time</b><br>You have driven more than 4.5 hours without a sufficient break. Exceeded by: ${durTxt(L.cl)}. Stop at the nearest safe place. Break needed: ${T.split?30:45}  minutes.`);
  if(L.wl<0)o.push(`<b>⚠ You have worked more than 6 hours without a break</b><br>Exceeded by: ${durTxt(L.wl)}. Take a break now. In total 30 minutes a day, 45 minutes if you work more than 9 hours. It can be split into parts of at least 15 minutes.`);
@@ -783,24 +803,33 @@ const fmt=ms=>{const neg=ms<=-M;ms=Math.abs(ms);const h=Math.floor(ms/H),m=Math.
 const fmtUp=ms=>fmt(Math.ceil(Math.max(0,ms)/M)*M);
 function timerHTML(){const L=lims(),{c,d,b,wc,wd}=L;
  const cls=x=>x<0?'bad':x<30*M?'warn':'';const pc=(v,m)=>Math.max(0,Math.min(100,v/m*100));
- const st={drive:'Driving now',work:'Other work',avail:'Availability / waiting',break:'On a break',off:'Stopped'}[T.mode]||'Stopped';
- const need=T.split?30:45;
+ const st=T.fi?'Rest interrupted':T.mode==='off'&&T.restFrom?'In daily rest':({drive:'Driving now',work:'Other work',avail:'Availability / waiting',break:'On a break',off:'Stopped'}[T.mode]||'Stopped');
+ const need=T.split?30:45,now=Date.now();
+ const resting=T.mode==='break'||(T.mode==='off'&&!!(T.restFrom||(T.offAt&&(T.day>0||T.wd>0))));const rb=resting?restEl(now):0;const red=weekStats().red;
  /* first tile: the nearest limit (driving break, work break, end of work day) */
  const cand=[[L.cl,'driving break',pc(c,4.5*H)]];if(wd>0)cand.push([L.wl,'Work break',pc(wc,6*H)],[L.wdl,'end of the work day',pc(wd,10*H)]);
  cand.sort((x,y)=>x[0]-y[0]);const[bl,bname,bpc]=cand[0];
- const tile1=T.mode==='break'?`<div class="g ${b>=need*M?'':'warn'}"><span class="mut">Break so far</span><b>${fmt(b)}</b><div class="bar"><i style="width:${pc(b,need*M)}%"></i></div></div>`
+ const tile1=resting?`<div class="g ${T.mode==='break'&&rb<need*M?'warn':''}"><span class="mut">${T.fi?'Interruption so far':T.mode==='off'?'Rest so far':'Break so far'}</span><b>${T.fi?fmt(now-T.fi):fmt(rb)}</b><div class="bar"><i style="width:${T.mode==='break'?pc(rb,need*M):pc(rb,11*H)}%"></i></div></div>`
   :`<div class="g ${cls(bl)}"><span class="mut">${bl<0?'Exceeded: '+bname:'Left until '+bname}</span><b>${bl<0?'+'+fmt(-bl):fmtUp(bl)}</b><div class="bar"><i style="width:${bpc}%"></i></div></div>`;
  let hint=[];if(T.mode==='break'){hint.push(b>=need*M?'Driving break complete ✓ The driving counter is back to 0:00':`Driving break: still ${fmtUp(need*M-b)} until you reach ${need} minutes`+(T.split?'.':' (or take 15 minutes now and 30 minutes later).'));
   if(wd>0)hint.push(b>=15*M?'Working Hours Act: this break counts ✓ The continuous work counter is back to 0:00':`Working Hours Act: the break counts after 15 minutes. Still ${fmtUp(15*M-b)}.`)}
  else if(T.split)hint.push(c>4.5*H?'You have taken the first part of the driving break. You now need another 30 minutes.':'You have taken the first part of the driving break. You need another 30 minutes before you reach 4.5 hours of driving.');
  if(T.mode!=='break'&&L.needP&&L.wp<L.needP){const tk=Math.floor(L.wp/M);hint.push(`Working Hours Act: with ${fmt(wd)}  of work today you need ${L.needP/M} minutes of break in total. `+(tk?`Taken: ${tk}  minutes.`:'You have not taken a break yet.'))}
  if(T.mode==='avail')hint.push('Availability: waiting whose length is known in advance. Counts as neither work nor break.');
+ if(resting&&(T.mode==='off'||rb>=3*H))hint.push(`Daily rest: so far ${fmt(rb)}. Regular is 11 hours in a row, reduced is 9 hours.`+(rb>=3*H&&rb<9*H&&!T.sp3?' If you continue working now, this break counts as the first part (3 hours) of a split daily rest. The second part must be at least 9 hours.':''));
+ if(T.sp3&&!resting)hint.push(`You have taken the first part of the split daily rest (3 hours or more). The second part: at least 9 hours in a row.`);
+ let fer='';if(resting){if(!T.fer)fer=`<button class="btn" id="feron" style="width:100%;margin-top:8px">🚢 I am resting on a ferry or train</button>`;
+  else{const ftn=(T.ft||0)+(T.fi?now-T.fi:0),ok=ferryOK();
+   fer=`<p class="tip">Rest on a ferry or train: you need a sleeper cabin, bunk or couchette. A regular rest (11 hours) may be interrupted at most twice, for one hour in total at most, e.g. to drive the truck off. A reduced rest (9 hours) may not be interrupted.<br><b>Interruptions: ${T.fn||0} of 2 · total: ${Math.floor(ftn/M)} of 60 minutes</b><br>The interruption does not count as rest. To be safe, this app counts it as driving time.</p>`
+    +(ok?'':`<p class="tip" style="background:color-mix(in srgb,var(--red) 16%,transparent);border-color:var(--red)"><b>⚠ Interruption limit exceeded</b><br>Only twice and one hour in total at most. This rest no longer counts as continuous.</p>`)
+    +(T.fi?`<button class="btn pri" id="fend" style="width:100%">⏹ Interruption over, continue rest</button>`
+      :((T.fn||0)>=2?'':`<div class="row" style="margin-top:8px"><button class="btn" id="fint">Interrupt rest (drive truck on or off)</button>${T.fn?'':'<button class="btn" id="feroff">Cancel</button>'}</div>`))}}
  const RD=restDL();
  return`<div class="card" id="timer"><div class="row" style="justify-content:space-between;align-items:center"><span class="status">${st}</span><span class="mut">Driving and work clock</span></div>
  <div class="gauge">${tile1}
  <div class="g ${cls(L.dl)}"><span class="mut">${L.dl<0?'Daily driving exceeded':'Driving left today'} <span style="white-space:nowrap">(${T.ext?10:9} hours)</span></span><b>${L.dl<0?'+'+fmt(-L.dl):fmtUp(L.dl)}</b><div class="bar"><i style="width:${pc(d,L.dayMax)}%"></i></div></div></div>
- <table class="mini" style="margin-top:8px"><tbody><tr><td>Driving since last break</td><td class="num"><bdi dir="ltr">${fmt(c)} / 4:30</bdi></td></tr><tr><td>Continuous work (incl. driving)</td><td class="num"><bdi dir="ltr">${fmt(wc)} / 6:00</bdi></td></tr><tr><td>Working time today</td><td class="num"><bdi dir="ltr">${fmt(wd)} / 10:00</bdi></td></tr>${RD?`<tr><td>Start daily rest before</td><td class="num"><bdi dir="ltr">${hm(RD.a)}</bdi> (11 h)<br><bdi dir="ltr">${hm(RD.b)}</bdi> (9 h)</td></tr>`:''}</tbody></table>
- ${overHTML(L)}${parkAlert()}${hint.map(x=>`<p class="tip">${x}</p>`).join('')}
+ <table class="mini" style="margin-top:8px"><tbody><tr><td>Driving since last break</td><td class="num"><bdi dir="ltr">${fmt(c)} / 4:30</bdi></td></tr><tr><td>Continuous work (incl. driving)</td><td class="num"><bdi dir="ltr">${fmt(wc)} / 6:00</bdi></td></tr><tr><td>Working time today</td><td class="num"><bdi dir="ltr">${fmt(wd)} / 10:00</bdi></td></tr>${RD&&!resting?`<tr><td>Start daily rest before</td><td class="num">${T.sp3?`<bdi dir="ltr">${hm(RD.b)}</bdi> (2nd part 9 h)`:`<bdi dir="ltr">${hm(RD.a)}</bdi> (11 h)<br>`+(red>=3?'9 h: not allowed':`<bdi dir="ltr">${hm(RD.b)}</bdi> (9 h)`)}</td></tr>`:''}<tr><td>Reduced daily rests since the last weekly rest</td><td class="num">${red} / 3</td></tr></tbody></table>
+ ${overHTML(L)}${parkAlert()}${hint.map(x=>`<p class="tip">${x}</p>`).join('')}${fer}
  <div class="two"><button class="btn pri" data-m="drive" aria-pressed="${T.mode==='drive'}">▶ Drive</button><button class="btn" data-m="work" aria-pressed="${T.mode==='work'}">⚒ Other work</button></div>
  <div class="row" style="margin-top:8px"><button class="btn yel" data-m="break" aria-pressed="${T.mode==='break'}">Break</button><button class="btn" data-m="avail" aria-pressed="${T.mode==='avail'}">Waiting (availability)</button><button class="btn" data-m="off">Stop</button></div>
  <div class="row" style="margin-top:8px"><button class="btn" id="ext">${T.ext?'10-hour day ✓':'10-hour day'} <span class="mut" style="font-size:13px">(${Math.min(2,typeof weekStats==='function'?weekStats().ext:0)}/2)</span></button><button class="btn" id="rst">New day</button></div>
@@ -1232,8 +1261,10 @@ const D0=s=>{const d=new Date(s+'T12:00');return d};
 function monday(d){const x=new Date(d);x.setHours(0,0,0,0);const w=(x.getDay()+6)%7;x.setDate(x.getDate()-w);return x}
 function dayMin(k){const r=WK.days[k];let m=r?+r.d||0:0;if(k===ymd(new Date()))m+=cur().d/M;return m}
 function weekStats(){const now=new Date(),m0=monday(now),p0=new Date(m0);p0.setDate(p0.getDate()-7);let thisW=0,prevW=0,ext=0;
- for(let i=0;i<7;i++){const a=new Date(m0);a.setDate(a.getDate()+i);const k=ymd(a),v=dayMin(k);thisW+=v;if(v>540)ext++;const b=new Date(p0);b.setDate(b.getDate()+i);prevW+=dayMin(ymd(b))}
- let red=0,lwEnd=WK.lw.end?new Date(WK.lw.end):null;Object.entries(WK.days).forEach(([k,r])=>{if(r.r==='r'&&(!lwEnd||D0(k)>=lwEnd))red++});
+ for(let i=0;i<7;i++){const a=new Date(m0);a.setDate(a.getDate()+i);const k=ymd(a),v=dayMin(k);thisW+=v;const rec=WK.days[k];if(!(rec&&rec.au)&&v>540)ext++;const b=new Date(p0);b.setDate(b.getDate()+i);prevW+=dayMin(ymd(b))}
+ const m1=new Date(m0);m1.setDate(m1.getDate()+7);(WK.per||[]).forEach(q=>{const k=ymd(new Date(q.s)),rec=WK.days[k];if(q.s>=m0&&q.s<m1&&rec&&rec.au&&q.d>540)ext++});
+ {const ld=cur().d,ts=T.start||Date.now();if(ld>540*M&&ts>=m0&&ts<m1){const rec=WK.days[ymd(new Date(ts))];if(rec&&rec.au)ext++}}
+ let red=0,lwEnd=WK.lw.end?new Date(WK.lw.end):null;Object.entries(WK.days).forEach(([k,r])=>{if(r.r==='r'&&!r.ra&&(!lwEnd||D0(k)>=lwEnd))red++});(WK.rr||[]).forEach(q=>{if(!lwEnd||q.t>=lwEnd.getTime())red++});
  const left=Math.max(0,Math.min(56*60-thisW,90*60-prevW-thisW));
  let due=null,comp=0,compBy=null;if(lwEnd){due=new Date(lwEnd.getTime()+144*H);const h=+WK.lw.h||45;if(h<45&&h>=24){comp=45-h;compBy=monday(lwEnd);compBy.setDate(compBy.getDate()+28)}}
  return{thisW,prevW,ext,red,left,due,comp,compBy}}
@@ -1424,6 +1455,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.dataset.m){setMode(b.dataset.m);return}
  if(b.id==='ext'){if(!T.ext){const used=weekStats().ext-(cur().d>540*M?1:0);if(used>=2){sayNote('You have already used two 10-hour days this week. Today your limit is 9 hours.');return}}T.ext=!T.ext;store.set('lkw-timer',T);render();return}
  if(b.id==='rst'){resetDay();return}
+ if(b.id==='feron'){T.fer=true;store.set('lkw-timer',T);render();return}
+ if(b.id==='feroff'){T.fer=false;store.set('lkw-timer',T);render();return}
+ if(b.id==='fint'){if((T.fn||0)>=2)return;T.fi=Date.now();T.fn=(T.fn||0)+1;if(!T.fi1)T.fi1=T.fi;store.set('lkw-timer',T);render();return}
+ if(b.id==='fend'){ferryEnd();render();return}
  if(b.dataset&&b.dataset.guide!==undefined){const d=document.querySelector(`details[data-g="${b.dataset.guide}"]`);if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}return}
  if(b.id==='wakebtn'){const on=!store.get('lkw-wake',false);if(on){wakeOn().then(ok=>{if(ok){store.set('lkw-wake',true);render()}else{const m=$('#wakemsg');if(m)m.textContent='This feature doesn\'t work here. It works in the installed app from your website and in an up-to-date Chrome browser.'}})}else{store.set('lkw-wake',false);wakeOff();render()}return}
  if(b.dataset.scope){docScope=b.dataset.scope;store.set('lkw-scope',docScope);lastRoute='';render();window.scrollTo(0,0);return}
@@ -1476,8 +1511,8 @@ function mnSet(t){if(t.dataset.mt2){const k=t.dataset.mt2,v=MN.days[k]||{};v.t=t
  store.set('lkw-money',MN);const s=$('#mnsum');if(s)s.innerHTML=mnSummary()}
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&(t.dataset.mt2||t.dataset.mn)||t.id==='mnmonth')mnSet(t)});
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.rate||t.id==='mnsp')mnSet(t)});
-function wkSet(t){if(t.dataset.wd){const k=t.dataset.wd,r=WK.days[k]||{};const v=parseFloat(t.value);if(isNaN(v))delete r.d;else r.d=Math.round(v*60);WK.days[k]=r}
- else if(t.dataset.wr){const k=t.dataset.wr,r=WK.days[k]||{};r.r=t.value;WK.days[k]=r}
+function wkSet(t){if(t.dataset.wd){const k=t.dataset.wd,r=WK.days[k]||{};const v=parseFloat(t.value);if(isNaN(v))delete r.d;else r.d=Math.round(v*60);delete r.au;WK.days[k]=r}
+ else if(t.dataset.wr){const k=t.dataset.wr,r=WK.days[k]||{};if(r.ra&&WK.rr)WK.rr=WK.rr.filter(q=>q.k!==k);r.r=t.value;delete r.ra;WK.days[k]=r}
  else if(t.id==='lwend')WK.lw.end=t.value;else if(t.id==='lwh')WK.lw.h=+t.value||45;
  store.set('lkw-week',WK);const s=$('#wksum');if(s)s.innerHTML=weekSummary()}
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&(t.dataset.wd||t.dataset.wr)||t.id==='lwend'||t.id==='lwh')wkSet(t)});

@@ -11342,5 +11342,133 @@
 "قانون العمل: هذه الاستراحة تُحسب ✓ عدّاد العمل المتواصل صار 0:00": [
 "Arbeitszeitgesetz: Diese Pause zählt ✓ Der Zähler für ununterbrochene Arbeit steht auf 0:00",
 "Working Hours Act: this break counts ✓ The continuous work counter is back to 0:00"
+],
+"راحة عادية.": [
+"Regelmäßige Ruhezeit.",
+"Regular rest."
+],
+"راحة مقسّمة (3 + 9).": [
+"Aufgeteilte Ruhezeit (3 + 9).",
+"Split rest (3 + 9)."
+],
+"راحة مختصرة،": [
+"Reduzierte Ruhezeit,",
+"Reduced rest,"
+],
+"من 3 منذ آخر راحة أسبوعية.": [
+"von 3 seit der letzten wöchentlichen Ruhezeit.",
+"of 3 since the last weekly rest."
+],
+"انتبه: مقاطعات الراحة على العبّارة أو القطار لم تستوفِ الشروط.": [
+"Achtung: Die Unterbrechungen der Ruhezeit auf Fähre oder Zug haben die Bedingungen nicht erfüllt.",
+"Note: the interruptions of the rest on the ferry or train did not meet the conditions."
+],
+"فات وقت الراحة اليومية العادية (11 ساعة)": [
+"Die Zeit für eine regelmäßige tägliche Ruhezeit (11 Stunden) ist vorbei",
+"The time for a regular daily rest (11 hours) has passed"
+],
+"والراحة المختصرة غير مسموحة لك الآن، لأنك استعملتها": [
+"Eine reduzierte Ruhezeit ist jetzt nicht erlaubt. Seit der letzten wöchentlichen Ruhezeit genommen:",
+"A reduced rest is not allowed now. Taken since the last weekly rest:"
+],
+"مرات منذ آخر راحة أسبوعية. توقّف في أقرب مكان آمن وابدأ الراحة اليومية.": [
+"von 3. Halte am nächsten sicheren Ort an und beginne die Tagesruhezeit.",
+"of 3. Stop at the nearest safe place and start your daily rest."
+],
+"استعملت": [
+"Genommen:",
+"Used:"
+],
+"من 3 راحات مختصرة منذ آخر راحة أسبوعية.": [
+"von 3 reduzierten Ruhezeiten seit der letzten wöchentlichen Ruhezeit.",
+"of 3 reduced rests since the last weekly rest."
+],
+"مقاطعة الراحة": [
+"Ruhezeit unterbrochen",
+"Rest interrupted"
+],
+"في الراحة اليومية": [
+"In der Tagesruhezeit",
+"In daily rest"
+],
+"مقاطعة الراحة الآن": [
+"Unterbrechung bisher",
+"Interruption so far"
+],
+"الراحة اليومية: مضى": [
+"Tägliche Ruhezeit: bisher",
+"Daily rest: so far"
+],
+"العادية 11 ساعة متصلة، والمختصرة 9 ساعات.": [
+"Regelmäßig sind 11 Stunden am Stück, reduziert 9 Stunden.",
+"Regular is 11 hours in a row, reduced is 9 hours."
+],
+"إذا أكملت العمل الآن، تُحسب هذه الاستراحة الجزء الأول (3 ساعات) من راحة يومية مقسّمة، والجزء الثاني 9 ساعات على الأقل.": [
+"Wenn du jetzt weiterarbeitest, zählt diese Pause als erster Teil (3 Stunden) einer aufgeteilten Tagesruhezeit. Der zweite Teil muss mindestens 9 Stunden dauern.",
+"If you continue working now, this break counts as the first part (3 hours) of a split daily rest. The second part must be at least 9 hours."
+],
+"أخذت الجزء الأول من الراحة اليومية المقسّمة (3 ساعات أو أكثر). الجزء الثاني 9 ساعات متصلة على الأقل.": [
+"Du hast den ersten Teil der aufgeteilten Tagesruhezeit gemacht (3 Stunden oder mehr). Der zweite Teil: mindestens 9 Stunden am Stück.",
+"You have taken the first part of the split daily rest (3 hours or more). The second part: at least 9 hours in a row."
+],
+"أرتاح على عبّارة أو قطار": [
+"Ich ruhe auf einer Fähre oder im Zug",
+"I am resting on a ferry or train"
+],
+"راحة على عبّارة أو قطار: يجب أن يكون لك سرير أو مقصورة نوم. يُسمح بمقاطعة الراحة العادية (11 ساعة) مرتين فقط، ومجموع المقاطعتين ساعة واحدة على الأكثر، مثلاً للنزول بالشاحنة. الراحة المختصرة (9 ساعات) لا يجوز مقاطعتها.": [
+"Ruhezeit auf Fähre oder Zug: Du brauchst eine Schlafkabine, eine Koje oder einen Liegeplatz. Eine regelmäßige Ruhezeit (11 Stunden) darf höchstens zweimal unterbrochen werden, insgesamt höchstens eine Stunde, z. B. zum Herunterfahren mit dem Lkw. Eine reduzierte Ruhezeit (9 Stunden) darf nicht unterbrochen werden.",
+"Rest on a ferry or train: you need a sleeper cabin, bunk or couchette. A regular rest (11 hours) may be interrupted at most twice, for one hour in total at most, e.g. to drive the truck off. A reduced rest (9 hours) may not be interrupted."
+],
+"المقاطعات:": [
+"Unterbrechungen:",
+"Interruptions:"
+],
+"من 2 · المجموع:": [
+"von 2 · gesamt:",
+"of 2 · total:"
+],
+"من 60 دقيقة": [
+"von 60 Minuten",
+"of 60 minutes"
+],
+"وقت المقاطعة لا يُحسب راحة، ويُحسب في هذا التطبيق قيادةً احتياطاً.": [
+"Die Unterbrechung zählt nicht als Ruhezeit. Diese App zählt sie sicherheitshalber als Lenkzeit.",
+"The interruption does not count as rest. To be safe, this app counts it as driving time."
+],
+"تجاوزت حد المقاطعات": [
+"Grenze für Unterbrechungen überschritten",
+"Interruption limit exceeded"
+],
+"مرتان فقط، ومجموعها ساعة واحدة على الأكثر. هذه الراحة لم تعد تُعتبر متصلة.": [
+"Nur zweimal und insgesamt höchstens eine Stunde. Diese Ruhezeit gilt nicht mehr als zusammenhängend.",
+"Only twice and one hour in total at most. This rest no longer counts as continuous."
+],
+"انتهت المقاطعة، أكمل الراحة": [
+"Unterbrechung beendet, Ruhezeit fortsetzen",
+"Interruption over, continue rest"
+],
+"مقاطعة الراحة (صعود أو نزول بالشاحنة)": [
+"Ruhezeit unterbrechen (Lkw auf- oder herunterfahren)",
+"Interrupt rest (drive truck on or off)"
+],
+"إلغاء": [
+"Abbrechen",
+"Cancel"
+],
+"الجزء الثاني 9 س)": [
+"2. Teil 9 Std.)",
+"2nd part 9 h)"
+],
+"س: غير مسموحة": [
+"Std.: nicht erlaubt",
+"h: not allowed"
+],
+"راحات يومية مختصرة منذ آخر راحة أسبوعية": [
+"Reduzierte Tagesruhezeiten seit der letzten Wochenruhezeit",
+"Reduced daily rests since the last weekly rest"
+],
+"مدة الراحة الآن": [
+"Ruhezeit bisher",
+"Rest so far"
 ]
 }
