@@ -4247,10 +4247,6 @@
 "Dänemark",
 "Denmark"
 ],
-"من 2027 رسوم حسب المسافة للشاحنات من 3,501 كغ (مخطط له، قد يتغير). ورسوم جسر Storebælt.": [
-"Ab 2027 streckenabhängige Maut für Lkw ab 3.501 kg (geplant, Änderungen möglich). Dazu Brückenmaut am Storebælt.",
-"From 2027 distance-based toll for trucks from 3,501 kg (planned, may change). Plus the Storebælt bridge toll."
-],
 "السرعة القصوى للشاحنات فوق 3.5 طن": [
 "Höchstgeschwindigkeit für Lkw über 3,5 t",
 "Speed limits for trucks over 3.5 t"
@@ -9451,10 +9447,6 @@
 "Die regelmäßige Tagesruhezeit oder die reduzierte Wochenruhezeit darf höchstens zweimal für Ein- und Ausschiffen unterbrochen werden, insgesamt höchstens 1 Stunde.",
 "A regular daily rest or a reduced weekly rest may be interrupted at most twice for boarding and leaving, for 1 hour in total at most."
 ],
-"منذ 1.1.2025 رسوم حسب المسافة للشاحنات من 12 طن، بتذكرة رقمية أو جهاز OBU. ومن 5.1.2027 (متوقع) تشمل الشاحنات فوق 3.5 طن. ورسوم جسر Storebælt.": [
-"Seit 1.1.2025 streckenabhängige Maut für Lkw ab 12 t, mit digitalem Ticket oder OBU. Ab 5.1.2027 (voraussichtlich) auch für Lkw über 3,5 t. Dazu Brückenmaut Storebælt.",
-"Since 1.1.2025 distance-based toll for trucks from 12 t, with a digital ticket or OBU. From 5.1.2027 (expected) also for trucks over 3.5 t. Plus the Storebælt bridge toll."
-],
 "يعني: في الصهريج أو النقل السائب ممنوع المرور في أنفاق D وE، وفي غير ذلك ممنوع في أنفاق E فقط.": [
 "Das heißt: in Tanks oder als Schüttgut Durchfahrt durch Tunnel D und E verboten, sonst nur durch Tunnel E verboten.",
 "This means: in tanks or in bulk, passage through tunnels D and E is banned; otherwise only tunnels E are banned."
@@ -11470,5 +11462,69 @@
 "مدة الراحة الآن": [
 "Ruhezeit bisher",
 "Rest so far"
+],
+"كيف أنقل بياناتي إلى هاتف آخر أو إلى التطبيق المثبّت؟": [
+"Wie übertrage ich meine Daten auf ein anderes Handy oder in die installierte App?",
+"How do I move my data to another phone or to the installed app?"
+],
+"التطبيق المثبّت، وصفحة التطبيق في claude.ai، والمتصفح في هاتف آخر: كل واحد منها يحفظ بياناته وحده، ولا تنتقل البيانات بينها تلقائياً. انقلها هكذا:": [
+"Die installierte App, die App-Seite in claude.ai und der Browser auf einem anderen Handy speichern ihre Daten jeweils getrennt. Die Daten werden nicht automatisch übertragen. So überträgst du sie:",
+"The installed app, the app page in claude.ai and the browser on another phone each keep their own data. The data is not moved between them automatically. Move it like this:"
+],
+"في المكان القديم:": [
+"Am alten Ort:",
+"In the old place:"
+],
+"افتح «أدوات»، ثم اضغط «نسخ بياناتي». يُنسخ رمز طويل يبدأ بـ": [
+"Öffne «Tools» und tippe auf «Meine Daten kopieren». Ein langer Code wird kopiert. Er beginnt mit",
+"Open «Tools» and tap «Copy my data». A long code is copied. It starts with"
+],
+"إذا كان المكان الجديد في هاتف آخر:": [
+"Wenn der neue Ort auf einem anderen Handy ist:",
+"If the new place is on another phone:"
+],
+"أرسل الرمز لنفسك، مثلاً رسالة واتساب أو بريد إلكتروني لنفسك. وإذا كان في نفس الهاتف، يكفي أنك نسخته.": [
+"Schick dir den Code selbst, z. B. als WhatsApp-Nachricht oder E-Mail an dich. Auf demselben Handy reicht es, dass du ihn kopiert hast.",
+"Send the code to yourself, e.g. as a WhatsApp message or an email to yourself. On the same phone, copying it is enough."
+],
+"في المكان الجديد:": [
+"Am neuen Ort:",
+"In the new place:"
+],
+"افتح «أدوات»، ثم اضغط «استرجاع البيانات»، ثم «لصق الرمز» (أو ضع إصبعك طويلاً في المربع واختر «لصق»).": [
+"Öffne «Tools», tippe auf «Daten wiederherstellen» und dann auf «Code einfügen» (oder halte den Finger lange in das Feld und wähle «Einfügen»).",
+"Open «Tools», tap «Restore data», then «Paste code» (or press and hold in the box and choose «Paste»)."
+],
+"اضغط «استرجاع الآن». يُعاد تحميل التطبيق، وتظهر بياناتك: الساعة، والأسبوع، وشاحناتك، ومواعيدك.": [
+"Tippe auf «Jetzt wiederherstellen». Die App lädt neu und zeigt deine Daten: Uhr, Woche, deine Lkw und deine Termine.",
+"Tap «Restore now». The app reloads and shows your data: the clock, the week, your trucks and your dates."
+],
+"الاسترجاع يستبدل البيانات الموجودة في المكان الجديد. صور الإيصالات لا تُنقل. الرمز فيه بياناتك الشخصية، فلا ترسله لأحد غيرك. بعد النقل استعمل مكاناً واحداً فقط، حتى لا تتوزع بياناتك.": [
+"Das Wiederherstellen ersetzt die Daten am neuen Ort. Fotos von Belegen werden nicht übertragen. Der Code enthält deine persönlichen Daten, schick ihn niemand anderem. Nutze nach der Übertragung nur noch einen Ort, damit deine Daten nicht verteilt sind.",
+"Restoring replaces the data in the new place. Receipt photos are not moved. The code contains your personal data, so do not send it to anyone else. After moving, use only one place, so your data is not split up."
+],
+"لصق الرمز": [
+"Code einfügen",
+"Paste code"
+],
+"تم لصق الرمز ✓ اضغط «استرجاع الآن».": [
+"Code eingefügt ✓ Tippe auf «Jetzt wiederherstellen».",
+"Code pasted ✓ Tap «Restore now»."
+],
+"ما لُصق ليس رمز النسخة الاحتياطية. انسخ الرمز مرة أخرى.": [
+"Das ist kein Sicherungscode. Kopiere den Code noch einmal.",
+"That is not a backup code. Copy the code again."
+],
+"لم يسمح الهاتف باللصق التلقائي. ضع إصبعك طويلاً في المربع واختر «لصق».": [
+"Das Handy erlaubt das automatische Einfügen nicht. Halte den Finger lange in das Feld und wähle «Einfügen».",
+"The phone does not allow automatic pasting. Press and hold in the box and choose «Paste»."
+],
+"من 2027 رسوم حسب المسافة للشاحنات من 3,501 كغ (مخطط له، قد يتغير). ورسوم جسر ستوربيلت.": [
+"Ab 2027 streckenabhängige Maut für Lkw ab 3.501 kg (geplant, Änderungen möglich). Dazu Brückenmaut am Storebælt.",
+"From 2027 distance-based toll for trucks from 3,501 kg (planned, may change). Plus the Storebælt bridge toll."
+],
+"منذ 1.1.2025 رسوم حسب المسافة للشاحنات من 12 طن، بتذكرة رقمية أو جهاز OBU. ومن 5.1.2027 (متوقع) تشمل الشاحنات فوق 3.5 طن. ورسوم جسر ستوربيلت.": [
+"Seit 1.1.2025 streckenabhängige Maut für Lkw ab 12 t, mit digitalem Ticket oder OBU. Ab 5.1.2027 (voraussichtlich) auch für Lkw über 3,5 t. Dazu Brückenmaut Storebælt.",
+"Since 1.1.2025 distance-based toll for trucks from 12 t, with a digital ticket or OBU. From 5.1.2027 (expected) also for trucks over 3.5 t. Plus the Storebælt bridge toll."
 ]
 }
