@@ -12182,5 +12182,169 @@
 "قوة الشد بالسقاطة في الربط من الأعلى، مثلاً": [
 "Vorspannkraft der Ratsche beim Niederzurren, z. B.",
 "tension of the ratchet in top-over lashing, e.g."
+],
+"انتهت فترة الـ 30 ساعة (سائقان)": [
+"Der 30-Stunden-Zeitraum ist abgelaufen (Mehrfahrerbetrieb)",
+"The 30-hour period has ended (two drivers)"
+],
+"كان يجب أن تبدأ الراحة اليومية (9 ساعات) قبل الساعة": [
+"Die tägliche Ruhezeit (9 Stunden) hätte begonnen werden müssen vor",
+"You had to start the daily rest (9 hours) before"
+],
+"القيادة بسائقين: الراحة اليومية 9 ساعات على الأقل، ويجب أن تأخذها خلال 30 ساعة من نهاية الراحة السابقة. يمكنك أخذ استراحة 45 دقيقة في الشاحنة وهي تسير، إذا لم تساعد السائق. وقت جلوسك بجانب السائق أثناء السير اضغط له «انتظار (استعداد)».": [
+"Mehrfahrerbetrieb: Die tägliche Ruhezeit beträgt mindestens 9 Stunden und muss innerhalb von 30 Stunden nach dem Ende der letzten Ruhezeit genommen sein. Die 45-Minuten-Pause darfst du im fahrenden Lkw machen, wenn du den Fahrer dabei nicht unterstützt. Für die Zeit neben dem Fahrer während der Fahrt tippe auf «Warten (Bereitschaft)».",
+"Two drivers: the daily rest is at least 9 hours and must be taken within 30 hours of the end of the last rest. You may take the 45-minute break in the moving truck if you do not help the driver. For the time sitting next to the driver while moving, tap «Waiting (availability)»."
+],
+"س خلال 30 ساعة)": [
+"Std. innerhalb von 30 Stunden)",
+"h within 30 hours)"
+],
+"سائقان (Mehrfahrerbetrieb)": [
+"Mehrfahrerbetrieb",
+"Two drivers (Mehrfahrerbetrieb)"
+],
+"القيادة بسائقين اثنين": [
+"Mehrfahrerbetrieb (zwei Fahrer)",
+"Driving with two drivers"
+],
+"السجل اليومي والتصدير": [
+"Tagesprotokoll und Export",
+"Daily log and export"
+],
+"السجل اليومي": [
+"Tagesprotokoll",
+"Daily log"
+],
+"أيام العمل والتصدير للشركة": [
+"Arbeitstage und Export für die Firma",
+"Work days and export for your company"
+],
+"كم عند البداية": [
+"km bei Beginn",
+"km at start"
+],
+"كم عند النهاية": [
+"km am Ende",
+"km at end"
+],
+"مكان البداية": [
+"Ort bei Beginn",
+"Start place"
+],
+"مكان النهاية": [
+"Ort am Ende",
+"End place"
+],
+"عند «يوم جديد» أو بعد الراحة اليومية يُحفظ يوم العمل هنا تلقائياً: البداية والنهاية، والقيادة، ووقت العمل، والاستراحات. أضف الكيلومترات والأماكن إذا أردت، ثم صدّر السجل للشركة أو لحساب البدلات.": [
+"Bei «Neuer Tag» oder nach der Tagesruhezeit wird der Arbeitstag hier automatisch gespeichert: Beginn und Ende, Lenkzeit, Arbeitszeit und Pausen. Trage bei Bedarf Kilometer und Orte ein und exportiere das Protokoll für die Firma oder für die Spesen.",
+"When you tap «New day» or after the daily rest, the work day is saved here automatically: start and end, driving, working time and breaks. Add kilometres and places if you like, then export the log for your company or for allowances."
+],
+"اليوم الحالي": [
+"Aktueller Tag",
+"Current day"
+],
+"الاستراحات": [
+"Pausen",
+"Breaks"
+],
+"لم يبدأ يوم عمل بعد. اضغط «قيادة» أو «عمل آخر» في ساعة القيادة.": [
+"Noch kein Arbeitstag begonnen. Tippe in der Lenkzeituhr auf «Fahren» oder «Andere Arbeit».",
+"No work day has started yet. Tap «Drive» or «Other work» in the driving clock."
+],
+"الأيام المحفوظة": [
+"Gespeicherte Tage",
+"Saved days"
+],
+"هذا الشهر": [
+"Dieser Monat",
+"This month"
+],
+"الشهر الماضي": [
+"Letzter Monat",
+"Last month"
+],
+"الكل": [
+"Alle",
+"All"
+],
+"العمل": [
+"Arbeit",
+"work"
+],
+"ملف للحاسوب (CSV)": [
+"Datei für den PC (CSV)",
+"File for the computer (CSV)"
+],
+"طباعة": [
+"Drucken",
+"Print"
+],
+"مدة الغياب": [
+"Abwesenheit",
+"Time away"
+],
+"المسافة": [
+"Strecke",
+"Distance"
+],
+"حذف هذا اليوم": [
+"Diesen Tag löschen",
+"Delete this day"
+],
+"لا توجد أيام محفوظة في هذه الفترة.": [
+"Keine gespeicherten Tage in diesem Zeitraum.",
+"No saved days in this period."
+],
+"إذا لم يبدأ التنزيل، استعمل «مشاركة» أو «نسخ».": [
+"Wenn der Download nicht startet, nutze «Teilen» oder «Kopieren».",
+"If the download does not start, use «Share» or «Copy»."
+],
+"لم يسمح المتصفح بالتنزيل. استعمل «مشاركة» أو «نسخ».": [
+"Der Browser erlaubt den Download nicht. Nutze «Teilen» oder «Kopieren».",
+"The browser does not allow the download. Use «Share» or «Copy»."
+],
+"المشاركة غير متاحة هنا. استعمل «نسخ».": [
+"Teilen ist hier nicht möglich. Nutze «Kopieren».",
+"Sharing is not available here. Use «Copy»."
+],
+"المكان": [
+"Ort",
+"Place"
+],
+"الطباعة غير متاحة هنا.": [
+"Drucken ist hier nicht möglich.",
+"Printing is not available here."
+],
+"أول 25 نتيجة من": [
+"Die ersten 25 von",
+"First 25 of"
+],
+"نتائج": [
+"Treffer",
+"results"
+],
+"اضغط مرة أخرى للتأكيد": [
+"Zum Bestätigen noch einmal tippen",
+"Tap again to confirm"
+],
+"لم يسمح الهاتف بالنسخ.": [
+"Das Handy erlaubt das Kopieren nicht.",
+"The phone does not allow copying."
+],
+"وقت البداية": [
+"Beginn",
+"Start"
+],
+"وقت النهاية": [
+"Ende",
+"End"
+],
+"ملاحظة لهذا اليوم": [
+"Notiz zu diesem Tag",
+"Note for this day"
+],
+"عدد الأيام:": [
+"Tage:",
+"Days:"
 ]
 }

@@ -128,6 +128,10 @@ label.f select,label.f input{display:block;width:100%;margin-top:4px;font:inheri
 .sign{display:flex;gap:12px;align-items:flex-start}.sgi{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px}.zz{border:2px solid #111;background:#fff;color:#111;border-radius:4px;padding:2px 8px;font-weight:700;font-family:Arial,sans-serif;text-align:center;direction:ltr}
 .tile .dot{position:absolute;top:8px;inset-inline-end:8px;width:12px;height:12px;border-radius:50%;background:#e53935;box-shadow:0 0 0 2px #fff}
 #timer .btn[aria-pressed=true]{box-shadow:inset 0 0 0 3px #f5b400}
+
+.printonly{display:none}@media print{header,nav,#app>*:not(#logprintbox){display:none!important}#logprintbox{display:block!important;box-shadow:none;border:0}#logprintbox table{font-size:11px}}
+
+.flash{animation:flash 2.6s ease}@keyframes flash{0%,60%{background:color-mix(in srgb,var(--yel) 55%,transparent)}100%{background:transparent}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -837,7 +841,7 @@ function ferryEnd(){if(!T.fi)return;T.ft=(T.ft||0)+(Date.now()-T.fi);T.fi=0;stor
 function setMode(m){ferryEnd();autoRest();const carry=ISW(m)?(T.ft||0):0;
  if(ISW(m)&&T.restFrom){const g=restEl(Date.now());
   if(g>=24*H){WK.lw={end:ldt(Date.now()),h:Math.floor(g/H)};store.set('lkw-week',WK);sayNote(`سُجّلت راحة أسبوعية تلقائياً: ${Math.floor(g/H)} ساعة.`)}
-  else if(g>=9*H){const fOK=!(T.fn>0)||(ferryOK()&&g>=11*H);const ty=g>=11*H?'n':T.psp3?'s':'r';
+  else if(g>=9*H){const fOK=!(T.fn>0)||(ferryOK()&&g>=11*H);const ty=g>=11*H||T.team?'n':T.psp3?'s':'r';
    try{if(ty==='r')WK.rr=(WK.rr||[]).concat([{t:Date.now(),k:T.pk}]).slice(-30);if(T.pk){const r=WK.days[T.pk]||{},rank={n:1,s:2,r:3};if(!r.r||(r.ra&&rank[ty]>=rank[r.r])){r.r=ty;r.ra=1;WK.days[T.pk]=r}}store.set('lkw-week',WK)}catch(e){}
    const red=weekStats().red;
    sayNote(`سُجّلت راحة يومية تلقائياً: ${fmt(g)}. `+(ty==='n'?'راحة عادية.':ty==='s'?'راحة مقسّمة (3 + 9).':`راحة مختصرة، ${red} من 3 منذ آخر راحة أسبوعية.`)+(fOK?'':' انتبه: مقاطعات الراحة على العبّارة أو القطار لم تستوفِ الشروط.')+' بدأ يوم جديد.')}
@@ -846,6 +850,7 @@ function setMode(m){ferryEnd();autoRest();const carry=ISW(m)?(T.ft||0):0;
  if(ISW(T.mode))T.lastW=now;
  /* a stop of 15 minutes or more counts like a break */
  const gap=T.mode==='break'?b:(T.mode==='off'&&T.offAt&&(T.day>0||T.wd>0)?restEl(now):0);
+ if(gap>0)T.bt=(T.bt||0)+gap;
  if(gap>=15*M){T.pend=(T.pend||0)+gap;T.al=Object.fromEntries(Object.entries(T.al||{}).filter(([k])=>k[0]!=='w'))}
  if(ISW(m)){if(!T.start)T.start=now;if(T.pend){T.wp=(T.wp||0)+T.pend;T.wc=0;T.pend=0}}
  if(T.mode==='break'||T.mode==='off'){
@@ -856,16 +861,17 @@ function setMode(m){ferryEnd();autoRest();const carry=ISW(m)?(T.ft||0):0;
  /* ferry/train interruptions (driving on or off) are counted as driving, to be safe */
  if(ISW(m)){if(carry){T.cont+=carry;T.day+=carry;T.wc+=carry;T.wd+=carry}T.fer=false;T.fn=0;T.ft=0;T.fi1=0}
  if(m==='off')T.offAt=now;T.mode=m;T.since=m==='off'?0:now;store.set('lkw-timer',T);wtSync();render()}
-function resetDay(at){wtSync();try{const dm=cur().d/M;if(dm>0){const k=ymd(new Date(T.start||T.lastW||at||Date.now()));const r=WK.days[k]||{};r.d=Math.round((+r.d||0)+dm);r.au=1;WK.days[k]=r;WK.per=(WK.per||[]).concat([{s:T.start||T.lastW||at||Date.now(),d:Math.round(dm)}]).slice(-60);const ks=Object.keys(WK.days).sort();while(ks.length>60)delete WK.days[ks.shift()];store.set('lkw-week',WK)}}catch(e){}const keep=at?{fer:T.fer,fn:T.fn,ft:T.ft,fi1:T.fi1}:{};const pk=ymd(new Date(T.start||T.lastW||at||Date.now())),psp3=!!T.sp3;T={mode:'off',since:0,cont:0,day:0,split:false,ext:false,brk:0,wc:0,wd:0,av:0,wp:0,pend:0,start:0,lastW:0,restFrom:at||0,al:{},pk,psp3,...keep};store.set('lkw-timer',T);if(!at)render()}
+function resetDay(at){wtSync();try{const dm=cur().d/M;if(dm>0){const k=ymd(new Date(T.start||T.lastW||at||Date.now()));const r=WK.days[k]||{};r.d=Math.round((+r.d||0)+dm);r.au=1;WK.days[k]=r;WK.per=(WK.per||[]).concat([{s:T.start||T.lastW||at||Date.now(),d:Math.round(dm)}]).slice(-60);const ks=Object.keys(WK.days).sort();while(ks.length>60)delete WK.days[ks.shift()];store.set('lkw-week',WK)}}catch(e){}logDay();const keep={team:!!T.team,...(at?{fer:T.fer,fn:T.fn,ft:T.ft,fi1:T.fi1}:{})};const pk=ymd(new Date(T.start||T.lastW||at||Date.now())),psp3=!!T.sp3;T={mode:'off',since:0,cont:0,day:0,split:false,ext:false,brk:0,wc:0,wd:0,av:0,wp:0,pend:0,start:0,lastW:0,restFrom:at||0,al:{},pk,psp3,...keep};store.set('lkw-timer',T);if(!at)render()}
 /*KEEP*/function durTxt(ms){const t=Math.max(1,Math.floor(Math.abs(ms)/M)),h=Math.floor(t/60),m=t%60;
  if(LANG==='de'){const p=[];if(h)p.push(h+(h===1?' Stunde':' Stunden'));if(m)p.push(m+(m===1?' Minute':' Minuten'));return p.join(' und ')}
  if(LANG==='en'){const p=[];if(h)p.push(h+(h===1?' hour':' hours'));if(m)p.push(m+(m===1?' minute':' minutes'));return p.join(' and ')}
  const ah=h===1?'ساعة':h===2?'ساعتان':h<=10?h+' ساعات':h+' ساعة',am=m===1?'دقيقة واحدة':m===2?'دقيقتان':m<=10?m+' دقائق':m+' دقيقة';
  return[h?ah:'',m?am:''].filter(Boolean).join(' و')}/*/KEEP*/
-function restDL(){if(!T.start)return null;const n=Date.now();return{a:T.start+13*H,b:T.start+15*H,n}}
+function restDL(){if(!T.start)return null;const n=Date.now();return T.team?{a:T.start+21*H,b:T.start+21*H,n,team:1}:{a:T.start+13*H,b:T.start+15*H,n}}
 function overHTML(L){if(!ISW(T.mode))return'';const o=[];const R=restDL();
- if(R&&R.n>R.b)o.push(`<b>⚠ انتهت فترة الـ 24 ساعة</b><br>كان يجب أن تبدأ الراحة اليومية قبل الساعة <bdi dir="ltr">${hm(R.b)}</bdi>. توقّف في أقرب مكان آمن وابدأ الراحة اليومية.`);
- else if(R&&R.n>R.a&&!T.sp3){const red=weekStats().red;
+ if(R&&R.team&&R.n>R.b)o.push(`<b>⚠ انتهت فترة الـ 30 ساعة (سائقان)</b><br>كان يجب أن تبدأ الراحة اليومية (9 ساعات) قبل الساعة <bdi dir="ltr">${hm(R.b)}</bdi>. توقّف في أقرب مكان آمن وابدأ الراحة اليومية.`);
+ else if(R&&R.n>R.b)o.push(`<b>⚠ انتهت فترة الـ 24 ساعة</b><br>كان يجب أن تبدأ الراحة اليومية قبل الساعة <bdi dir="ltr">${hm(R.b)}</bdi>. توقّف في أقرب مكان آمن وابدأ الراحة اليومية.`);
+ else if(R&&!R.team&&R.n>R.a&&!T.sp3){const red=weekStats().red;
   if(red>=3)o.push(`<b>⚠ فات وقت الراحة اليومية العادية (11 ساعة)</b><br>والراحة المختصرة غير مسموحة لك الآن، لأنك استعملتها ${red} مرات منذ آخر راحة أسبوعية. توقّف في أقرب مكان آمن وابدأ الراحة اليومية.`);
   else o.push(`<b>⚠ لم يعد ممكناً أخذ راحة يومية عادية (11 ساعة) في وقتها</b><br>يبقى فقط الراحة المختصرة (9 ساعات)، ويجب أن تبدأ قبل الساعة <bdi dir="ltr">${hm(R.b)}</bdi>. استعملت ${red} من 3 راحات مختصرة منذ آخر راحة أسبوعية.`)}
  if(T.mode==='drive'&&L.dl<0)o.push(`<b>⚠ تجاوزت وقت القيادة اليومي (${T.ext?10:9} ساعات)</b><br>مدة التجاوز: ${durTxt(L.dl)}. توقّف في أقرب مكان آمن وابدأ الراحة اليومية.`);
@@ -891,6 +897,7 @@ function timerHTML(){const L=lims(),{c,d,b,wc,wd}=L;
  if(T.mode!=='break'&&L.needP&&L.wp<L.needP){const tk=Math.floor(L.wp/M);hint.push(`قانون العمل: مع ${fmt(wd)} عمل اليوم تحتاج ${L.needP/M} دقيقة استراحة بالمجموع. `+(tk?`أخذت ${tk} دقيقة.`:'لم تأخذ استراحة بعد.'))}
  if(T.mode==='avail')hint.push('الاستعداد: انتظار مدته معروفة مسبقاً. لا يُحسب عملاً ولا استراحة.');
  if(resting&&(T.mode==='off'||rb>=3*H))hint.push(`الراحة اليومية: مضى ${fmt(rb)}. العادية 11 ساعة متصلة، والمختصرة 9 ساعات.`+(rb>=3*H&&rb<9*H&&!T.sp3?' إذا أكملت العمل الآن، تُحسب هذه الاستراحة الجزء الأول (3 ساعات) من راحة يومية مقسّمة، والجزء الثاني 9 ساعات على الأقل.':''));
+ if(T.team)hint.push('القيادة بسائقين: الراحة اليومية 9 ساعات على الأقل، ويجب أن تأخذها خلال 30 ساعة من نهاية الراحة السابقة. يمكنك أخذ استراحة 45 دقيقة في الشاحنة وهي تسير، إذا لم تساعد السائق. وقت جلوسك بجانب السائق أثناء السير اضغط له «انتظار (استعداد)».');
  if(T.sp3&&!resting)hint.push(`أخذت الجزء الأول من الراحة اليومية المقسّمة (3 ساعات أو أكثر). الجزء الثاني 9 ساعات متصلة على الأقل.`);
  let fer='';if(resting){if(!T.fer)fer=`<button class="btn" id="feron" style="width:100%;margin-top:8px">🚢 أرتاح على عبّارة أو قطار</button>`;
   else{const ftn=(T.ft||0)+(T.fi?now-T.fi:0),ok=ferryOK();
@@ -902,19 +909,21 @@ function timerHTML(){const L=lims(),{c,d,b,wc,wd}=L;
  return`<div class="card" id="timer"><div class="row" style="justify-content:space-between;align-items:center"><span class="status">${st}</span><span class="mut">ساعة القيادة والعمل</span></div>
  <div class="gauge">${tile1}
  <div class="g ${cls(L.dl)}"><span class="mut">${L.dl<0?'تجاوزت القيادة اليومية':'باقي القيادة اليوم'} <span style="white-space:nowrap">(${T.ext?10:9} ساعات)</span></span><b>${L.dl<0?'+'+fmt(-L.dl):fmtUp(L.dl)}</b><div class="bar"><i style="width:${pc(d,L.dayMax)}%"></i></div></div></div>
- <table class="mini" style="margin-top:8px"><tbody><tr><td>قيادة منذ آخر استراحة</td><td class="num"><bdi dir="ltr">${fmt(c)} / 4:30</bdi></td></tr><tr><td>عمل متواصل (مع القيادة)</td><td class="num"><bdi dir="ltr">${fmt(wc)} / 6:00</bdi></td></tr><tr><td>وقت العمل اليوم</td><td class="num"><bdi dir="ltr">${fmt(wd)} / 10:00</bdi></td></tr>${RD&&!resting?`<tr><td>ابدأ الراحة اليومية قبل</td><td class="num">${T.sp3?`<bdi dir="ltr">${hm(RD.b)}</bdi> (الجزء الثاني 9 س)`:`<bdi dir="ltr">${hm(RD.a)}</bdi> (11 س)<br>`+(red>=3?'9 س: غير مسموحة':`<bdi dir="ltr">${hm(RD.b)}</bdi> (9 س)`)}</td></tr>`:''}<tr><td>راحات يومية مختصرة منذ آخر راحة أسبوعية</td><td class="num">${red} / 3</td></tr></tbody></table>
+ <table class="mini" style="margin-top:8px"><tbody><tr><td>قيادة منذ آخر استراحة</td><td class="num"><bdi dir="ltr">${fmt(c)} / 4:30</bdi></td></tr><tr><td>عمل متواصل (مع القيادة)</td><td class="num"><bdi dir="ltr">${fmt(wc)} / 6:00</bdi></td></tr><tr><td>وقت العمل اليوم</td><td class="num"><bdi dir="ltr">${fmt(wd)} / 10:00</bdi></td></tr>${RD&&!resting?`<tr><td>ابدأ الراحة اليومية قبل</td><td class="num">${RD.team?`<bdi dir="ltr">${hm(RD.b)}</bdi> (9 س خلال 30 ساعة)`:T.sp3?`<bdi dir="ltr">${hm(RD.b)}</bdi> (الجزء الثاني 9 س)`:`<bdi dir="ltr">${hm(RD.a)}</bdi> (11 س)<br>`+(red>=3?'9 س: غير مسموحة':`<bdi dir="ltr">${hm(RD.b)}</bdi> (9 س)`)}</td></tr>`:''}<tr><td>راحات يومية مختصرة منذ آخر راحة أسبوعية</td><td class="num">${red} / 3</td></tr></tbody></table>
  ${overHTML(L)}${parkAlert()}${hint.map(x=>`<p class="tip">${x}</p>`).join('')}${fer}
  <div class="two"><button class="btn pri" data-m="drive" aria-pressed="${T.mode==='drive'}">▶ قيادة</button><button class="btn" data-m="work" aria-pressed="${T.mode==='work'}">⚒ عمل آخر</button></div>
  <div class="row" style="margin-top:8px"><button class="btn yel" data-m="break" aria-pressed="${T.mode==='break'}">استراحة</button><button class="btn" data-m="avail" aria-pressed="${T.mode==='avail'}">انتظار (استعداد)</button><button class="btn" data-m="off">توقف</button></div>
  <div class="row" style="margin-top:8px"><button class="btn" id="ext">${T.ext?'يوم 10 ساعات ✓':'يوم 10 ساعات'} <span class="mut" style="font-size:13px">(${Math.min(2,typeof weekStats==='function'?weekStats().ext:0)}/2)</span></button><button class="btn" id="rst">يوم جديد</button></div>
+ <button class="btn" id="team" aria-pressed="${!!T.team}" style="width:100%;margin-top:8px">${T.team?'👥 سائقان (Mehrfahrerbetrieb) ✓':'👥 القيادة بسائقين اثنين'}</button>
+ <a class="btn" href="#log" style="display:block;text-align:center;margin-top:8px">📋 السجل اليومي والتصدير</a>
  <button class="btn" id="wakebtn" aria-pressed="${store.get('lkw-wake',false)}" style="width:100%;margin-top:8px">${store.get('lkw-wake',false)?'🔆 الشاشة تبقى مضاءة ✓':'🔅 إبقاء الشاشة مضاءة'}</button>
  <p class="mut" id="wakemsg" style="margin:4px 0 0;font-size:13px">${store.get('lkw-wake',false)?'ضع الهاتف في حامل ثابت ولا تلمسه أثناء القيادة. الإضاءة تستهلك البطارية أكثر.':''}</p>
  <p class="mut" style="margin-top:8px">«عمل آخر»: تحميل، تفريغ، فحص، أوراق. «انتظار (استعداد)»: انتظار مدته معروفة مسبقاً. الحد الأقرب هو الذي يُطبَّق. وقت بدء الراحة اليومية يُحسب من أول عمل بعد آخر راحة يومية. أداة مساعدة فقط، والمرجع القانوني هو التاكوغراف.</p></div>`}
 
 /* ===================== VIEWS ===================== */
-const IC={help:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01',feedback:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',signs:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM5 5l14 14',check:'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9',rights:'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z',safety:'M12 3a6 6 0 0 0-6 6v3l-2 4h16l-2-4V9a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0',work:'M12 7v5l3 2M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0M9 2h6',fuel:'M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M7 8h4M14 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V9l-3-3',quiz:'M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14M12 17.5v.01M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z',home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',docs:'M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8',laws:'M12 3v18M5 7h14M7 7l-3 7h6zM17 7l-3 7h6z',truck:'M2 6h11v10H2zM13 9h5l3 4v3h-8zM6 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1',news:'M4 5h13v14H4zM17 8h3v10a1 1 0 0 1-2 0M7 9h7M7 13h7',tools:'M14 7a4 4 0 0 0-5 5l-6 6 3 3 6-6a4 4 0 0 0 5-5l-3 3-3-3z',trip:'M5 21V4M5 4h11l-2 4 2 4H5',drive:'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',load:'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10',sos:'M12 3l10 18H2zM12 10v5M12 18v.1',calc:'M6 2h12v20H6zM9 6h6M9 11h.1M12 11h.1M15 11h.1M9 15h.1M12 15h.1M15 15h.1M9 18h6',ai:'M5 8h14v10H5zM12 4v4M9 13h.1M15 13h.1M2 12v3M22 12v3',park:'M5 3h14v18H5zM10 17V7h3a3 3 0 0 1 0 6h-3',ramp:'M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6',mytruck:'M2 6h11v10H2zM13 9h5l3 4v3h-8zM6 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1M5 9h5',money:'M3 7h18v12H3zM3 11h18M7 15h3M16 15h1',adr:'M12 2l10 10-10 10L2 12zM12 8v5M12 16v.1',fines:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',week:'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4M8 14h3M13 14h3M8 17h3',tacho:'M3 6h18v12H3zM7 10h4M7 14h10M15 10h2',countries:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',bans:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM5.6 5.6l12.8 12.8'};
+const IC={log:'M8 3h8v3H8zM6 5H5v16h14V5h-1M8 11h8M8 15h8M8 19h5',help:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01',feedback:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',signs:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM5 5l14 14',check:'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9',rights:'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z',safety:'M12 3a6 6 0 0 0-6 6v3l-2 4h16l-2-4V9a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0',work:'M12 7v5l3 2M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0M9 2h6',fuel:'M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M7 8h4M14 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V9l-3-3',quiz:'M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14M12 17.5v.01M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z',home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',docs:'M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8',laws:'M12 3v18M5 7h14M7 7l-3 7h6zM17 7l-3 7h6z',truck:'M2 6h11v10H2zM13 9h5l3 4v3h-8zM6 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1',news:'M4 5h13v14H4zM17 8h3v10a1 1 0 0 1-2 0M7 9h7M7 13h7',tools:'M14 7a4 4 0 0 0-5 5l-6 6 3 3 6-6a4 4 0 0 0 5-5l-3 3-3-3z',trip:'M5 21V4M5 4h11l-2 4 2 4H5',drive:'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',load:'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10',sos:'M12 3l10 18H2zM12 10v5M12 18v.1',calc:'M6 2h12v20H6zM9 6h6M9 11h.1M12 11h.1M15 11h.1M9 15h.1M12 15h.1M15 15h.1M9 18h6',ai:'M5 8h14v10H5zM12 4v4M9 13h.1M15 13h.1M2 12v3M22 12v3',park:'M5 3h14v18H5zM10 17V7h3a3 3 0 0 1 0 6h-3',ramp:'M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6',mytruck:'M2 6h11v10H2zM13 9h5l3 4v3h-8zM6 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1M5 9h5',money:'M3 7h18v12H3zM3 11h18M7 15h3M16 15h1',adr:'M12 2l10 10-10 10L2 12zM12 8v5M12 16v.1',fines:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',week:'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4M8 14h3M13 14h3M8 17h3',tacho:'M3 6h18v12H3zM7 10h4M7 14h10M15 10h2',countries:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',bans:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM5.6 5.6l12.8 12.8'};
 const TABS=[['home','الرئيسية'],['drive','القيادة'],['docs','الأوراق'],['laws','القوانين'],['sos','الطوارئ'],['tools','أدوات']];
-const TILES=[['mytruck','شاحنتي','الأبعاد والأوزان والمواعيد'],['trip','تجهيز الرحلة','أوراق وقواعد رحلتك'],['docs','الوثائق والأوراق','النماذج وطريقة تعبئتها'],['laws','القوانين والأنظمة','ألمانيا وأوروبا'],['truck','تقنيات الشاحنة','الفرامل والمحرك والأنظمة'],['drive','القيادة والراحة','ساعة القيادة وخطة الرحلة'],['week','حساب الأسبوع','56 و90 ساعة والراحة الأسبوعية'],['tacho','دليل التاكوغراف','الرموز والإدخال اليدوي والطباعة'],['countries','الدول','السرعات والرسوم والطوارئ'],['park','المواقف','ابحث عن موقف في الوقت المناسب'],['money','البدلات اليومية','بدل الطعام والمبيت للضرائب'],['adr','المواد الخطرة ADR','اللوحات والمعدات والأنفاق'],['fines','الغرامات','ألمانيا وأوروبا'],['bans','حظر القيادة','الأحد والأعياد ودول أوروبا'],['ramp','رصيف التحميل','عبارات بعدة لغات ومفكرة الانتظار'],['load','تأمين الحمولة','حاسبة الأحزمة والتعليمات'],['news','الأخبار والتحديثات','التغييرات القانونية'],['work','وقت العمل','ساعات العمل والاستراحات حسب القانون'],['fuel','الوقود والمصاريف','التعبئة والإيصالات والاستهلاك'],['signs','لافتات المرور','لافتات الشاحنات ومعناها'],['check','التفتيش على الطريق','الأوراق والواجبات وجمل جاهزة'],['rights','حقوق السائق','الراحة والأجر ومن يساعدك'],['safety','الأمن والتعب','السرقة والنعاس وحالة الطرق'],['help','دليل الاستخدام','كيف أستعمل التطبيق'],['feedback','ملاحظاتك','أرسل خطأً أو اقتراحاً'],['quiz','الاختبار التدريبي','أسئلة مع الشرح للتحضير للامتحان'],['sos','الأعطال والطوارئ','التصرف الصحيح والآمن'],['calc','الحاسبات','التوقف والوزن والوقود'],['ai','المساعد الذكي','اسأل واحصل على شرح'],['tools','أدوات','فحص يومي، قاموس، اختبار']];
+const TILES=[['mytruck','شاحنتي','الأبعاد والأوزان والمواعيد'],['trip','تجهيز الرحلة','أوراق وقواعد رحلتك'],['docs','الوثائق والأوراق','النماذج وطريقة تعبئتها'],['laws','القوانين والأنظمة','ألمانيا وأوروبا'],['truck','تقنيات الشاحنة','الفرامل والمحرك والأنظمة'],['drive','القيادة والراحة','ساعة القيادة وخطة الرحلة'],['week','حساب الأسبوع','56 و90 ساعة والراحة الأسبوعية'],['log','السجل اليومي','أيام العمل والتصدير للشركة'],['tacho','دليل التاكوغراف','الرموز والإدخال اليدوي والطباعة'],['countries','الدول','السرعات والرسوم والطوارئ'],['park','المواقف','ابحث عن موقف في الوقت المناسب'],['money','البدلات اليومية','بدل الطعام والمبيت للضرائب'],['adr','المواد الخطرة ADR','اللوحات والمعدات والأنفاق'],['fines','الغرامات','ألمانيا وأوروبا'],['bans','حظر القيادة','الأحد والأعياد ودول أوروبا'],['ramp','رصيف التحميل','عبارات بعدة لغات ومفكرة الانتظار'],['load','تأمين الحمولة','حاسبة الأحزمة والتعليمات'],['news','الأخبار والتحديثات','التغييرات القانونية'],['work','وقت العمل','ساعات العمل والاستراحات حسب القانون'],['fuel','الوقود والمصاريف','التعبئة والإيصالات والاستهلاك'],['signs','لافتات المرور','لافتات الشاحنات ومعناها'],['check','التفتيش على الطريق','الأوراق والواجبات وجمل جاهزة'],['rights','حقوق السائق','الراحة والأجر ومن يساعدك'],['safety','الأمن والتعب','السرقة والنعاس وحالة الطرق'],['help','دليل الاستخدام','كيف أستعمل التطبيق'],['feedback','ملاحظاتك','أرسل خطأً أو اقتراحاً'],['quiz','الاختبار التدريبي','أسئلة مع الشرح للتحضير للامتحان'],['sos','الأعطال والطوارئ','التصرف الصحيح والآمن'],['calc','الحاسبات','التوقف والوزن والوقود'],['ai','المساعد الذكي','اسأل واحصل على شرح'],['tools','أدوات','فحص يومي، قاموس، اختبار']];
 const NAMES=Object.fromEntries(TILES.map(t=>[t[0],t[1]]));
 const GROUPS=[['قبل الرحلة',['trip','docs','mytruck','countries','bans']],['أثناء القيادة',['drive','week','work','park','ramp','tacho','safety']],['عند المشكلة',['sos','check','rights'].concat(SITE?[]:['ai'])],['المعرفة',['laws','signs','truck','load','adr','fines','quiz','news']],['الحسابات والأدوات',['fuel','calc','money','tools','help','feedback']]];
 let FAV=store.get('lkw-fav',['drive','ramp','park']).filter(k=>!(SITE&&k==='ai')),favEdit=false;
@@ -1016,6 +1025,55 @@ function vDrive(){return`<h2>القيادة والراحة</h2>${timerHTML()}
  <div class="two"><label class="f">وقت الانطلاق<input type="time" id="pst" value="${PL.start}"></label><label class="chk" style="align-self:end"><input type="checkbox" id="pext" ${PL.ext?'checked':''}><span>يوم 10 ساعات</span></label></div>
  <div id="plo">${planHTML()}</div></div>
  <div class="card"><h3>القواعد باختصار</h3><table><tbody>${LAWS[0].rows.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join('')}</tbody></table><a href="#laws">كل القوانين ←</a></div>`}
+
+
+/* ---------- daily log ---------- */
+let LOGD=store.get('lkw-log',[]);
+function logDay(){try{const c=cur();if(!(c.d>0||c.wd>0))return;const m=T.meta||{};
+ LOGD.push({id:Date.now(),s:T.start||T.lastW||Date.now(),e:T.lastW||Date.now(),d:Math.round(c.d/M),w:Math.round(c.wd/M),av:Math.round((c.av||0)/M),b:Math.round((T.bt||0)/M),team:!!T.team,km0:m.km0||'',km1:m.km1||'',p0:m.p0||'',p1:m.p1||'',n:m.n||''});
+ LOGD=LOGD.slice(-150);store.set('lkw-log',LOGD)}catch(e){}}
+const mmf=v=>{v=Math.max(0,Math.round(+v||0));return Math.floor(v/60)+':'+String(v%60).padStart(2,'0')};
+const dts=t=>new Date(t).toLocaleDateString(LOC,{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'});
+const tms=t=>hm(t);
+const kmd=x=>(+x.km1>0&&+x.km0>0&&+x.km1>=+x.km0)?(+x.km1-+x.km0):'';
+let LOGP=store.get('lkw-logp','m'),LOGE=null;
+function logRange(){const n=new Date(),y=n.getFullYear(),mo=n.getMonth();
+ if(LOGP==='m')return[new Date(y,mo,1).getTime(),Infinity];if(LOGP==='p')return[new Date(y,mo-1,1).getTime(),new Date(y,mo,1).getTime()];return[0,Infinity]}
+function logSel(){const[a,b]=logRange();return LOGD.filter(x=>x.s>=a&&x.s<b).sort((x,y)=>y.s-x.s)}
+function logFields(o,id){const a=k=>`data-lf="${k}" data-lid="${id||''}" value="${esc(o[k]||'')}"`;return`<div class="two"><label class="f">كم عند البداية<input type="number" inputmode="numeric" ${a('km0')}></label><label class="f">كم عند النهاية<input type="number" inputmode="numeric" ${a('km1')}></label></div>
+ <div class="two"><label class="f">مكان البداية<input ${a('p0')}></label><label class="f">مكان النهاية<input ${a('p1')}></label></div>
+ <label class="f">ملاحظة لهذا اليوم<input ${a('n')}></label>`}
+function logCSV(){const L=LANG;/*KEEP*/const hd={ar:['التاريخ','البداية','النهاية','مدة الغياب','القيادة','وقت العمل','الاستراحات','الاستعداد','كم بداية','كم نهاية','كم','مكان البداية','مكان النهاية','سائقان','ملاحظة'],
+ de:['Datum','Beginn','Ende','Abwesenheit','Lenkzeit','Arbeitszeit','Pausen','Bereitschaft','km Beginn','km Ende','km','Ort Beginn','Ort Ende','Zweifahrer','Notiz'],
+ en:['Date','Start','End','Time away','Driving','Working time','Breaks','Availability','km start','km end','km','Start place','End place','Two drivers','Note']}[L]||[];/*/KEEP*/
+ const q=v=>{v=String(v??'');return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ const rows=logSel().slice().reverse().map(x=>[new Date(x.s).toLocaleDateString('de-DE'),hm(x.s),hm(x.e),mmf((x.e-x.s)/M),mmf(x.d),mmf(x.w),mmf(x.b),mmf(x.av),x.km0,x.km1,kmd(x),x.p0,x.p1,x.team?'✓':'',x.n]);
+ return String.fromCharCode(0xFEFF)+[hd,...rows].map(r=>r.map(q).join(';')).join('\r\n')}
+function logText(){return logSel().slice().reverse().map(x=>`${dts(x.s)} ${hm(x.s)}–${hm(x.e)} | ${mmf(x.d)} / ${mmf(x.w)} / ${mmf(x.b)}${kmd(x)!==''?' | '+kmd(x)+' km':''}${x.p0||x.p1?' | '+[x.p0,x.p1].filter(Boolean).join(' → '):''}${x.n?' | '+x.n:''}`).join('\n')}
+function vLog(){const c=cur(),m=T.meta||{},sel=logSel();
+ const tot=sel.reduce((a,x)=>(a.d+=x.d,a.w+=x.w,a.km+=(+kmd(x)||0),a),{d:0,w:0,km:0});
+ return`<h2>السجل اليومي</h2>
+ <p class="mut">عند «يوم جديد» أو بعد الراحة اليومية يُحفظ يوم العمل هنا تلقائياً: البداية والنهاية، والقيادة، ووقت العمل، والاستراحات. أضف الكيلومترات والأماكن إذا أردت، ثم صدّر السجل للشركة أو لحساب البدلات.</p>
+ <div class="card"><h3>اليوم الحالي</h3>${T.start?`<table class="mini"><tbody><tr><td>وقت البداية</td><td class="num"><bdi dir="ltr">${dts(T.start)} ${hm(T.start)}</bdi></td></tr><tr><td>القيادة</td><td class="num"><bdi dir="ltr">${fmt(c.d)}</bdi></td></tr><tr><td>وقت العمل</td><td class="num"><bdi dir="ltr">${fmt(c.wd)}</bdi></td></tr><tr><td>الاستراحات</td><td class="num"><bdi dir="ltr">${mmf((T.bt||0)/M)}</bdi></td></tr></tbody></table>`:'<p class="mut">لم يبدأ يوم عمل بعد. اضغط «قيادة» أو «عمل آخر» في ساعة القيادة.</p>'}
+ ${logFields(m,'')}</div>
+ <div class="card"><h3>الأيام المحفوظة</h3>
+ <div class="seg">${[['m','هذا الشهر'],['p','الشهر الماضي'],['a','الكل']].map(o=>`<button data-logp="${o[0]}" aria-pressed="${LOGP===o[0]}">${o[1]}</button>`).join('')}</div>
+ ${sel.length?`<p class="mut">عدد الأيام: ${sel.length} · القيادة <bdi dir="ltr">${mmf(tot.d)}</bdi> · العمل <bdi dir="ltr">${mmf(tot.w)}</bdi>${tot.km?` · <bdi dir="ltr">${tot.km} km</bdi>`:''}</p>
+ <div class="row" style="margin:8px 0"><button class="btn pri" id="logcsv">⬇ ملف للحاسوب (CSV)</button><button class="btn" id="logshare">مشاركة</button><button class="btn" id="logcopy">نسخ</button><button class="btn" id="logprint">طباعة</button></div><p class="mut" id="logmsg"></p>
+ ${sel.map(x=>`<details ${LOGE===x.id?'open':''}><summary><bdi dir="ltr">${dts(x.s)}</bdi> · <bdi dir="ltr">${hm(x.s)}–${hm(x.e)}</bdi>${x.team?' · 👥':''}</summary><div>
+ <table class="mini"><tbody><tr><td>مدة الغياب</td><td class="num"><bdi dir="ltr">${mmf((x.e-x.s)/M)}</bdi></td></tr><tr><td>القيادة</td><td class="num"><bdi dir="ltr">${mmf(x.d)}</bdi></td></tr><tr><td>وقت العمل</td><td class="num"><bdi dir="ltr">${mmf(x.w)}</bdi></td></tr><tr><td>الاستراحات</td><td class="num"><bdi dir="ltr">${mmf(x.b)}</bdi></td></tr><tr><td>الاستعداد</td><td class="num"><bdi dir="ltr">${mmf(x.av)}</bdi></td></tr>${kmd(x)!==''?`<tr><td>المسافة</td><td class="num"><bdi dir="ltr">${kmd(x)} km</bdi></td></tr>`:''}</tbody></table>
+ ${logFields(x,x.id)}<button class="btn" data-logdel="${x.id}" style="margin-top:6px">حذف هذا اليوم</button></div></details>`).join('')}`:'<p class="mut">لا توجد أيام محفوظة في هذه الفترة.</p>'}</div>
+ <div class="card printonly" id="logprintbox"></div>`}
+
+function logFile(){const n='LKW-'+(LANG==='de'?'Tagesprotokoll':LANG==='en'?'daily-log':'log')+'-'+ymd(new Date())+'.csv';return{n,blob:new Blob([logCSV()],{type:'text/csv;charset=utf-8'})}}
+function logDownload(){const m=$('#logmsg');try{const f=logFile(),u=URL.createObjectURL(f.blob),a=document.createElement('a');a.href=u;a.download=f.n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);m.textContent='إذا لم يبدأ التنزيل، استعمل «مشاركة» أو «نسخ».'}catch(e){m.textContent='لم يسمح المتصفح بالتنزيل. استعمل «مشاركة» أو «نسخ».'}}
+async function logShare(){const m=$('#logmsg');try{const f=logFile(),file=new File([f.blob],f.n,{type:'text/csv'});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:f.n});return}
+ if(navigator.share){await navigator.share({title:f.n,text:logText()});return}
+ m.textContent='المشاركة غير متاحة هنا. استعمل «نسخ».'}catch(e){if(e&&e.name!=='AbortError')m.textContent='المشاركة غير متاحة هنا. استعمل «نسخ».'}}
+function logPrint(){const box=$('#logprintbox');if(!box)return;const sel=logSel().slice().reverse();
+ box.innerHTML=`<h3>السجل اليومي</h3><table><thead><tr><th>التاريخ</th><th>وقت البداية</th><th>وقت النهاية</th><th>القيادة</th><th>وقت العمل</th><th>الاستراحات</th><th>كم</th><th>المكان</th></tr></thead><tbody>${sel.map(x=>`<tr><td>${dts(x.s)}</td><td>${hm(x.s)}</td><td>${hm(x.e)}</td><td>${mmf(x.d)}</td><td>${mmf(x.w)}</td><td>${mmf(x.b)}</td><td>${kmd(x)}</td><td>${esc([x.p0,x.p1].filter(Boolean).join(' → '))}</td></tr>`).join('')}</tbody></table>`;
+ try{window.print()}catch(e){$('#logmsg').textContent='الطباعة غير متاحة هنا.'}}
 
 /* ---------- load securing ---------- */
 const LD0={m:1000,mu:'0.45',a:80,stf:500,wall:true,back:false,side:false,lc:2500,ad:30,b:30};let LD={...LD0,...store.get('lkw-load',{}),mode:store.get('lkw-load',{}).mode||'n'};
@@ -1157,7 +1215,7 @@ function glossRows(q){q=q.trim().toLowerCase();return GLOSS.filter(g=>!q||g[0].i
 
 
 /* search index */
-function searchAll(q){q=q.trim();if(q.length<2)return'';const hits=[],strip=s=>s.replace(/<[^>]+>/g,' ');
+function searchData(q){const hits=[],strip=s=>s.replace(/<[^>]+>/g,' ');
  Object.values(DOCS).forEach(S=>S.groups.forEach(g=>g.items.forEach(i=>{if(strip(i[0]+i[1]).toLowerCase().includes(q.toLowerCase()))hits.push(['docs',S.name,i[0]])})));
  GUIDES.forEach(g=>{if(strip(g[0]+g[1]).toLowerCase().includes(q.toLowerCase()))hits.push(['docs','تعبئة',g[0]])});
  CMR.forEach(c=>{if((c[1]+c[2]).includes(q))hits.push(['docs','CMR خانة '+c[0],c[1]])});
@@ -1172,7 +1230,31 @@ function searchAll(q){q=q.trim();if(q.length<2)return'';const hits=[],strip=s=>s
  CTRY.forEach(c=>{if(strip(c.flat().join(' ')).toLowerCase().includes(q.toLowerCase()))hits.push(['countries','الدول',c[0]])});
  TGUIDE.forEach(g=>{if(strip(g[0]+g[1].join(' ')).toLowerCase().includes(q.toLowerCase()))hits.push(['tacho','دليل التاكوغراف',g[0]])});
  SOS.forEach(s=>{if(strip(s.t+s.de+s.s.join(' ')).toLowerCase().includes(q.toLowerCase()))hits.push(['sos','الطوارئ',s.t])});
- return`<div class="card">${hits.length?hits.slice(0,12).map(h=>`<p><a href="#${h[0]}">${h[2]}</a><br><span class="mut">${h[1]}</span></p>`).join(''):'<p class="mut">لا نتائج. جرّب كلمة أخرى.</p>'}</div>`}
+ return hits}
+/* full-text search over every page (rendered in the current language) */
+/*KEEP*/const nrm=t=>String(t||'').toLowerCase().replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ß/g,'ss').replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/\s+/g,' ');/*/KEEP*/
+const SSEL='h2,h3,h4,summary,p,li,tr,figcaption,label';
+/*KEEP*/const STMP=document.createElement('div');function txtOf(e){STMP.innerHTML=e.innerHTML.replace(/<[^>]+>/g,' ');return STMP.textContent.replace(/\s+/g,' ').replace(/ ([.,:;،)])/g,'$1').replace(/\( /g,'(').trim()}/*/KEEP*/
+function sEls(root){return[...root.querySelectorAll(SSEL)].filter(e=>!e.querySelector(SSEL)&&!e.closest('svg'))}
+let SIDX=null;
+function buildIdx(){SIDX=[];const skip=['home','ai','feedback','quiz','log'];
+ Object.keys(VIEWS).forEach(r=>{if(skip.includes(r))return;try{const d=document.createElement('div');d.innerHTML=VIEWS[r]();const name=(TILES.find(t=>t[0]===r)||[r,r])[1];
+  sEls(d).forEach((e,i)=>{const t=txtOf(e).replace(/(^|\s)(\S+(?: \S+)?) \2(?=\s|$)/g,'$1$2');if(t.length<3)return;const sm=e.closest('details')?.querySelector('summary'),hh=sm&&sm!==e?sm.textContent.trim():'';
+   SIDX.push({r,i,t,n:nrm(t),name,ctx:hh,h:/^H|SUMMARY/.test(e.tagName)})})}catch(err){}})}
+function searchAll(q){q=q.trim();if(q.length<2)return'';if(!SIDX)buildIdx();
+ const ws=nrm(q).split(' ').filter(Boolean),hits=[],seen=new Set();
+ TILES.forEach(t=>{if(ws.every(w=>nrm(t[1]+' '+t[2]).includes(w)))hits.push({r:t[0],i:-1,t:t[1],name:t[2],sc:0})});
+ SIDX.forEach(x=>{if(ws.every(w=>x.n.includes(w))){const k=x.r+'|'+x.n;if(seen.has(k))return;seen.add(k);hits.push({...x,sc:(x.h?1:2)+x.t.length/400})}});
+ if(hits.length<3&&ws.length>1)SIDX.forEach(x=>{const m=ws.filter(w=>x.n.includes(w)).length;if(m&&m<ws.length){const k=x.r+'|'+x.n;if(seen.has(k))return;seen.add(k);hits.push({...x,sc:5+(ws.length-m)+x.t.length/400})}});
+ searchData(q).forEach(h=>{const k=h[0]+'|'+nrm(h[2]);if(!hits.some(x=>x.r===h[0]&&nrm(x.t).includes(nrm(h[2]).slice(0,30)))&&!seen.has(k)){seen.add(k);hits.push({r:h[0],i:-1,t:h[2],name:h[1],sc:3})}});
+ hits.sort((a,b)=>a.sc-b.sc);
+ const snip=t=>{const n=nrm(t),p=n.indexOf(ws[0]);let a=Math.max(0,p-40);const out=(a?'…':'')+t.slice(a,a+140)+(t.length>a+140?'…':'');return esc(out)};
+ return`<div class="card">${hits.length?`<p class="mut">${hits.length>25?'أول 25 نتيجة من '+hits.length:hits.length+' نتائج'}</p>`+hits.slice(0,25).map(h=>`<p><a href="#${h.r}" data-sr="${h.r}|${h.i}|${esc(h.t.slice(0,60))}">${snip(h.t)}</a><br><span class="mut">${esc(h.name)}${h.ctx?' › '+esc(h.ctx):''}</span></p>`).join(''):'<p class="mut">لا نتائج. جرّب كلمة أخرى.</p>'}</div>`}
+let SJUMP=null;
+function doJump(){if(!SJUMP)return;const{r,i,t}=SJUMP;SJUMP=null;if(route()!==r||i<0)return;
+ const els=sEls($('#app'));let el=els.find(e=>txtOf(e).replace(/(^|\s)(\S+(?: \S+)?) \2(?=\s|$)/g,'$1$2').startsWith(t))||els[i];if(!el)return;
+ let d=el.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details')}
+ setTimeout(()=>{el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2600)},60)}
 
 /* ===================== PARKING ===================== */
 const PARKAPPS=[
@@ -1544,12 +1626,12 @@ function natify(root){if(LANG!=='ar'||!root)return;const w=document.createTreeWa
 let natObs=null;
 function natWatch(){const app=$('#app');natify(app);natify($('#ttl'));if(LANG!=='ar'||natObs||!window.MutationObserver)return;natObs=new MutationObserver(()=>{natObs.disconnect();natify(app);natObs.observe(app,{childList:true,subtree:true})});natObs.observe(app,{childList:true,subtree:true})}
 /* ===================== ROUTER ===================== */
-const VIEWS={help:vHelp,feedback:vFeedback,signs:vSigns,check:vCheck,rights:vRights,safety:vSafety,work:vWork,fuel:vFuel,quiz:vQuiz,money:vMoney,adr:vAdr,fines:vFines,week:vWeek,tacho:vTacho,countries:vCountries,mytruck:vMyTruck,park:vPark,ramp:vRamp,bans:vBans,home:vHome,docs:vDocs,laws:vLaws,truck:vTruck,news:vNews,tools:vTools,trip:vTrip,drive:vDrive,load:vLoad,sos:vSos,calc:vCalc,ai:vAi};
+const VIEWS={log:vLog,help:vHelp,feedback:vFeedback,signs:vSigns,check:vCheck,rights:vRights,safety:vSafety,work:vWork,fuel:vFuel,quiz:vQuiz,money:vMoney,adr:vAdr,fines:vFines,week:vWeek,tacho:vTacho,countries:vCountries,mytruck:vMyTruck,park:vPark,ramp:vRamp,bans:vBans,home:vHome,docs:vDocs,laws:vLaws,truck:vTruck,news:vNews,tools:vTools,trip:vTrip,drive:vDrive,load:vLoad,sos:vSos,calc:vCalc,ai:vAi};
 function route(){const r=location.hash.slice(1);return VIEWS[r]&&!(SITE&&r==='ai')?r:'home'}
 let lastRoute='';
 function render(){const r=route();if(r!==lastRoute&&speaking!==null)stopSpeak();
  if(r===lastRoute&&$('#timer')&&(r==='home'||r==='drive')){$('#timer').outerHTML=timerHTML();return}
- $('#app').innerHTML=VIEWS[r]();setTimeout(()=>phHydrate($('#app')),0);
+ $('#app').innerHTML=VIEWS[r]();setTimeout(()=>phHydrate($('#app')),0);if(SJUMP)setTimeout(doJump,80);
  if(r==='docs'){const fl=a=>a.map(f=>`<div class="field"><div class="n${f[0].length>2?' sm':''}">${f[0]}</div><div><b>${f[1]}</b><br><span class="mut">${f[2]}</span></div></div>`).join('');const c=$('#cmr');if(c)c.innerHTML=fl(CMR);const t=$('#att');if(t)t.innerHTML=fl(ATT);const u=$('#unf');if(u)u.innerHTML=fl(UNF);const a=$('#adrp');if(a)a.innerHTML=fl(ADRP)}
  if(r==='ai'){drawChat();if(dict)$('#mic').classList.remove('hide')}
  $('#tabs').innerHTML=TABS.map(t=>`<a href="#${t[0]}" ${t[0]===r?'aria-current="page"':''}>${ico(t[0])}${t[1]}</a>`).join('');
@@ -1572,6 +1654,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.dataset.m){setMode(b.dataset.m);return}
  if(b.id==='ext'){if(!T.ext){const used=weekStats().ext-(cur().d>540*M?1:0);if(used>=2){sayNote('استخدمت يومي 10 ساعات هذا الأسبوع. اليوم حدك 9 ساعات.');return}}T.ext=!T.ext;store.set('lkw-timer',T);render();return}
  if(b.id==='rst'){resetDay();return}
+ if(b.dataset.logp){LOGP=b.dataset.logp;store.set('lkw-logp',LOGP);render();return}
+ if(b.dataset.logdel){if(b.dataset.ok){LOGD=LOGD.filter(x=>x.id!==+b.dataset.logdel);store.set('lkw-log',LOGD);render()}else{b.dataset.ok=1;b.classList.add('yel');b.textContent='اضغط مرة أخرى للتأكيد'}return}
+ if(b.id==='logcsv'){logDownload();return}
+ if(b.id==='logshare'){logShare();return}
+ if(b.id==='logcopy'){const m=$('#logmsg');try{navigator.clipboard.writeText(logText()).then(()=>m.textContent='تم النسخ ✓',()=>m.textContent='لم يسمح الهاتف بالنسخ.')}catch(e){m.textContent='لم يسمح الهاتف بالنسخ.'}return}
+ if(b.id==='logprint'){logPrint();return}
+ if(b.id==='team'){T.team=!T.team;store.set('lkw-timer',T);render();return}
  if(b.id==='lreset'){LD={...LD0,mode:LD.mode};store.set('lkw-load',LD);render();return}
  if(b.dataset.lmode){LD.mode=b.dataset.lmode;store.set('lkw-load',LD);render();return}
  if(b.id==='feron'){T.fer=true;store.set('lkw-timer',T);render();return}
@@ -1640,6 +1729,7 @@ function mtSet(t){if(t.dataset.drv){DRV[t.dataset.drv]=t.value;store.set('lkw-dr
 document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.mt&&e.target.type!=='checkbox'&&e.target.tagName!=='SELECT'){mtSet(e.target);return}});
 document.addEventListener('change',e=>{const m=e.target.dataset&&e.target.dataset.drvm;if(m!==undefined){DRV.mods=(DRV.mods||[]).slice(0,5);while(DRV.mods.length<5)DRV.mods.push('');DRV.mods[+m]=e.target.value;store.set('lkw-driver',DRV);const c=$('#modcard');if(c)c.innerHTML=modHTML();return}if(e.target.dataset&&(e.target.dataset.mt||e.target.dataset.drv)&&(e.target.type==='checkbox'||e.target.tagName==='SELECT'||e.target.type==='date'))mtSet(e.target)});
 document.addEventListener('input',e=>{const t=e.target,id=t.id;
+ if(t.dataset.lf){const k=t.dataset.lf,lid=+t.dataset.lid;if(lid){const x=LOGD.find(y=>y.id===lid);if(x){x[k]=t.value;store.set('lkw-log',LOGD)}}else{T.meta=T.meta||{};T.meta[k]=t.value;store.set('lkw-timer',T)}return}
  if(id==='q')$('#res').innerHTML=searchAll(t.value);
  else if(id==='gq')$('#gl').innerHTML=glossRows(t.value);
  else if(id==='pkm'||id==='pv'||id==='pst'){const v=id==='pst'?t.value:+t.value;if(id!=='pst'&&!(v>0))return;PL[{pkm:'km',pv:'v',pst:'start'}[id]]=v;store.set('lkw-plan',PL);$('#plo').innerHTML=planHTML()}
@@ -1858,6 +1948,7 @@ function vSafety(){return`<h2>الأمن والتعب</h2>
  <p class="mut" style="font-size:13px">المصادر: ADAC، مجلس سلامة الطرق الألماني DVR.</p></div></details>
  <div class="card"><h3>حالة الطرق والازدحام (مواقع رسمية)</h3>${ROADLINKS.map(l=>`<p style="margin:6px 0">${l[0]}: <a href="${l[2]}" target="_blank" rel="noopener">${l[1]}</a></p>`).join('')}
  <h3 style="margin-top:12px">أسعار الديزل في ألمانيا</h3><p>كل محطات الوقود تُبلغ أسعارها فوراً لمكتب رسمي ${D('Markttransparenzstelle für Kraftstoffe')}، وتطبيقات مقارنة الأسعار المعتمدة تعرضها. قائمة التطبيقات المعتمدة على موقع <a href="https://www.bundeskartellamt.de" target="_blank" rel="noopener">Bundeskartellamt</a>.</p></div>`}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-sr]');if(a){const[r,i,...t]=a.dataset.sr.split('|');SJUMP={r,i:+i,t:t.join('|')}}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sayde]');if(b){speakPh(b.dataset.sayde,'de',b)}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.chkd!==undefined){const o=store.get('lkw-chkd',{});o[t.dataset.chkd]=t.checked;store.set('lkw-chkd',o)}});
 
