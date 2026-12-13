@@ -1145,6 +1145,7 @@ const BANS=[
  ['Poland','over 12 t','Holidays 08–22 and the day before 18–22, in summer Friday, Saturday and Sunday'],
  ['Hungary','over 7.5 t','From Saturday or the day before a holiday 22:00 to Sunday or the holiday 22:00'],
  ['Luxembourg','over 7.5 t (transit towards France)','Saturday 21:30 to Sunday 21:45'],
+ ['Slovenia','over 7.5 t','Sundays and public holidays 08–22, in summer also Saturdays 08–13'],
  ['Spain','over 7.5 t','Certain roads and regions on holidays (Madrid, Catalonia, Basque Country)'],
  ['Netherlands, Belgium, Denmark, Sweden, United Kingdom','—','No general weekend ban']];
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -1278,7 +1279,12 @@ const CTRY=[
  ['Poland','PL',['50','70 (dual carriageway with two lanes each way: 80)','80'],'e-TOLL: App or OBU for trucks over 3.5 t.','112',['Holiday ban over 12 t, extra bans in summer.']],
  ['Czech Republic','CZ',['50','80','80'],'Myto CZ: Electronic toll with an OBU for trucks over 3.5 t.','112 · Police 158',['Sunday and holiday ban 13–22 over 7.5 t.']],
  ['Spain','ES',['50','80','90'],'Tolls on some motorways at booths or with Via-T.','112',['Restrictions in some regions and on holidays.']],
- ['Denmark','DK',['50','80','80'],'Since 1.1.2025 distance-based toll for trucks from 12 t, with a digital ticket or OBU. From 5.1.2027 (expected) also for trucks over 3.5 t. Plus the Storebælt bridge toll.','112',['No general weekend ban.']]];
+ ['Denmark','DK',['50','80','80'],'Since 1.1.2025 distance-based toll for trucks from 12 t, with a digital ticket or OBU. From 5.1.2027 (expected) also for trucks over 3.5 t. Plus the Storebælt bridge toll.','112',['No general weekend ban.']], ['Luxembourg','LU',['50','75','90'],'Eurovignette: for trucks from 12 t on motorways. From 26 March 2027 also for trucks over 3.5 t.','112 · Police 113',['Overtaking ban for trucks over 3.5 t on most motorways, around the clock.','Alcohol limit for professional drivers 0.2 per mille.','Transit ban for trucks over 7.5 t towards France from Saturday 21:30 to Sunday 21:45.']],
+ ['Hungary','HU',['50','70','80'],'HU-GO: distance-based toll for trucks over 3.5 t, with an OBU or a route ticket bought in advance.','112 · Police 107',['Driving ban for trucks over 7.5 t from Saturday 22:00 to Sunday 22:00, and from 22:00 on the eve of a public holiday to 22:00 on the holiday.','In summer the weekend ban starts earlier.']],
+ ['Slovenia','SI',['50','80','80'],'DarsGo: distance-based toll for trucks over 3.5 t on motorways. You need a DarsGo device and registration before the trip.','112 · Police 113',['Driving ban for trucks over 7.5 t on Sundays and public holidays 08–22 and on summer Saturdays 08–13.','Since 1 August 2026: overtaking ban for trucks over 7.5 t for most of the day on the busiest sections of the A1 and H4.','In winter: winter tyres at least on the drive axle for trucks over 3.5 t.']],
+ ['Sweden','SE',['50','70','90 (with trailer: 80)'],'Eurovignette: for trucks from 12 t on motorways and some major roads. From 26 March 2027 also for trucks over 3.5 t. Extra charges in Stockholm, Gothenburg and on some bridges.','112 · Police 114 14',['Speed is mostly set by signs and varies a lot from road to road.','Alcohol limit 0.2 per mille.','In winter: winter tyres mandatory for trucks in winter conditions.']],
+ ['Romania','RO',['50','80 (E roads: 90)','110'],'TollRo: since 1 October 2026 distance-based toll for trucks over 3.5 t instead of the time-based charge. Extra charge on the Fetești–Cernavodă bridge.','112',['On expressways (drum expres): up to 100 km/h for trucks.','Access restrictions for heavy trucks in Bucharest.','Daytime running lights mandatory on national roads and motorways.']]
+];
 let ctrySel=store.get('lkw-ctry','AT');
 function vCountries(){const c=CTRY.find(x=>x[1]===ctrySel)||CTRY[0];return`<h2>Countries</h2>
  <div class="seg">${CTRY.map(x=>`<button data-ctry="${x[1]}" aria-pressed="${x[1]===c[1]}">${x[0]}</button>`).join('')}</div>

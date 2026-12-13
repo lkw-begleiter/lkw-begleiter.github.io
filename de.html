@@ -1145,6 +1145,7 @@ const BANS=[
  ['Polen','über 12 t','Feiertage 08–22 und am Vortag 18–22, im Sommer Freitag, Samstag und Sonntag'],
  ['Ungarn','über 7,5 t','Von Samstag oder Vortag eines Feiertags 22:00 bis Sonntag oder Feiertag 22:00'],
  ['Luxemburg','über 7,5 t (Transit Richtung Frankreich)','Samstag 21:30 bis Sonntag 21:45'],
+ ['Slowenien','über 7,5 t','Sonn- und Feiertage 08–22, im Sommer auch samstags 08–13'],
  ['Spanien','über 7,5 t','Bestimmte Straßen und Regionen an Feiertagen (Madrid, Katalonien, Baskenland)'],
  ['Niederlande, Belgien, Dänemark, Schweden, Großbritannien','—','Kein generelles Wochenendfahrverbot']];
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -1278,7 +1279,12 @@ const CTRY=[
  ['Polen','PL',['50','70 (Straße mit zwei Fahrstreifen je Richtung: 80)','80'],'e-TOLL: App oder OBU für Lkw über 3,5 t.','112',['Feiertagsfahrverbot über 12 t, zusätzliche Verbote im Sommer.']],
  ['Tschechien','CZ',['50','80','80'],'Myto CZ: Elektronische Maut mit OBU für Lkw über 3,5 t.','112 · Polizei 158',['Sonn- und Feiertagsfahrverbot 13–22 über 7,5 t.']],
  ['Spanien','ES',['50','80','90'],'Maut auf manchen Autobahnen an Mautstellen oder mit Via-T.','112',['Beschränkungen in manchen Regionen und an Feiertagen.']],
- ['Dänemark','DK',['50','80','80'],'Seit 1.1.2025 streckenabhängige Maut für Lkw ab 12 t, mit digitalem Ticket oder OBU. Ab 5.1.2027 (voraussichtlich) auch für Lkw über 3,5 t. Dazu Brückenmaut Storebælt.','112',['Kein generelles Wochenendfahrverbot.']]];
+ ['Dänemark','DK',['50','80','80'],'Seit 1.1.2025 streckenabhängige Maut für Lkw ab 12 t, mit digitalem Ticket oder OBU. Ab 5.1.2027 (voraussichtlich) auch für Lkw über 3,5 t. Dazu Brückenmaut Storebælt.','112',['Kein generelles Wochenendfahrverbot.']], ['Luxemburg','LU',['50','75','90'],'Eurovignette: für Lkw ab 12 t auf Autobahnen. Ab 26. März 2027 auch für Lkw über 3,5 t.','112 · Polizei 113',['Überholverbot für Lkw über 3,5 t auf den meisten Autobahnen, rund um die Uhr.','Promillegrenze für Berufskraftfahrer 0,2.','Transitverbot für Lkw über 7,5 t Richtung Frankreich von Samstag 21:30 bis Sonntag 21:45.']],
+ ['Ungarn','HU',['50','70','80'],'HU-GO: streckenabhängige Maut für Lkw über 3,5 t, mit OBU oder vorher gekauftem Streckenticket.','112 · Polizei 107',['Fahrverbot für Lkw über 7,5 t von Samstag 22:00 bis Sonntag 22:00 und vom Vorabend eines Feiertags 22:00 bis zum Feiertag 22:00.','Im Sommer beginnt das Wochenendfahrverbot früher.']],
+ ['Slowenien','SI',['50','80','80'],'DarsGo: streckenabhängige Maut für Lkw über 3,5 t auf Autobahnen. Du brauchst ein DarsGo-Gerät und eine Registrierung vor der Fahrt.','112 · Polizei 113',['Fahrverbot für Lkw über 7,5 t an Sonn- und Feiertagen 08–22 und im Sommer samstags 08–13.','Seit 1. August 2026: Überholverbot für Lkw über 7,5 t den größten Teil des Tages auf den verkehrsreichsten Abschnitten der A1 und H4.','Im Winter: Winterreifen mindestens auf der Antriebsachse für Lkw über 3,5 t.']],
+ ['Schweden','SE',['50','70','90 (mit Anhänger: 80)'],'Eurovignette: für Lkw ab 12 t auf Autobahnen und einigen wichtigen Straßen. Ab 26. März 2027 auch für Lkw über 3,5 t. Zusätzliche Gebühren in Stockholm, Göteborg und auf einigen Brücken.','112 · Polizei 114 14',['Die Geschwindigkeit wird meist durch Schilder festgelegt und ist von Straße zu Straße sehr unterschiedlich.','Promillegrenze 0,2.','Im Winter: Winterreifen für Lkw bei winterlichen Verhältnissen Pflicht.']],
+ ['Rumänien','RO',['50','80 (E-Straßen: 90)','110'],'TollRo: seit 1. Oktober 2026 streckenabhängige Maut für Lkw über 3,5 t statt der zeitbezogenen Gebühr. Zusätzliche Gebühr auf der Brücke Fetești–Cernavodă.','112',['Auf Schnellstraßen (drum expres): bis 100 km/h für Lkw.','Zufahrtsbeschränkungen für schwere Lkw in Bukarest.','Tagfahrlicht auf National- und Schnellstraßen Pflicht.']]
+];
 let ctrySel=store.get('lkw-ctry','AT');
 function vCountries(){const c=CTRY.find(x=>x[1]===ctrySel)||CTRY[0];return`<h2>Länder</h2>
  <div class="seg">${CTRY.map(x=>`<button data-ctry="${x[1]}" aria-pressed="${x[1]===c[1]}">${x[0]}</button>`).join('')}</div>
