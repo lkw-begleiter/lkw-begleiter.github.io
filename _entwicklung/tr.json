@@ -11530,5 +11530,657 @@
 "الرجوع إلى القيم الأولية": [
 "Auf Anfangswerte zurücksetzen",
 "Reset to starting values"
+],
+"حشوة": [
+"Füllmaterial",
+"Filler"
+],
+"عارضة حجز": [
+"Sperrbalken",
+"Blocking bar"
+],
+"التأمين بالشكل: منظر من الأعلى. الحمولة ملاصقة للجدار الأمامي، والفراغ مملوء، وعارضة تحجزها من الخلف": [
+"Formschlüssige Sicherung, von oben: Die Ladung steht an der Stirnwand, die Lücke ist gefüllt, ein Sperrbalken sichert nach hinten",
+"Form-fit securing, seen from above: the load is against the headboard, the gap is filled and a bar blocks it at the back"
+],
+"الربط المباشر القطري: منظر من الأعلى. أربعة أحزمة من زوايا الحمولة إلى نقاط الربط. β زاوية الحزام مع طول الشاحنة": [
+"Diagonalzurren, von oben: vier Zurrmittel von den Ecken der Ladung zu den Zurrpunkten. β ist der Winkel zur Fahrzeuglängsachse",
+"Diagonal lashing, seen from above: four lashings from the corners of the load to the lashing points. β is the angle to the length of the truck"
+],
+"منظر من الجانب: α زاوية الحزام مع الأرضية": [
+"Von der Seite: α ist der Winkel zur Ladefläche",
+"From the side: α is the angle to the floor"
+],
+"حصيرة منع الانزلاق تحت الحمولة كلها": [
+"Antirutschmatte unter der ganzen Ladung",
+"Anti-slip mat under the whole load"
+],
+"حصيرة منع الانزلاق: الحمولة تقف عليها، لا على الأرضية": [
+"Antirutschmatte: Die Ladung steht auf der Matte, nicht auf der Ladefläche",
+"Anti-slip mat: the load stands on the mat, not on the floor"
+],
+"سقاطة": [
+"Ratsche",
+"Ratchet"
+],
+"حزام الربط مع السقاطة والملصق الأزرق (بوليستر)": [
+"Zurrgurt mit Ratsche und blauem Etikett (Polyester)",
+"Lashing strap with ratchet and blue label (polyester)"
+],
+"شدّاد": [
+"Spannelement",
+"Tensioner"
+],
+"سلسلة الربط مع الشدّاد": [
+"Zurrkette mit Spannelement",
+"Lashing chain with tensioner"
+],
+"عارضة الحجز في سكة التثبيت": [
+"Sperrbalken in der Lochschiene",
+"Blocking bar in the rail"
+],
+"عارضة الحجز بين جانبي الشاحنة، خلف الحمولة أو بين صفوفها": [
+"Sperrbalken zwischen den Seitenwänden, hinter der Ladung oder zwischen den Reihen",
+"Blocking bar between the sides of the truck, behind the load or between rows"
+],
+"سافين": [
+"Keil",
+"Wedge"
+],
+"الأسافين تمنع الحمولة المستديرة من التدحرج": [
+"Keile verhindern, dass runde Ladung rollt",
+"Wedges stop round loads from rolling"
+],
+"وسادة هوائية": [
+"Staupolster",
+"Airbag"
+],
+"الوسادة الهوائية تملأ الفراغ بين الحمولات": [
+"Das Staupolster füllt die Lücke zwischen den Ladungen",
+"The airbag fills the gap between loads"
+],
+"حماية الحواف": [
+"Kantenschutz",
+"Edge protector"
+],
+"حماية الحواف بين الحزام والحافة الحادة": [
+"Kantenschutz zwischen Gurt und scharfer Kante",
+"Edge protector between the strap and the sharp edge"
+],
+"أعمدة وألواح جانبية": [
+"Rungen und Einsteckbretter",
+"Stakes and side boards"
+],
+"الأعمدة الجانبية والألواح تصنع جداراً يحجز الحمولة من الجانب": [
+"Rungen und Einsteckbretter bilden eine Wand, die die Ladung seitlich sichert",
+"Stakes and boards form a wall that blocks the load at the side"
+],
+"الأدوات": [
+"Hilfsmittel",
+"Equipment"
+],
+"كل أداة لها مهمة. الأداة الخطأ أو التالفة لا تؤمّن الحمولة.": [
+"Jedes Hilfsmittel hat eine Aufgabe. Falsche oder beschädigte Hilfsmittel sichern die Ladung nicht.",
+"Each tool has a job. The wrong or a damaged tool does not secure the load."
+],
+"للربط من الأعلى وللربط المباشر. على الملصق:": [
+"Für Niederzurren und Direktzurren. Auf dem Etikett:",
+"For top-over lashing and direct lashing. On the label:"
+],
+"للربط المباشر، و": [
+"für das Direktzurren,",
+"for direct lashing,"
+],
+"للربط من الأعلى. لون الملصق يدل على المادة: أزرق بوليستر، أخضر بولياميد، بني بولي بروبيلين.": [
+"für das Niederzurren. Die Farbe des Etiketts zeigt das Material: blau Polyester, grün Polyamid, braun Polypropylen.",
+"for top-over lashing. The label colour shows the material: blue polyester, green polyamide, brown polypropylene."
+],
+"سلسلة الربط": [
+"Zurrkette",
+"Lashing chain"
+],
+"للحمولات الثقيلة جداً والآلات، وغالباً في الربط المباشر. عليها لوحة تعريف فيها": [
+"Für sehr schwere Ladungen und Maschinen, meist beim Direktzurren. Sie hat ein Kennzeichnungsanhänger mit",
+"For very heavy loads and machines, usually in direct lashing. It has an ID tag with"
+],
+"لا تعقدها، ولا تستعملها إذا كانت حلقاتها معوجّة أو متشققة.": [
+"Nicht knoten und nicht benutzen, wenn Glieder verbogen oder angerissen sind.",
+"Do not knot it, and do not use it if links are bent or cracked."
+],
+"عارضة الحجز": [
+"Sperrbalken",
+"Blocking bar"
+],
+"تُركَّب بين جانبي الشاحنة أو في سكك التثبيت": [
+"Wird zwischen den Seitenwänden oder in den",
+"It is fitted between the sides of the truck or in the rails"
+],
+"، خلف الحمولة أو بين صفوفها، فتحجزها. هذا تأمين بالشكل. كل عارضة تتحمل قوة محددة يكتبها الصانع.": [
+"eingesetzt, hinter der Ladung oder zwischen den Reihen, und blockiert sie. Das ist formschlüssige Sicherung. Jeder Balken hält nur die vom Hersteller angegebene Kraft.",
+", behind the load or between rows, and blocks it. This is form-fit securing. Each bar holds only the force the maker states."
+],
+"الأعمدة والألواح الجانبية": [
+"Rungen und Einsteckbretter",
+"Stakes and side boards"
+],
+"على الشاحنة ذات الجوانب المفتوحة تصنع جداراً يحجز الحمولة من الجانبين.": [
+"Auf offenen Fahrzeugen bilden sie eine Wand, die die Ladung seitlich sichert.",
+"On open trucks they form a wall that blocks the load at the sides."
+],
+"الأسافين": [
+"Keile",
+"Wedges"
+],
+"تمنع الحمولة المستديرة، مثل اللفائف والأنابيب وعجلات الآلات، من التدحرج.": [
+"Sie verhindern, dass runde Ladung wie Coils, Rohre oder Räder von Maschinen rollt.",
+"They stop round loads such as coils, pipes or machine wheels from rolling."
+],
+"الوسائد الهوائية": [
+"Staupolster",
+"Airbags"
+],
+"تُنفخ في الفراغات بين الحمولات فتملؤها. التزم بتعليمات الصانع في ضغط النفخ ومكان الاستعمال.": [
+"Sie werden in Lücken zwischen Ladungen aufgeblasen und füllen sie. Halte dich an die Herstellerangaben zu Fülldruck und Einsatzort.",
+"They are inflated in gaps between loads and fill them. Follow the maker's instructions on pressure and where to use them."
+],
+"تُوضع تحت الحمولة، فيرتفع الاحتكاك إلى حوالي 0.6 وتقل الأحزمة المطلوبة كثيراً. يجب أن تقف الحمولة عليها، لا على الأرضية.": [
+"Sie kommt unter die Ladung. Der Reibbeiwert steigt auf etwa 0,6 und es werden viel weniger Gurte gebraucht. Die Ladung muss auf der Matte stehen, nicht auf der Ladefläche.",
+"It goes under the load. Friction rises to about 0.6 and far fewer straps are needed. The load must stand on the mat, not on the floor."
+],
+"توضع بين الحزام والحافة الحادة. تحمي الحزام من القطع وتحمي الحمولة.": [
+"Er kommt zwischen Gurt und scharfe Kante. Er schützt den Gurt vor dem Durchschneiden und schützt die Ladung.",
+"It goes between the strap and a sharp edge. It protects the strap from cuts and protects the load."
+],
+"الشبكات": [
+"Ladungssicherungsnetze",
+"Nets"
+],
+"للحمولات الصغيرة والمتفرقة، تمنعها من السقوط.": [
+"Für kleine, lose Ladung. Sie verhindern das Herabfallen.",
+"For small, loose items. They stop them from falling."
+],
+"نقاط الربط": [
+"Zurrpunkte",
+"Lashing points"
+],
+"نقاط الربط في الشاحنة تتحمل قوة محددة. حسب المعيار": [
+"Zurrpunkte halten nur eine bestimmte Kraft. Nach",
+"Lashing points hold only a set force. According to"
+],
+"أقل قوة مطلوبة لكل نقطة على أرضية التحميل:": [
+"gilt als Mindestkraft je Zurrpunkt auf der Ladefläche:",
+"the minimum force for each point on the load floor is:"
+],
+"الوزن المسموح فوق 3.5 حتى 7.5 طن": [
+"Zulässige Gesamtmasse über 3,5 bis 7,5 t",
+"Permitted weight over 3.5 to 7.5 t"
+],
+"فوق 7.5 حتى 12 طن": [
+"über 7,5 bis 12 t",
+"over 7.5 to 12 t"
+],
+"نقاط الربط في الجدار الأمامي": [
+"Zurrpunkte in der Stirnwand",
+"Lashing points in the headboard"
+],
+"في الربط المباشر لا تختر حزاماً أقوى مما تتحمله نقطة الربط.": [
+"Beim Direktzurren darf das Zurrmittel nicht stärker belastet werden, als der Zurrpunkt hält.",
+"In direct lashing, do not load the strap more than the lashing point can hold."
+],
+"قوة جدران الشاحنة": [
+"Aufbaufestigkeit",
+"Strength of the truck body"
+],
+"الجدار يحجز الحمولة فقط بقدر قوته. المعيار": [
+"Eine Wand sichert die Ladung nur so weit, wie sie stark ist. Die Norm",
+"A wall blocks the load only as far as it is strong. The standard"
+],
+"يحدد نوعين من هيكل الشاحنة. النسبة من الحمولة المسموحة للشاحنة:": [
+"unterscheidet zwei Arten von Aufbauten. Anteil der Nutzlast des Fahrzeugs:",
+"sets two kinds of truck body. Share of the truck's payload:"
+],
+"حتى 5000 daN)": [
+"max. 5000 daN)",
+"max. 5000 daN)"
+],
+"الجوانب": [
+"Seitenwände",
+"Side walls"
+],
+"الجدار الخلفي": [
+"Rückwand",
+"Rear wall"
+],
+"حتى 3100 daN)": [
+"max. 3100 daN)",
+"max. 3100 daN)"
+],
+"هذه القوة تُحسب فقط إذا كانت الحمولة ملاصقة للجدار، أي تأمين بالشكل.": [
+"Diese Werte gelten nur, wenn die Ladung an der Wand anliegt, also formschlüssig.",
+"These values count only if the load is against the wall, that is form-fit."
+],
+"النوع مكتوب على لوحة الصانع في الهيكل. احمل شهادة الهيكل معك إذا كان التأمين يعتمد عليها.": [
+"Die Art steht auf dem Herstellerschild am Aufbau. Führe das Aufbauzertifikat mit, wenn die Sicherung darauf beruht.",
+"The type is on the maker's plate on the body. Carry the body certificate if your securing relies on it."
+],
+"الستائر الجانبية العادية لا تحجز الحمولة. فقط الستائر المعتمدة لذلك في هيكل": [
+"Normale Planen sichern die Ladung nicht. Nur dafür zugelassene Planen bei Aufbauten nach",
+"Normal curtains do not block the load. Only curtains approved for it on a body with"
+],
+"ملصق الحزام ومتى لا يُستعمل": [
+"Gurtetikett und Ablegereife",
+"Strap label and when not to use it"
+],
+"قوة الشد بالسقاطة في الربط من الأعلى (مثلاً 500 daN).": [
+"Vorspannkraft der Ratsche beim Niederzurren (z. B. 500 daN).",
+"Tension of the ratchet in top-over lashing (e.g. 500 daN)."
+],
+"لا تستعمل الحزام إذا كان ممزقاً أو مقطوعاً، أو خياطته تالفة، أو أصابته حرارة أو مواد كيميائية، أو كان ملصقه مفقوداً أو غير مقروء، أو كانت السقاطة أو الخطاف معوجّاً.": [
+"Benutze den Gurt nicht, wenn er gerissen oder eingeschnitten ist, die Nähte beschädigt sind, er durch Hitze oder Chemikalien geschädigt ist, das Etikett fehlt oder unleserlich ist oder Ratsche oder Haken verbogen sind.",
+"Do not use the strap if it is torn or cut, the stitching is damaged, it has heat or chemical damage, the label is missing or unreadable, or the ratchet or hook is bent."
+],
+"لا تعقد الحزام، ولا تستعمله لرفع الأحمال.": [
+"Gurt nicht knoten und nie zum Heben benutzen.",
+"Do not knot the strap, and never use it for lifting."
+],
+"قائمة فحص قبل الانطلاق": [
+"Checkliste vor der Abfahrt",
+"Checklist before departure"
+],
+"الشاحنة مناسبة للحمولة، وأرضية التحميل نظيفة وجافة، بلا زيت ولا ثلج.": [
+"Das Fahrzeug passt zur Ladung, die Ladefläche ist sauber und trocken, ohne Öl und Schnee.",
+"The truck suits the load, and the floor is clean and dry, with no oil or snow."
+],
+"الوزن لا يتجاوز الحمولة المسموحة وأحمال المحاور. الثقيل في الأسفل وفي الوسط.": [
+"Nutzlast und Achslasten sind nicht überschritten. Schweres unten und in der Mitte.",
+"Payload and axle loads are not exceeded. Heavy items low and in the middle."
+],
+"الحمولة ملاصقة للجدار الأمامي، والفراغات مملوءة.": [
+"Die Ladung steht an der Stirnwand, Lücken sind gefüllt.",
+"The load is against the headboard and gaps are filled."
+],
+"عدد الأحزمة كافٍ، والأحزمة سليمة وملصقاتها مقروءة.": [
+"Genug Gurte, die Gurte sind unbeschädigt und die Etiketten lesbar.",
+"Enough straps, and the straps are undamaged with readable labels."
+],
+"حماية الحواف موضوعة عند الحواف الحادة.": [
+"Kantenschutz an scharfen Kanten.",
+"Edge protectors on sharp edges."
+],
+"الأبواب والجوانب مغلقة، ولا شيء سائب أو بارز.": [
+"Türen und Seiten sind zu, nichts ist lose oder ragt heraus.",
+"Doors and sides are closed, and nothing is loose or sticking out."
+],
+"بعد الكيلومترات الأولى وبعد كل فرملة قوية: افحص الشد وشدّ الأحزمة من جديد.": [
+"Nach den ersten Kilometern und nach jeder starken Bremsung: Spannung prüfen und Gurte nachspannen.",
+"After the first kilometres and after every hard braking: check the tension and tighten the straps again."
+],
+"يجب أن تُحمَّل الحمولة وتُؤمَّن بحيث لا تنزلق ولا تسقط ولا تتدحرج حتى عند الفرملة القوية أو تفادي عائق فجأة، وحسب القواعد الفنية المعترف بها، مثل": [
+"muss die Ladung so verstaut und gesichert sein, dass sie selbst bei Vollbremsung oder plötzlicher Ausweichbewegung nicht verrutscht, umfällt, rollt oder herabfällt, nach den anerkannten Regeln der Technik wie",
+"the load must be stowed and secured so that it does not slide, fall, roll or drop even when braking hard or swerving suddenly, following recognised technical rules such as"
+],
+"السائق مسؤول مع المحمِّل ومالك الشاحنة. وحسب": [
+"Der Fahrer ist zusammen mit dem Verlader und dem Halter verantwortlich. Nach",
+"The driver is responsible together with the loader and the vehicle owner. Under"
+],
+"يجب أن تكون الحمولة آمنة قبل الانطلاق وأثناء السير.": [
+"muss die Ladung vor und während der Fahrt sicher sein.",
+"the load must be safe before and during the trip."
+],
+"للأمام": [
+"nach vorne",
+"forward"
+],
+"للخلف": [
+"nach hinten",
+"backward"
+],
+"للجانبين": [
+"zur Seite",
+"sideways"
+],
+"الحاجز يجب أن يتحمّل حوالي": [
+"Die Sperre muss etwa halten:",
+"The block must hold about"
+],
+"الاتجاهات المحجوزة (تأمين بالشكل):": [
+"Blockierte Richtungen (formschlüssig):",
+"Blocked directions (form-fit):"
+],
+"حساب تقريبي حسب المعيار EN 12195-1 للانزلاق فقط، دون الانقلاب. القرار النهائي حسب تعليمات الشركة والجداول الرسمية.": [
+"Näherung nach EN 12195-1, nur gegen Rutschen, ohne Kippen. Maßgeblich sind die Vorgaben der Firma und die offiziellen Tabellen.",
+"Approximate, based on EN 12195-1, for sliding only, not tipping. The company's rules and the official tables decide."
+],
+"المطلوب لكل حزام (4 أحزمة قطرية)": [
+"je Zurrmittel nötig (4 Diagonalzurrungen)",
+"needed per lashing (4 diagonal lashings)"
+],
+"حزامك يكفي": [
+"Dein Zurrmittel reicht",
+"Your lashing is enough"
+],
+"حزامك لا يكفي": [
+"Dein Zurrmittel reicht nicht",
+"Your lashing is not enough"
+],
+"ضد الحركة": [
+"gegen Bewegung",
+"against movement"
+],
+"محجوزة": [
+"blockiert",
+"blocked"
+],
+"نقاط الربط يجب أن تتحمّل نفس القوة. الحزام في الربط المباشر يُشد حتى لا يبقى مرتخياً، ولا يحتاج شداً قوياً.": [
+"Die Zurrpunkte müssen dieselbe Kraft halten. Beim Direktzurren wird der Gurt nur so gespannt, dass er nicht durchhängt.",
+"The lashing points must hold the same force. In direct lashing the strap is only tightened so it is not slack."
+],
+"عدد كبير. استخدم حصيرة منع الانزلاق أو الحجز بالشكل أو الربط المباشر.": [
+"Sehr viele. Nutze Antirutschmatten, formschlüssige Sicherung oder Direktzurren.",
+"That is a lot. Use anti-slip mats, form-fit blocking or direct lashing."
+],
+"١. التأمين بالشكل": [
+"1. Formschlüssige Sicherung",
+"1. Form-fit securing"
+],
+"الحمولة لا تستطيع أن تتحرك لأن شيئاً يحجزها: الجدار الأمامي، أو الجوانب، أو عارضة حجز، أو حمولة أخرى ملاصقة.": [
+"Die Ladung kann sich nicht bewegen, weil etwas sie blockiert: Stirnwand, Seitenwände, Sperrbalken oder andere Ladung ohne Lücke.",
+"The load cannot move because something blocks it: the headboard, the sides, a blocking bar or other load right next to it."
+],
+"حمّل الحمولة ملاصقة للجدار الأمامي، وبين القطع وإلى الجوانب بلا فراغات.": [
+"Lade an die Stirnwand und ohne Lücken zwischen den Teilen und zu den Seiten.",
+"Load against the headboard, with no gaps between items or to the sides."
+],
+"املأ الفراغات بمواد ملء، مثل باليتات فارغة أو وسائد هوائية أو خشب.": [
+"Fülle Lücken, z. B. mit leeren Paletten, Staupolstern oder Holz.",
+"Fill gaps, for example with empty pallets, airbags or wood."
+],
+"من الخلف: عارضة حجز، أو أبواب معتمدة لتحمّل الحمولة.": [
+"Nach hinten: Sperrbalken oder dafür zugelassene Türen.",
+"At the back: a blocking bar or doors approved for it."
+],
+"الحاجز يحمل فقط بقدر قوته. انظر «قوة جدران الشاحنة».": [
+"Eine Sperre hält nur so viel, wie sie stark ist. Siehe «Aufbaufestigkeit».",
+"A block holds only as much as it is strong. See «Strength of the truck body»."
+],
+"غالباً هذه أسهل طريقة وأكثرها أماناً، وتحتاج أحزمة أقل.": [
+"Oft ist das die einfachste und sicherste Methode und braucht weniger Gurte.",
+"This is often the easiest and safest method, and needs fewer straps."
+],
+"٢. التأمين بالاحتكاك": [
+"2. Kraftschlüssige Sicherung",
+"2. Friction securing"
+],
+"الأحزمة تضغط الحمولة على الأرضية، فيزيد الاحتكاك ويمنعها من الانزلاق. هذا هو الربط من الأعلى": [
+"Die Gurte drücken die Ladung auf die Ladefläche. Dadurch steigt die Reibung und die Ladung rutscht nicht. Das ist das",
+"The straps press the load onto the floor, so friction rises and stops it sliding. This is top-over lashing"
+],
+"المهم هنا قوة الشد": [
+"Wichtig ist hier die Vorspannkraft",
+"What matters here is the tension"
+],
+"على ملصق الحزام.": [
+"auf dem Gurtetikett.",
+"on the strap label."
+],
+"كلما كانت الزاوية α أقرب إلى 90° زاد الضغط على الحمولة.": [
+"Je näher der Winkel α an 90° liegt, desto stärker wird die Ladung angedrückt.",
+"The closer the angle α is to 90°, the harder the load is pressed down."
+],
+"مع حمولة ثقيلة وأرضية ملساء تحتاج أحزمة كثيرة. حصيرة منع الانزلاق تقلل العدد كثيراً.": [
+"Bei schwerer Ladung und glattem Boden brauchst du viele Gurte. Antirutschmatten senken die Zahl stark.",
+"With a heavy load and a smooth floor you need many straps. Anti-slip mats cut the number a lot."
+],
+"الاهتزاز يرخي الأحزمة: افحص الشد بعد مسافة قصيرة.": [
+"Vibrationen lockern die Gurte: Prüfe die Spannung nach kurzer Strecke.",
+"Vibration loosens straps: check the tension after a short distance."
+],
+"٣. الربط المباشر": [
+"3. Direktzurren",
+"3. Direct lashing"
+],
+"الحزام يربط الحمولة نفسها بنقطة الربط، وقوة الحزام تمسكها مباشرة.": [
+"Das Zurrmittel verbindet die Ladung direkt mit dem Zurrpunkt und hält sie mit seiner eigenen Kraft.",
+"The strap ties the load itself to the lashing point and holds it directly with its own strength."
+],
+"المهم هنا": [
+"Wichtig ist hier",
+"What matters here is"
+],
+"على ملصق الحزام، وقوة نقطة الربط.": [
+"auf dem Etikett und die Festigkeit des Zurrpunkts.",
+"on the label and the strength of the lashing point."
+],
+"الربط القطري": [
+"Diagonalzurren",
+"Diagonal lashing"
+],
+"أربعة أحزمة من زوايا الحمولة إلى نقاط الربط، مائلة للأمام والخلف والجانبين.": [
+"vier Zurrmittel von den Ecken der Ladung zu den Zurrpunkten, schräg nach vorne, hinten und zur Seite.",
+"four lashings from the corners of the load to the lashing points, angled forward, backward and sideways."
+],
+"الربط المائل": [
+"Schrägzurren",
+"Inclined lashing"
+],
+"كل حزام يعمل في اتجاه واحد، ويحتاج أحزمة أكثر.": [
+"jedes Zurrmittel wirkt nur in eine Richtung, man braucht mehr Zurrmittel.",
+"each lashing works in one direction only, so more lashings are needed."
+],
+"مناسب للآلات والمركبات والحمولات الثقيلة التي فيها نقاط ربط.": [
+"Geeignet für Maschinen, Fahrzeuge und schwere Ladung mit Anschlagpunkten.",
+"Suited to machines, vehicles and heavy loads that have lashing points."
+],
+"٤. الدمج بين الطرق": [
+"4. Kombinierte Sicherung",
+"4. Combined securing"
+],
+"في الواقع تُدمج الطرق غالباً. مثال: الحمولة ملاصقة للجدار الأمامي (بالشكل)، وأحزمة من الأعلى تمنعها من الحركة للجانبين وللخلف (بالاحتكاك). اختر في الحاسبة الاتجاهات المحجوزة، فتحسب الأحزمة للاتجاهات الباقية فقط.": [
+"In der Praxis werden die Methoden oft kombiniert. Beispiel: Die Ladung steht an der Stirnwand (formschlüssig), Gurte von oben sichern zur Seite und nach hinten (kraftschlüssig). Wähle im Rechner die blockierten Richtungen, dann rechnet er nur die übrigen.",
+"In practice the methods are often combined. Example: the load is against the headboard (form-fit) and straps over the top stop it moving sideways and backward (friction). Choose the blocked directions in the calculator, and it calculates only the others."
+],
+"القاعدة: الحمولة يجب ألا تتحرك حتى عند الفرملة القوية أو تفادي عائق فجأة. هناك طريقتان أساسيتان:": [
+"Grundregel: Die Ladung darf sich auch bei Vollbremsung oder plötzlichem Ausweichen nicht bewegen. Es gibt zwei Grundprinzipien:",
+"The rule: the load must not move even when braking hard or swerving suddenly. There are two basic methods:"
+],
+"الحجز بالشكل": [
+"Formschluss",
+"form-fit blocking"
+],
+"الاحتكاك": [
+"Kraftschluss",
+"friction"
+],
+"، وطريقة ثالثة هي": [
+"und als dritte Methode das",
+", and a third method,"
+],
+"طرق تأمين الحمولة": [
+"Methoden der Ladungssicherung",
+"Load securing methods"
+],
+"الربط المباشر القطري": [
+"Diagonalzurren",
+"Diagonal lashing"
+],
+"لكل حزام": [
+"je Zurrmittel",
+"per lashing"
+],
+"الزاوية": [
+"Winkel",
+"Angle"
+],
+"الحمولة محجوزة (تأمين بالشكل):": [
+"Ladung blockiert (formschlüssig):",
+"Load blocked (form-fit):"
+],
+"من الأمام: ملاصقة للجدار الأمامي القوي": [
+"Nach vorne: an stabiler Stirnwand",
+"Front: against a strong headboard"
+],
+"من الخلف: عارضة حجز أو أبواب معتمدة": [
+"Nach hinten: Sperrbalken oder zugelassene Türen",
+"Back: blocking bar or approved doors"
+],
+"من الجانبين: جوانب قوية أو أعمدة وألواح": [
+"Zur Seite: stabile Seitenwände oder Rungen mit Brettern",
+"Sides: strong side walls or stakes with boards"
+],
+"التأمين بالاحتكاك (kraftschlüssig) يعني…": [
+"Kraftschlüssige Sicherung bedeutet …",
+"Friction securing (kraftschlüssig) means …"
+],
+"الحمولة ملاصقة للجدار فلا تتحرك": [
+"Die Ladung steht an der Wand und kann sich nicht bewegen",
+"The load is against the wall so it cannot move"
+],
+"الأحزمة تضغط الحمولة على الأرضية فيزيد الاحتكاك": [
+"Gurte drücken die Ladung auf die Ladefläche, die Reibung steigt",
+"Straps press the load onto the floor, so friction rises"
+],
+"الحزام يربط الحمولة بنقطة الربط مباشرة": [
+"Das Zurrmittel verbindet die Ladung direkt mit dem Zurrpunkt",
+"The strap ties the load directly to the lashing point"
+],
+"في التأمين بالاحتكاك تضغط الأحزمة الحمولة على الأرضية. أما الحجز بالجدار أو بعارضة فهو تأمين بالشكل.": [
+"Beim Kraftschluss drücken Gurte die Ladung auf die Ladefläche. Blockieren mit Wand oder Balken ist Formschluss.",
+"In friction securing the straps press the load onto the floor. Blocking with a wall or bar is form-fit securing."
+],
+"عارضة الحجز (Sperrbalken) خلف الحمولة هي تأمين…": [
+"Ein Sperrbalken hinter der Ladung ist …",
+"A blocking bar (Sperrbalken) behind the load is …"
+],
+"بالشكل": [
+"formschlüssige Sicherung",
+"form-fit securing"
+],
+"بالاحتكاك": [
+"kraftschlüssige Sicherung",
+"friction securing"
+],
+"لا تؤمّن شيئاً": [
+"keine Sicherung",
+"no securing at all"
+],
+"العارضة تحجز الحمولة فلا تتحرك، وهذا تأمين بالشكل (formschlüssig).": [
+"Der Balken blockiert die Ladung. Das ist Formschluss.",
+"The bar blocks the load so it cannot move. That is form-fit securing (formschlüssig)."
+],
+"في الربط المباشر (Direktzurren) أي قيمة على ملصق الحزام هي المهمة؟": [
+"Welcher Wert auf dem Etikett zählt beim Direktzurren?",
+"In direct lashing (Direktzurren), which value on the strap label matters?"
+],
+"في الربط المباشر يمسك الحزام الحمولة بقوته، فالمهم LC. أما STF فهي للربط من الأعلى.": [
+"Beim Direktzurren hält das Zurrmittel die Ladung mit seiner Kraft, deshalb zählt LC. STF gilt für das Niederzurren.",
+"In direct lashing the strap holds the load with its own strength, so LC matters. STF is for top-over lashing."
+],
+"الجدار الأمامي في هيكل من نوع Code XL (EN 12642) يتحمّل…": [
+"Die Stirnwand eines Aufbaus Code XL (EN 12642) hält …",
+"The headboard of a Code XL body (EN 12642) holds …"
+],
+"25% من الحمولة المسموحة": [
+"25 % der Nutzlast",
+"25% of the payload"
+],
+"40% وحتى 5000 daN": [
+"40 %, max. 5000 daN",
+"40%, up to 5000 daN"
+],
+"50% من الحمولة المسموحة": [
+"50 % der Nutzlast",
+"50% of the payload"
+],
+"Code XL: الجدار الأمامي 50%، الجوانب 40%، الخلفي 30%. وCode L: الأمامي 40% حتى 5000 daN.": [
+"Code XL: Stirnwand 50 %, Seitenwände 40 %, Rückwand 30 %. Code L: Stirnwand 40 %, max. 5000 daN.",
+"Code XL: headboard 50%, sides 40%, rear 30%. Code L: headboard 40%, up to 5000 daN."
+],
+"ما لون ملصق حزام الربط المصنوع من البوليستر؟": [
+"Welche Farbe hat das Etikett eines Zurrgurts aus Polyester?",
+"What colour is the label of a polyester lashing strap?"
+],
+"أزرق": [
+"Blau",
+"Blue"
+],
+"أخضر": [
+"Grün",
+"Green"
+],
+"بني": [
+"Braun",
+"Brown"
+],
+"أزرق بوليستر، أخضر بولياميد، بني بولي بروبيلين (EN 12195-2).": [
+"Blau Polyester, grün Polyamid, braun Polypropylen (EN 12195-2).",
+"Blue polyester, green polyamide, brown polypropylene (EN 12195-2)."
+],
+"نقطة الربط في شاحنة وزنها المسموح فوق 12 طناً يجب أن تتحمّل على الأقل…": [
+"Ein Zurrpunkt in einem Fahrzeug über 12 t zulässiger Gesamtmasse muss mindestens halten …",
+"A lashing point on a truck with a permitted weight over 12 t must hold at least …"
+],
+"حسب EN 12640: فوق 12 طن 2000 daN، ومن 7.5 حتى 12 طن 1000 daN، ومن 3.5 حتى 7.5 طن 800 daN.": [
+"Nach EN 12640: über 12 t 2000 daN, über 7,5 bis 12 t 1000 daN, über 3,5 bis 7,5 t 800 daN.",
+"Under EN 12640: over 12 t 2000 daN, over 7.5 to 12 t 1000 daN, over 3.5 to 7.5 t 800 daN."
+],
+"لماذا تُستعمل حماية الحواف (Kantenschutz)؟": [
+"Wozu dient Kantenschutz?",
+"Why use edge protectors (Kantenschutz)?"
+],
+"لكي يبدو الحزام أجمل": [
+"Damit der Gurt schöner aussieht",
+"So the strap looks nicer"
+],
+"لحماية الحزام من القطع وحماية الحمولة": [
+"Um den Gurt vor dem Durchschneiden und die Ladung zu schützen",
+"To protect the strap from cuts and to protect the load"
+],
+"لزيادة طول الحزام": [
+"Um den Gurt zu verlängern",
+"To make the strap longer"
+],
+"الحافة الحادة تقطع الحزام وتضر الحمولة. حماية الحواف توضع بينهما.": [
+"Scharfe Kanten zerschneiden den Gurt und beschädigen die Ladung. Der Kantenschutz kommt dazwischen.",
+"A sharp edge cuts the strap and damages the load. The edge protector goes between them."
+],
+"متى تفحص الأحزمة وتشدّها من جديد؟": [
+"Wann prüfst du die Gurte und spannst sie nach?",
+"When do you check the straps and tighten them again?"
+],
+"فقط في نهاية الرحلة": [
+"Nur am Ende der Fahrt",
+"Only at the end of the trip"
+],
+"بعد الكيلومترات الأولى وبعد كل فرملة قوية": [
+"Nach den ersten Kilometern und nach jeder starken Bremsung",
+"After the first kilometres and after every hard braking"
+],
+"لا حاجة بعد الانطلاق": [
+"Nach der Abfahrt nicht mehr nötig",
+"Not needed after departure"
+],
+"الاهتزاز والفرملة يرخيان الأحزمة، لذلك تفحصها بعد مسافة قصيرة وبعد كل فرملة قوية.": [
+"Vibration und Bremsen lockern die Gurte. Prüfe sie deshalb nach kurzer Strecke und nach jeder starken Bremsung.",
+"Vibration and braking loosen the straps, so check them after a short distance and after every hard braking."
+],
+"من الحمولة المسموحة": [
+"der Nutzlast",
+"of the payload"
+],
+"وحتى 5000": [
+", max. 5000",
+", up to 5000"
+],
+"الجدار الأمامي 50%، الجوانب 40%، الخلفي 30%. وCode L: الأمامي 40% حتى 5000 daN.": [
+"Stirnwand 50 %, Seitenwände 40 %, Rückwand 30 %. Code L: Stirnwand 40 %, max. 5000 daN.",
+"headboard 50%, sides 40%, rear 30%. Code L: headboard 40%, up to 5000 daN."
+],
+"أقصى قوة في الربط المباشر، مثلاً": [
+"höchste Kraft beim Direktzurren, z. B.",
+"maximum force in direct lashing, e.g."
+],
+"قوة الشد بالسقاطة في الربط من الأعلى، مثلاً": [
+"Vorspannkraft der Ratsche beim Niederzurren, z. B.",
+"tension of the ratchet in top-over lashing, e.g."
 ]
 }

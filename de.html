@@ -477,12 +477,82 @@ const TECH=[
  {t:'Sattelauflieger ankuppeln',de:'Sattelkupplung',b:`<ol><li>Lkw absenken oder anheben, sodass die Sattelkupplung etwas tiefer als der Auflieger ist.</li><li>Langsam zurücksetzen, bis die Verriegelung hörbar einrastet.</li><li>Verriegelung prüfen: mit angezogener Aufliegerbremse leicht vorziehen, Hebel und Anzeige kontrollieren.</li><li>Gelb, dann Rot, dann Elektrik und ABS anschließen.</li><li>Stützbeine ganz hochkurbeln, Aufliegerbremse lösen und Beleuchtung prüfen.</li></ol>`},
  {t:'Beleuchtung und Elektrik',de:'Beleuchtung',b:`<ul><li>Mit eingeschaltetem Warnblinker und Licht um den Lkw gehen.</li><li>Bremslichter, Blinker, Kennzeichenbeleuchtung und seitliche Rückstrahler prüfen.</li><li>Bei Elektrikproblemen immer zuerst den Batteriehauptschalter prüfen ${D('Batteriehauptschalter')} .</li></ul>`}];
 
+const ARW=(x1,y,x2)=>`<path d="M${x1} ${y} L${x2} ${y}" class="a"/><path d="M${x2} ${y} l${x2<x1?8:-8} -5 l0 10 z" fill="var(--blue2)"/>`;
+const PIC_FORM=S(175,
+ `<rect x="40" y="35" width="290" height="104" class="k"/><rect x="30" y="30" width="10" height="114" fill="var(--ink)"/>`+
+ [41,102,163].map(x=>`<rect x="${x}" y="36" width="60" height="50" rx="3" class="k hi2"/><rect x="${x}" y="88" width="60" height="50" rx="3" class="k hi2"/>`).join('')+
+ `<rect x="224" y="36" width="14" height="102" class="warn"/><rect x="239" y="36" width="60" height="50" rx="3" class="k hi2"/><rect x="239" y="88" width="60" height="50" rx="3" class="k hi2"/>`+
+ `<rect x="301" y="33" width="7" height="108" class="rl"/>`+ARW(210,16,120)+tx(165,12,'Fahrtrichtung','sm')+
+ tx(38,160,'Stirnwand','sm')+tx(231,160,'Füllmaterial','sm')+tx(305,160,'Sperrbalken','sm'),
+ 'Formschlüssige Sicherung, von oben: Die Ladung steht an der Stirnwand, die Lücke ist gefüllt, ein Sperrbalken sichert nach hinten');
+const PIC_DIAG=S(185,
+ `<rect x="30" y="30" width="300" height="125" class="k"/><rect x="135" y="62" width="90" height="61" rx="4" class="k hi2"/>`+tx(180,97,'Ladung')+
+ `<path d="M135 62 L80 34 M135 123 L80 151 M225 62 L280 34 M225 123 L280 151" class="a"/>`+
+ [[80,34],[80,151],[280,34],[280,151]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="5" class="rl"/>`).join('')+
+ `<path d="M98 62 L135 62" stroke="var(--ink)" stroke-dasharray="4 3"/><path d="M110 62 A 25 25 0 0 1 112.7 50.6" class="k" style="fill:none"/>`+tx(100,56,'β','nt3')+
+ ARW(210,16,120)+tx(165,12,'Fahrtrichtung','sm')+tx(290,175,'Zurrpunkt','sm'),
+ 'Diagonalzurren, von oben: vier Zurrmittel von den Ecken der Ladung zu den Zurrpunkten. β ist der Winkel zur Fahrzeuglängsachse');
+const PIC_DIAG2=S(130,
+ `<rect x="20" y="100" width="320" height="12" class="k"/><rect x="150" y="40" width="110" height="60" rx="4" class="k hi2"/>`+tx(205,75,'Ladung')+
+ `<path d="M150 55 L70 100" class="a"/><circle cx="70" cy="100" r="5" class="rl"/><path d="M98 100 A 28 28 0 0 1 95 87" class="k" style="fill:none"/>`+tx(108,94,'α','nt3')+
+ tx(70,125,'Zurrpunkt','sm'),
+ 'Von der Seite: α ist der Winkel zur Ladefläche');
+const PIC_MAT=S(110,
+ `<rect x="20" y="82" width="320" height="12" class="k"/><rect x="110" y="76" width="140" height="6" class="warn"/><rect x="118" y="26" width="124" height="50" rx="4" class="k hi2"/>`+tx(180,56,'Ladung')+tx(180,106,'Antirutschmatte unter der ganzen Ladung','sm'),
+ 'Antirutschmatte: Die Ladung steht auf der Matte, nicht auf der Ladefläche');
+const PIC_TSTRAP=S(95,
+ `<path d="M20 50 L120 50 M180 50 L340 50" stroke="var(--blue2)" stroke-width="7"/><rect x="120" y="36" width="60" height="28" rx="5" class="k"/>`+tx(150,55,'Ratsche','sm')+
+ `<path d="M340 40 q14 10 0 20" class="k" style="fill:none;stroke-width:3"/><rect x="220" y="62" width="80" height="26" fill="#1565c0"/>`+tx(260,80,'LC · STF','nt'),
+ 'Zurrgurt mit Ratsche und blauem Etikett (Polyester)');
+const PIC_TCHAIN=S(80,
+ [0,1,2,3,4,5,6,7].map(k=>`<ellipse cx="${40+k*26}" cy="40" rx="16" ry="9" class="k" style="fill:none;stroke-width:3"/>`).join('')+
+ `<rect x="250" y="28" width="70" height="24" rx="5" class="k"/>`+tx(285,45,'Spannelement','sm'),
+ 'Zurrkette mit Spannelement');
+const PIC_TBAR=S(125,
+ `<rect x="40" y="15" width="12" height="95" class="k"/><rect x="308" y="15" width="12" height="95" class="k"/>`+
+ [25,40,55,70,85,100].map(y=>`<circle cx="46" cy="${y}" r="2.5" fill="var(--ink)"/><circle cx="314" cy="${y}" r="2.5" fill="var(--ink)"/>`).join('')+
+ `<rect x="52" y="52" width="256" height="10" class="rl"/><rect x="90" y="66" width="80" height="44" rx="3" class="k hi2"/><rect x="190" y="66" width="80" height="44" rx="3" class="k hi2"/>`+
+ tx(180,46,'Sperrbalken in der Lochschiene','sm'),
+ 'Sperrbalken zwischen den Seitenwänden, hinter der Ladung oder zwischen den Reihen');
+const PIC_TWEDGE=S(100,
+ `<rect x="20" y="80" width="320" height="10" class="k"/><circle cx="180" cy="50" r="30" class="k hi2"/><path d="M120 80 L150 80 L150 62 z M240 80 L210 80 L210 62 z" class="rl"/>`+tx(118,70,'Keil','sm'),
+ 'Keile verhindern, dass runde Ladung rollt');
+const PIC_TBAG=S(100,
+ `<rect x="20" y="80" width="320" height="10" class="k"/><rect x="40" y="25" width="120" height="55" rx="3" class="k hi2"/><rect x="200" y="25" width="120" height="55" rx="3" class="k hi2"/><rect x="163" y="28" width="34" height="49" rx="12" class="warn"/>`+tx(180,18,'Staupolster','sm'),
+ 'Das Staupolster füllt die Lücke zwischen den Ladungen');
+const PIC_TEDGE=S(105,
+ `<rect x="20" y="88" width="320" height="10" class="k"/><rect x="110" y="30" width="140" height="58" rx="2" class="k hi2"/><path d="M50 88 L106 30 L254 30 L310 88" class="a"/>`+
+ `<path d="M100 40 L100 26 L120 26 M260 40 L260 26 L240 26" stroke="var(--red)" stroke-width="6" fill="none"/>`+tx(180,18,'Kantenschutz','sm'),
+ 'Kantenschutz zwischen Gurt und scharfer Kante');
+const PIC_TSTAKE=S(110,
+ `<rect x="20" y="90" width="320" height="10" class="k"/>`+[40,130,220,310].map(x=>`<rect x="${x}" y="20" width="10" height="70" class="k" style="fill:var(--ink)"/>`).join('')+
+ [30,50,70].map(y=>`<rect x="40" y="${y}" width="280" height="10" class="k hi2"/>`).join('')+tx(180,14,'Rungen und Einsteckbretter','sm'),
+ 'Rungen und Einsteckbretter bilden eine Wand, die die Ladung seitlich sichert');
+
 const LOADINFO=[
  ['Kräfte auf die Ladung','Bei einer Vollbremsung drückt die Ladung mit bis zu 80 % ihres Gewichts nach vorne, zur Seite und nach hinten mit 50 %. Reibung allein reicht nicht, weil Vibrationen sie verringern.'],
- ['Sicherungsarten',`<ul><li><b>Formschlüssiges Laden</b> ${D('formschlüssig')}: Die Ladung liegt ohne Lücken an Stirnwand und Seiten an. Am besten und mit den wenigsten Gurten.</li><li><b>Niederzurren</b> ${D('Niederzurren')}: Der Gurt drückt die Ladung auf die Ladefläche und erhöht die Reibung. Bei geringer Reibung braucht man viele Gurte.</li><li><b>Direktzurren</b> ${D('Direktzurren')}: von der Ladung direkt zu den Zurrpunkten, gut für schwere Maschinen.</li></ul>`],
- ['Gurt-Etikett',`<ul><li>${D('LC')}: maximale Kraft beim Direktzurren (z. B. 2500 daN).</li><li>${D('STF')}: Vorspannkraft mit der Ratsche beim Niederzurren (z. B. 500 daN). Dieser Wert gehört in den Rechner.</li><li>Gurt ohne Etikett, eingerissen oder verbrannt: nicht benutzen.</li></ul>`],
- ['Reibung erhöhen',`Antirutschmatten ${D('Antirutschmatten')} erhöhen den Reibbeiwert auf etwa 0,6, dadurch braucht man viel weniger Gurte.`],
- ['Deine Verantwortung',`Nach ${D('§22 StVO')} und  ${D('§23 StVO')} ist der Fahrer zusammen mit Verlader und Halter für die Ladung verantwortlich. Sicherung nach den ersten Kilometern und nach starkem Bremsen prüfen.`]];
+ ['Hilfsmittel',`<p class="mut">Jedes Hilfsmittel hat eine Aufgabe. Falsche oder beschädigte Hilfsmittel sichern die Ladung nicht.</p>
+ <h4>Zurrgurt ${D('Zurrgurt')}</h4>${PIC_TSTRAP}<p>Für Niederzurren und Direktzurren. Auf dem Etikett: ${D('LC')} für das Direktzurren,${D('STF')} für das Niederzurren. Die Farbe des Etiketts zeigt das Material: blau Polyester, grün Polyamid, braun Polypropylen.</p>
+ <h4>Zurrkette ${D('Zurrkette')}</h4>${PIC_TCHAIN}<p>Für sehr schwere Ladungen und Maschinen, meist beim Direktzurren. Sie hat ein Kennzeichnungsanhänger mit ${D('LC')}. Nicht knoten und nicht benutzen, wenn Glieder verbogen oder angerissen sind.</p>
+ <h4>Sperrbalken ${D('Sperrstange / Sperrbalken / Klemmbalken')}</h4>${PIC_TBAR}<p>Wird zwischen den Seitenwänden oder in den ${D('Lochschienen')}eingesetzt, hinter der Ladung oder zwischen den Reihen, und blockiert sie. Das ist formschlüssige Sicherung. Jeder Balken hält nur die vom Hersteller angegebene Kraft.</p>
+ <h4>Rungen und Einsteckbretter ${D('Rungen / Einsteckbretter')}</h4>${PIC_TSTAKE}<p>Auf offenen Fahrzeugen bilden sie eine Wand, die die Ladung seitlich sichert.</p>
+ <h4>Keile ${D('Keile')}</h4>${PIC_TWEDGE}<p>Sie verhindern, dass runde Ladung wie Coils, Rohre oder Räder von Maschinen rollt.</p>
+ <h4>Staupolster ${D('Staupolster')}</h4>${PIC_TBAG}<p>Sie werden in Lücken zwischen Ladungen aufgeblasen und füllen sie. Halte dich an die Herstellerangaben zu Fülldruck und Einsatzort.</p>
+ <h4>Antirutschmatte ${D('Antirutschmatte')}</h4>${PIC_MAT}<p>Sie kommt unter die Ladung. Der Reibbeiwert steigt auf etwa 0,6 und es werden viel weniger Gurte gebraucht. Die Ladung muss auf der Matte stehen, nicht auf der Ladefläche.</p>
+ <h4>Kantenschutz ${D('Kantenschutz')}</h4>${PIC_TEDGE}<p>Er kommt zwischen Gurt und scharfe Kante. Er schützt den Gurt vor dem Durchschneiden und schützt die Ladung.</p>
+ <h4>Ladungssicherungsnetze ${D('Ladungssicherungsnetze')}</h4><p>Für kleine, lose Ladung. Sie verhindern das Herabfallen.</p>
+ <h4>Zurrpunkte ${D('Zurrpunkte')}</h4><p>Zurrpunkte halten nur eine bestimmte Kraft. Nach ${D('EN 12640')} gilt als Mindestkraft je Zurrpunkt auf der Ladefläche:</p>
+ <table><tbody><tr><td>Zulässige Gesamtmasse über 3,5 bis 7,5 t</td><td class="num"><bdi dir="ltr">800 daN</bdi></td></tr><tr><td>über 7,5 bis 12 t</td><td class="num"><bdi dir="ltr">1000 daN</bdi></td></tr><tr><td>über 12 t</td><td class="num"><bdi dir="ltr">2000 daN</bdi></td></tr><tr><td>Zurrpunkte in der Stirnwand</td><td class="num"><bdi dir="ltr">1000 daN</bdi></td></tr></tbody></table>
+ <p>Beim Direktzurren darf das Zurrmittel nicht stärker belastet werden, als der Zurrpunkt hält.</p>`],
+ ['Aufbaufestigkeit',`<p>Eine Wand sichert die Ladung nur so weit, wie sie stark ist. Die Norm ${D('EN 12642')} unterscheidet zwei Arten von Aufbauten. Anteil der Nutzlast des Fahrzeugs:</p>
+ <table><tbody><tr><th></th><th>${D('Code L')}</th><th>${D('Code XL')}</th></tr>
+ <tr><td>Stirnwand</td><td class="num">40%<br>bis <bdi dir="ltr">5000 daN</bdi></td><td class="num">50%</td></tr>
+ <tr><td>Seitenwände</td><td class="num">30%</td><td class="num">40%</td></tr>
+ <tr><td>Rückwand</td><td class="num">25%<br>bis <bdi dir="ltr">3100 daN</bdi></td><td class="num">30%</td></tr></tbody></table>
+ <ul><li>Diese Werte gelten nur, wenn die Ladung an der Wand anliegt, also formschlüssig.</li><li>Die Art steht auf dem Herstellerschild am Aufbau. Führe das Aufbauzertifikat mit, wenn die Sicherung darauf beruht.</li><li>Normale Planen sichern die Ladung nicht. Nur dafür zugelassene Planen bei Aufbauten nach ${D('Code XL')}.</li></ul>`],
+ ['Gurtetikett und Ablegereife',`<ul><li>${D('LC')}: höchste Kraft beim Direktzurren, z. B. <bdi dir="ltr">2500 daN</bdi>.</li><li>${D('STF')}: Vorspannkraft der Ratsche beim Niederzurren, z. B. <bdi dir="ltr">500 daN</bdi>.</li><li>Benutze den Gurt nicht, wenn er gerissen oder eingeschnitten ist, die Nähte beschädigt sind, er durch Hitze oder Chemikalien geschädigt ist, das Etikett fehlt oder unleserlich ist oder Ratsche oder Haken verbogen sind.</li><li>Gurt nicht knoten und nie zum Heben benutzen.</li></ul>`],
+ ['Checkliste vor der Abfahrt',`<ul class="chk-l"><li>Das Fahrzeug passt zur Ladung, die Ladefläche ist sauber und trocken, ohne Öl und Schnee.</li><li>Nutzlast und Achslasten sind nicht überschritten. Schweres unten und in der Mitte.</li><li>Die Ladung steht an der Stirnwand, Lücken sind gefüllt.</li><li>Genug Gurte, die Gurte sind unbeschädigt und die Etiketten lesbar.</li><li>Kantenschutz an scharfen Kanten.</li><li>Türen und Seiten sind zu, nichts ist lose oder ragt heraus.</li><li>Nach den ersten Kilometern und nach jeder starken Bremsung: Spannung prüfen und Gurte nachspannen.</li></ul>`],
+ ['Deine Verantwortung',`Nach ${D('§22 StVO')} muss die Ladung so verstaut und gesichert sein, dass sie selbst bei Vollbremsung oder plötzlicher Ausweichbewegung nicht verrutscht, umfällt, rollt oder herabfällt, nach den anerkannten Regeln der Technik wie ${D('VDI 2700')} und ${D('EN 12195-1')}. Der Fahrer ist zusammen mit dem Verlader und dem Halter verantwortlich. Nach ${D('§23 StVO')} muss die Ladung vor und während der Fahrt sicher sein.`]];
 
 const SOS=[
  {t:'So beschreibst du deinen Standort beim Notruf',de:'Standort angeben',s:['Nenne die Straße, z. B. Autobahn A 7, und die Fahrtrichtung '+D('Fahrtrichtung')+' , also die Stadt, in die du fährst.','Am rechten Straßenrand stehen alle 500 m kleine Schilder mit Straßennummer und Kilometer '+D('Stationszeichen')+'. Lies das nächste Schild ab.','Nenne die letzte Ausfahrt oder Raststätte, an der du vorbeigekommen bist.','Ein Anruf von der orangen Notrufsäule übermittelt deinen Standort automatisch. Die Säulen stehen alle 2 km auf beiden Seiten; schwarze Pfeile auf den '+D('Leitpfosten')+' zeigen zur nächsten.','Fertiger Satz: '+D('Ich stehe auf der A … Richtung …, bei Kilometer …, nach der Ausfahrt …')+'.']},
@@ -653,6 +723,14 @@ const QUIZ=[
  ['tech','Warum wird Winterdiesel verwendet?',['Billiger','Wird bei Kälte nicht so leicht fest','Stärker'],1,'Er verhindert, dass das Paraffin im Diesel bei Kälte ausflockt.'],
  ['tech','Bei welcher Temperatur gefriert AdBlue etwa?',['0°','-11°','-30°'],1,'Bei etwa minus 11 Grad.'],
  ['tech','Wozu dient der Partikelfilter (DPF)?',['Öl reinigen','Ruß aus dem Abgas zurückhalten','Kabinenluft reinigen'],1,'Er hält Ruß aus dem Abgas zurück.'],
+ ['load','Kraftschlüssige Sicherung bedeutet …',['Die Ladung steht an der Wand und kann sich nicht bewegen','Gurte drücken die Ladung auf die Ladefläche, die Reibung steigt','Das Zurrmittel verbindet die Ladung direkt mit dem Zurrpunkt'],1,'Beim Kraftschluss drücken Gurte die Ladung auf die Ladefläche. Blockieren mit Wand oder Balken ist Formschluss.'],
+ ['load','Ein Sperrbalken hinter der Ladung ist …',['formschlüssige Sicherung','kraftschlüssige Sicherung','keine Sicherung'],0,'Der Balken blockiert die Ladung. Das ist Formschluss.'],
+ ['load','Welcher Wert auf dem Etikett zählt beim Direktzurren?',['STF','LC','Länge des Gurts'],1,'Beim Direktzurren hält das Zurrmittel die Ladung mit seiner Kraft, deshalb zählt LC. STF gilt für das Niederzurren.'],
+ ['load','Die Stirnwand eines Aufbaus Code XL (EN 12642) hält …',['25% der Nutzlast','40% , max. 5000 daN','50% der Nutzlast'],2,'Code XL: Stirnwand 50 %, Seitenwände 40 %, Rückwand 30 %. Code L: Stirnwand 40 %, max. 5000 daN.'],
+ ['load','Welche Farbe hat das Etikett eines Zurrgurts aus Polyester?',['Blau','Grün','Braun'],0,'Blau Polyester, grün Polyamid, braun Polypropylen (EN 12195-2).'],
+ ['load','Ein Zurrpunkt in einem Fahrzeug über 12 t zulässiger Gesamtmasse muss mindestens halten …',['800 daN','1000 daN','2000 daN'],2,'Nach EN 12640: über 12 t 2000 daN, über 7,5 bis 12 t 1000 daN, über 3,5 bis 7,5 t 800 daN.'],
+ ['load','Wozu dient Kantenschutz?',['Damit der Gurt schöner aussieht','Um den Gurt vor dem Durchschneiden und die Ladung zu schützen','Um den Gurt zu verlängern'],1,'Scharfe Kanten zerschneiden den Gurt und beschädigen die Ladung. Der Kantenschutz kommt dazwischen.'],
+ ['load','Wann prüfst du die Gurte und spannst sie nach?',['Nur am Ende der Fahrt','Nach den ersten Kilometern und nach jeder starken Bremsung','Nach der Abfahrt nicht mehr nötig'],1,'Vibration und Bremsen lockern die Gurte. Prüfe sie deshalb nach kurzer Strecke und nach jeder starken Bremsung.'],
  ['load','Welche Maße hat eine Europalette?',['1200 × 800 mm','1200 × 1000 mm','1000 × 800 mm'],0,'1200 × 800 mm.'],
  ['load','Ein eingerissener Zurrgurt oder einer mit unlesbarem Etikett…',['Vorsichtig benutzen','Nicht benutzen','Für leichte Ladung benutzen'],1,'Benutze keinen beschädigten Gurt oder einen ohne lesbares Etikett.'],
  ['load','Wohin kommt schwere Ware?',['Nach oben','Nach unten und in die Mitte','Nur nach hinten'],1,'Nach unten und in die Mitte, damit der Schwerpunkt niedrig bleibt.'],
@@ -944,23 +1022,54 @@ function vDrive(){return`<h2>Lenken und Ruhen</h2>${timerHTML()}
  <div class="card"><h3>Die Regeln kurz</h3><table><tbody>${LAWS[0].rows.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join('')}</tbody></table><a href="#laws">Alle Gesetze →</a></div>`}
 
 /* ---------- load securing ---------- */
-const LD0={m:1000,mu:'0.45',a:80,stf:500,wall:true};let LD=store.get('lkw-load',{...LD0});
+const LD0={m:1000,mu:'0.45',a:80,stf:500,wall:true,back:false,side:false,lc:2500,ad:30,b:30};let LD={...LD0,...store.get('lkw-load',{}),mode:store.get('lkw-load',{}).mode||'n'};
 const ldMod=()=>Object.keys(LD0).some(k=>String(LD[k])!==String(LD0[k]));
 function lrSync(){const b=$('#lreset');if(b)b.classList.toggle('yel',ldMod())}
-function loadCalc(){const m=+LD.m||0,mu=+LD.mu,a=(+LD.a||90)*Math.PI/180,F=(+LD.stf||1)*10,g=9.81,fs=1.1;
- const n=c=>c<=mu?0:Math.ceil((c-mu)*m*g*fs/(2*mu*Math.sin(a)*F));const fw=n(0.8),sd=n(0.5);
- const need=Math.max(LD.wall?0:fw,sd,m>0?1:0);
+/* EN 12195-1:2010. Top-over: fs 1.25 forward, 1.1 backward and sideways. Diagonal: fμ 0.75 (1.0 for rubber anti-slip mats), 2 lashings per direction */
+function loadCalc(){const m=+LD.m||0,mu=+LD.mu,g=9.81,R=Math.PI/180;
+ const dirs=[['fw','nach vorne',0.8,1.25,LD.wall],['bk','nach hinten',0.5,1.1,LD.back],['sd','zur Seite',0.5,1.1,LD.side]];
+ const blockF=c=>Math.max(0,Math.round((c-mu)*m*g/10));
+ const blk=dirs.filter(d=>d[4]).map(d=>`<li>${d[1]}: Die Sperre muss etwa halten: <bdi dir="ltr">${blockF(d[2])} daN</bdi></li>`).join('');
+ const blkHTML=blk?`<p class="mut" style="margin:8px 0 2px">Blockierte Richtungen (formschlüssig):</p><ul style="margin:0">${blk}</ul>`:'';
+ const note='<p class="mut">Näherung nach EN 12195-1, nur gegen Rutschen, ohne Kippen. Maßgeblich sind die Vorgaben der Firma und die offiziellen Tabellen.</p>';
+ if(LD.mode==='d'){const LC=+LD.lc||0,a=(+LD.ad||0)*R,b=(+LD.b||0)*R,fm=mu>=0.6?1:0.75;
+  const req=(c,cb)=>{const den=2*(Math.cos(a)*cb+fm*mu*Math.sin(a));const v=(c-fm*mu)*m*g/10/den;return den<=0?Infinity:Math.max(0,Math.ceil(v))};
+  const rows=dirs.map(d=>{const v=d[4]?null:req(d[2],d[0]==='sd'?Math.sin(b):Math.cos(b));return[d,v]});
+  const mx=Math.max(0,...rows.filter(r=>r[1]!==null).map(r=>r[1]));const ok=mx<=LC;
+  return`<div class="res ${ok?'':'bad'}"><span class="mut">LC je Zurrmittel nötig (4 Diagonalzurrungen)</span><div class="big"><bdi dir="ltr">${isFinite(mx)?mx:'—'} daN</bdi></div><span>${ok?'Dein Zurrmittel reicht ✓':'Dein Zurrmittel reicht nicht ✗'} (<bdi dir="ltr">LC ${LC} daN</bdi>)</span></div>
+  <table><tbody>${rows.map(([d,v])=>`<tr><td>gegen Bewegung ${d[1]} (${LANG==='de'?String(d[2]).replace('.',','):d[2]})</td><td class="num">${v===null?'blockiert':`<bdi dir="ltr">${v} daN</bdi>`}</td></tr>`).join('')}</tbody></table>
+  ${blkHTML}<p class="tip">Die Zurrpunkte müssen dieselbe Kraft halten. Beim Direktzurren wird der Gurt nur so gespannt, dass er nicht durchhängt.</p>${note}`}
+ const a=(+LD.a||90)*R,F=(+LD.stf||1)*10;
+ const n=(c,fs)=>c<=mu?0:Math.ceil((c-mu)*m*g*fs/(2*mu*Math.sin(a)*F));
+ const rows=dirs.map(d=>[d,d[4]?null:n(d[2],d[3])]);
+ const need=Math.max(m>0?1:0,...rows.filter(r=>r[1]!==null).map(r=>r[1]));
  return`<div class="res ${need>8?'bad':''}"><span class="mut">Mindestanzahl Gurte zum Niederzurren</span><div class="big">${need}</div></div>
- <table><tbody><tr><td>gegen Bewegung nach vorne (0,8)</td><td class="num">${LD.wall?'Stirnwand':fw}</td></tr><tr><td>gegen Bewegung zur Seite und nach hinten (0,5)</td><td class="num">${sd}</td></tr></tbody></table>
- ${need>8?'<p class="tip">Sehr viele. Nutze Antirutschmatten, formschlüssiges Laden oder Direktzurren.</p>':''}
- <p class="mut">Näherungsrechnung nach EN 12195-1, nur gegen Rutschen, nicht gegen Kippen. Maßgeblich sind die Vorgaben des Unternehmens und die offiziellen Tabellen.</p>`}
-function vLoad(){return`<h2>Ladungssicherung</h2>
- <div class="card"><h3>Gurtrechner</h3>${PIC_LASH}<div class="two"><label class="f">Ladungsgewicht kg<input type="number" inputmode="numeric" id="lm" value="${LD.m}" min="0"></label><label class="f">STF am Gurt daN<input type="number" inputmode="numeric" id="lstf" value="${LD.stf}" min="50"></label></div>
- <div class="two"><label class="f">Boden und Ladung<select id="lmu">${[['0.2','Metall auf Metall (0,2)'],['0.3','glatt oder nass (0,3)'],['0.45','Holz auf Holz (0,45)'],['0.6','mit Antirutschmatte (0,6)']].map(o=>`<option value="${o[0]}" ${LD.mu===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label><label class="f">Gurtwinkel °<input type="number" inputmode="numeric" id="la" value="${LD.a}" min="20" max="90"></label></div>
- <label class="chk"><input type="checkbox" id="lwall" ${LD.wall?'checked':''}><span>Ladung liegt an einer stabilen Stirnwand an</span></label>
+ <table><tbody>${rows.map(([d,v])=>`<tr><td>gegen Bewegung ${d[1]} (${LANG==='de'?String(d[2]).replace('.',','):d[2]})</td><td class="num">${v===null?'blockiert':v}</td></tr>`).join('')}</tbody></table>
+ ${blkHTML}${need>8?'<p class="tip">Sehr viele. Nutze Antirutschmatten, formschlüssige Sicherung oder Direktzurren.</p>':''}${note}`}
+const LMETH=[
+ ['1. Formschlüssige Sicherung','formschlüssig',`${PIC_FORM}<p>Die Ladung kann sich nicht bewegen, weil etwas sie blockiert: Stirnwand, Seitenwände, Sperrbalken oder andere Ladung ohne Lücke.</p><ul><li>Lade an die Stirnwand und ohne Lücken zwischen den Teilen und zu den Seiten.</li><li>Fülle Lücken, z. B. mit leeren Paletten, Staupolstern oder Holz.</li><li>Nach hinten: Sperrbalken oder dafür zugelassene Türen.</li><li>Eine Sperre hält nur so viel, wie sie stark ist. Siehe «Aufbaufestigkeit».</li></ul><p class="tip">Oft ist das die einfachste und sicherste Methode und braucht weniger Gurte.</p>`],
+ ['2. Kraftschlüssige Sicherung','kraftschlüssig',`${PIC_LASH}<p>Die Gurte drücken die Ladung auf die Ladefläche. Dadurch steigt die Reibung und die Ladung rutscht nicht. Das ist das ${D('Niederzurren')}.</p><ul><li>Wichtig ist hier die Vorspannkraft ${D('STF')} auf dem Gurtetikett.</li><li>Je näher der Winkel α an 90° liegt, desto stärker wird die Ladung angedrückt.</li><li>Bei schwerer Ladung und glattem Boden brauchst du viele Gurte. Antirutschmatten senken die Zahl stark.</li><li>Vibrationen lockern die Gurte: Prüfe die Spannung nach kurzer Strecke.</li></ul>`],
+ ['3. Direktzurren','Direktzurren',`${PIC_DIAG}${PIC_DIAG2}<p>Das Zurrmittel verbindet die Ladung direkt mit dem Zurrpunkt und hält sie mit seiner eigenen Kraft.</p><ul><li>Wichtig ist hier ${D('LC')} auf dem Etikett und die Festigkeit des Zurrpunkts.</li><li><b>Diagonalzurren</b> ${D('Diagonalzurren')}: vier Zurrmittel von den Ecken der Ladung zu den Zurrpunkten, schräg nach vorne, hinten und zur Seite.</li><li><b>Schrägzurren</b> ${D('Schrägzurren')}: jedes Zurrmittel wirkt nur in eine Richtung, man braucht mehr Zurrmittel.</li><li>Geeignet für Maschinen, Fahrzeuge und schwere Ladung mit Anschlagpunkten.</li></ul>`],
+ ['4. Kombinierte Sicherung','',`<p>In der Praxis werden die Methoden oft kombiniert. Beispiel: Die Ladung steht an der Stirnwand (formschlüssig), Gurte von oben sichern zur Seite und nach hinten (kraftschlüssig). Wähle im Rechner die blockierten Richtungen, dann rechnet er nur die übrigen.</p>`]];
+function vLoad(){const nd=LD.mode==='d';return`<h2>Ladungssicherung</h2>
+ <p class="tip">Grundregel: Die Ladung darf sich auch bei Vollbremsung oder plötzlichem Ausweichen nicht bewegen. Es gibt zwei Grundprinzipien: <b>Formschluss</b> und <b>Kraftschluss</b>und als dritte Methode das <b>Direktzurren</b>.</p>
+ <h3>Methoden der Ladungssicherung</h3>
+ ${LMETH.map((x,i)=>`<details ${i===0?'open':''}><summary>${x[0]}${x[1]?' '+D(x[1]):''}</summary><div>${x[2]}</div></details>`).join('')}
+ <div class="card"><h3>Gurtrechner</h3>
+ <div class="seg"><button data-lmode="n" aria-pressed="${!nd}">Niederzurren</button><button data-lmode="d" aria-pressed="${nd}">Diagonalzurren</button></div>
+ ${nd?PIC_DIAG2:PIC_LASH}
+ <div class="two"><label class="f">Ladungsgewicht kg<input type="number" inputmode="numeric" id="lm" value="${LD.m}" min="0"></label>
+ ${nd?`<label class="f">LC je Zurrmittel daN<input type="number" inputmode="numeric" id="llc" value="${LD.lc}" min="50"></label>`:`<label class="f">STF am Gurt daN<input type="number" inputmode="numeric" id="lstf" value="${LD.stf}" min="50"></label>`}</div>
+ <div class="two"><label class="f">Boden und Ladung<select id="lmu">${[['0.2','Metall auf Metall (0,2)'],['0.3','glatt oder nass (0,3)'],['0.45','Holz auf Holz (0,45)'],['0.6','mit Antirutschmatte (0,6)']].map(o=>`<option value="${o[0]}" ${LD.mu===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label>
+ ${nd?`<label class="f">Winkel α °<input type="number" inputmode="numeric" id="lad" value="${LD.ad}" min="0" max="90"></label>`:`<label class="f">Gurtwinkel α °<input type="number" inputmode="numeric" id="la" value="${LD.a}" min="20" max="90"></label>`}</div>
+ ${nd?`<div class="two"><label class="f">Winkel β °<input type="number" inputmode="numeric" id="lb" value="${LD.b}" min="0" max="90"></label><span></span></div>`:''}
+ <p class="mut" style="margin:6px 0 2px">Ladung blockiert (formschlüssig):</p>
+ <label class="chk"><input type="checkbox" id="lwall" ${LD.wall?'checked':''}><span>Nach vorne: an stabiler Stirnwand</span></label>
+ <label class="chk"><input type="checkbox" id="lback" ${LD.back?'checked':''}><span>Nach hinten: Sperrbalken oder zugelassene Türen</span></label>
+ <label class="chk"><input type="checkbox" id="lside" ${LD.side?'checked':''}><span>Zur Seite: stabile Seitenwände oder Rungen mit Brettern</span></label>
  <button class="btn ${ldMod()?'yel':''}" id="lreset" style="width:100%;margin:4px 0 10px">↺ Auf Anfangswerte zurücksetzen</button>
  <div id="lo">${loadCalc()}</div></div>
- ${LOADINFO.map((x,i)=>`<details ${i===0?'open':''}><summary>${x[0]}</summary><div>${x[1].startsWith('<')?x[1]:`<p>${x[1]}</p>`}</div></details>`).join('')}`}
+ ${LOADINFO.map(x=>`<details><summary>${x[0]}</summary><div>${x[1].startsWith('<')?x[1]:`<p>${x[1]}</p>`}</div></details>`).join('')}`}
 
 /* ---------- emergencies ---------- */
 let disp=store.get('lkw-disp','');
@@ -1467,7 +1576,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.dataset.m){setMode(b.dataset.m);return}
  if(b.id==='ext'){if(!T.ext){const used=weekStats().ext-(cur().d>540*M?1:0);if(used>=2){sayNote('Du hast diese Woche schon zwei 10-Stunden-Tage genutzt. Heute gilt höchstens 9 Stunden.');return}}T.ext=!T.ext;store.set('lkw-timer',T);render();return}
  if(b.id==='rst'){resetDay();return}
- if(b.id==='lreset'){LD={...LD0};store.set('lkw-load',LD);render();return}
+ if(b.id==='lreset'){LD={...LD0,mode:LD.mode};store.set('lkw-load',LD);render();return}
+ if(b.dataset.lmode){LD.mode=b.dataset.lmode;store.set('lkw-load',LD);render();return}
  if(b.id==='feron'){T.fer=true;store.set('lkw-timer',T);render();return}
  if(b.id==='feroff'){T.fer=false;store.set('lkw-timer',T);render();return}
  if(b.id==='fint'){if((T.fn||0)>=2)return;T.fi=Date.now();T.fn=(T.fn||0)+1;if(!T.fi1)T.fi1=T.fi;store.set('lkw-timer',T);render();return}
@@ -1512,7 +1622,7 @@ document.addEventListener('change',e=>{const t=e.target,c=t.dataset.c;
  if(c!==undefined){chk[c]=t.checked;store.set('lkw-chk',chk);store.set('lkw-chk-day',new Date().toISOString().slice(0,10));const p=document.querySelector('.card .pill');if(p)p.textContent=CHECK.filter((_,i)=>chk[i]).length+'/'+CHECK.length;return}
  if(t.closest('#tripf')){const k=t.id;TR[k]=t.type==='checkbox'?t.checked:t.value;store.set('lkw-trip',TR);if(k==='route'){lastRoute='';render()}else $('#tripo').innerHTML=tripOut();return}
  if(t.id==='pext'){PL.ext=t.checked;store.set('lkw-plan',PL);$('#plo').innerHTML=planHTML();return}
- if(t.id==='lwall'||t.id==='lmu'){LD[t.id==='lwall'?'wall':'mu']=t.id==='lwall'?t.checked:t.value;store.set('lkw-load',LD);$('#lo').innerHTML=loadCalc();lrSync();return}
+ if(t.id==='lwall'||t.id==='lback'||t.id==='lside'||t.id==='lmu'){const k={lwall:'wall',lback:'back',lside:'side',lmu:'mu'}[t.id];LD[k]=t.id==='lmu'?t.value:t.checked;store.set('lkw-load',LD);$('#lo').innerHTML=loadCalc();lrSync();return}
  if(t.id==='plmine'||t.id==='plother'){PLS[t.id==='plmine'?'mine':'other']=t.value;store.set('lkw-pl',PLS);$('#phl').innerHTML=phList();return}
  if(t.id==='alerton'){store.set('lkw-alert',t.checked);return}
  if(t.id==='voiceon'){store.set('lkw-voice',t.checked);return}
@@ -1537,7 +1647,7 @@ document.addEventListener('input',e=>{const t=e.target,id=t.id;
  if(id==='q')$('#res').innerHTML=searchAll(t.value);
  else if(id==='gq')$('#gl').innerHTML=glossRows(t.value);
  else if(id==='pkm'||id==='pv'||id==='pst'){const v=id==='pst'?t.value:+t.value;if(id!=='pst'&&!(v>0))return;PL[{pkm:'km',pv:'v',pst:'start'}[id]]=v;store.set('lkw-plan',PL);$('#plo').innerHTML=planHTML()}
- else if(id==='lm'||id==='la'||id==='lstf'){LD[{lm:'m',la:'a',lstf:'stf'}[id]]=+t.value||0;store.set('lkw-load',LD);$('#lo').innerHTML=loadCalc();lrSync()}
+ else if(['lm','la','lstf','llc','lad','lb'].includes(id)){LD[{lm:'m',la:'a',lstf:'stf',llc:'lc',lad:'ad',lb:'b'}[id]]=+t.value||0;store.set('lkw-load',LD);$('#lo').innerHTML=loadCalc();lrSync()}
  else if(id==='disp'){disp=t.value;store.set('lkw-disp',disp)}
  else if(id==='rplace'||id==='rnote'||id==='rpg'||id==='rpr'||id==='rps'){RL.cur[{rplace:'place',rnote:'note',rpg:'pg',rpr:'pr',rps:'ps'}[id]]=t.value;store.set('lkw-ramp',RL)}
  else if(id.startsWith('c_')&&id!=='c_road'){CA[id.slice(2)]=+t.value||0;store.set('lkw-calc',CA);$('#o_stop').innerHTML=stopHTML();$('#o_w').innerHTML=wHTML();$('#o_f').innerHTML=fHTML()}});

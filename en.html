@@ -477,12 +477,82 @@ const TECH=[
  {t:'Coupling the semi-trailer',de:'Sattelkupplung',b:`<ol><li>Lower or raise the truck so the fifth wheel is slightly below the trailer.</li><li>Reverse slowly until you hear the lock engage.</li><li>Check the lock: pull forward gently with the trailer brake on and look at the handle and indicator.</li><li>Connect yellow, then red, then electrics and ABS.</li><li>Wind the landing legs fully up, release the trailer brake and check the lights.</li></ol>`},
  {t:'Lights and electrics',de:'Beleuchtung',b:`<ul><li>Walk around the truck with hazard lights and lights on.</li><li>Check brake lights, indicators, plate lights and side reflectors.</li><li>For electrical faults always check the battery main switch first ${D('Batteriehauptschalter')} .</li></ul>`}];
 
+const ARW=(x1,y,x2)=>`<path d="M${x1} ${y} L${x2} ${y}" class="a"/><path d="M${x2} ${y} l${x2<x1?8:-8} -5 l0 10 z" fill="var(--blue2)"/>`;
+const PIC_FORM=S(175,
+ `<rect x="40" y="35" width="290" height="104" class="k"/><rect x="30" y="30" width="10" height="114" fill="var(--ink)"/>`+
+ [41,102,163].map(x=>`<rect x="${x}" y="36" width="60" height="50" rx="3" class="k hi2"/><rect x="${x}" y="88" width="60" height="50" rx="3" class="k hi2"/>`).join('')+
+ `<rect x="224" y="36" width="14" height="102" class="warn"/><rect x="239" y="36" width="60" height="50" rx="3" class="k hi2"/><rect x="239" y="88" width="60" height="50" rx="3" class="k hi2"/>`+
+ `<rect x="301" y="33" width="7" height="108" class="rl"/>`+ARW(210,16,120)+tx(165,12,'Direction of travel','sm')+
+ tx(38,160,'Headboard','sm')+tx(231,160,'Filler','sm')+tx(305,160,'Blocking bar','sm'),
+ 'Form-fit securing, seen from above: the load is against the headboard, the gap is filled and a bar blocks it at the back');
+const PIC_DIAG=S(185,
+ `<rect x="30" y="30" width="300" height="125" class="k"/><rect x="135" y="62" width="90" height="61" rx="4" class="k hi2"/>`+tx(180,97,'Load')+
+ `<path d="M135 62 L80 34 M135 123 L80 151 M225 62 L280 34 M225 123 L280 151" class="a"/>`+
+ [[80,34],[80,151],[280,34],[280,151]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="5" class="rl"/>`).join('')+
+ `<path d="M98 62 L135 62" stroke="var(--ink)" stroke-dasharray="4 3"/><path d="M110 62 A 25 25 0 0 1 112.7 50.6" class="k" style="fill:none"/>`+tx(100,56,'β','nt3')+
+ ARW(210,16,120)+tx(165,12,'Direction of travel','sm')+tx(290,175,'Lashing point','sm'),
+ 'Diagonal lashing, seen from above: four lashings from the corners of the load to the lashing points. β is the angle to the length of the truck');
+const PIC_DIAG2=S(130,
+ `<rect x="20" y="100" width="320" height="12" class="k"/><rect x="150" y="40" width="110" height="60" rx="4" class="k hi2"/>`+tx(205,75,'Load')+
+ `<path d="M150 55 L70 100" class="a"/><circle cx="70" cy="100" r="5" class="rl"/><path d="M98 100 A 28 28 0 0 1 95 87" class="k" style="fill:none"/>`+tx(108,94,'α','nt3')+
+ tx(70,125,'Lashing point','sm'),
+ 'From the side: α is the angle to the floor');
+const PIC_MAT=S(110,
+ `<rect x="20" y="82" width="320" height="12" class="k"/><rect x="110" y="76" width="140" height="6" class="warn"/><rect x="118" y="26" width="124" height="50" rx="4" class="k hi2"/>`+tx(180,56,'Load')+tx(180,106,'Anti-slip mat under the whole load','sm'),
+ 'Anti-slip mat: the load stands on the mat, not on the floor');
+const PIC_TSTRAP=S(95,
+ `<path d="M20 50 L120 50 M180 50 L340 50" stroke="var(--blue2)" stroke-width="7"/><rect x="120" y="36" width="60" height="28" rx="5" class="k"/>`+tx(150,55,'Ratchet','sm')+
+ `<path d="M340 40 q14 10 0 20" class="k" style="fill:none;stroke-width:3"/><rect x="220" y="62" width="80" height="26" fill="#1565c0"/>`+tx(260,80,'LC · STF','nt'),
+ 'Lashing strap with ratchet and blue label (polyester)');
+const PIC_TCHAIN=S(80,
+ [0,1,2,3,4,5,6,7].map(k=>`<ellipse cx="${40+k*26}" cy="40" rx="16" ry="9" class="k" style="fill:none;stroke-width:3"/>`).join('')+
+ `<rect x="250" y="28" width="70" height="24" rx="5" class="k"/>`+tx(285,45,'Tensioner','sm'),
+ 'Lashing chain with tensioner');
+const PIC_TBAR=S(125,
+ `<rect x="40" y="15" width="12" height="95" class="k"/><rect x="308" y="15" width="12" height="95" class="k"/>`+
+ [25,40,55,70,85,100].map(y=>`<circle cx="46" cy="${y}" r="2.5" fill="var(--ink)"/><circle cx="314" cy="${y}" r="2.5" fill="var(--ink)"/>`).join('')+
+ `<rect x="52" y="52" width="256" height="10" class="rl"/><rect x="90" y="66" width="80" height="44" rx="3" class="k hi2"/><rect x="190" y="66" width="80" height="44" rx="3" class="k hi2"/>`+
+ tx(180,46,'Blocking bar in the rail','sm'),
+ 'Blocking bar between the sides of the truck, behind the load or between rows');
+const PIC_TWEDGE=S(100,
+ `<rect x="20" y="80" width="320" height="10" class="k"/><circle cx="180" cy="50" r="30" class="k hi2"/><path d="M120 80 L150 80 L150 62 z M240 80 L210 80 L210 62 z" class="rl"/>`+tx(118,70,'Wedge','sm'),
+ 'Wedges stop round loads from rolling');
+const PIC_TBAG=S(100,
+ `<rect x="20" y="80" width="320" height="10" class="k"/><rect x="40" y="25" width="120" height="55" rx="3" class="k hi2"/><rect x="200" y="25" width="120" height="55" rx="3" class="k hi2"/><rect x="163" y="28" width="34" height="49" rx="12" class="warn"/>`+tx(180,18,'Airbag','sm'),
+ 'The airbag fills the gap between loads');
+const PIC_TEDGE=S(105,
+ `<rect x="20" y="88" width="320" height="10" class="k"/><rect x="110" y="30" width="140" height="58" rx="2" class="k hi2"/><path d="M50 88 L106 30 L254 30 L310 88" class="a"/>`+
+ `<path d="M100 40 L100 26 L120 26 M260 40 L260 26 L240 26" stroke="var(--red)" stroke-width="6" fill="none"/>`+tx(180,18,'Edge protector','sm'),
+ 'Edge protector between the strap and the sharp edge');
+const PIC_TSTAKE=S(110,
+ `<rect x="20" y="90" width="320" height="10" class="k"/>`+[40,130,220,310].map(x=>`<rect x="${x}" y="20" width="10" height="70" class="k" style="fill:var(--ink)"/>`).join('')+
+ [30,50,70].map(y=>`<rect x="40" y="${y}" width="280" height="10" class="k hi2"/>`).join('')+tx(180,14,'Stakes and side boards','sm'),
+ 'Stakes and boards form a wall that blocks the load at the side');
+
 const LOADINFO=[
  ['Forces on the load','In hard braking the load pushes forward with up to 80% of its weight, and sideways and backwards with 50%. Friction alone is not enough, because vibration reduces it.'],
- ['Securing methods',`<ul><li><b>Form-fit loading</b> ${D('formschlüssig')}: The load sits against the headboard and sides without gaps. Best, and needs the fewest straps.</li><li><b>Top-over lashing</b> ${D('Niederzurren')}: The strap presses the load down and increases friction. With low friction you need many straps.</li><li><b>Direct lashing</b> ${D('Direktzurren')}: from the load straight to the lashing points, good for heavy machines.</li></ul>`],
- ['Strap label',`<ul><li>${D('LC')}: maximum force in direct lashing (e.g. 2500 daN).</li><li>${D('STF')}: tension force with the ratchet in top-over lashing (e.g. 500 daN). This value goes into the calculator.</li><li>Strap with no label, torn or burnt: do not use it.</li></ul>`],
- ['Increase friction',`Anti-slip mats ${D('Antirutschmatten')} raise the friction coefficient to about 0.6, so you need far fewer straps.`],
- ['Your responsibility',`Under ${D('§22 StVO')} and  ${D('§23 StVO')} the driver is responsible for the load together with the loader and the owner. Check the securing after the first kilometres and after hard braking.`]];
+ ['Equipment',`<p class="mut">Each tool has a job. The wrong or a damaged tool does not secure the load.</p>
+ <h4>Lashing strap ${D('Zurrgurt')}</h4>${PIC_TSTRAP}<p>For top-over lashing and direct lashing. On the label: ${D('LC')} for direct lashing,${D('STF')} for top-over lashing. The label colour shows the material: blue polyester, green polyamide, brown polypropylene.</p>
+ <h4>Lashing chain ${D('Zurrkette')}</h4>${PIC_TCHAIN}<p>For very heavy loads and machines, usually in direct lashing. It has an ID tag with ${D('LC')}. Do not knot it, and do not use it if links are bent or cracked.</p>
+ <h4>Blocking bar ${D('Sperrstange / Sperrbalken / Klemmbalken')}</h4>${PIC_TBAR}<p>It is fitted between the sides of the truck or in the rails ${D('Lochschienen')}, behind the load or between rows, and blocks it. This is form-fit securing. Each bar holds only the force the maker states.</p>
+ <h4>Stakes and side boards ${D('Rungen / Einsteckbretter')}</h4>${PIC_TSTAKE}<p>On open trucks they form a wall that blocks the load at the sides.</p>
+ <h4>Wedges ${D('Keile')}</h4>${PIC_TWEDGE}<p>They stop round loads such as coils, pipes or machine wheels from rolling.</p>
+ <h4>Airbags ${D('Staupolster')}</h4>${PIC_TBAG}<p>They are inflated in gaps between loads and fill them. Follow the maker\'s instructions on pressure and where to use them.</p>
+ <h4>Anti-slip mat ${D('Antirutschmatte')}</h4>${PIC_MAT}<p>It goes under the load. Friction rises to about 0.6 and far fewer straps are needed. The load must stand on the mat, not on the floor.</p>
+ <h4>Edge protector ${D('Kantenschutz')}</h4>${PIC_TEDGE}<p>It goes between the strap and a sharp edge. It protects the strap from cuts and protects the load.</p>
+ <h4>Nets ${D('Ladungssicherungsnetze')}</h4><p>For small, loose items. They stop them from falling.</p>
+ <h4>Lashing points ${D('Zurrpunkte')}</h4><p>Lashing points hold only a set force. According to ${D('EN 12640')} the minimum force for each point on the load floor is:</p>
+ <table><tbody><tr><td>Permitted weight over 3.5 to 7.5 t</td><td class="num"><bdi dir="ltr">800 daN</bdi></td></tr><tr><td>over 7.5 to 12 t</td><td class="num"><bdi dir="ltr">1000 daN</bdi></td></tr><tr><td>over 12 t</td><td class="num"><bdi dir="ltr">2000 daN</bdi></td></tr><tr><td>Lashing points in the headboard</td><td class="num"><bdi dir="ltr">1000 daN</bdi></td></tr></tbody></table>
+ <p>In direct lashing, do not load the strap more than the lashing point can hold.</p>`],
+ ['Strength of the truck body',`<p>A wall blocks the load only as far as it is strong. The standard ${D('EN 12642')} sets two kinds of truck body. Share of the truck\'s payload:</p>
+ <table><tbody><tr><th></th><th>${D('Code L')}</th><th>${D('Code XL')}</th></tr>
+ <tr><td>Headboard</td><td class="num">40%<br>until <bdi dir="ltr">5000 daN</bdi></td><td class="num">50%</td></tr>
+ <tr><td>Side walls</td><td class="num">30%</td><td class="num">40%</td></tr>
+ <tr><td>Rear wall</td><td class="num">25%<br>until <bdi dir="ltr">3100 daN</bdi></td><td class="num">30%</td></tr></tbody></table>
+ <ul><li>These values count only if the load is against the wall, that is form-fit.</li><li>The type is on the maker\'s plate on the body. Carry the body certificate if your securing relies on it.</li><li>Normal curtains do not block the load. Only curtains approved for it on a body with ${D('Code XL')}.</li></ul>`],
+ ['Strap label and when not to use it',`<ul><li>${D('LC')}: maximum force in direct lashing, e.g. <bdi dir="ltr">2500 daN</bdi>.</li><li>${D('STF')}: tension of the ratchet in top-over lashing, e.g. <bdi dir="ltr">500 daN</bdi>.</li><li>Do not use the strap if it is torn or cut, the stitching is damaged, it has heat or chemical damage, the label is missing or unreadable, or the ratchet or hook is bent.</li><li>Do not knot the strap, and never use it for lifting.</li></ul>`],
+ ['Checklist before departure',`<ul class="chk-l"><li>The truck suits the load, and the floor is clean and dry, with no oil or snow.</li><li>Payload and axle loads are not exceeded. Heavy items low and in the middle.</li><li>The load is against the headboard and gaps are filled.</li><li>Enough straps, and the straps are undamaged with readable labels.</li><li>Edge protectors on sharp edges.</li><li>Doors and sides are closed, and nothing is loose or sticking out.</li><li>After the first kilometres and after every hard braking: check the tension and tighten the straps again.</li></ul>`],
+ ['Your responsibility',`Under ${D('§22 StVO')} the load must be stowed and secured so that it does not slide, fall, roll or drop even when braking hard or swerving suddenly, following recognised technical rules such as ${D('VDI 2700')} and ${D('EN 12195-1')}. The driver is responsible together with the loader and the vehicle owner. Under ${D('§23 StVO')} the load must be safe before and during the trip.`]];
 
 const SOS=[
  {t:'How to describe your location on an emergency call',de:'Standort angeben',s:['Give the road, e.g. motorway A 7, and the direction '+D('Fahrtrichtung')+' , meaning the city you are heading to.','Every 500 m on the right-hand side there are small signs with the road number and kilometre '+D('Stationszeichen')+'. Read the nearest one.','Name the last exit or service area you passed.','A call from the orange emergency phone sends your location automatically. The phones are every 2 km on both sides; black arrows on the '+D('Leitpfosten')+' point to the nearest one.','Ready sentence: '+D('Ich stehe auf der A … Richtung …, bei Kilometer …, nach der Ausfahrt …')+'.']},
@@ -653,6 +723,14 @@ const QUIZ=[
  ['tech','Why is winter diesel used?',['Cheaper','Doesn\'t gel easily in the cold','More powerful'],1,'It stops the paraffin in diesel from gelling in the cold.'],
  ['tech','At about what temperature does AdBlue freeze?',['0°','-11°','-30°'],1,'At about minus 11 degrees.'],
  ['tech','What is the particulate filter (DPF) for?',['Cleaning the oil','Trapping soot from the exhaust','Cleaning the cab air'],1,'It traps soot from the exhaust gas.'],
+ ['load','Friction securing (kraftschlüssig) means …',['The load is against the wall so it cannot move','Straps press the load onto the floor, so friction rises','The strap ties the load directly to the lashing point'],1,'In friction securing the straps press the load onto the floor. Blocking with a wall or bar is form-fit securing.'],
+ ['load','A blocking bar (Sperrbalken) behind the load is …',['form-fit securing','friction securing','no securing at all'],0,'The bar blocks the load so it cannot move. That is form-fit securing (formschlüssig).'],
+ ['load','In direct lashing (Direktzurren), which value on the strap label matters?',['STF','LC','The strap\'s length'],1,'In direct lashing the strap holds the load with its own strength, so LC matters. STF is for top-over lashing.'],
+ ['load','The headboard of a Code XL body (EN 12642) holds …',['25% of the payload','40% , up to 5000 daN','50% of the payload'],2,'Code XL: headboard 50%, sides 40%, rear 30%. Code L: headboard 40%, up to 5000 daN.'],
+ ['load','What colour is the label of a polyester lashing strap?',['Blue','Green','Brown'],0,'Blue polyester, green polyamide, brown polypropylene (EN 12195-2).'],
+ ['load','A lashing point on a truck with a permitted weight over 12 t must hold at least …',['800 daN','1000 daN','2000 daN'],2,'Under EN 12640: over 12 t 2000 daN, over 7.5 to 12 t 1000 daN, over 3.5 to 7.5 t 800 daN.'],
+ ['load','Why use edge protectors (Kantenschutz)?',['So the strap looks nicer','To protect the strap from cuts and to protect the load','To make the strap longer'],1,'A sharp edge cuts the strap and damages the load. The edge protector goes between them.'],
+ ['load','When do you check the straps and tighten them again?',['Only at the end of the trip','After the first kilometres and after every hard braking','Not needed after departure'],1,'Vibration and braking loosen the straps, so check them after a short distance and after every hard braking.'],
  ['load','What size is a Euro pallet?',['1200 × 800  mm','1200 × 1000  mm','1000 × 800  mm'],0,'1200 × 800  mm.'],
  ['load','A torn lashing strap, or one with an unreadable label…',['Use carefully','Don\'t use it','Use for light loads'],1,'Don\'t use a damaged strap or one without a readable label.'],
  ['load','Where do you put heavy goods?',['On top','At the bottom and in the middle','Only at the back'],1,'At the bottom and in the middle, so the centre of gravity stays low.'],
@@ -944,23 +1022,54 @@ function vDrive(){return`<h2>Driving and rest</h2>${timerHTML()}
  <div class="card"><h3>Rules in short</h3><table><tbody>${LAWS[0].rows.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join('')}</tbody></table><a href="#laws">All laws →</a></div>`}
 
 /* ---------- load securing ---------- */
-const LD0={m:1000,mu:'0.45',a:80,stf:500,wall:true};let LD=store.get('lkw-load',{...LD0});
+const LD0={m:1000,mu:'0.45',a:80,stf:500,wall:true,back:false,side:false,lc:2500,ad:30,b:30};let LD={...LD0,...store.get('lkw-load',{}),mode:store.get('lkw-load',{}).mode||'n'};
 const ldMod=()=>Object.keys(LD0).some(k=>String(LD[k])!==String(LD0[k]));
 function lrSync(){const b=$('#lreset');if(b)b.classList.toggle('yel',ldMod())}
-function loadCalc(){const m=+LD.m||0,mu=+LD.mu,a=(+LD.a||90)*Math.PI/180,F=(+LD.stf||1)*10,g=9.81,fs=1.1;
- const n=c=>c<=mu?0:Math.ceil((c-mu)*m*g*fs/(2*mu*Math.sin(a)*F));const fw=n(0.8),sd=n(0.5);
- const need=Math.max(LD.wall?0:fw,sd,m>0?1:0);
+/* EN 12195-1:2010. Top-over: fs 1.25 forward, 1.1 backward and sideways. Diagonal: fμ 0.75 (1.0 for rubber anti-slip mats), 2 lashings per direction */
+function loadCalc(){const m=+LD.m||0,mu=+LD.mu,g=9.81,R=Math.PI/180;
+ const dirs=[['fw','forward',0.8,1.25,LD.wall],['bk','backward',0.5,1.1,LD.back],['sd','sideways',0.5,1.1,LD.side]];
+ const blockF=c=>Math.max(0,Math.round((c-mu)*m*g/10));
+ const blk=dirs.filter(d=>d[4]).map(d=>`<li>${d[1]}: The block must hold about <bdi dir="ltr">${blockF(d[2])} daN</bdi></li>`).join('');
+ const blkHTML=blk?`<p class="mut" style="margin:8px 0 2px">Blocked directions (form-fit):</p><ul style="margin:0">${blk}</ul>`:'';
+ const note='<p class="mut">Approximate, based on EN 12195-1, for sliding only, not tipping. The company\'s rules and the official tables decide.</p>';
+ if(LD.mode==='d'){const LC=+LD.lc||0,a=(+LD.ad||0)*R,b=(+LD.b||0)*R,fm=mu>=0.6?1:0.75;
+  const req=(c,cb)=>{const den=2*(Math.cos(a)*cb+fm*mu*Math.sin(a));const v=(c-fm*mu)*m*g/10/den;return den<=0?Infinity:Math.max(0,Math.ceil(v))};
+  const rows=dirs.map(d=>{const v=d[4]?null:req(d[2],d[0]==='sd'?Math.sin(b):Math.cos(b));return[d,v]});
+  const mx=Math.max(0,...rows.filter(r=>r[1]!==null).map(r=>r[1]));const ok=mx<=LC;
+  return`<div class="res ${ok?'':'bad'}"><span class="mut">LC needed per lashing (4 diagonal lashings)</span><div class="big"><bdi dir="ltr">${isFinite(mx)?mx:'—'} daN</bdi></div><span>${ok?'Your lashing is enough ✓':'Your lashing is not enough ✗'} (<bdi dir="ltr">LC ${LC} daN</bdi>)</span></div>
+  <table><tbody>${rows.map(([d,v])=>`<tr><td>against movement ${d[1]} (${LANG==='de'?String(d[2]).replace('.',','):d[2]})</td><td class="num">${v===null?'blocked':`<bdi dir="ltr">${v} daN</bdi>`}</td></tr>`).join('')}</tbody></table>
+  ${blkHTML}<p class="tip">The lashing points must hold the same force. In direct lashing the strap is only tightened so it is not slack.</p>${note}`}
+ const a=(+LD.a||90)*R,F=(+LD.stf||1)*10;
+ const n=(c,fs)=>c<=mu?0:Math.ceil((c-mu)*m*g*fs/(2*mu*Math.sin(a)*F));
+ const rows=dirs.map(d=>[d,d[4]?null:n(d[2],d[3])]);
+ const need=Math.max(m>0?1:0,...rows.filter(r=>r[1]!==null).map(r=>r[1]));
  return`<div class="res ${need>8?'bad':''}"><span class="mut">Minimum straps for top-over lashing</span><div class="big">${need}</div></div>
- <table><tbody><tr><td>against forward movement (0.8)</td><td class="num">${LD.wall?'Headboard':fw}</td></tr><tr><td>against sideways and backward movement (0.5)</td><td class="num">${sd}</td></tr></tbody></table>
- ${need>8?'<p class="tip">That is a lot. Use anti-slip mats, form-fit loading or direct lashing.</p>':''}
- <p class="mut">Approximate calculation after EN 12195-1, for sliding only, not tipping. Company rules and official tables decide.</p>`}
-function vLoad(){return`<h2>Load securing</h2>
- <div class="card"><h3>Strap calculator</h3>${PIC_LASH}<div class="two"><label class="f">Load weight kg<input type="number" inputmode="numeric" id="lm" value="${LD.m}" min="0"></label><label class="f">STF on the strap daN<input type="number" inputmode="numeric" id="lstf" value="${LD.stf}" min="50"></label></div>
- <div class="two"><label class="f">Floor and load<select id="lmu">${[['0.2','Metal on metal (0.2)'],['0.3','smooth or wet (0.3)'],['0.45','Wood on wood (0.45)'],['0.6','with anti-slip mat (0.6)']].map(o=>`<option value="${o[0]}" ${LD.mu===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label><label class="f">Strap angle °<input type="number" inputmode="numeric" id="la" value="${LD.a}" min="20" max="90"></label></div>
- <label class="chk"><input type="checkbox" id="lwall" ${LD.wall?'checked':''}><span>Load is against a strong headboard</span></label>
+ <table><tbody>${rows.map(([d,v])=>`<tr><td>against movement ${d[1]} (${LANG==='de'?String(d[2]).replace('.',','):d[2]})</td><td class="num">${v===null?'blocked':v}</td></tr>`).join('')}</tbody></table>
+ ${blkHTML}${need>8?'<p class="tip">That is a lot. Use anti-slip mats, form-fit blocking or direct lashing.</p>':''}${note}`}
+const LMETH=[
+ ['1. Form-fit securing','formschlüssig',`${PIC_FORM}<p>The load cannot move because something blocks it: the headboard, the sides, a blocking bar or other load right next to it.</p><ul><li>Load against the headboard, with no gaps between items or to the sides.</li><li>Fill gaps, for example with empty pallets, airbags or wood.</li><li>At the back: a blocking bar or doors approved for it.</li><li>A block holds only as much as it is strong. See «Strength of the truck body».</li></ul><p class="tip">This is often the easiest and safest method, and needs fewer straps.</p>`],
+ ['2. Friction securing','kraftschlüssig',`${PIC_LASH}<p>The straps press the load onto the floor, so friction rises and stops it sliding. This is top-over lashing ${D('Niederzurren')}.</p><ul><li>What matters here is the tension ${D('STF')} on the strap label.</li><li>The closer the angle α is to 90°, the harder the load is pressed down.</li><li>With a heavy load and a smooth floor you need many straps. Anti-slip mats cut the number a lot.</li><li>Vibration loosens straps: check the tension after a short distance.</li></ul>`],
+ ['3. Direct lashing','Direktzurren',`${PIC_DIAG}${PIC_DIAG2}<p>The strap ties the load itself to the lashing point and holds it directly with its own strength.</p><ul><li>What matters here is ${D('LC')} on the label and the strength of the lashing point.</li><li><b>Diagonal lashing</b> ${D('Diagonalzurren')}: four lashings from the corners of the load to the lashing points, angled forward, backward and sideways.</li><li><b>Inclined lashing</b> ${D('Schrägzurren')}: each lashing works in one direction only, so more lashings are needed.</li><li>Suited to machines, vehicles and heavy loads that have lashing points.</li></ul>`],
+ ['4. Combined securing','',`<p>In practice the methods are often combined. Example: the load is against the headboard (form-fit) and straps over the top stop it moving sideways and backward (friction). Choose the blocked directions in the calculator, and it calculates only the others.</p>`]];
+function vLoad(){const nd=LD.mode==='d';return`<h2>Load securing</h2>
+ <p class="tip">The rule: the load must not move even when braking hard or swerving suddenly. There are two basic methods: <b>form-fit blocking</b> and <b>friction</b>, and a third method, <b>Direct lashing</b>.</p>
+ <h3>Load securing methods</h3>
+ ${LMETH.map((x,i)=>`<details ${i===0?'open':''}><summary>${x[0]}${x[1]?' '+D(x[1]):''}</summary><div>${x[2]}</div></details>`).join('')}
+ <div class="card"><h3>Strap calculator</h3>
+ <div class="seg"><button data-lmode="n" aria-pressed="${!nd}">Top-over lashing</button><button data-lmode="d" aria-pressed="${nd}">Diagonal lashing</button></div>
+ ${nd?PIC_DIAG2:PIC_LASH}
+ <div class="two"><label class="f">Load weight kg<input type="number" inputmode="numeric" id="lm" value="${LD.m}" min="0"></label>
+ ${nd?`<label class="f">LC per lashing daN<input type="number" inputmode="numeric" id="llc" value="${LD.lc}" min="50"></label>`:`<label class="f">STF on the strap daN<input type="number" inputmode="numeric" id="lstf" value="${LD.stf}" min="50"></label>`}</div>
+ <div class="two"><label class="f">Floor and load<select id="lmu">${[['0.2','Metal on metal (0.2)'],['0.3','smooth or wet (0.3)'],['0.45','Wood on wood (0.45)'],['0.6','with anti-slip mat (0.6)']].map(o=>`<option value="${o[0]}" ${LD.mu===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label>
+ ${nd?`<label class="f">Angle α °<input type="number" inputmode="numeric" id="lad" value="${LD.ad}" min="0" max="90"></label>`:`<label class="f">Strap angle α °<input type="number" inputmode="numeric" id="la" value="${LD.a}" min="20" max="90"></label>`}</div>
+ ${nd?`<div class="two"><label class="f">Angle β °<input type="number" inputmode="numeric" id="lb" value="${LD.b}" min="0" max="90"></label><span></span></div>`:''}
+ <p class="mut" style="margin:6px 0 2px">Load blocked (form-fit):</p>
+ <label class="chk"><input type="checkbox" id="lwall" ${LD.wall?'checked':''}><span>Front: against a strong headboard</span></label>
+ <label class="chk"><input type="checkbox" id="lback" ${LD.back?'checked':''}><span>Back: blocking bar or approved doors</span></label>
+ <label class="chk"><input type="checkbox" id="lside" ${LD.side?'checked':''}><span>Sides: strong side walls or stakes with boards</span></label>
  <button class="btn ${ldMod()?'yel':''}" id="lreset" style="width:100%;margin:4px 0 10px">↺ Reset to starting values</button>
  <div id="lo">${loadCalc()}</div></div>
- ${LOADINFO.map((x,i)=>`<details ${i===0?'open':''}><summary>${x[0]}</summary><div>${x[1].startsWith('<')?x[1]:`<p>${x[1]}</p>`}</div></details>`).join('')}`}
+ ${LOADINFO.map(x=>`<details><summary>${x[0]}</summary><div>${x[1].startsWith('<')?x[1]:`<p>${x[1]}</p>`}</div></details>`).join('')}`}
 
 /* ---------- emergencies ---------- */
 let disp=store.get('lkw-disp','');
@@ -1467,7 +1576,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.dataset.m){setMode(b.dataset.m);return}
  if(b.id==='ext'){if(!T.ext){const used=weekStats().ext-(cur().d>540*M?1:0);if(used>=2){sayNote('You have already used two 10-hour days this week. Today your limit is 9 hours.');return}}T.ext=!T.ext;store.set('lkw-timer',T);render();return}
  if(b.id==='rst'){resetDay();return}
- if(b.id==='lreset'){LD={...LD0};store.set('lkw-load',LD);render();return}
+ if(b.id==='lreset'){LD={...LD0,mode:LD.mode};store.set('lkw-load',LD);render();return}
+ if(b.dataset.lmode){LD.mode=b.dataset.lmode;store.set('lkw-load',LD);render();return}
  if(b.id==='feron'){T.fer=true;store.set('lkw-timer',T);render();return}
  if(b.id==='feroff'){T.fer=false;store.set('lkw-timer',T);render();return}
  if(b.id==='fint'){if((T.fn||0)>=2)return;T.fi=Date.now();T.fn=(T.fn||0)+1;if(!T.fi1)T.fi1=T.fi;store.set('lkw-timer',T);render();return}
@@ -1512,7 +1622,7 @@ document.addEventListener('change',e=>{const t=e.target,c=t.dataset.c;
  if(c!==undefined){chk[c]=t.checked;store.set('lkw-chk',chk);store.set('lkw-chk-day',new Date().toISOString().slice(0,10));const p=document.querySelector('.card .pill');if(p)p.textContent=CHECK.filter((_,i)=>chk[i]).length+'/'+CHECK.length;return}
  if(t.closest('#tripf')){const k=t.id;TR[k]=t.type==='checkbox'?t.checked:t.value;store.set('lkw-trip',TR);if(k==='route'){lastRoute='';render()}else $('#tripo').innerHTML=tripOut();return}
  if(t.id==='pext'){PL.ext=t.checked;store.set('lkw-plan',PL);$('#plo').innerHTML=planHTML();return}
- if(t.id==='lwall'||t.id==='lmu'){LD[t.id==='lwall'?'wall':'mu']=t.id==='lwall'?t.checked:t.value;store.set('lkw-load',LD);$('#lo').innerHTML=loadCalc();lrSync();return}
+ if(t.id==='lwall'||t.id==='lback'||t.id==='lside'||t.id==='lmu'){const k={lwall:'wall',lback:'back',lside:'side',lmu:'mu'}[t.id];LD[k]=t.id==='lmu'?t.value:t.checked;store.set('lkw-load',LD);$('#lo').innerHTML=loadCalc();lrSync();return}
  if(t.id==='plmine'||t.id==='plother'){PLS[t.id==='plmine'?'mine':'other']=t.value;store.set('lkw-pl',PLS);$('#phl').innerHTML=phList();return}
  if(t.id==='alerton'){store.set('lkw-alert',t.checked);return}
  if(t.id==='voiceon'){store.set('lkw-voice',t.checked);return}
@@ -1537,7 +1647,7 @@ document.addEventListener('input',e=>{const t=e.target,id=t.id;
  if(id==='q')$('#res').innerHTML=searchAll(t.value);
  else if(id==='gq')$('#gl').innerHTML=glossRows(t.value);
  else if(id==='pkm'||id==='pv'||id==='pst'){const v=id==='pst'?t.value:+t.value;if(id!=='pst'&&!(v>0))return;PL[{pkm:'km',pv:'v',pst:'start'}[id]]=v;store.set('lkw-plan',PL);$('#plo').innerHTML=planHTML()}
- else if(id==='lm'||id==='la'||id==='lstf'){LD[{lm:'m',la:'a',lstf:'stf'}[id]]=+t.value||0;store.set('lkw-load',LD);$('#lo').innerHTML=loadCalc();lrSync()}
+ else if(['lm','la','lstf','llc','lad','lb'].includes(id)){LD[{lm:'m',la:'a',lstf:'stf',llc:'lc',lad:'ad',lb:'b'}[id]]=+t.value||0;store.set('lkw-load',LD);$('#lo').innerHTML=loadCalc();lrSync()}
  else if(id==='disp'){disp=t.value;store.set('lkw-disp',disp)}
  else if(id==='rplace'||id==='rnote'||id==='rpg'||id==='rpr'||id==='rps'){RL.cur[{rplace:'place',rnote:'note',rpg:'pg',rpr:'pr',rps:'ps'}[id]]=t.value;store.set('lkw-ramp',RL)}
  else if(id.startsWith('c_')&&id!=='c_road'){CA[id.slice(2)]=+t.value||0;store.set('lkw-calc',CA);$('#o_stop').innerHTML=stopHTML();$('#o_w').innerHTML=wHTML();$('#o_f').innerHTML=fHTML()}});
