@@ -941,6 +941,8 @@ function vDrive(){return`<h2>القيادة والراحة</h2>${timerHTML()}
 
 /* ---------- load securing ---------- */
 const LD0={m:1000,mu:'0.45',a:80,stf:500,wall:true};let LD=store.get('lkw-load',{...LD0});
+const ldMod=()=>Object.keys(LD0).some(k=>String(LD[k])!==String(LD0[k]));
+function lrSync(){const b=$('#lreset');if(b)b.classList.toggle('yel',ldMod())}
 function loadCalc(){const m=+LD.m||0,mu=+LD.mu,a=(+LD.a||90)*Math.PI/180,F=(+LD.stf||1)*10,g=9.81,fs=1.1;
  const n=c=>c<=mu?0:Math.ceil((c-mu)*m*g*fs/(2*mu*Math.sin(a)*F));const fw=n(0.8),sd=n(0.5);
  const need=Math.max(LD.wall?0:fw,sd,m>0?1:0);
@@ -952,7 +954,7 @@ function vLoad(){return`<h2>تأمين الحمولة</h2>
  <div class="card"><h3>حاسبة الأحزمة</h3>${PIC_LASH}<div class="two"><label class="f">وزن الحمولة كغ<input type="number" inputmode="numeric" id="lm" value="${LD.m}" min="0"></label><label class="f">STF على الحزام daN<input type="number" inputmode="numeric" id="lstf" value="${LD.stf}" min="50"></label></div>
  <div class="two"><label class="f">الأرضية والحمولة<select id="lmu">${[['0.2','معدن على معدن (0.2)'],['0.3','أملس أو مبلل (0.3)'],['0.45','خشب على خشب (0.45)'],['0.6','مع حصيرة منع الانزلاق (0.6)']].map(o=>`<option value="${o[0]}" ${LD.mu===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label><label class="f">زاوية الحزام °<input type="number" inputmode="numeric" id="la" value="${LD.a}" min="20" max="90"></label></div>
  <label class="chk"><input type="checkbox" id="lwall" ${LD.wall?'checked':''}><span>الحمولة ملاصقة للجدار الأمامي القوي</span></label>
- <button class="btn" id="lreset" style="width:100%;margin:4px 0 10px">↺ الرجوع إلى القيم الأولية</button>
+ <button class="btn ${ldMod()?'yel':''}" id="lreset" style="width:100%;margin:4px 0 10px">↺ الرجوع إلى القيم الأولية</button>
  <div id="lo">${loadCalc()}</div></div>
  ${LOADINFO.map((x,i)=>`<details ${i===0?'open':''}><summary>${x[0]}</summary><div>${x[1].startsWith('<')?x[1]:`<p>${x[1]}</p>`}</div></details>`).join('')}`}
 
@@ -1506,7 +1508,7 @@ document.addEventListener('change',e=>{const t=e.target,c=t.dataset.c;
  if(c!==undefined){chk[c]=t.checked;store.set('lkw-chk',chk);store.set('lkw-chk-day',new Date().toISOString().slice(0,10));const p=document.querySelector('.card .pill');if(p)p.textContent=CHECK.filter((_,i)=>chk[i]).length+'/'+CHECK.length;return}
  if(t.closest('#tripf')){const k=t.id;TR[k]=t.type==='checkbox'?t.checked:t.value;store.set('lkw-trip',TR);if(k==='route'){lastRoute='';render()}else $('#tripo').innerHTML=tripOut();return}
  if(t.id==='pext'){PL.ext=t.checked;store.set('lkw-plan',PL);$('#plo').innerHTML=planHTML();return}
- if(t.id==='lwall'||t.id==='lmu'){LD[t.id==='lwall'?'wall':'mu']=t.id==='lwall'?t.checked:t.value;store.set('lkw-load',LD);$('#lo').innerHTML=loadCalc();return}
+ if(t.id==='lwall'||t.id==='lmu'){LD[t.id==='lwall'?'wall':'mu']=t.id==='lwall'?t.checked:t.value;store.set('lkw-load',LD);$('#lo').innerHTML=loadCalc();lrSync();return}
  if(t.id==='plmine'||t.id==='plother'){PLS[t.id==='plmine'?'mine':'other']=t.value;store.set('lkw-pl',PLS);$('#phl').innerHTML=phList();return}
  if(t.id==='alerton'){store.set('lkw-alert',t.checked);return}
  if(t.id==='voiceon'){store.set('lkw-voice',t.checked);return}
@@ -1531,7 +1533,7 @@ document.addEventListener('input',e=>{const t=e.target,id=t.id;
  if(id==='q')$('#res').innerHTML=searchAll(t.value);
  else if(id==='gq')$('#gl').innerHTML=glossRows(t.value);
  else if(id==='pkm'||id==='pv'||id==='pst'){const v=id==='pst'?t.value:+t.value;if(id!=='pst'&&!(v>0))return;PL[{pkm:'km',pv:'v',pst:'start'}[id]]=v;store.set('lkw-plan',PL);$('#plo').innerHTML=planHTML()}
- else if(id==='lm'||id==='la'||id==='lstf'){LD[{lm:'m',la:'a',lstf:'stf'}[id]]=+t.value||0;store.set('lkw-load',LD);$('#lo').innerHTML=loadCalc()}
+ else if(id==='lm'||id==='la'||id==='lstf'){LD[{lm:'m',la:'a',lstf:'stf'}[id]]=+t.value||0;store.set('lkw-load',LD);$('#lo').innerHTML=loadCalc();lrSync()}
  else if(id==='disp'){disp=t.value;store.set('lkw-disp',disp)}
  else if(id==='rplace'||id==='rnote'||id==='rpg'||id==='rpr'||id==='rps'){RL.cur[{rplace:'place',rnote:'note',rpg:'pg',rpr:'pr',rps:'ps'}[id]]=t.value;store.set('lkw-ramp',RL)}
  else if(id.startsWith('c_')&&id!=='c_road'){CA[id.slice(2)]=+t.value||0;store.set('lkw-calc',CA);$('#o_stop').innerHTML=stopHTML();$('#o_w').innerHTML=wHTML();$('#o_f').innerHTML=fHTML()}});
