@@ -11526,5 +11526,9 @@
 "منذ 1.1.2025 رسوم حسب المسافة للشاحنات من 12 طن، بتذكرة رقمية أو جهاز OBU. ومن 5.1.2027 (متوقع) تشمل الشاحنات فوق 3.5 طن. ورسوم جسر ستوربيلت.": [
 "Seit 1.1.2025 streckenabhängige Maut für Lkw ab 12 t, mit digitalem Ticket oder OBU. Ab 5.1.2027 (voraussichtlich) auch für Lkw über 3,5 t. Dazu Brückenmaut Storebælt.",
 "Since 1.1.2025 distance-based toll for trucks from 12 t, with a digital ticket or OBU. From 5.1.2027 (expected) also for trucks over 3.5 t. Plus the Storebælt bridge toll."
+],
+"الرجوع إلى القيم الأولية": [
+"Auf Anfangswerte zurücksetzen",
+"Reset to starting values"
 ]
 }

@@ -940,7 +940,7 @@ function vDrive(){return`<h2>القيادة والراحة</h2>${timerHTML()}
  <div class="card"><h3>القواعد باختصار</h3><table><tbody>${LAWS[0].rows.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join('')}</tbody></table><a href="#laws">كل القوانين ←</a></div>`}
 
 /* ---------- load securing ---------- */
-let LD=store.get('lkw-load',{m:1000,mu:'0.45',a:80,stf:500,wall:true});
+const LD0={m:1000,mu:'0.45',a:80,stf:500,wall:true};let LD=store.get('lkw-load',{...LD0});
 function loadCalc(){const m=+LD.m||0,mu=+LD.mu,a=(+LD.a||90)*Math.PI/180,F=(+LD.stf||1)*10,g=9.81,fs=1.1;
  const n=c=>c<=mu?0:Math.ceil((c-mu)*m*g*fs/(2*mu*Math.sin(a)*F));const fw=n(0.8),sd=n(0.5);
  const need=Math.max(LD.wall?0:fw,sd,m>0?1:0);
@@ -952,6 +952,7 @@ function vLoad(){return`<h2>تأمين الحمولة</h2>
  <div class="card"><h3>حاسبة الأحزمة</h3>${PIC_LASH}<div class="two"><label class="f">وزن الحمولة كغ<input type="number" inputmode="numeric" id="lm" value="${LD.m}" min="0"></label><label class="f">STF على الحزام daN<input type="number" inputmode="numeric" id="lstf" value="${LD.stf}" min="50"></label></div>
  <div class="two"><label class="f">الأرضية والحمولة<select id="lmu">${[['0.2','معدن على معدن (0.2)'],['0.3','أملس أو مبلل (0.3)'],['0.45','خشب على خشب (0.45)'],['0.6','مع حصيرة منع الانزلاق (0.6)']].map(o=>`<option value="${o[0]}" ${LD.mu===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label><label class="f">زاوية الحزام °<input type="number" inputmode="numeric" id="la" value="${LD.a}" min="20" max="90"></label></div>
  <label class="chk"><input type="checkbox" id="lwall" ${LD.wall?'checked':''}><span>الحمولة ملاصقة للجدار الأمامي القوي</span></label>
+ <button class="btn" id="lreset" style="width:100%;margin:4px 0 10px">↺ الرجوع إلى القيم الأولية</button>
  <div id="lo">${loadCalc()}</div></div>
  ${LOADINFO.map((x,i)=>`<details ${i===0?'open':''}><summary>${x[0]}</summary><div>${x[1].startsWith('<')?x[1]:`<p>${x[1]}</p>`}</div></details>`).join('')}`}
 
@@ -1460,6 +1461,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.dataset.m){setMode(b.dataset.m);return}
  if(b.id==='ext'){if(!T.ext){const used=weekStats().ext-(cur().d>540*M?1:0);if(used>=2){sayNote('استخدمت يومي 10 ساعات هذا الأسبوع. اليوم حدك 9 ساعات.');return}}T.ext=!T.ext;store.set('lkw-timer',T);render();return}
  if(b.id==='rst'){resetDay();return}
+ if(b.id==='lreset'){LD={...LD0};store.set('lkw-load',LD);render();return}
  if(b.id==='feron'){T.fer=true;store.set('lkw-timer',T);render();return}
  if(b.id==='feroff'){T.fer=false;store.set('lkw-timer',T);render();return}
  if(b.id==='fint'){if((T.fn||0)>=2)return;T.fi=Date.now();T.fn=(T.fn||0)+1;if(!T.fi1)T.fi1=T.fi;store.set('lkw-timer',T);render();return}
