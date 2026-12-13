@@ -11228,7 +11228,7 @@
 "Tachograph: waiting at the dock is usually recorded as availability"
 ],
 "منحدر نازل خطير. الرقم يبيّن درجة الانحدار بالنسبة المئوية. اختر غياراً منخفضاً قبل بداية النزول، واستعمل الفرامل المساعدة (Retarder أو فرامل المحرك)، ولا تضغط فرامل القدم طويلاً حتى لا تسخن وتضعف.": [
-"Gefährliches Gefälle. Die Zahl gibt die Neigung in Prozent an. Wählen Sie vor Beginn der Abfahrt einen niedrigen Gang, nutzen Sie die Dauerbremse (Retarder oder Motorbremse) und bremsen Sie nicht lange mit der Betriebsbremse, damit sie nicht heiß wird und nachlässt.",
+"Gefährliches Gefälle. Die Zahl gibt die Neigung in Prozent an. Wähle vor Beginn der Abfahrt einen niedrigen Gang, nutze die Dauerbremse (Retarder oder Motorbremse) und bremse nicht lange mit der Betriebsbremse, damit sie nicht heiß wird und nachlässt.",
 "Dangerous descent. The number shows the gradient in percent. Choose a low gear before the descent begins, use the endurance brake (retarder or engine brake), and do not hold the service brake for long, so it does not overheat and lose power."
 ],
 "طريق صاعد شديد. الرقم يبيّن درجة الصعود بالنسبة المئوية. الشاحنة المحمّلة تبطئ كثيراً هنا، فاختر الغيار المناسب مبكراً، وانتبه إلى أن السيارات قد تتجاوزك.": [
@@ -11240,11 +11240,107 @@
 "Start of a low-emission zone (Umweltzone). A motor vehicle may only enter if it has the emissions sticker (Plakette) in the colour shown on the additional plate below, usually green. This also applies to foreign trucks. The zone ends at sign 270.2."
 ],
 "على الطريق السريع: يوجد مجمّع خدمات للشاحنات (Autohof) قريب جداً من المخرج القادم. تظهر هذه اللافتة مرة واحدة على يمين الطريق قبل لافتة المخرج بـ 500 إلى 1000 متر، وتبيّن اللوحة الإضافية برموز ما يقدّمه المجمّع. المجمّع يكون خارج الطريق السريع، فأنت تخرج منه للوصول إليه.": [
-"Auf der Autobahn: Ein Autohof liegt in unmittelbarer Nähe der nächsten Ausfahrt. Das Zeichen steht einmal am rechten Fahrbahnrand, 500 bis 1 000 m vor dem Ausfahrtschild (Zeichen 448). Ein Zusatzzeichen zeigt mit Symbolen, was der Autohof anbietet. Der Autohof liegt außerhalb der Autobahn, Sie müssen also abfahren.",
+"Auf der Autobahn: Ein Autohof liegt in unmittelbarer Nähe der nächsten Ausfahrt. Das Zeichen steht einmal am rechten Fahrbahnrand, 500 bis 1 000 m vor dem Ausfahrtschild (Zeichen 448). Ein Zusatzzeichen zeigt mit Symbolen, was der Autohof anbietet. Der Autohof liegt außerhalb der Autobahn, du musst also abfahren.",
 "On the motorway: a truck stop (Autohof) is very close to the next exit. The sign appears once on the right side, 500 to 1,000 m before the exit sign (sign 448). An additional plate shows with symbols what the truck stop offers. The truck stop is off the motorway, so you have to leave it to get there."
 ],
-"صور اللافتات: Wikimedia Commons (ملكية عامة)، وصورة اللافتة 110 مأخوذة من صورة اللافتة 108 بعد قلبها.": [
-"Bilder der Zeichen: Wikimedia Commons (gemeinfrei); das Bild von Zeichen 110 ist aus dem gespiegelten Bild von Zeichen 108 erstellt.",
-"Sign images: Wikimedia Commons (public domain); the image of sign 110 was made from the mirrored image of sign 108."
+"انتهت فترة الـ 24 ساعة": [
+"Der 24-Stunden-Zeitraum ist abgelaufen",
+"The 24-hour period has ended"
+],
+"كان يجب أن تبدأ الراحة اليومية قبل الساعة": [
+"Die tägliche Ruhezeit hätte begonnen werden müssen vor",
+"You had to start your daily rest before"
+],
+"لم يعد ممكناً أخذ راحة يومية عادية (11 ساعة) في وقتها": [
+"Eine regelmäßige tägliche Ruhezeit (11 Stunden) ist nicht mehr rechtzeitig möglich",
+"A regular daily rest (11 hours) is no longer possible in time"
+],
+"يبقى فقط الراحة المختصرة (9 ساعات)، ويجب أن تبدأ قبل الساعة": [
+"Es bleibt nur die reduzierte Ruhezeit (9 Stunden). Sie muss beginnen vor",
+"Only the reduced rest (9 hours) is left, and it must start before"
+],
+"الراحة المختصرة مسموحة 3 مرات فقط بين راحتين أسبوعيتين.": [
+"Die reduzierte Ruhezeit ist nur 3-mal zwischen zwei wöchentlichen Ruhezeiten erlaubt.",
+"The reduced rest is allowed only 3 times between two weekly rests."
+],
+"خذ استراحة الآن. المجموع في اليوم 30 دقيقة، و45 دقيقة إذا زاد العمل على 9 ساعات، ويمكن تقسيمها إلى أجزاء من 15 دقيقة على الأقل.": [
+"Mach jetzt eine Pause. Insgesamt 30 Minuten am Tag, 45 Minuten bei mehr als 9 Stunden Arbeit. Teilen in Abschnitte von mindestens 15 Minuten ist erlaubt.",
+"Take a break now. In total 30 minutes a day, 45 minutes if you work more than 9 hours. It can be split into parts of at least 15 minutes."
+],
+"نهاية العمل اليومي": [
+"Ende der täglichen Arbeitszeit",
+"end of the work day"
+],
+"مدة الاستراحة الآن": [
+"Pause bisher",
+"Break so far"
+],
+"تجاوزت:": [
+"Überschritten:",
+"Exceeded:"
+],
+"باقي حتى": [
+"Noch bis",
+"Left until"
+],
+"استراحة القيادة: باقي": [
+"Lenkzeitpause: noch",
+"Driving break: still"
+],
+"حتى تكتمل": [
+"bis zu",
+"until you reach"
+],
+"أو خذ الآن 15 دقيقة، ثم 30 دقيقة لاحقاً).": [
+"oder jetzt 15 Minuten und später 30 Minuten).",
+"or take 15 minutes now and 30 minutes later)."
+],
+"قانون العمل: تُحسب الاستراحة بعد 15 دقيقة. باقي": [
+"Arbeitszeitgesetz: Die Pause zählt ab 15 Minuten. Noch",
+"Working Hours Act: the break counts after 15 minutes. Still"
+],
+"أخذت الجزء الأول من استراحة القيادة. تحتاج الآن 30 دقيقة أخرى.": [
+"Du hast den ersten Teil der Lenkzeitpause gemacht. Du brauchst jetzt noch 30 Minuten.",
+"You have taken the first part of the driving break. You now need another 30 minutes."
+],
+"أخذت الجزء الأول من استراحة القيادة. تحتاج 30 دقيقة أخرى قبل أن تكمل 4.5 ساعات قيادة.": [
+"Du hast den ersten Teil der Lenkzeitpause gemacht. Du brauchst noch 30 Minuten, bevor du 4,5 Stunden Lenkzeit erreichst.",
+"You have taken the first part of the driving break. You need another 30 minutes before you reach 4.5 hours of driving."
+],
+"دقيقة استراحة بالمجموع.": [
+"Minuten Pause insgesamt.",
+"minutes of break in total."
+],
+"أخذت": [
+"Gemacht:",
+"Taken:"
+],
+"لم تأخذ استراحة بعد.": [
+"Du hast noch keine Pause gemacht.",
+"You have not taken a break yet."
+],
+"ابدأ الراحة اليومية قبل": [
+"Tägliche Ruhezeit beginnen vor",
+"Start daily rest before"
+],
+"عمل آخر»: تحميل، تفريغ، فحص، أوراق. «انتظار (استعداد)»: انتظار مدته معروفة مسبقاً. الحد الأقرب هو الذي يُطبَّق. وقت بدء الراحة اليومية يُحسب من أول عمل بعد آخر راحة يومية. أداة مساعدة فقط، والمرجع القانوني هو التاكوغراف.": [
+"Andere Arbeit»: Beladen, Entladen, Kontrolle, Papiere. «Warten (Bereitschaft)»: Warten, dessen Dauer vorher bekannt ist. Es gilt die Grenze, die zuerst erreicht wird. Die Zeit für den Beginn der täglichen Ruhezeit zählt ab der ersten Arbeit nach der letzten täglichen Ruhezeit. Nur eine Hilfe, maßgeblich ist der Fahrtenschreiber.",
+"Other work»: loading, unloading, checks, paperwork. «Waiting (availability)»: waiting whose length is known in advance. The limit reached first applies. The time to start the daily rest counts from the first work after the last daily rest. A helper only; the tachograph is the legal record."
+],
+"الاستراحة المطلوبة:": [
+"Nötige Pause:",
+"Break needed:"
+],
+"توقّف في أقرب مكان آمن. الاستراحة المطلوبة:": [
+"Halte am nächsten sicheren Ort an. Nötige Pause:",
+"Stop at the nearest safe place. Break needed:"
+],
+"استراحة القيادة كافية ✓ عدّاد القيادة صار 0:00": [
+"Lenkzeitpause ausreichend ✓ Der Lenkzeitzähler steht auf 0:00",
+"Driving break complete ✓ The driving counter is back to 0:00"
+],
+"قانون العمل: هذه الاستراحة تُحسب ✓ عدّاد العمل المتواصل صار 0:00": [
+"Arbeitszeitgesetz: Diese Pause zählt ✓ Der Zähler für ununterbrochene Arbeit steht auf 0:00",
+"Working Hours Act: this break counts ✓ The continuous work counter is back to 0:00"
 ]
 }
