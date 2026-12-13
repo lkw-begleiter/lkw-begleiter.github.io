@@ -12346,5 +12346,25 @@
 "عدد الأيام:": [
 "Tage:",
 "Days:"
+],
+"تم حفظ الملف ✓": [
+"Datei gespeichert ✓",
+"File saved ✓"
+],
+"لم يُحفظ الملف.": [
+"Die Datei wurde nicht gespeichert.",
+"The file was not saved."
+],
+"هذا التطبيق لا يستطيع حفظ الملفات. استعمل «مشاركة» أو «نسخ»، أو افتح الصفحة في المتصفح.": [
+"Diese App kann keine Dateien speichern. Nutze «Teilen» oder «Kopieren» oder öffne die Seite im Browser.",
+"This app cannot save files. Use «Share» or «Copy», or open the page in a browser."
+],
+"لم يُحفظ الملف. استعمل «مشاركة» أو «نسخ».": [
+"Die Datei wurde nicht gespeichert. Nutze «Teilen» oder «Kopieren».",
+"The file was not saved. Use «Share» or «Copy»."
+],
+"تم حفظ الملف": [
+"Datei gespeichert",
+"File saved"
 ]
 }

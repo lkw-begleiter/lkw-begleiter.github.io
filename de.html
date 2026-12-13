@@ -1070,7 +1070,10 @@ function vLog(){const c=cur(),m=T.meta||{},sel=logSel();
  <div class="card printonly" id="logprintbox"></div>`}
 
 function logFile(){const n='LKW-'+(LANG==='de'?'Tagesprotokoll':LANG==='en'?'daily-log':'log')+'-'+ymd(new Date())+'.csv';return{n,blob:new Blob([logCSV()],{type:'text/csv;charset=utf-8'})}}
-function logDownload(){const m=$('#logmsg');try{const f=logFile(),u=URL.createObjectURL(f.blob),a=document.createElement('a');a.href=u;a.download=f.n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);m.textContent='Wenn der Download nicht startet, nutze «Teilen» oder «Kopieren».'}catch(e){m.textContent='Der Browser erlaubt den Download nicht. Nutze «Teilen» oder «Kopieren».'}}
+async function logDownload(){const m=$('#logmsg'),f=logFile();
+ try{const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+  if(dl){try{await dl.save({filename:f.n,data:f.blob});m.textContent='Datei gespeichert ✓'}catch(e){const c=e&&e.code;m.textContent=c==='declined'?'Die Datei wurde nicht gespeichert.':c==='host_unavailable'?'Diese App kann keine Dateien speichern. Nutze «Teilen» oder «Kopieren» oder öffne die Seite im Browser.':'Die Datei wurde nicht gespeichert. Nutze «Teilen» oder «Kopieren».'}return}}catch(e){}
+ try{const u=URL.createObjectURL(f.blob),a=document.createElement('a');a.href=u;a.download=f.n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);m.textContent='Wenn der Download nicht startet, nutze «Teilen» oder «Kopieren».'}catch(e){m.textContent='Der Browser erlaubt den Download nicht. Nutze «Teilen» oder «Kopieren».'}}
 async function logShare(){const m=$('#logmsg');try{const f=logFile(),file=new File([f.blob],f.n,{type:'text/csv'});
  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:f.n});return}
  if(navigator.share){await navigator.share({title:f.n,text:logText()});return}
