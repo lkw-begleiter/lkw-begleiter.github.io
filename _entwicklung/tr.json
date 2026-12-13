@@ -960,8 +960,8 @@
 "your responsibility too"
 ],
 "و": [
-"und",
-"and"
+"und ",
+"and "
 ],
 "ممر الطوارئ": [
 "Rettungsgasse",
@@ -1064,8 +1064,8 @@
 "Speed sensor at the toothed ring · 2 control unit · 3 warning lamp"
 ],
 "المحرك و": [
-"Motor und",
-"Engine and"
+"Motor und ",
+"Engine and "
 ],
 "خزان الديزل": [
 "Dieseltank",
@@ -1592,8 +1592,8 @@
 "On long descents look for an escape lane"
 ],
 "إن وُجد.": [
-"falls vorhanden.",
-"if there is one."
+", falls vorhanden.",
+", if there is one."
 ],
 "لا تكمل الرحلة إذا ظهر تحذير الضغط: اطلب الصيانة.": [
 "Bei Druckwarnung nicht weiterfahren: Werkstatt rufen.",
@@ -2668,7 +2668,7 @@
 "Listen"
 ],
 "لتسمع الخطوات بالعربية دون النظر إلى الشاشة.": [
-"um die Schritte zu hören, ohne auf den Bildschirm zu schauen.",
+", um die Schritte zu hören, ohne auf den Bildschirm zu schauen.",
 "to hear the steps without looking at the screen."
 ],
 "مسافة التوقف": [
@@ -3972,8 +3972,8 @@
 "In the device menu choose printing"
 ],
 "، ثم السائق 1، ثم «يوم البطاقة 24 ساعة": [
-", dann Fahrer 1, dann „24-Stunden-Tagesausdruck Karte",
-", then driver 1, then \"24-hour card daily printout"
+", dann Fahrer 1, dann «24-Stunden-Tagesausdruck Karte",
+", then driver 1, then «24h day card"
 ],
 "، ثم التاريخ.": [
 ", dann das Datum.",
@@ -4140,8 +4140,8 @@
 "Ban from Saturday 22:00 to Sunday 22:00 over 7.5 t."
 ],
 "ملصق «النقاط العمياء": [
-"Aufkleber „Toter Winkel",
-"\"Blind spot"
+"Aufkleber «Toter Winkel",
+"Sticker «Blind spot"
 ],
 "إلزامي على الشاحنات فوق 3.5 طن.": [
 "Pflicht an Lkw über 3,5 t.",
@@ -5156,8 +5156,8 @@
 "Every 500 m on the right-hand side there are small signs with the road number and kilometre"
 ],
 "اقرأ أقرب لوحة.": [
-". Lies das nächste Schild ab.",
-". Read the nearest one."
+"Lies das nächste Schild ab.",
+"Read the nearest one."
 ],
 "قل آخر مخرج أو استراحة مررت بها.": [
 "Nenne die letzte Ausfahrt oder Raststätte, an der du vorbeigekommen bist.",
@@ -7176,8 +7176,8 @@
 " Driver attestation"
 ],
 "إذا كنت من خارج الاتحاد الأوروبي وتعمل لشركة أوروبية": [
-"wenn du aus einem Nicht-EU-Land kommst und für eine EU-Firma fährst",
-" if you are from outside the EU and drive for an EU company"
+", wenn du aus einem Nicht-EU-Land kommst und für eine EU-Firma fährst",
+", if you are from outside the EU and drive for an EU company"
 ],
 "أوراق ADR إذا كنت تنقل مواد خطرة": [
 "ADR-Papiere, wenn du Gefahrgut transportierst",
@@ -7540,8 +7540,8 @@
 "All filling stations report their prices immediately to an official office"
 ],
 "، وتطبيقات مقارنة الأسعار المعتمدة تعرضها. قائمة التطبيقات المعتمدة على موقع": [
-", und zugelassene Preisvergleichs-Apps zeigen sie an. Die Liste der zugelassenen Apps steht auf der Seite des",
-" and approved price comparison apps show them. The list of approved apps is on the website of the"
+", und zugelassene Preisvergleichs-Apps zeigen sie an. Die Liste der zugelassenen Apps findest du beim",
+", and approved price comparison apps show them. The list of approved apps is on the website of the"
 ],
 "ممنوع على المركبات فوق 3.5 طن (الوزن الإجمالي المسموح) مع مقطوراتها والجرارات أن تتجاوز. السيارات والباصات مستثناة. إذا كانت تحتها لوحة": [
 "Überholverbot für Kraftfahrzeuge über 3,5 t (zulässige Gesamtmasse) einschließlich Anhänger und für Zugmaschinen. Pkw und Busse ausgenommen. Mit Zusatzzeichen",
@@ -11158,5 +11158,73 @@
 "أضواء النهار إلزامية على الطرق الوطنية والسريعة.": [
 "Tagfahrlicht auf National- und Schnellstraßen Pflicht.",
 "Daytime running lights mandatory on national roads and motorways."
+],
+"وصلت إلى الحد:": [
+"Grenze erreicht:",
+"Limit reached:"
+],
+"الرأس الأحمر": [
+"Der rote Kupplungskopf",
+"The red coupling head"
+],
+"الرأس الأصفر": [
+"der gelbe Kupplungskopf",
+"the yellow coupling head"
+],
+"حتى ساعة واحدة للوصول إلى موقف مناسب للراحة اليومية أو الأسبوعية.": [
+"Bis zu einer Stunde, um einen geeigneten Platz für die Tages- oder Wochenruhezeit zu erreichen.",
+"Up to one hour to reach a suitable place for daily or weekly rest."
+],
+"حتى ساعتين للوصول إلى البيت أو مقر الشركة لأخذ الراحة الأسبوعية العادية، بشرط استراحة 30 دقيقة قبلها.": [
+"Bis zu zwei Stunden, um für die regelmäßige Wochenruhezeit nach Hause oder zum Unternehmenssitz zu kommen, mit 30 Minuten Pause davor.",
+"Up to two hours to get home or to the company base for the regular weekly rest, with a 30-minute break before."
+],
+"اكتب السبب يدوياً على مطبوعة التاكوغراف أو ورقة التسجيل عند الوصول، مثل:": [
+"Schreib bei Ankunft den Grund von Hand auf den Tachographen-Ausdruck oder das Schaublatt, z. B.:",
+"On arrival, write the reason by hand on the tachograph printout or record sheet, e.g.:"
+],
+"،": [
+",",
+","
+],
+"اضغط «استمع» لتسمع الخطوات بالعربية دون النظر إلى الشاشة.": [
+"Tippe auf «Anhören», um die Schritte zu hören, ohne auf den Bildschirm zu schauen.",
+"Tap «Listen» to hear the steps without looking at the screen."
+],
+"، ثم اختر رمز الراحة أو «غير معروف».": [
+", dann das Ruhezeit-Symbol oder «unbekannt» wählen.",
+", then choose the rest symbol or «unknown»."
+],
+"الوزن الإجمالي للبضاعة": [
+"Rohmasse der Ware",
+"Gross mass of the goods"
+],
+"بالكيلوغرام أو وحدة أخرى.": [
+"In kg oder einer anderen Maßeinheit.",
+"In kg or another unit."
+],
+"انتهاء الشهادة": [
+"Ablauf der Bescheinigung",
+"certificate expiry"
+],
+"عند التحميل والتفريغ اختر «عمل آخر» أو «الاستعداد» حسب تعليمات الشركة.": [
+"Beim Be- und Entladen „andere Arbeit“ oder „Bereitschaft“ wählen, je nach Vorgabe des Unternehmens.",
+"When loading and unloading choose \"other work\" or \"availability\" according to company instructions."
+],
+"الاستعداد": [
+"Bereitschaft",
+"Availability"
+],
+"متراً": [
+"Meter",
+"metres"
+],
+"لا توقّع على ما لا تفهمه، واطلب نسخة من أي محضر.": [
+"Unterschreib nichts, was du nicht verstehst, und verlange eine Kopie jedes Protokolls.",
+"Don't sign anything you don't understand, and ask for a copy of any report."
+],
+"التاكوغراف: الانتظار عند رصيف التحميل يُسجَّل غالباً كوقت استعداد": [
+"Fahrtenschreiber: Wartezeit an der Rampe wird meist als Bereitschaftszeit",
+"Tachograph: waiting at the dock is usually recorded as availability"
 ]
 }

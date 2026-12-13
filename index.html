@@ -213,7 +213,7 @@ const RSRC={fs:'Fahrerlaubnis-Verordnung (FeV), Anlage 8',att:'Beschluss 2009/95
 const REAL={
 glz:['هذا هو النموذج الرسمي (لونه الحقيقي أزرق فاتح). تصدره الجهة المختصة للشركة، وفي الشاحنة يجب أن تكون نسخة مصدّقة منه.',[['1','رمز الدولة','D لألمانيا.'],['2','الجهة المصدرة',''],['3','رقم الرخصة أو رقم النسخة المصدّقة','في الشاحنة: النسخة المصدّقة.'],['4','اسم الشركة وعنوانها','يجب أن يطابق الشركة التي تعمل لها.'],['5','ملاحظات خاصة',''],['6','مدة الصلاحية','تأكد أنها لم تنتهِ.'],['7','مكان وتاريخ الإصدار',''],['8','توقيع وختم الجهة','بدون ختم لا تصلح.']]],
 fb:['هذا هو النموذج الرسمي (لونه الحقيقي وردي). يحتاجه السائق الذي ليس من دولة في الاتحاد الأوروبي وتشغّله شركة أوروبية. تحمل معك النسخة الأصلية. الخانات الصفراء هي بياناتك، فتأكد أنها صحيحة.',[['1','رمز الدولة',''],['2','الجهة المصدرة',''],['3','رقم الشهادة',''],['4','اسم الشركة وعنوانها',''],['5','اسمك',''],['6','تاريخ ومكان ميلادك',''],['7','جنسيتك',''],['8','نوع ورقم وثيقة الهوية','هوية أو جواز سفر.'],['9','تاريخ ومكان إصدار الوثيقة',''],['10','رقم رخصة القيادة',''],['11','تاريخ ومكان إصدار الرخصة',''],['12','رقم الضمان الاجتماعي',''],['13','الدولة التي تعمل حسب قوانينها',''],['14','ملاحظات خاصة',''],['15','مدة الصلاحية','تأكد أنها لم تنتهِ.'],['16','مكان وتاريخ الإصدار',''],['17','توقيع وختم الجهة','']]],
-eur1:['هذا هو النموذج الرسمي (لونه الحقيقي أخضر فاتح مع نقش). تملؤه الشركة وتختمه الجمارك. أنت تتأكد فقط أنه موجود ومختوم ومطابق للبضاعة.',[['1','المصدّر','الاسم والعنوان الكامل.'],['2','الدول المعنية','مثلاً: الاتحاد الأوروبي وسويسرا.'],['3','المستلم','اختياري.'],['4','بلد منشأ البضاعة',''],['5','بلد الوجهة',''],['6','معلومات النقل','اختياري.'],['7','ملاحظات',''],['8','الطرود ووصف البضاعة','العلامات، العدد، النوع.'],['9','الوزن الإجمالي',''],['10','الفواتير','اختياري.'],['11','ختم الجمارك','مهم: بدون ختم لا قيمة للشهادة.'],['12','تصريح المصدّر وتوقيعه','']]]};
+eur1:['هذا هو النموذج الرسمي (لونه الحقيقي أخضر فاتح مع نقش). تملؤه الشركة وتختمه الجمارك. أنت تتأكد فقط أنه موجود ومختوم ومطابق للبضاعة.',[['1','المصدّر','الاسم والعنوان الكامل.'],['2','الدول المعنية','مثلاً: الاتحاد الأوروبي وسويسرا.'],['3','المستلم','اختياري.'],['4','بلد منشأ البضاعة',''],['5','بلد الوجهة',''],['6','معلومات النقل','اختياري.'],['7','ملاحظات',''],['8','الطرود ووصف البضاعة','العلامات، العدد، النوع.'],['9','الوزن الإجمالي للبضاعة','بالكيلوغرام أو وحدة أخرى.'],['10','الفواتير','اختياري.'],['11','ختم الجمارك','مهم: بدون ختم لا قيمة للشهادة.'],['12','تصريح المصدّر وتوقيعه','']]]};
 const realFig=k=>`<figure class="realdoc"><img src="${RIMG[k]}" alt="" loading="lazy"><figcaption>${k==='fs'?`المصدر: ${D(RSRC[k])}، gesetze-im-internet.de. نموذج رسمي ألماني.`:`المصدر: الجريدة الرسمية للاتحاد الأوروبي، ${D(RSRC[k])}. © الاتحاد الأوروبي، EUR-Lex.`} الأرقام الحمراء والألوان أضافها التطبيق للتوضيح.</figcaption></figure>`;
 const realHTML=k=>{const R=REAL[k];return`<details class="realx"><summary>📄 النموذج الرسمي بالأرقام</summary><div><p>${R[0]}</p>${realFig(k)}${R[1].map(f=>`<div class="field"><div class="n${f[0].length>2?' sm':''}">${f[0]}</div><div><b>${f[1]}</b>${f[2]?`<br><span class="mut">${f[2]}</span>`:''}</div></div>`).join('')}</div></details>`};
 /*KEEP*/const FORM_UNF=`<svg direction="ltr" viewBox="0 0 320 420" width="100%" style="max-width:520px;display:block;margin:8px auto;font-family:Arial,sans-serif;direction:ltr;background:#fff;border:1px solid #ccc;border-radius:6px" role="img" aria-label="Unfallbericht">
@@ -334,7 +334,7 @@ const GUIDES=[
  <div class="tip"><b>أمثلة لخانة 18:</b><br>${D('Ladung verplombt übernommen, Inhalt nicht überprüfbar')}<br>البضاعة مختومة، لم يُفحص المحتوى.<br>${D('2 Paletten Folie beschädigt')}<br>باليتان غلافهما البلاستيكي ممزّق.<br>${D('Anzahl nicht überprüfbar')}<br>لم يُتح عدّ الطرود.</div>
  <p><b>النسخ:</b> الأولى (حمراء) للمرسل، الثانية (زرقاء) للمستلم، الثالثة (خضراء) للناقل، وقد توجد رابعة.</p>`],
  ['ماذا تكتب في ورقة المرافقة الألمانية',`${FORM_LIEF}<p class="mut" style="font-size:13px">مثال توضيحي. لا يوجد نموذج موحّد في ألمانيا، لكن هذه المعلومات يجب أن تكون موجودة. الأرقام في الرسم هي نفس الأرقام في القائمة.</p><ol><li>اسم وعنوان المرسل والمستلم.</li><li>مكان التحميل والتفريغ والتاريخ.</li><li>نوع البضاعة، عدد الطرود، الوزن.</li><li>رقم لوحة الشاحنة والمقطورة.</li><li>توقيع المستلم عند التسليم.</li></ol><p class="mut">غالباً يكفي ${D('Lieferschein')} من الشركة إذا احتوى هذه المعلومات.</p>`],
- ['الأيام التي لم تقد فيها (إجازة، مرض)',`<p>الأفضل: أدخلها يدوياً في التاكوغراف عند إدخال البطاقة ${D('Nachtrag')}، ثم اختر رمز الراحة أو "غير معروف".</p><p>البديل: نموذج الاتحاد الأوروبي ${D('Bescheinigung über Tätigkeiten')} توقّعه الشركة وأنت، ويُملأ بالآلة أو الحاسوب لا بخط اليد.</p>${realFig('att')}<p class="mut" style="font-size:13px">هذا هو النموذج الرسمي الحقيقي. الأرقام الحمراء هي أرقام النموذج نفسه، والخانات الصفراء تخصك أنت. كل الخانات تُملأ قبل بدء الرحلة، مع توقيع أصلي من الشركة ومنك.</p><div id="att"></div>`],
+ ['الأيام التي لم تقد فيها (إجازة، مرض)',`<p>الأفضل: أدخلها يدوياً في التاكوغراف عند إدخال البطاقة ${D('Nachtrag')}، ثم اختر رمز الراحة أو «غير معروف».</p><p>البديل: نموذج الاتحاد الأوروبي ${D('Bescheinigung über Tätigkeiten')} توقّعه الشركة وأنت، ويُملأ بالآلة أو الحاسوب لا بخط اليد.</p>${realFig('att')}<p class="mut" style="font-size:13px">هذا هو النموذج الرسمي الحقيقي. الأرقام الحمراء هي أرقام النموذج نفسه، والخانات الصفراء تخصك أنت. كل الخانات تُملأ قبل بدء الرحلة، مع توقيع أصلي من الشركة ومنك.</p><div id="att"></div>`],
  ['إعلان الإيفاد IMI',`<ol><li>الشركة تقدّمه عبر بوابة IMI الأوروبية قبل بدء العمل في البلد.</li><li>تحصل أنت على نسخة PDF أو رمز QR.</li><li>احتفظ بها على الهاتف أو مطبوعة مع سجلات التاكوغراف.</li><li>في النقل الثنائي (من/إلى بلد الشركة) لا حاجة لها عادةً.</li></ol>`],
  ['وثيقة العبور T1 عند الحدود',`<ol><li>تحقق أن رقم MRN على الوثيقة يطابق الحمولة.</li><li>تحقق من سلامة الأختام وأرقامها.</li><li>قدّمها في مكتب الجمارك عند الدخول والخروج من نقطة العبور.</li><li>لا تغيّر المسار المحدد ولا تتجاوز المهلة المكتوبة.</li></ol>`],
  ['كيف تملأ تقرير الحادث الأوروبي',`${FORM_UNF}<p class="mut" style="font-size:13px">رسم توضيحي مبسّط. النموذج الحقيقي فيه عمود أزرق للمركبة A وعمود أصفر للمركبة B، وترتيب الخانات وأرقامها واحد في كل اللغات.</p><div id="unf"></div><div class="tip"><b>مهم:</b><ul><li>ورقة واحدة لمركبتين، وكل سائق يملأ عموده.</li><li>التقرير ليس اعترافاً بالذنب، بل وصف لما حدث.</li><li>إذا لم توافق على ما كُتب فلا توقّع، أو اكتب رأيك في الخانة 14.</li><li>بعد التوقيع لا تغيّر شيئاً. كل سائق يأخذ نسخة.</li><li>صوّر الأضرار والمكان، وأبلغ شركتك فوراً.</li><li>عند وجود جرحى: اتصل بالرقم 112 أولاً.</li></ul></div>`],
@@ -362,11 +362,11 @@ const LAWS=[
   ['طريق سريع (أكثر من 3.5 طن)','80 كم/س',''],
   ['طريق ريفي (أكثر من 7.5 طن)','60 كم/س','من 3.5 إلى 7.5 طن: 80 كم/س'],
   ['داخل المدن','50 كم/س',''],
-  ['مسافة الأمان','50 متر','على الطريق السريع فوق 50 كم/س'],
+  ['مسافة الأمان','50 متراً','على الطريق السريع فوق 50 كم/س'],
   ['الانعطاف يميناً داخل المدينة','سرعة المشي','للشاحنات فوق 3.5 طن، إذا كان يُتوقع وجود دراجين أو مشاة']]},
  {t:'الأوزان والأبعاد في ألمانيا',s:D('StVZO §32, §34'),rows:[
   ['الوزن الإجمالي','40 طن','44 طن في النقل المشترك مع القطار/السفينة'],
-  ['المحور القائد','11.5 طن',''],
+  ['محور الدفع','11.5 طن',''],
   ['الارتفاع','4.00 م',''],
   ['العرض','2.55 م','2.60 م للمبردات'],
   ['الطول','16.50 م نصف مقطورة','18.75 م شاحنة مع مقطورة']]},
@@ -445,7 +445,7 @@ const PIC_SPRING=S(180,
  `<line x1="160" y1="50" x2="160" y2="130" class="hi3s"/>`+
  `<path d="M190 90 ${Array.from({length:8},(_,i)=>`l8 ${i%2?24:-24}`).join(' ')}" class="spring"/>`+
  `<line x1="40" y1="90" x2="6" y2="90" class="k" style="stroke-width:6"/>`+tx(100,95,'الفرامل العادية')+tx(240,132,'نابض فرامل اليد','sm')+
- tx(100,30,'هواء من صمام القدم = فرملة','sm')+tx(240,30,'هواء يضغط النابض = تحرير','sm')+tx(180,168,'بدون هواء: النابض يدفع ويفرمل وحده','sm hi3'),
+ tx(100,14,'هواء من صمام القدم = فرملة','sm')+tx(240,33,'هواء يضغط النابض = تحرير','sm')+tx(180,168,'بدون هواء: النابض يدفع ويفرمل وحده','sm hi3'),
  'أسطوانة مزدوجة Kombizylinder: نصف للفرامل العادية ونصف بنابض لفرامل اليد');
 const PIC_HOSE=S(150,
  `<circle cx="110" cy="70" r="36" class="red"/>`+tx(110,75,'أحمر','nt2')+tx(110,126,'احتياط Vorrat')+
@@ -467,7 +467,7 @@ const TECH=[
  <li><b>صمام الفرامل عند القدم</b> ${D('Betriebsbremsventil')}: كلما ضغطت أكثر دخل هواء أكثر للأسطوانات.</li>
  <li><b>أسطوانات الفرامل</b> ${D('Membranzylinder / Kombizylinder')}: تحرك الفرامل على العجلات.</li></ol>
  ${PIC_SPRING}<div class="tip"><b>فرامل اليد بالنابض</b> ${D('Federspeicherbremse')}: النابض يضغط الفرامل دائماً، والهواء هو الذي يفتحها. لذلك إذا فُقد الهواء تتوقف الشاحنة وحدها. هذا أمان، لكن انتبه: فقدان الضغط أثناء السير يعني فرملة مفاجئة.</div>
- ${PIC_HOSE}<p><b>وصلات المقطورة:</b> الرأس <b>الأحمر</b> = هواء الاحتياط ${D('Vorrat')}، الرأس <b>الأصفر</b> = هواء التحكم بالفرامل ${D('Bremse')}. عند الوصل: الأصفر أولاً ثم الأحمر. عند الفصل: الأحمر أولاً.</p>
+ ${PIC_HOSE}<p><b>وصلات المقطورة:</b> <b>الرأس الأحمر</b> = هواء الاحتياط ${D('Vorrat')}، <b>الرأس الأصفر</b> = هواء التحكم بالفرامل ${D('Bremse')}. عند الوصل: الأصفر أولاً ثم الأحمر. عند الفصل: الأحمر أولاً.</p>
  <p><b>إذا ظهر تحذير الضغط المنخفض:</b> توقف بأمان، لا تكمل، وتحقق من التسرب (صوت صفير).</p>`},
  {t:'الفرامل المساعدة',de:'Dauerbremse',b:`<ul><li><b>فرامل المحرك</b> ${D('Motorbremse')}: تغلق العادم أو الصمامات لتبطئ دون استهلاك الفرامل.</li><li><b>الريتاردر</b> ${D('Retarder')}: مائي أو كهربائي على علبة السرعة، ممتاز في النزول الطويل.</li><li>في النزول: اختر سرعة منخفضة واستخدم الريتاردر، ولا تضغط الفرامل باستمرار حتى لا تسخن وتضعف ${D('Fading')}.</li></ul>`},
  {t:'ABS و EBS وأنظمة المساعدة',de:'ABS / EBS / ESP',b:`<ul><li><b>ABS</b>: يمنع قفل العجلات فتبقى قادراً على التوجيه.</li><li><b>EBS</b>: فرامل بالتحكم الإلكتروني، أسرع وأكثر توازناً بين الشاحنة والمقطورة.</li><li><b>ESP</b>: يمنع الانزلاق والانقلاب في المنعطفات.</li><li><b>مساعد الطوارئ</b> ${D('Notbremsassistent')} و<b>مساعد الانعطاف</b> ${D('Abbiegeassistent')}: لا تعتمد عليها وحدها.</li><li>لمبة ABS للمقطورة يجب أن تنطفئ بعد التشغيل، وإلا فاطلب الصيانة.</li></ul>`},
@@ -492,7 +492,7 @@ const SOS=[
  {t:'حريق',de:'Brand',s:['توقف بعيداً عن المباني ومحطات الوقود والأنفاق إن أمكن.','أطفئ المحرك وافصل البطارية بالمفتاح الرئيسي.','اتصل بالرقم 112 وأبلغ إن كانت الحمولة خطرة ADR.','استخدم مطفأة الحريق فقط إذا كانت النار صغيرة وكان ذلك آمناً.','ابتعد مع الناس عن الشاحنة واتجاه الدخان.']},
  {t:'انزلاق المقطورة أو انثناء الشاحنة',de:'Einknicken / Jackknifing',s:['لا تضغط الفرامل بقوة.','ارفع قدمك عن الوقود بهدوء.','وجّه بلطف في اتجاه الانزلاق لتستقيم الشاحنة.','في الثلج والجليد قُد بسرعة أقل وبمسافة أكبر.']},
  {t:'طقس سيئ وضباب',de:'Schlechtes Wetter',s:['إذا قلت الرؤية عن 50 م: سرعة قصوى 50 كم/س وضوء الضباب الخلفي.','الشاحنات فوق 7.5 طن ممنوعة من التجاوز عند الرؤية الأقل من 50 م بسبب الضباب أو الثلج أو المطر.','الشاحنات فوق 7.5 طن: عند الثلج أو الجليد أو الرؤية الأقل من 50 م لا تستخدم المسار الأيسر على الطريق الذي فيه 3 مسارات أو أكثر في الاتجاه.','ركّب السلاسل حيث تظهر علامة السلاسل.']},
- {t:'تفتيش الشرطة أو BALM',de:'Kontrolle',s:['ابق هادئاً وقدّم الأوراق المطلوبة وبطاقة السائق.','اطبع من التاكوغراف إذا طُلب منك.','من حقك طلب مترجم إذا لم تفهم.','لا يجب عليك التوقيع على ما لا تفهمه، واطلب نسخة من أي محضر.','أبلغ الشركة بنتيجة التفتيش.']},
+ {t:'تفتيش الشرطة أو BALM',de:'Kontrolle',s:['ابق هادئاً وقدّم الأوراق المطلوبة وبطاقة السائق.','اطبع من التاكوغراف إذا طُلب منك.','من حقك طلب مترجم إذا لم تفهم.','لا توقّع على ما لا تفهمه، واطلب نسخة من أي محضر.','أبلغ الشركة بنتيجة التفتيش.']},
  {t:'تعب ونعاس',de:'Müdigkeit',s:['التثاؤب وثقل العيون والخروج عن المسار علامات خطر.','توقف في أقرب موقف آمن وخذ قيلولة 15–20 دقيقة.','القهوة لا تعوّض النوم.','لا تتجاوز حدود القيادة حتى لو تأخر التسليم.']}];
 
 const CHECK=[
@@ -742,7 +742,7 @@ function beep(){try{if(!actx)return;const o=actx.createOscillator(),g=actx.creat
 function alertCheck(){if(!ISW(T.mode)||!store.get('lkw-alert',true))return;const L=lims(),cand=[['w',L.wl,'استراحة العمل (6 ساعات عمل متواصل)'],['x',L.wdl,'نهاية وقت العمل اليومي (10 ساعات)']];
  if(T.mode==='drive')cand.push(['c',L.cl,'استراحة القيادة'],['d',L.dl,'نهاية يوم القيادة']);cand.sort((a,b)=>a[1]-b[1]);const[k0,m,which]=cand[0];
  T.al=T.al||{};const ob=m<0?Math.floor(-m/(15*M)):0;const key=ob>=1?k0+':o'+ob:k0+':'+[30,15,0].find(x=>m<=x*M);if(m>30*M||T.al[key])return;T.al[key]=1;store.set('lkw-timer',T);
- beep();try{navigator.vibrate&&navigator.vibrate([400,200,400])}catch(e){}const msg=ob>=1?`ما زلت فوق الوقت المسموح (${which}). مدة التجاوز: ${durTxt(m)}. توقّف في أقرب مكان آمن.`:m<=0?`انتهى وقت ${which}! توقف في أقرب مكان آمن.`:`باقي ${fmt(m)} حتى ${which}.`;sayNote(msg);setTimeout(()=>sayAlert(msg),1300)}
+ beep();try{navigator.vibrate&&navigator.vibrate([400,200,400])}catch(e){}const msg=ob>=1?`ما زلت فوق الوقت المسموح (${which}). مدة التجاوز: ${durTxt(m)}. توقّف في أقرب مكان آمن.`:m<=0?`وصلت إلى الحد: ${which}. توقف في أقرب مكان آمن.`:`باقي ${fmt(m)} حتى ${which}.`;sayNote(msg);setTimeout(()=>sayAlert(msg),1300)}
 setInterval(alertCheck,20000);
 let wlock=null;
 async function wakeOn(){try{if(!('wakeLock' in navigator))throw 0;wlock=await navigator.wakeLock.request('screen');wlock.addEventListener('release',()=>{wlock=null;const b=document.getElementById('wakebtn');if(b&&document.visibilityState==='visible'&&store.get('lkw-wake',false))wakeOn()});return true}catch(e){wlock=null;return false}}
@@ -847,7 +847,7 @@ function vHome(){return`<div class="road" aria-hidden="true"><svg viewBox="0 0 4
  ${timerHTML()}
  ${mtSummary()}
  <div id="hometiles">${homeTiles()}</div>
- <div class="card"><h3>آخر تغيير مهم</h3><p><span class="pill">${NEWS[0].d}</span>${NEWS[0].t}</p><a href="#news">كل الأخبار ←</a></div>`}
+ <div class="card"><h3>آخر تغيير مهم</h3><p><span class="pill">${fdate(NEWS[0].d)}</span> ${NEWS[0].t}</p><a href="#news">كل الأخبار ←</a></div>`}
 
 /* ---------- trip prep ---------- */
 let TR=store.get('lkw-trip',{route:'de',drv:'eu',veh:'h',kind:'bi',adr:false,cool:false,cust:false,sun:false});
@@ -926,7 +926,7 @@ function vSos(){return`<h2>الأعطال والطوارئ</h2>
  <div class="row" style="margin-bottom:12px"><div class="card" style="flex:1;margin:0;text-align:center"><span class="mut">إسعاف وإطفاء</span><div class="big" style="text-align:center">112</div></div><div class="card" style="flex:1;margin:0;text-align:center"><span class="mut">الشرطة في ألمانيا</span><div class="big" style="text-align:center">110</div></div></div>
  <div class="card"><label class="f">رقم الشركة / منسّق الرحلات<input type="tel" id="disp" value="${esc(disp)}" placeholder="اكتب الرقم مرة واحدة"></label></div>
  ${iceCard()}
- <p class="mut" id="sosinfo">اضغط "استمع" لتسمع الخطوات بالعربية دون النظر إلى الشاشة.</p>${SOS.map((x,i)=>`<details ${i===0?'open':''}><summary>${x.t} ${D(x.de)}</summary><div><button class="btn pri" data-sos="${i}" style="margin-bottom:6px">استمع</button>${x.s.map((s,j)=>`<div class="step"><span class="n">${j+1}</span><span>${s}</span></div>`).join('')}</div></details>`).join('')}`}
+ <p class="mut" id="sosinfo">اضغط «استمع» لتسمع الخطوات بالعربية دون النظر إلى الشاشة.</p>${SOS.map((x,i)=>`<details ${i===0?'open':''}><summary>${x.t} ${D(x.de)}</summary><div><button class="btn pri" data-sos="${i}" style="margin-bottom:6px">استمع</button>${x.s.map((s,j)=>`<div class="step"><span class="n">${j+1}</span><span>${s}</span></div>`).join('')}</div></details>`).join('')}`}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- calculators ---------- */
@@ -969,8 +969,9 @@ function vLaws(){return`<h2>القوانين الأساسية</h2><p class="mut"
 
 function vTruck(){return`<h2>اعرف شاحنتك</h2>${TECH.map((x,i)=>`<details ${i===0?'open':''}><summary>${x.t} ${D(x.de)}</summary><div>${PICS[x.t]||''}${x.b}</div></details>`).join('')}`}
 
+const fdate=d=>String(d).split('-').reverse().join('.');
 function vNews(){const s=[...NEWS].sort((a,b)=>b.d.localeCompare(a.d));return`<h2>الأخبار والتغييرات</h2><p class="mut">آخر تحديث: 11.12.2026</p>
- ${s.map(n=>`<div class="card news"><span class="d">${n.d}${n.d>ymd(new Date())?' · قادم':''}</span><h3>${n.t}</h3><p>${n.b}</p><p class="mut">المصدر: ${n.src.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join(' · ')}</p></div>`).join('')}
+ ${s.map(n=>`<div class="card news"><span class="d">${fdate(n.d)}${n.d>ymd(new Date())?' · قادم':''}</span><h3>${n.t}</h3><p>${n.b}</p><p class="mut">المصدر: ${n.src.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join(' · ')}</p></div>`).join('')}
  <div class="card"><h3>تابع الجديد من المصادر الرسمية</h3><ul>${FEEDS.map(f=>`<li><a href="${f[1]}" target="_blank" rel="noopener">${f[0]}</a></li>`).join('')}</ul></div>`}
 
 let chk=store.get('lkw-chk',{});
@@ -1040,7 +1041,7 @@ function vPark(){const{c,d}=cur(),cl=4.5*H-c,dl=(T.ext?10:9)*H-d;return`<h2>ال
  <p class="mut">حسب ساعة القيادة ومتوسط السرعة ${PL.v} كم/س من خطة الرحلة. أدخل هذا الوقت في تطبيق المواقف.</p></div>
  <div class="card"><h3>تطبيقات البحث عن موقف</h3>${PARKAPPS.map(a=>`<p><a href="${a[2]}" target="_blank" rel="noopener"><b>${a[0]}</b></a><br><span class="mut">${a[1]}</span></p>`).join('')}</div>
  <div class="card"><h3>لم أجد موقفاً ووقتي انتهى</h3><p>القانون يسمح بتجاوز وقت القيادة في حالة استثنائية فقط ${D('Art. 12 VO 561/2006')}:</p>
- <ul><li>حتى <b>ساعة واحدة</b> للوصول إلى موقف مناسب للراحة اليومية أو الأسبوعية.</li><li>حتى <b>ساعتين</b> للوصول إلى البيت أو مقر الشركة لأخذ الراحة الأسبوعية العادية، بشرط استراحة 30 دقيقة قبلها.</li><li>بشرط ألا يعرّض ذلك السلامة للخطر.</li><li><b>اكتب السبب</b> يدوياً على مطبوعة التاكوغراف أو ورقة التسجيل عند الوصول، مثل: ${D('Kein Parkplatz gefunden, Art. 12')}.</li><li>الوقت الزائد يُعوّض بفترة راحة مساوية قبل نهاية الأسبوع الثالث.</li></ul></div>
+ <ul><li>حتى ساعة واحدة للوصول إلى موقف مناسب للراحة اليومية أو الأسبوعية.</li><li>حتى ساعتين للوصول إلى البيت أو مقر الشركة لأخذ الراحة الأسبوعية العادية، بشرط استراحة 30 دقيقة قبلها.</li><li>بشرط ألا يعرّض ذلك السلامة للخطر.</li><li>اكتب السبب يدوياً على مطبوعة التاكوغراف أو ورقة التسجيل عند الوصول، مثل: ${D('Kein Parkplatz gefunden, Art. 12')}.</li><li>الوقت الزائد يُعوّض بفترة راحة مساوية قبل نهاية الأسبوع الثالث.</li></ul></div>
  <div class="card"><h3>نصائح ضد السرقة والخطر</h3><ul>${PARKTIPS.map(t=>`<li>${t}</li>`).join('')}</ul></div>`}
 
 /* ===================== RAMP ===================== */
@@ -1100,7 +1101,7 @@ function rampCur(){const c=RL.cur,w=c.a&&c.b?c.b-c.a:c.a&&!c.b?Date.now()-c.a:0,
  return`<div class="two"><button class="btn ${c.a?'':'pri'}" data-r="a">وصلت ${c.a?hm(c.a):''}</button><button class="btn ${c.a&&!c.b?'pri':''}" data-r="b">بدأ التحميل/التفريغ ${c.b?hm(c.b):''}</button></div>
  <div class="two" style="margin-top:8px"><button class="btn ${c.b&&!c.e?'pri':''}" data-r="e">انتهى ${c.e?hm(c.e):''}</button><button class="btn" data-r="save">حفظ وبدء جديد</button></div>
  <div class="res"><span class="mut">وقت الانتظار</span><div class="big">${fmt(w)}</div>${tot?`<span class="mut">المدة الكلية ${fmt(tot)}</span>`:''}</div>
- <p class="mut">التاكوغراف: الانتظار عند رصيف التحميل يُسجَّل غالباً كوقت جاهزية ${D('Bereitschaft')} أو عمل آخر حسب تعليمات شركتك.</p>`}
+ <p class="mut">التاكوغراف: الانتظار عند رصيف التحميل يُسجَّل غالباً كوقت استعداد ${D('Bereitschaft')} أو عمل آخر حسب تعليمات شركتك.</p>`}
 const rampTxt=r=>`${r.place||'Ladestelle'} | ${new Date(r.a).toLocaleDateString('de-DE')} | Ankunft ${hm(r.a)} | Beginn ${hm(r.b)} | Ende ${hm(r.e)} | Wartezeit ${r.b?fmt(r.b-r.a):'—'} h${(r.pg!=null&&r.pg!=='')||(r.pr!=null&&r.pr!=='')?` | Paletten: gegeben ${r.pg||0}, erhalten ${r.pr||0}`:''}${r.ps?' | Palettenschein Nr. '+r.ps:''}${(r.ph||[]).length?' | Fotos: '+r.ph.length:''}${r.note?' | '+r.note:''}`;
 function rampList(){return RL.list.length?RL.list.slice().reverse().map((r,i)=>`<div class="chk" style="display:block"><span>${esc(rampTxt(r))}</span>${phThumbs(r.ph)}<div class="row" style="margin-top:6px"><button class="btn" data-rc="${RL.list.length-1-i}">نسخ</button><button class="btn" data-rd="${RL.list.length-1-i}">حذف</button></div></div>`).join(''):'<p class="mut">لا توجد سجلات بعد.</p>'}
 function phList(){return PH.map((g,gi)=>`<details ${gi===0?'open':''}><summary>${PHG[gi]}</summary><div>${g.map((p,pi)=>`<button class="btn" style="display:block;width:100%;text-align:start;margin:6px 0" data-say="${gi}-${pi}"><span dir="${plDir(PLS.other)}" style="display:block;font-size:17px;font-weight:600;color:var(--blue2)">${p[PLS.other]}</span>${PLS.mine!==PLS.other?`<span dir="${plDir(PLS.mine)}" style="display:block">${p[PLS.mine]}</span>`:''}</button>`).join('')}</div></details>`).join('')}
@@ -1184,7 +1185,7 @@ let delArm=false;
 const MTTYPES=[['sz','رأس قاطر + نصف مقطورة',16.5],['gz','شاحنة + مقطورة',18.75],['solo','شاحنة منفردة',12]];
 function vehClass(){return MT.zgg>7500?'h':MT.zgg>3500?'m':'l'}
 const DATES=[['hu','الفحص الفني HU'],['sp','الفحص الأمني SP'],['tacho','معايرة التاكوغراف']];
-const DDATES=[['card','انتهاء بطاقة السائق'],['c95','انتهاء بطاقة تأهيل السائق (FQN)'],['lic','انتهاء رخصة C/CE'],['adr','انتهاء شهادة ADR']];
+const DDATES=[['card','انتهاء بطاقة السائق'],['c95','انتهاء بطاقة تأهيل السائق (FQN)'],['lic','انتهاء رخصة C/CE'],['adr','ADR: انتهاء الشهادة']];
 function mtWarn(){const W=[],t=MTTYPES.find(x=>x[0]===MT.type)||MTTYPES[0],wmax=MT.cool?2.60:2.55;
  if(MT.h>4)W.push(['bad',`الارتفاع ${MT.h} م أكبر من 4.00 م المسموح في ألمانيا: تحتاج تصريح نقل استثنائي.`]);
  if(MT.w>wmax)W.push(['bad',`العرض ${MT.w} م أكبر من ${wmax} م المسموح.`]);
@@ -1254,10 +1255,10 @@ const TI={
  work:`<svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 31L27 13M31 31L13 13"/><path d="M22 8l8 8M10 16l8-8" stroke-width="5"/></svg>`,
  avail:`<svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="3"><rect x="7" y="7" width="26" height="26"/><path d="M7 33L33 7"/></svg>`,
  rest:`<svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M5 30V12M5 24h30v6M35 24v-4a4 4 0 0 0-4-4H17v8"/><circle cx="11" cy="19" r="3"/></svg>`};
-const TSYM=[['drive','القيادة','يُسجَّل تلقائياً عندما تتحرك الشاحنة. لا تضغطه بنفسك.'],['work','عمل آخر','التحميل والتفريغ، فحص الشاحنة، تثبيت الحمولة، الأوراق، التزود بالوقود.'],['avail','الجاهزية','انتظار معروف مدته مسبقاً، مثل الانتظار عند رصيف التحميل أو على الحدود، حسب تعليمات شركتك.'],['rest','الاستراحة والراحة','الاستراحات (45 دقيقة) والراحة اليومية والأسبوعية. لا تُحسب الاستراحة إلا بهذا الرمز.']];
+const TSYM=[['drive','القيادة','يُسجَّل تلقائياً عندما تتحرك الشاحنة. لا تضغطه بنفسك.'],['work','عمل آخر','التحميل والتفريغ، فحص الشاحنة، تثبيت الحمولة، الأوراق، التزود بالوقود.'],['avail','الاستعداد','انتظار معروف مدته مسبقاً، مثل الانتظار عند رصيف التحميل أو على الحدود، حسب تعليمات شركتك.'],['rest','الاستراحة والراحة','الاستراحات (45 دقيقة) والراحة اليومية والأسبوعية. لا تُحسب الاستراحة إلا بهذا الرمز.']];
 const TGUIDE=[
  ['بداية الوردية',['أدخل بطاقة السائق في الفتحة 1 (السائق الذي يقود). السائق الثاني في الفتحة 2.','يسألك الجهاز عن الإدخال اليدوي للوقت منذ آخر إخراج للبطاقة '+D('Nachtrag')+'. أجب بنعم إذا لم تكن تعمل بين الوقتين.','أدخل الفترات: رمز الراحة للراحة، أو «?» للوقت غير المعروف مثل الإجازة (إذا سمحت بذلك تعليمات شركتك).','أدخل الدولة التي تبدأ فيها العمل '+D('Beginnland')+'، ثم أكّد.','افحص أن الساعة صحيحة. الجهاز يعمل بتوقيت UTC: في ألمانيا شتاءً ساعة أقل، وصيفاً ساعتان أقل.']],
- ['أثناء العمل',['عند التوقف يضع الجهاز غالباً «عمل آخر» تلقائياً. <b>بدّله فوراً إلى رمز الراحة</b> إذا كانت استراحة، وإلا فلن تُحسب.','عند التحميل والتفريغ اختر «عمل آخر» أو «الجاهزية» حسب تعليمات الشركة.','عند تبديل السائقين: أخرِج البطاقتين وبدّل الفتحتين.','الأجهزة الذكية V2 تسجل عبور الحدود ومكان التحميل والتفريغ. في الأجهزة الأقدم أدخل رمز الدولة عند أول توقف بعد الحدود.']],
+ ['أثناء العمل',['عند التوقف يضع الجهاز غالباً «عمل آخر» تلقائياً. <b>بدّله فوراً إلى رمز الراحة</b> إذا كانت استراحة، وإلا فلن تُحسب.','عند التحميل والتفريغ اختر «عمل آخر» أو «الاستعداد» حسب تعليمات الشركة.','عند تبديل السائقين: أخرِج البطاقتين وبدّل الفتحتين.','الأجهزة الذكية V2 تسجل عبور الحدود ومكان التحميل والتفريغ. في الأجهزة الأقدم أدخل رمز الدولة عند أول توقف بعد الحدود.']],
  ['نهاية الوردية',['ضع رمز الراحة قبل إخراج البطاقة.','اطلب إخراج البطاقة، وأدخل الدولة التي تنتهي فيها '+D('Endland')+'.','لا تترك البطاقة في الجهاز أثناء الراحة الأسبوعية في البيت.']],
  ['الطباعة',['من قائمة الجهاز اختر الطباعة '+D('Ausdruck')+'، ثم السائق 1، ثم «يوم البطاقة 24 ساعة» '+D('Tagesausdruck Karte')+'، ثم التاريخ.','في التفتيش قد يُطلب منك أيضاً طباعة الأحداث والأخطاء '+D('Ereignisse/Fehler')+'.','عند عطل البطاقة: اطبع بداية الوردية ونهايتها، واكتب على الخلف اسمك ورقم بطاقتك، ووقّع.','عند خطأ لم تستطع تصحيحه: اطبع واكتب السبب على الخلف ووقّع، مثل الوقت الحقيقي لاستراحة سُجّلت خطأً.']],
  ['العبّارة والقطار',['قبل الصعود اختر رمز العبّارة أو القطار '+D('Fähre/Zug')+' في الجهاز.','يُسمح بقطع الراحة اليومية العادية أو الراحة الأسبوعية المخفّضة مرتين فقط للصعود والنزول، بمجموع ساعة واحدة كحد أقصى.','يجب أن يتوفر لك سرير أو كابينة نوم.']],
@@ -1390,10 +1391,16 @@ function render(){const r=route();if(r!==lastRoute&&speaking!==null)stopSpeak();
  $('#tabs').innerHTML=TABS.map(t=>`<a href="#${t[0]}" ${t[0]===r?'aria-current="page"':''}>${ico(t[0])}${t[1]}</a>`).join('');
  $('#back').classList.toggle('hide',r==='home');document.querySelector('header .sign').style.display=r==='home'?'':'none';
  $('#ttl').innerHTML=r==='home'?'LKW Begleiter <span style="display:block;font-weight:400;font-size:13px;opacity:.85">رفيق السائق</span>':(NAMES[r]||'LKW Begleiter');
- if(LANG==='de')dedupe($('#app'));
+ if(LANG!=='ar')polish($('#app'));
  natWatch();
  if(r!==lastRoute)window.scrollTo(0,0);lastRoute=r}
-function dedupe(root){const n=s=>s.toLowerCase().replace(/[^a-zäöüß0-9]/g,'');root.querySelectorAll('.de').forEach(sp=>{const t=n(sp.textContent);let p=sp.previousSibling,prev='';for(let k=0;k<3&&p;k++){prev=(p.textContent||'')+prev;p=p.previousSibling}if(t&&n(prev).includes(t))sp.remove()})}
+function dedupe(root){const n=s=>s.toLowerCase().replace(/[^a-zäöüß0-9]/g,'');const stems=s=>s.toLowerCase().replace(/\([^)]*\)/g,' ').split(/[^a-zäöüß0-9]+/).filter(w=>w.length>=4).map(w=>w.slice(0,6));root.querySelectorAll('.de').forEach(sp=>{const t=n(sp.textContent);let p=sp.previousSibling,prev='';for(let k=0;k<3&&p;k++){prev=(p.textContent||'')+prev;p=p.previousSibling}const np=n(prev),st=stems(sp.textContent);const dup=t.length>=4&&(np.includes(t)||(st.length>0&&st.every(w=>np.includes(w))));if(dup){const b=sp.previousSibling,f=sp.nextSibling;sp.remove();if(b&&b.nodeType===3&&f&&f.nodeType===3&&/^\s*[:,.;)]/.test(f.textContent)){b.textContent=b.textContent.replace(/\s+$/,'');f.textContent=f.textContent.replace(/^\s+/,'')}}})}
+function polish(root){dedupe(root);
+ root.querySelectorAll('.de').forEach(sp=>{let t=sp.textContent.trim();if(!t||/^[(\[]/.test(t))return;const b=sp.previousSibling,f=sp.nextSibling;let bt=b?(b.textContent||''):'';if(b&&!bt.trim()&&b.previousSibling)bt=(b.previousSibling.textContent||'')+bt;if((bt.match(/\(/g)||[]).length>(bt.match(/\)/g)||[]).length)return;t=t.replace(/\s*\(([^)]*)\)$/,', $1');const ft=f&&f.nodeType===3?f.textContent:'';
+  if(/[A-Za-zÄÖÜäöüß0-9)»“"]\s*$/.test(bt)&&!/[(:]\s*$/.test(bt)&&!/(^|\s)(und|and|oder|or|sowie|bzw\.|von|mit|nach|of|with|the|der|die|das|den|dem|des|im|in|am|an|auf|für|for|to|a|ein|eine|einen|einem|einer|under|gemäß|per|by|from|as|wie|such|your|dein|deine|deinen|z\. B\.|e\.g\.)\s*$/i.test(bt)){sp.textContent='('+t+')';if(b&&b.nodeType===3&&!/\s$/.test(bt))b.textContent=bt+' '}
+  else if(!bt.trim()&&/^\s+[A-ZÄÖÜ]/.test(ft)&&!/[:.]$/.test(t)){sp.textContent=t+':'}});
+ if(LANG==='de')root.querySelectorAll('svg text').forEach(e=>{const m=e.textContent.trim().match(/^(\S+) (\S+)$/);if(m&&m[1].toLowerCase().endsWith(m[2].toLowerCase()))e.textContent=m[1]});
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode()){let v=x.textContent,o=v;v=v.replace(/\.\s+\./g,'.').replace(/ +([,;])/g,'$1').replace(/^\s+([.:])(?=\s|$)/,'$1').replace(/ +\.$/,'.');if(LANG==='de')v=v.replace(/(\d)\.(\d+)(?=\s?(t|m|km|kg|bar|l|mm|Promille|%)\b|[–-]\d)/g,'$1,$2');if(v!==o)x.textContent=v}}
 
 document.addEventListener('click',e=>{if(favEdit){const t=e.target.closest('[data-tile]');if(t){e.preventDefault();const k=t.dataset.tile;FAV=FAV.includes(k)?FAV.filter(x=>x!==k):[...FAV,k];store.set('lkw-fav',FAV);$('#hometiles').innerHTML=homeTiles();return}}},true);
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;

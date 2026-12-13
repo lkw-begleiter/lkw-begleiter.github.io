@@ -1,5 +1,5 @@
 /* LKW Begleiter – offline cache. VERSION is set by the build. */
-const VERSION='101707b167';
+const VERSION='88a65e9281';
 const CACHE='lkw-'+VERSION;
 const FILES=['./','index.html','de.html','en.html','impressum.html','datenschutz.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
