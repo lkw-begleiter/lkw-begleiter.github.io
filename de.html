@@ -27,7 +27,7 @@
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip;padding-bottom:84px}
 header{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;padding:12px max(4vw,14px);display:flex;align-items:center;gap:10px}
-header h1{font-size:17px;margin:0;line-height:1.25;flex:1;min-width:0;overflow-wrap:break-word;hyphens:auto}
+header h1{font-size:17px;margin:0;line-height:1.25;flex:1;min-width:0;overflow-wrap:break-word;hyphens:manual}
 header .sign{flex:none;height:30px;padding:0 7px;border-radius:6px;border:2px solid #fff;display:grid;place-items:center;font:700 13px/1 system-ui,sans-serif;letter-spacing:.5px;direction:ltr}
 main{max-width:760px;margin:0 auto;padding:14px max(4vw,12px)}
 h2{font-size:26px;line-height:1.15;margin:8px 0 12px;text-wrap:balance}
@@ -55,7 +55,7 @@ ul,ol{margin:0 0 8px;padding-inline-start:20px}
 li{margin:0 0 4px}
 .nat{font-family:system-ui,sans-serif;direction:ltr;unicode-bidi:isolate;color:var(--blue2);font-size:.85em;font-weight:400}
 [aria-pressed=true] .nat,.btn.pri .nat,header .nat{color:inherit;opacity:.85}
-.de{font-family:system-ui,sans-serif;direction:ltr;unicode-bidi:isolate;color:var(--blue2);font-size:.92em;overflow-wrap:anywhere}
+.de{font-family:system-ui,sans-serif;direction:ltr;unicode-bidi:isolate;color:var(--blue2);font-size:.92em;overflow-wrap:break-word}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--mut);font-weight:600;font-size:13px}
@@ -128,7 +128,7 @@ label.f select,label.f input{display:block;width:100%;margin-top:4px;font:inheri
 @media (prefers-reduced-motion:no-preference){.truck{animation:drive 9s linear infinite}@keyframes drive{from{transform:translateX(-160px)}to{transform:translateX(560px)}}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 .phs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ph{position:relative;width:76px;height:76px;border-radius:8px;overflow:hidden;background:var(--line,#ddd)}.ph img{width:100%;height:100%;object-fit:cover;cursor:pointer}.phx{position:absolute;top:2px;inset-inline-end:2px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:16px;line-height:26px;padding:0}
-#app{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}#app td.num{white-space:normal}#app a,#app td{overflow-wrap:anywhere}.tile b,.tile span{overflow-wrap:anywhere}
+#app{overflow-wrap:break-word;-webkit-hyphens:manual;hyphens:manual}#app td.num{white-space:normal}#app a,#app td{overflow-wrap:break-word}.tile b,.tile span{overflow-wrap:break-word}
 .sign{display:flex;gap:12px;align-items:flex-start}.sgi{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px}.zz{border:2px solid #111;background:#fff;color:#111;border-radius:4px;padding:2px 8px;font-weight:700;font-family:Arial,sans-serif;text-align:center;direction:ltr}
 .tile .dot{position:absolute;top:8px;inset-inline-end:8px;width:12px;height:12px;border-radius:50%;background:#e53935;box-shadow:0 0 0 2px #fff}
 #timer .btn[aria-pressed=true]{box-shadow:inset 0 0 0 3px #f5b400}
@@ -136,6 +136,10 @@ label.f select,label.f input{display:block;width:100%;margin-top:4px;font:inheri
 .printonly{display:none}@media print{header,nav,#app>*:not(#logprintbox){display:none!important}#logprintbox{display:block!important;box-shadow:none;border:0}#logprintbox table{font-size:11px}}
 
 .flash{animation:flash 2.6s ease}@keyframes flash{0%,60%{background:color-mix(in srgb,var(--yel) 55%,transparent)}100%{background:transparent}}
+
+.nw{white-space:nowrap}
+
+.bigfs .card.sign{flex-direction:column}.bigfs .tiles{grid-template-columns:1fr}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1026,26 +1030,26 @@ function vDrive(){return`<h2>Lenken und Ruhen</h2>${timerHTML()}
  <div class="card"><h3>Diese Woche</h3>${weekSummary()}<a href="#week">Wochenrechner im Detail →</a></div>
  ${reportBtn()}
  <div class="card"><h3>Tourenplan</h3><div class="two"><label class="f">Strecke km<input type="number" inputmode="numeric" id="pkm" value="${PL.km}" min="1"></label><label class="f">Durchschnitt km/h<input type="number" inputmode="numeric" id="pv" value="${PL.v}" min="10" max="90"></label></div>
- <div class="two"><label class="f">Abfahrtszeit<input type="time" id="pst" value="${PL.start}"></label><label class="chk" style="align-self:end"><input type="checkbox" id="pext" ${PL.ext?'checked':''}><span>10-Stunden-Tag</span></label></div>
+ <label class="f">Abfahrtszeit<input type="time" id="pst" value="${PL.start}"></label><label class="chk"><input type="checkbox" id="pext" ${PL.ext?'checked':''}><span>10-Stunden-Tag</span></label>
  <div id="plo">${planHTML()}</div></div>
  <div class="card"><h3>Die Regeln kurz</h3><table><tbody>${LAWS[0].rows.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join('')}</tbody></table><a href="#laws">Alle Gesetze →</a></div>`}
 
 
 /* ---------- sources and review dates ---------- */
 const SRCS=[
- ['drive','Lenken und Ruhen, Wochenrechnung, Tagesprotokoll','Verordnung (EG) Nr. 561/2006 (EUR-Lex)','14.12.2026'],
- ['work','Arbeitszeit','Arbeitszeitgesetz (ArbZG), §§ 3, 4 und 21a (gesetze-im-internet.de)','13.12.2026'],
- ['tacho','Fahrtenschreiber-Leitfaden','Verordnung (EU) Nr. 165/2014 (EUR-Lex)',INFODATE],
- ['signs','Verkehrszeichen','StVO, Anlagen 1, 2 und 3 (gesetze-im-internet.de)','13.12.2026'],
- ['load','Ladungssicherung','§ 22 StVO, Normen EN 12195-1, EN 12642 und EN 12640, Richtlinie VDI 2700, Veröffentlichungen von BG BAU undTÜV','13.12.2026'],
- ['docs','Dokumente und Papiere','CMR-Übereinkommen und amtliche Formulare von EUR-Lex und gesetze-im-internet.de',INFODATE],
- ['check','Straßenkontrolle','BALM: Aufgaben und Befugnisse bei Kontrollen',INFODATE],
- ['rights','Rechte der Fahrer','Faire Mobilität, Bundesregierung (Mindestlohn), VO 561/2006 in der Fassung 2020/1054',INFODATE],
- ['safety','Sicherheit und Müdigkeit','ADAC, Deutscher Verkehrssicherheitsrat DVR',INFODATE],
- ['news','Nachrichten und Updates','Die Quelle steht mit Link unter jeder Meldung',INFODATE]];
+ ['drive','Lenken und Ruhen, Wochenrechnung, Tagesprotokoll','Verordnung (EG) Nr. 561/2006','14.12.2026','EUR-Lex'],
+ ['work','Arbeitszeit','Arbeitszeitgesetz (ArbZG), §§ 3, 4 und 21a','13.12.2026','gesetze-im-internet.de'],
+ ['tacho','Fahrtenschreiber-Leitfaden','Verordnung (EU) Nr. 165/2014',INFODATE,'EUR-Lex'],
+ ['signs','Verkehrszeichen','StVO, Anlagen 1, 2 und 3','13.12.2026','gesetze-im-internet.de'],
+ ['load','Ladungssicherung','§ 22 StVO, Normen EN 12195-1, EN 12642 und EN 12640, Richtlinie VDI 2700, Veröffentlichungen von BG BAU undTÜV','13.12.2026',''],
+ ['docs','Dokumente und Papiere','CMR-Übereinkommen und amtliche Formulare',INFODATE,'EUR-Lex · gesetze-im-internet.de'],
+ ['check','Straßenkontrolle','BALM: Aufgaben und Befugnisse bei Kontrollen',INFODATE,'balm.bund.de'],
+ ['rights','Rechte der Fahrer','Faire Mobilität, Bundesregierung (Mindestlohn), VO 561/2006 in der Fassung 2020/1054',INFODATE,''],
+ ['safety','Sicherheit und Müdigkeit','ADAC, Deutscher Verkehrssicherheitsrat DVR',INFODATE,''],
+ ['news','Nachrichten und Updates','Die Quelle steht mit Link unter jeder Meldung',INFODATE,'']];
 function vSources(){return`<h2>Quellen der Informationen</h2>
  <p class="mut">Hier stehen die Rechtsgrundlage jedes Bereichs und das Datum der letzten Prüfung. Bei anderen Bereichen stehen die Quellen auf der Seite selbst.</p>
- <div class="card"><table><tbody>${SRCS.map(x=>`<tr><td><a href="#${x[0]}"><b>${x[1]}</b></a><br><span class="mut">${x[2]}</span></td><td class="num"><bdi dir="ltr">${x[3]}</bdi></td></tr>`).join('')}</tbody></table></div>
+ ${SRCS.map(x=>`<div class="card" style="margin-bottom:10px"><a href="#${x[0]}"><b>${x[1]}</b></a><p style="margin:6px 0">${x[2]}</p>${x[4]?`<p class="mut" style="margin:0 0 4px"><bdi dir="ltr">${x[4]}</bdi></p>`:''}<p class="mut" style="margin:0">Zuletzt geprüft: <bdi dir="ltr" style="white-space:nowrap">${x[3]}</bdi></p></div>`).join('')}
  ${discHTML()}`}
 
 /* ---------- daily log ---------- */
@@ -1677,8 +1681,21 @@ function render(){const r=route();if(r!==lastRoute&&r!=='home'){try{const U=stor
  $('#back').classList.toggle('hide',r==='home');document.querySelector('header .sign').style.display=r==='home'?'':'none';
  $('#ttl').innerHTML=r==='home'?'LKW Begleiter <span style="display:block;font-weight:400;font-size:13px;opacity:.85">Dein Fahrer-Begleiter</span>':(NAMES[r]||'LKW Begleiter');
  if(LANG!=='ar')polish($('#app'));
- natWatch();
+ natWatch();nobr($('#app'));requestAnimationFrame(()=>fitWords($('#app')));
  if(r!==lastRoute)window.scrollTo(0,0);lastRoute=r}
+/* a long word that does not fit its box: make that text a little smaller (down to 70 %) instead of splitting the word */
+function fitWords(root){if(!root)return;const MINF=0.7/(+store.get('lkw-fs',1)||1);const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest('svg,script,style,textarea,input,select,option'))return NodeFilter.FILTER_REJECT;return/\S{4,}/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+ const L=[];while(w.nextNode())L.push(w.currentNode);const rg=document.createRange();
+ const broken=n=>{const re=/\S{4,}/g;let m;while((m=re.exec(n.nodeValue))){rg.setStart(n,m.index);rg.setEnd(n,m.index+m[0].length);const t=new Set([...rg.getClientRects()].filter(x=>x.width>0).map(x=>Math.round(x.top)));if(t.size>1)return true}return false};
+ L.forEach(n=>{if(!n.isConnected||!broken(n))return;const el=n.parentElement;const base=parseFloat(getComputedStyle(el).fontSize);let fs=base;while(broken(n)&&fs>base*MINF){fs-=0.5;el.style.fontSize=fs+'px'}});
+ const BL='td,th,p,li,h1,h2,h3,h4,summary,label,.tile,.card,div';
+ root.querySelectorAll('.nw').forEach(sp=>{if(!sp.offsetParent)return;let blk=sp.parentElement;while(blk.parentElement&&getComputedStyle(blk).display==='inline')blk=blk.parentElement;const room=()=>blk.getBoundingClientRect().width-6;
+  if(sp.getBoundingClientRect().width<=room())return;const base=parseFloat(getComputedStyle(sp).fontSize);let fs=base;while(sp.getBoundingClientRect().width>room()&&fs>base*MINF){fs-=0.5;sp.style.fontSize=fs+'px'}
+  if(sp.getBoundingClientRect().width>room()){sp.style.fontSize='';sp.classList.remove('nw')}});
+ root.querySelectorAll('table').forEach(t=>{if(!t.offsetParent)return;const par=t.parentElement;const base=parseFloat(getComputedStyle(t).fontSize);let fs=base;while(t.scrollWidth>par.clientWidth+1&&fs>base*MINF){fs-=0.5;t.style.fontSize=fs+'px'}})}
+/* keep words with a hyphen, dash or slash on one line (e.g. Nordrhein-Westfalen, 08–22) */
+/*KEEP*/function nobr(root){if(!root)return;const re=/[^\s\-–/]+(?:[\-–/‑][^\s\-–/]+)+[.,:;،)»]?/g;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest('svg,script,style,textarea,input,select,option,.nw'))return NodeFilter.FILTER_REJECT;re.lastIndex=0;return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});/*/KEEP*/
+ const L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(n=>{const t=n.nodeValue,f=document.createDocumentFragment();let last=0,m;re.lastIndex=0;while((m=re.exec(t))){if(m[0].length>30)continue;f.append(t.slice(last,m.index));const sp=document.createElement('span');sp.className='nw';sp.textContent=m[0];f.append(sp);last=m.index+m[0].length}if(last){f.append(t.slice(last));n.replaceWith(f)}})}
 function dedupe(root){const n=s=>s.toLowerCase().replace(/[^a-zäöüß0-9]/g,'');const stems=s=>s.toLowerCase().replace(/\([^)]*\)/g,' ').split(/[^a-zäöüß0-9]+/).filter(w=>w.length>=4).map(w=>w.slice(0,6));root.querySelectorAll('.de').forEach(sp=>{const t=n(sp.textContent);let p=sp.previousSibling,prev='';for(let k=0;k<3&&p;k++){prev=(p.textContent||'')+prev;p=p.previousSibling}const np=n(prev),st=stems(sp.textContent);const dup=t.length>=4&&(np.includes(t)||(st.length>0&&st.every(w=>np.includes(w))));if(dup){const b=sp.previousSibling,f=sp.nextSibling;sp.remove();if(b&&b.nodeType===3&&f&&f.nodeType===3&&/^\s*[:,.;)]/.test(f.textContent)){b.textContent=b.textContent.replace(/\s+$/,'');f.textContent=f.textContent.replace(/^\s+/,'')}}})}
 function polish(root){dedupe(root);
  root.querySelectorAll('.de').forEach(sp=>{let t=sp.textContent.trim();if(!t||/^[(\[]/.test(t))return;const b=sp.previousSibling,f=sp.nextSibling;let bt=b?(b.textContent||''):'';if(b&&!bt.trim()&&b.previousSibling)bt=(b.previousSibling.textContent||'')+bt;if((bt.match(/\(/g)||[]).length>(bt.match(/\)/g)||[]).length)return;t=t.replace(/\s*\(([^)]*)\)$/,', $1');const ft=f&&f.nodeType===3?f.textContent:'';
@@ -1778,9 +1795,10 @@ document.addEventListener('input',e=>{const t=e.target,id=t.id;
  else if(id==='rplace'||id==='rnote'||id==='rpg'||id==='rpr'||id==='rps'){RL.cur[{rplace:'place',rnote:'note',rpg:'pg',rpr:'pr',rps:'ps'}[id]]=t.value;store.set('lkw-ramp',RL)}
  else if(id.startsWith('c_')&&id!=='c_road'){CA[id.slice(2)]=+t.value||0;store.set('lkw-calc',CA);$('#o_stop').innerHTML=stopHTML();$('#o_w').innerHTML=wHTML();$('#o_f').innerHTML=fHTML()}});
 window.addEventListener('hashchange',render);
+document.addEventListener('toggle',e=>{if(e.target.open)requestAnimationFrame(()=>fitWords(e.target))},true);
 const tick=setInterval(()=>{const r=route();if(r==='ramp'&&RL.cur.a&&!RL.cur.b&&$('#rcur')){$('#rcur').innerHTML=rampCur();return}if((r==='home'||r==='drive')&&T.mode!=='off'&&!document.activeElement?.matches('input,select,textarea'))render()},15000);
 document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
-function applyFs(){const v=store.get('lkw-fs',1);const a=$('#app');if(a)a.style.zoom=v===1?'':String(v)}
+function applyFs(){const v=store.get('lkw-fs',1);const a=$('#app');if(a)a.style.zoom=v===1?'':String(v);document.body.classList.toggle('bigfs',v>=1.3)}
 const LOC=LANG==='ar'?'ar-u-nu-latn':LANG==='de'?'de-DE':'en-GB';
 /* ===================== PHOTOS (IndexedDB) ===================== */
 let phDB=null;
