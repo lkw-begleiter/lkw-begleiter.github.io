@@ -1008,15 +1008,26 @@ LU:'F01-01:ny E1:em F05-01:lab F05-09:eu E39:asc E50:wm F06-23:nat F08-15:ass F1
 HU:'F01-01:ny F03-15:nat E-2:gf E1:em F05-01:lab E50:wm F08-20:nat F10-23:nat F11-01:as F12-24:xe F12-25:x1 F12-26:x2',
 SI:'F01-01:ny F01-02:ny2 F02-08:cul E1:em F04-27:nat F05-01:lab F05-02:lab2 F06-25:nat F08-15:ass F10-31:ref F11-01:as F12-25:x1 F12-26:nat',
 SE:'F01-01:ny F01-06:epi E-2:gf E1:em F05-01:lab E39:asc F06-06:nat S06-20:mid S10-31:as F12-25:x1 F12-26:x2',
+SK:'F01-01:nat F01-06:epi E-2:gf E1:em F05-01:lab F07-05:nat F08-29:nat F11-01:as F12-24:xe F12-25:x1 F12-26:x2',
+HR:'F01-01:ny F01-06:epi E0:es E1:em F05-01:lab F05-30:nat E60:cc F06-22:mem F08-05:nat F08-15:ass F11-01:as F11-18:mem F12-25:x1 F12-26:x2',
+GB:'Y01-01:ny E-2:gf E1:em M05-1:bank M05-L:bank M08-L:bank Z12-25:x1',
 RO:'F01-01:ny F01-02:ny2 F01-06:epi F01-07:joh F01-24:nat O-2:ogf O0:oes O1:oem F05-01:lab F06-01:kid O49:ows O50:owm F08-15:ass F11-30:and F12-01:nat F12-25:x1 F12-26:x2'};/*/KEEP*/
-const HN={ny:'Neujahr',ny2:'2. Januar',epi:'Heilige Drei Könige',mth:'Gründonnerstag',gf:'Karfreitag',es:'Ostersonntag',em:'Ostermontag',lab:'Tag der Arbeit',lab2:'2. Mai (Tag der Arbeit)',asc:'Christi Himmelfahrt',ws:'Pfingstsonntag',wm:'Pfingstmontag',cc:'Fronleichnam',ass:'Mariä Himmelfahrt',as:'Allerheiligen',imm:'Mariä Empfängnis',xe:'Heiligabend',x1:'1. Weihnachtstag',x2:'2. Weihnachtstag',nat:'Nationalfeiertag',mem:'Nationaler Gedenktag',eu:'Europatag',cul:'Kulturfeiertag',ref:'Reformationstag',mid:'Mittsommertag',kid:'Kindertag',and:'Andreastag',joh:'Johannestag',ogf:'Orthodoxer Karfreitag',oes:'Orthodoxer Ostersonntag',oem:'Orthodoxer Ostermontag',ows:'Orthodoxer Pfingstsonntag',owm:'Orthodoxer Pfingstmontag'};
+/* German holidays that count for the truck ban only in some states (§ 30 Abs. 4 StVO) */
+/*KEEP*/const HOLR={DE:[['E60:cc','BW, BY, HE, NW, RP, SL'],['F10-31:ref','BB, HB, HH, MV, NI, SN, ST, SH, TH'],['F11-01:as','BW, BY, NW, RP, SL']]};/*/KEEP*/
+const HN={bank:'Bankfeiertag',ny:'Neujahr',ny2:'2. Januar',epi:'Heilige Drei Könige',mth:'Gründonnerstag',gf:'Karfreitag',es:'Ostersonntag',em:'Ostermontag',lab:'Tag der Arbeit',lab2:'2. Mai (Tag der Arbeit)',asc:'Christi Himmelfahrt',ws:'Pfingstsonntag',wm:'Pfingstmontag',cc:'Fronleichnam',ass:'Mariä Himmelfahrt',as:'Allerheiligen',imm:'Mariä Empfängnis',xe:'Heiligabend',x1:'1. Weihnachtstag',x2:'2. Weihnachtstag',nat:'Nationalfeiertag',mem:'Nationaler Gedenktag',eu:'Europatag',cul:'Kulturfeiertag',ref:'Reformationstag',mid:'Mittsommertag',kid:'Kindertag',and:'Andreastag',joh:'Johannestag',ogf:'Orthodoxer Karfreitag',oes:'Orthodoxer Ostersonntag',oem:'Orthodoxer Ostermontag',ows:'Orthodoxer Pfingstsonntag',owm:'Orthodoxer Pfingstmontag'};
 function easterG(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31);return new Date(y,mo-1,(h+l-7*m+114)%31+1)}
 function easterO(y){const a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,mo=Math.floor((d+e+114)/31),j=new Date(y,mo-1,(d+e+114)%31+1);j.setDate(j.getDate()+13);return j}
 function holidays(cc,days){const out=[],t0=new Date();t0.setHours(0,0,0,0);const t1=new Date(t0);t1.setDate(t1.getDate()+days);
- [t0.getFullYear(),t0.getFullYear()+1].forEach(y=>(HOL[cc]||'').split(' ').forEach(it=>{const[r,code]=it.split(':'),ty=r[0],v=r.slice(1);let d;
+ const regs={};(HOLR[cc]||[]).forEach(r=>regs[r[0]]=r[1]);const all=[...(HOL[cc]||'').split(' '),...Object.keys(regs)];
+ [t0.getFullYear(),t0.getFullYear()+1].forEach(y=>all.forEach(it=>{const st=regs[it];let[r,code]=it.split(':');const ty=r[0],v=r.slice(1);let d;
+  const add=x=>{if(x>=t0&&x<t1)out.push(st?[x,code,st]:[x,code])};
+  if(ty==='M'){const[mm,n]=v.split('-');if(n==='L'){d=new Date(y,+mm,0);while(d.getDay()!==1)d.setDate(d.getDate()-1)}else{d=new Date(y,+mm-1,1);while(d.getDay()!==1)d.setDate(d.getDate()+1);d.setDate(d.getDate()+7*(+n-1))}return add(d)}
+  /* UK: a holiday on a weekend moves to the next working day */
+  if(ty==='Y'){d=new Date(y,0,1);while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()+1);return add(d)}
+  if(ty==='Z'){const c=new Date(y,11,25),b=new Date(y,11,26),w=c.getDay();if(w===6){c.setDate(27);b.setDate(28)}else if(w===0){c.setDate(27)}else if(w===5){b.setDate(28)}add(c);const keep=code;code='x2';add(b);code=keep;return}
   if(ty==='F'||ty==='S'||ty==='K'){const[mm,dd]=v.split('-').map(Number);d=new Date(y,mm-1,dd);if(ty==='S')while(d.getDay()!==6)d.setDate(d.getDate()+1);if(ty==='K'&&d.getDay()===0)d.setDate(d.getDate()-1)}
   else{d=ty==='E'?easterG(y):easterO(y);d.setDate(d.getDate()+(+v))}
-  if(d>=t0&&d<t1)out.push([d,code])}));return out.sort((a,b)=>a[0]-b[0])}
+  add(d)}));return out.sort((a,b)=>a[0]-b[0])}
 const dmy=d=>String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0');
 /* documents: [name in the app language, German name] */
 function tripDocs(){const k=tKind(),R=tRoute(),intl=k!=='nat',L=[];const P=(a,g)=>L.push([a,g]);
@@ -1027,7 +1038,8 @@ function tripDocs(){const k=tKind(),R=tRoute(),intl=k!=='nat',L=[];const P=(a,g)
  if(TR.drv==='non'){P('Fahrerbescheinigung (Fahrer aus einem Nicht-EU-Land)','Fahrerbescheinigung');P('Aufenthalts- und Arbeitserlaubnis','Aufenthaltstitel mit Arbeitserlaubnis')}
  if(intl)P('Sozialversicherungsnachweis A1','A1-Bescheinigung');
  if(k==='ct'||k==='cab')P('Entsendeerklärung IMI (Kopie oder QR-Code)','Entsendeerklärung (IMI)');
- if(k==='world'||R.includes('CH')){P('Versandbegleitdokument T1 oder Zollanmeldung','Versandbegleitdokument T1 oder Zollanmeldung');P('Handelsrechnung und Packliste','Handelsrechnung und Packliste')}
+ if(R.includes('GB')){P('Gültiger Reisepass (Personalausweis reicht nicht)','Reisepass (Personalausweis reicht nicht)');P('Elektronische Reisegenehmigung ETA für Fahrer aus der EU','Electronic Travel Authorisation (ETA)');P('Goods Movement Reference (GMR) aus GVMS','Goods Movement Reference (GMR)');P('Nachweis der bezahlten HGV-Straßenabgabe für Lkw ab 12 t','HGV Road User Levy')}
+ if(k==='world'||R.includes('CH')||R.includes('GB')){P('Versandbegleitdokument T1 oder Zollanmeldung','Versandbegleitdokument T1 oder Zollanmeldung');P('Handelsrechnung und Packliste','Handelsrechnung und Packliste')}
  if(k==='world'){P('Ausfuhranmeldung MRN','Ausfuhranmeldung (MRN)');P('Ursprungsnachweis EUR.1 oder A.TR je nach Land','Ursprungsnachweis EUR.1 / A.TR');P('CEMT-Genehmigung oder bilaterale Genehmigung','CEMT-Genehmigung oder bilaterale Genehmigung');P('Grüne Versicherungskarte, falls verlangt','Grüne Versicherungskarte');P('Reisepass mit Visum, falls nötig','Reisepass mit Visum')}
  if(TR.adr){P('Beförderungspapier für Gefahrgut','Beförderungspapier (ADR)');P('Schriftliche Weisungen in deiner Sprache','schriftliche Weisungen');P('ADR-Bescheinigung des Fahrers','ADR-Schulungsbescheinigung');P('ADR-Ausrüstung und orange Warntafeln','ADR-Ausrüstung und orangefarbene Warntafeln')}
  if(TR.cool)P('Ausdruck des Temperaturschreibers','Temperaturausdruck des Kühlgeräts');
@@ -1050,13 +1062,14 @@ function tripCountry(k,i,n){if(k==='XX')return`<div class="card"><h3>${i+1}. ${c
  const ban=BANS.find(b=>b[0].split(', ').includes(c[0]));const H=holidays(k,30);
  return`<div class="card"><h3>${i+1}. ${c[0]} <span class="pill">${role}</span></h3>
  <table class="kv"><tbody><tr><td>Tempo (innerorts / außerorts / Autobahn)</td><td>${c[2].join(' / ')} km/h</td></tr><tr><td>Lkw-Maut</td><td>${c[3]}</td></tr><tr><td>Notfall</td><td>${c[4]}</td></tr><tr><td>Fahrverbot</td><td>${ban?(ban[1]==='—'?ban[2]:ban[1]+': '+ban[2]):'Kein allgemeines Fahrverbot in der App erfasst. Prüfe örtliche Beschränkungen.'}</td></tr></tbody></table>
- <p style="margin:10px 0 4px"><b>Gesetzliche Feiertage in den nächsten 30 Tagen</b></p>${H.length?`<ul style="margin:0">${H.map(h=>`<li><bdi>${dmy(h[0])}</bdi> ${DAYS[h[0].getDay()]}: ${HN[h[1]]}</li>`).join('')}</ul>`:'<p class="mut" style="margin:0">Keine landesweiten gesetzlichen Feiertage.</p>'}
+ <p style="margin:10px 0 4px"><b>Gesetzliche Feiertage in den nächsten 30 Tagen</b></p>${H.length?`<ul style="margin:0">${H.map(h=>`<li><bdi>${dmy(h[0])}</bdi> ${DAYS[h[0].getDay()]}: ${HN[h[1]]}${h[2]?`<br><span class="mut">nur in den Ländern: <bdi dir="ltr">${h[2]}</bdi></span>`:''}</li>`).join('')}</ul>${H.some(h=>h[2])?`<p class="mut" style="margin:6px 0 0">${D('BW Baden-Württemberg · BY Bayern · BB Brandenburg · HB Bremen · HH Hamburg · HE Hessen · MV Mecklenburg-Vorpommern · NI Niedersachsen · NW Nordrhein-Westfalen · RP Rheinland-Pfalz · SL Saarland · SN Sachsen · ST Sachsen-Anhalt · SH Schleswig-Holstein · TH Thüringen')}</p>`:''}`:'<p class="mut" style="margin:0">Keine landesweiten gesetzlichen Feiertage.</p>'}
  <p style="margin:10px 0 4px"><b>Besondere Regeln</b></p><ul style="margin:0">${c[5].map(x=>`<li>${x}</li>`).join('')}</ul></div>`}
 function tripOut(){const R=tRoute(),D2=tripDocs();
- return`<div class="card"><h3>Papiere für deine Tour</h3><p class="mut">Art der Tour: <b>${TKIND[tKind()]}</b></p>${D2.map((x,i)=>`<label class="chk"><input type="checkbox" data-t="${i}"><span>${x[0]}${LANG==='de'?'':`<span class="de deb" lang="de"${RTL?' style="text-align:right"':''}>${x[1]}</span>`}</span></label>`).join('')}<a href="#docs">Details zu jedem Dokument →</a></div>
+ const dn=TR.done||{},nd=D2.filter(x=>dn[x[1]]).length;
+ return`<div class="card"><h3>Papiere für deine Tour</h3><p class="mut">Art der Tour: <b>${TKIND[tKind()]}</b></p><p class="mut" id="tdcount">Bereit: <b><bdi>${nd} / ${D2.length}</bdi></b></p>${D2.map((x,i)=>`<label class="chk"><input type="checkbox" data-tk="${esc(x[1])}" ${dn[x[1]]?'checked':''}><span>${x[0]}${LANG==='de'?'':`<span class="de deb" lang="de"${RTL?' style="text-align:right"':''}>${x[1]}</span>`}</span></label>`).join('')}${nd?'<button class="btn" id="tdclr" style="margin:8px 0">Häkchen löschen für eine neue Tour</button><br>':''}<a href="#docs">Details zu jedem Dokument →</a></div>
  <div class="card"><h3>Achte auf dieser Tour auf</h3><ul>${tripRules().map(x=>`<li>${x}</li>`).join('')}</ul></div>
  <h3 style="margin:16px 4px 8px">Länder auf deiner Route</h3>${R.map((k,i)=>tripCountry(k,i,R.length)).join('')}
- <p class="mut">Nur landesweite Feiertage. In manchen Regionen gibt es zusätzliche Feiertage, und die Fahrverbote ändern sich jedes Jahr. Prüfe vor der Fahrt.</p>`}
+ <p class="mut">Angezeigt werden die landesweiten Feiertage, für Deutschland zusätzlich die Feiertage, an denen das Lkw-Fahrverbot nur in einigen Bundesländern gilt. Es kann weitere regionale Feiertage geben, und die Fahrverbote ändern sich jedes Jahr. Prüfe vor der Fahrt.</p>`}
 const sel=(id,lbl,opts)=>`<label class="f">${lbl}<select id="${id}">${opts.map(o=>`<option value="${o[0]}" ${TR[id]===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label>`;
 const cb=(id,lbl)=>`<label class="chk"><input type="checkbox" id="${id}" ${TR[id]?'checked':''}><span>${lbl}</span></label>`;
 const cOpts=x=>[...CTRY.map(c=>[c[1],c[0]]),...(x?[['XX','Land außerhalb der EU']]:[])];
@@ -1064,8 +1077,15 @@ function viaHTML(){const R=tRoute();return`<p class="mut" style="margin:6px 0">D
  <p class="mut" style="margin:10px 0 6px">Transitländer der Reihe nach: Tippe jedes Land an, durch das du fährst, vom Start bis zum Ziel.</p>
  <div class="seg" style="flex-wrap:wrap">${CTRY.filter(c=>c[1]!==TR.from&&c[1]!==TR.to).map(c=>{const n=TR.via.indexOf(c[1]);return`<button data-tc="${c[1]}" aria-pressed="${n>=0}">${n>=0?(n+1)+'. ':''}${c[0]}</button>`}).join('')}</div>
  ${TR.via.length?'<button class="btn" id="tcclr" style="margin-top:8px">Transitländer löschen</button>':''}`}
-function tripRefresh(){$('#tvia').innerHTML=viaHTML();$('#tripo').innerHTML=tripOut();if(LANG!=='ar')polish($('#app'));natWatch();nobr($('#app'));requestAnimationFrame(()=>fitWords($('#app')))}
+function tripRefresh(){$('#tvia').innerHTML=viaHTML();$('#tripo').innerHTML=tripOut();const sv=$('#tsaved');if(sv)sv.outerHTML=trSavedHTML();if(LANG!=='ar')polish($('#app'));natWatch();nobr($('#app'));requestAnimationFrame(()=>fitWords($('#app')))}
+let TRS=store.get('lkw-trips',[]);
+const TKEYS=['co','from','to','via','drv','veh','adr','cool','cust','sun'];
+const trName=t=>{const r=[t.from,...(t.via||[]).filter(k=>k!==t.from&&k!==t.to)];if(t.to!==t.from)r.push(t.to);return r.map(cName).join(RTL?' ← ':' → ')};
+function trSavedHTML(){const cur=JSON.stringify(TKEYS.map(k=>TR[k])),has=TRS.some(t=>JSON.stringify(TKEYS.map(k=>t[k]))===cur);
+ return`<div class="card" id="tsaved"><h3>Meine gespeicherten Touren</h3>${TRS.length?TRS.map(t=>`<div class="row" style="justify-content:space-between;align-items:center;gap:8px;margin:6px 0"><button class="btn" data-tload="${t.id}" style="flex:1;text-align:start">${trName(t)}${t.adr?' · ADR':''}</button><button class="btn" data-tdel="${t.id}" aria-label="Löschen">✕</button></div>`).join(''):'<p class="mut" style="margin:0 0 8px">Noch keine gespeicherten Touren. Speichere eine Tour, die du öfter fährst, und öffne sie mit einem Tipp.</p>'}
+ ${has?'<p class="mut" style="margin:8px 0 0">Diese Tour ist gespeichert ✓</p>':'<button class="btn pri" id="tsave" style="width:100%;margin-top:8px">Diese Tour speichern</button>'}</div>`}
 function vTrip(){return`<h2>Tour vorbereiten</h2><p class="mut">Wähle Start, Ziel und die Länder, durch die du fährst. Du bekommst die nötigen Papiere sowie Verkehrsregeln, Feiertage und Fahrverbote für jedes Land auf deiner Route.</p>
+ ${trSavedHTML()}
  <div class="card" id="tripf"><h3>Route</h3>${sel('co','Meine Firma sitzt in',cOpts(false))}<div class="two">${sel('from','Start in',cOpts(true))}${sel('to','Ziel der Ladung',cOpts(true))}</div>
  <div id="tvia">${viaHTML()}</div>
  <h3 style="margin-top:14px">Ich und mein Lkw</h3><div class="two">${sel('drv','Meine Staatsangehörigkeit',[['eu','aus der EU'],['non','aus einem Drittstaat']])}${sel('veh','Fahrzeug',[['h','über 7,5 t'],['m','3.5–7.5 t'],['l','2.5–3.5 t']])}</div>
@@ -1102,6 +1122,7 @@ const SRCS=[
  ['check','Straßenkontrolle','BALM: Aufgaben und Befugnisse bei Kontrollen',INFODATE,'balm.bund.de'],
  ['rights','Rechte der Fahrer','Faire Mobilität, Bundesregierung (Mindestlohn), VO 561/2006 in der Fassung 2020/1054',INFODATE,''],
  ['safety','Sicherheit und Müdigkeit','ADAC, Deutscher Verkehrssicherheitsrat DVR',INFODATE,''],
+ ['trip','Tour vorbereiten und Länder','Automobilclubs ÖAMTC und ADAC, britische Regierung (gov.uk), Slowakische Nationalbank (Feiertage), Feiertagsgesetze der Länder und § 30 StVO für Feiertage in den Bundesländern','14.12.2026','oeamtc.at · adac.de · gov.uk · nbs.sk · gesetze-im-internet.de'],
  ['news','Nachrichten und Updates','Die Quelle steht mit Link unter jeder Meldung',INFODATE,'']];
 function vSources(){return`<h2>Quellen der Informationen</h2>
  <p class="mut">Hier stehen die Rechtsgrundlage jedes Bereichs und das Datum der letzten Prüfung. Bei anderen Bereichen stehen die Quellen auf der Seite selbst.</p>
@@ -1480,6 +1501,7 @@ const BANS=[
  ['Ungarn','über 7,5 t','Von Samstag oder Vortag eines Feiertags 22:00 bis Sonntag oder Feiertag 22:00'],
  ['Luxemburg','über 7,5 t (Transit Richtung Frankreich)','Samstag 21:30 bis Sonntag 21:45'],
  ['Slowenien','über 7,5 t','Sonn- und Feiertage 08–22, im Sommer auch samstags 08–13'],
+ ['Kroatien','über 7,5 t oder länger als 14 m','Im Sommer 15.6.–15.9. auf bestimmten Straßen in Istrien und an der Küste: Samstag 04–14, Sonn- und Feiertage 12–23. Autobahnen ausgenommen'],
  ['Spanien','über 7,5 t','Bestimmte Straßen und Regionen an Feiertagen (Madrid, Katalonien, Baskenland)'],
  ['Niederlande, Belgien, Dänemark, Schweden, Großbritannien','—','Kein generelles Wochenendfahrverbot']];
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -1634,6 +1656,9 @@ const CTRY=[
  ['Ungarn','HU',['50','70','80'],'HU-GO: streckenabhängige Maut für Lkw über 3,5 t, mit OBU oder vorher gekauftem Streckenticket.','112 · Polizei 107',['Fahrverbot für Lkw über 7,5 t von Samstag 22:00 bis Sonntag 22:00 und vom Vorabend eines Feiertags 22:00 bis zum Feiertag 22:00.','Im Sommer beginnt das Wochenendfahrverbot früher.']],
  ['Slowenien','SI',['50','80','80'],'DarsGo: streckenabhängige Maut für Lkw über 3,5 t auf Autobahnen. Du brauchst ein DarsGo-Gerät und eine Registrierung vor der Fahrt.','112 · Polizei 113',['Fahrverbot für Lkw über 7,5 t an Sonn- und Feiertagen 08–22 und im Sommer samstags 08–13.','Seit 1. August 2026: Überholverbot für Lkw über 7,5 t den größten Teil des Tages auf den verkehrsreichsten Abschnitten der A1 und H4.','Im Winter: Winterreifen mindestens auf der Antriebsachse für Lkw über 3,5 t.']],
  ['Schweden','SE',['50','70','90 (mit Anhänger: 80)'],'Eurovignette: für Lkw ab 12 t auf Autobahnen und einigen wichtigen Straßen. Ab 26. März 2027 auch für Lkw über 3,5 t. Zusätzliche Gebühren in Stockholm, Göteborg und auf einigen Brücken.','112 · Polizei 114 14',['Die Geschwindigkeit wird meist durch Schilder festgelegt und ist von Straße zu Straße sehr unterschiedlich.','Promillegrenze 0,2.','Im Winter: Winterreifen für Lkw bei winterlichen Verhältnissen Pflicht.']],
+ ['Slowakei','SK',['50','90','90 (Stadtautobahnen: 80)'],'Elektronische streckenabhängige Maut für Lkw über 3,5 t auf Autobahnen und einigen Straßen, mit OBU. Neues Mautsystem des staatlichen Autobahnbetreibers NDS.','112 · Polizei 158',['Sonn- und Feiertagsfahrverbot 06–22 über 7,5 t (seit 1. September 2026).','Überholverbot für Lkw über 7,5 t auf Autobahnen und Schnellstraßen.','Vom 15. November bis 31. März: Winterreifenpflicht über 3,5 t und Schneeketten an Bord über 12 t.','Promillegrenze 0,0.']],
+ ['Kroatien','HR',['50','80 (Schnellstraßen: 80)','90'],'Maut auf Autobahnen an Mautstationen oder mit ENC-Gerät. Ab März 2027 (geplant) digitales System ohne Schranken.','112 · Polizei 192',['Im Sommer vom 15. Juni bis 15. September Fahrverbot auf bestimmten Straßen in Istrien und an der Küste für Lkw über 7,5 t oder länger als 14 m: Samstag 04–14, Sonn- und Feiertage 12–23. Autobahnen ausgenommen.','Promillegrenze 0,0 für Fahrer von Fahrzeugen über 3,5 t.']],
+ ['Großbritannien','GB',['48 (30 mph)','80 (50 mph), Schnellstraße mit Mitteltrennung 96 (60 mph), in Schottland weniger','96 (60 mph), Geschwindigkeitsbegrenzer 90 km/h'],'Straßenbenutzungsabgabe '+D('HGV Road User Levy')+' für Lkw ab 12 t, vor der Fahrt zu bezahlen. Dazu die Gebühr für die Dartford-Querung Dartford '+D('Dart Charge')+'.','999 oder 112',['Linksverkehr.','Außerhalb der EU: Zoll, und eine Goods Movement Reference (GMR) aus '+D('GVMS')+' vor der Ankunft am Hafen.','Seit 25. Februar 2026: Elektronische Reisegenehmigung ETA für Fahrer aus der EU Pflicht.','Prüfe den Lkw auf versteckte Personen und füll die Checkliste aus. Strafe bis 10.000 £ pro Person.','Kein allgemeines Wochenendfahrverbot.','Die angezeigten Feiertage sind die Bankfeiertage in England und Wales; in Schottland weichen sie etwas ab.']],
  ['Rumänien','RO',['50','80 (E-Straßen: 90)','110'],'TollRo: seit 1. Oktober 2026 streckenabhängige Maut für Lkw über 3,5 t statt der zeitbezogenen Gebühr. Zusätzliche Gebühr auf der Brücke Fetești–Cernavodă.','112',['Auf Schnellstraßen (drum expres): bis 100 km/h für Lkw.','Zufahrtsbeschränkungen für schwere Lkw in Bukarest.','Tagfahrlicht auf National- und Schnellstraßen Pflicht.']]
 ];
 let ctrySel=store.get('lkw-ctry','AT');
@@ -1815,6 +1840,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.id==='bkpaste'){const m=$('#bkmsg');try{navigator.clipboard.readText().then(t=>{$('#bktext').value=(t||'').trim();m.textContent=(t||'').trim().startsWith('LKWB1:')?'Code eingefügt ✓ Tippe auf «Jetzt wiederherstellen».':'Das ist kein Sicherungscode. Kopiere den Code noch einmal.'},()=>{m.textContent='Das Handy erlaubt das automatische Einfügen nicht. Halte den Finger lange in das Feld und wähle «Einfügen».'})}catch(e){m.textContent='Das Handy erlaubt das automatische Einfügen nicht. Halte den Finger lange in das Feld und wähle «Einfügen».'}return}
  if(b.id==='bkimp2'){const m=$('#bkmsg');try{const t=($('#bktext').value||'').trim();if(!t.startsWith('LKWB1:'))throw 0;const d=JSON.parse(decodeURIComponent(escape(atob(t.slice(6)))));let n=0;Object.entries(d).forEach(([k,v])=>{if(k.startsWith('lkw-')&&typeof v==='string'){localStorage.setItem(k,v);n++}});m.textContent='Wiederhergestellt ✓ Die App wird neu geladen.';setTimeout(()=>location.reload(),1200)}catch(e){m.textContent='Ungültiger Code. Prüfe, ob du ihn vollständig kopiert hast.'}return}
  if(b.dataset.tc){const k=b.dataset.tc;TR.via=TR.via.includes(k)?TR.via.filter(x=>x!==k):[...TR.via,k];store.set('lkw-trip',TR);tripRefresh();return}
+ if(b.id==='tsave'){const t={id:Date.now()};TKEYS.forEach(k=>t[k]=Array.isArray(TR[k])?[...TR[k]]:TR[k]);TRS=[t,...TRS].slice(0,20);store.set('lkw-trips',TRS);$('#tsaved').outerHTML=trSavedHTML();return}
+ if(b.dataset.tload){const t=TRS.find(x=>x.id===+b.dataset.tload);if(t){TKEYS.forEach(k=>TR[k]=Array.isArray(t[k])?[...t[k]]:t[k]);TR.done={};store.set('lkw-trip',TR);lastRoute=null;render();window.scrollTo(0,0)}return}
+ if(b.dataset.tdel){if(b.dataset.ok){TRS=TRS.filter(x=>x.id!==+b.dataset.tdel);store.set('lkw-trips',TRS);$('#tsaved').outerHTML=trSavedHTML()}else{b.dataset.ok=1;b.classList.add('yel');b.textContent='Löschen?'}return}
+ if(b.id==='tdclr'){TR.done={};store.set('lkw-trip',TR);tripRefresh();return}
  if(b.id==='tcclr'){TR.via=[];store.set('lkw-trip',TR);tripRefresh();return}
  if(b.dataset.truck){if(b.dataset.truck==='new'){MT=MT_NEW();TRUCKS.push(MT)}else MT=TRUCKS.find(t=>t.id===b.dataset.truck)||MT;delArm=false;saveTrucks();mtApply();lastRoute='';render();return}
  if(b.id==='trdel'){if(!delArm){delArm=true;b.textContent='Zum Löschen noch einmal tippen';b.classList.add('pri');return}TRUCKS=TRUCKS.filter(t=>t.id!==MT.id);MT=TRUCKS[0];delArm=false;saveTrucks();mtApply();lastRoute='';render();return}
@@ -1832,6 +1861,7 @@ document.addEventListener('submit',e=>{if(e.target.id==='askf'){e.preventDefault
 document.addEventListener('keydown',e=>{if(e.target.id==='aiin'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();askAi(e.target.value)}});
 document.addEventListener('change',e=>{const t=e.target,c=t.dataset.c;
  if(c!==undefined){chk[c]=t.checked;store.set('lkw-chk',chk);store.set('lkw-chk-day',new Date().toISOString().slice(0,10));const p=document.querySelector('.card .pill');if(p)p.textContent=CHECK.filter((_,i)=>chk[i]).length+'/'+CHECK.length;return}
+ if(t.dataset&&t.dataset.tk!==undefined){TR.done=TR.done||{};if(t.checked)TR.done[t.dataset.tk]=1;else delete TR.done[t.dataset.tk];store.set('lkw-trip',TR);const D2=tripDocs(),c=$('#tdcount');if(c)c.innerHTML=`Bereit: <b><bdi>${D2.filter(x=>TR.done[x[1]]).length} / ${D2.length}</bdi></b>`;return}
  if(t.closest('#tripf')&&t.id){const k=t.id;TR[k]=t.type==='checkbox'?t.checked:t.value;if(k==='from'||k==='to')TR.via=TR.via.filter(x=>x!==TR.from&&x!==TR.to);store.set('lkw-trip',TR);const y=window.scrollY;lastRoute=null;render();window.scrollTo(0,y);return}
  if(t.id==='pext'){PL.ext=t.checked;store.set('lkw-plan',PL);$('#plo').innerHTML=planHTML();return}
  if(t.id==='lwall'||t.id==='lback'||t.id==='lside'||t.id==='lmu'){const k={lwall:'wall',lback:'back',lside:'side',lmu:'mu'}[t.id];LD[k]=t.id==='lmu'?t.value:t.checked;store.set('lkw-load',LD);$('#lo').innerHTML=loadCalc();lrSync();return}

@@ -12918,5 +12918,173 @@
 "بطاقة تأهيل السائق المهني (أو الرمز 95 قديماً)": [
 "Fahrerqualifizierungsnachweis (früher Schlüsselzahl 95)",
 "Driver qualification card (formerly code 95)"
+],
+"عطلة بنكية": [
+"Bankfeiertag",
+"Bank holiday"
+],
+"جواز سفر ساري (بطاقة الهوية لا تكفي)": [
+"Gültiger Reisepass (Personalausweis reicht nicht)",
+"Valid passport (ID card is not enough)"
+],
+"تصريح السفر الإلكتروني ETA للسائقين من الاتحاد الأوروبي": [
+"Elektronische Reisegenehmigung ETA für Fahrer aus der EU",
+"Electronic Travel Authorisation (ETA) for drivers from the EU"
+],
+"مرجع الحمولة GMR من نظام": [
+"Goods Movement Reference (GMR) aus",
+"Goods Movement Reference (GMR) from"
+],
+"إثبات دفع ضريبة الطرق للشاحنات من 12 طن": [
+"Nachweis der bezahlten HGV-Straßenabgabe für Lkw ab 12 t",
+"Proof of the paid HGV levy for trucks from 12 t"
+],
+"فوق 7.5 طن أو أطول من 14 م": [
+"über 7,5 t oder länger als 14 m",
+"over 7.5 t or longer than 14 m"
+],
+"صيفاً 15.6–15.9 على طرق محددة في إستريا والساحل: السبت 04–14، الأحد والأعياد 12–23. الطرق السريعة مستثناة": [
+"Im Sommer 15.6.–15.9. auf bestimmten Straßen in Istrien und an der Küste: Samstag 04–14, Sonn- und Feiertage 12–23. Autobahnen ausgenommen",
+"In summer 15.6–15.9 on certain roads in Istria and on the coast: Saturday 04–14, Sundays and holidays 12–23. Motorways excepted"
+],
+"طرق سريعة داخل المدن: 80)": [
+"Stadtautobahnen: 80)",
+"urban motorways: 80)"
+],
+"رسوم إلكترونية حسب المسافة للشاحنات فوق 3.5 طن على الطرق السريعة وبعض الطرق، بجهاز OBU. نظام رسوم جديد تديره شركة الطرق السريعة الحكومية NDS.": [
+"Elektronische streckenabhängige Maut für Lkw über 3,5 t auf Autobahnen und einigen Straßen, mit OBU. Neues Mautsystem des staatlichen Autobahnbetreibers NDS.",
+"Electronic distance-based toll for trucks over 3.5 t on motorways and some roads, with an OBU. New toll system run by the state motorway company NDS."
+],
+"حظر الأحد والأعياد 06–22 فوق 7.5 طن (منذ 1 سبتمبر 2026).": [
+"Sonn- und Feiertagsfahrverbot 06–22 über 7,5 t (seit 1. September 2026).",
+"Sunday and holiday ban 06–22 over 7.5 t (since 1 September 2026)."
+],
+"منع التجاوز للشاحنات فوق 7.5 طن على الطرق السريعة والسريعة الجديدة.": [
+"Überholverbot für Lkw über 7,5 t auf Autobahnen und Schnellstraßen.",
+"No overtaking for trucks over 7.5 t on motorways and expressways."
+],
+"من 15 نوفمبر إلى 31 مارس: إطارات شتوية إلزامية فوق 3.5 طن، وسلاسل ثلج في الشاحنة فوق 12 طن.": [
+"Vom 15. November bis 31. März: Winterreifenpflicht über 3,5 t und Schneeketten an Bord über 12 t.",
+"From 15 November to 31 March: winter tyres required over 3.5 t, and snow chains on board over 12 t."
+],
+"حد الكحول 0.0 في الألف.": [
+"Promillegrenze 0,0.",
+"Alcohol limit 0.0 per mille."
+],
+"طرق سريعة: 80)": [
+"Schnellstraßen: 80)",
+"expressways: 80)"
+],
+"رسوم على الطرق السريعة عند محطات الدفع أو بجهاز ENC. من مارس 2027 (مخطط) نظام رقمي بدون حواجز.": [
+"Maut auf Autobahnen an Mautstationen oder mit ENC-Gerät. Ab März 2027 (geplant) digitales System ohne Schranken.",
+"Tolls on motorways at toll stations or with an ENC device. From March 2027 (planned) a digital system without barriers."
+],
+"الشرطة 192": [
+"Polizei 192",
+"Police 192"
+],
+"صيفاً من 15 يونيو حتى 15 سبتمبر حظر على طرق محددة في إستريا والساحل للشاحنات فوق 7.5 طن أو أطول من 14 م: السبت 04–14، الأحد والأعياد 12–23. الطرق السريعة مستثناة.": [
+"Im Sommer vom 15. Juni bis 15. September Fahrverbot auf bestimmten Straßen in Istrien und an der Küste für Lkw über 7,5 t oder länger als 14 m: Samstag 04–14, Sonn- und Feiertage 12–23. Autobahnen ausgenommen.",
+"In summer from 15 June to 15 September, a ban on certain roads in Istria and on the coast for trucks over 7.5 t or longer than 14 m: Saturday 04–14, Sundays and holidays 12–23. Motorways excepted."
+],
+"حد الكحول 0.0 في الألف لسائقي المركبات فوق 3.5 طن.": [
+"Promillegrenze 0,0 für Fahrer von Fahrzeugen über 3,5 t.",
+"Alcohol limit 0.0 per mille for drivers of vehicles over 3.5 t."
+],
+"ميل/س)": [
+"mph)",
+"mph)"
+],
+"ميل/س)، طريق مزدوج 96 (60 ميل/س)، في اسكتلندا أقل": [
+"mph), Schnellstraße mit Mitteltrennung 96 (60 mph), in Schottland weniger",
+"mph), dual carriageway 96 (60 mph), lower in Scotland"
+],
+"ميل/س)، ومحدد السرعة 90 كم/س": [
+"mph), Geschwindigkeitsbegrenzer 90 km/h",
+"mph), speed limiter 90 km/h"
+],
+"ضريبة استخدام الطرق": [
+"Straßenbenutzungsabgabe",
+"Road user levy"
+],
+"للشاحنات من 12 طن، تُدفع قبل الرحلة. ورسوم عبور": [
+"für Lkw ab 12 t, vor der Fahrt zu bezahlen. Dazu die Gebühr für die Dartford-Querung",
+"for trucks from 12 t, paid before the trip. Plus the Dartford crossing charge"
+],
+"أو 112": [
+"oder 112",
+"or 112"
+],
+"القيادة على اليسار.": [
+"Linksverkehr.",
+"Drive on the left."
+],
+"خارج الاتحاد الأوروبي: الجمارك، ومرجع الحمولة GMR من نظام": [
+"Außerhalb der EU: Zoll, und eine Goods Movement Reference (GMR) aus",
+"Outside the EU: customs, and a Goods Movement Reference (GMR) from"
+],
+"قبل الوصول إلى الميناء.": [
+"vor der Ankunft am Hafen.",
+"before arriving at the port."
+],
+"منذ 25 فبراير 2026: تصريح السفر الإلكتروني ETA إلزامي للسائقين من الاتحاد الأوروبي.": [
+"Seit 25. Februar 2026: Elektronische Reisegenehmigung ETA für Fahrer aus der EU Pflicht.",
+"Since 25 February 2026: Electronic Travel Authorisation (ETA) required for drivers from the EU."
+],
+"افحص الشاحنة ضد المهاجرين المختبئين واملأ قائمة الفحص، الغرامة حتى 10,000 £ عن كل شخص.": [
+"Prüfe den Lkw auf versteckte Personen und füll die Checkliste aus. Strafe bis 10.000 £ pro Person.",
+"Check the truck for hidden people and fill in the checklist. Fine up to £10,000 per person."
+],
+"لا يوجد حظر عام في نهاية الأسبوع.": [
+"Kein allgemeines Wochenendfahrverbot.",
+"No general weekend ban."
+],
+"العطل المعروضة هي العطل البنكية في إنجلترا وويلز، وتختلف قليلاً في اسكتلندا.": [
+"Die angezeigten Feiertage sind die Bankfeiertage in England und Wales; in Schottland weichen sie etwas ab.",
+"The holidays shown are the bank holidays in England and Wales; they differ slightly in Scotland."
+],
+"فقط في الولايات:": [
+"nur in den Ländern:",
+"only in the states:"
+],
+"تظهر العطل الوطنية، ولألمانيا أيضاً العطل التي يُمنع فيها سير الشاحنات في بعض الولايات فقط. قد توجد عطل محلية أخرى، وقواعد الحظر تتغير كل سنة. تحقق قبل الرحلة.": [
+"Angezeigt werden die landesweiten Feiertage, für Deutschland zusätzlich die Feiertage, an denen das Lkw-Fahrverbot nur in einigen Bundesländern gilt. Es kann weitere regionale Feiertage geben, und die Fahrverbote ändern sich jedes Jahr. Prüfe vor der Fahrt.",
+"Nationwide holidays are shown, and for Germany also the holidays on which the truck ban applies only in some states. There may be other regional holidays, and bans change every year. Check before the trip."
+],
+"جاهز:": [
+"Bereit:",
+"Ready:"
+],
+"مسح العلامات لرحلة جديدة": [
+"Häkchen löschen für eine neue Tour",
+"Clear ticks for a new trip"
+],
+"رحلاتي المحفوظة": [
+"Meine gespeicherten Touren",
+"My saved trips"
+],
+"لا توجد رحلات محفوظة بعد. احفظ رحلة تتكرر لتفتحها بضغطة واحدة.": [
+"Noch keine gespeicherten Touren. Speichere eine Tour, die du öfter fährst, und öffne sie mit einem Tipp.",
+"No saved trips yet. Save a trip you drive often to open it with one tap."
+],
+"هذه الرحلة محفوظة": [
+"Diese Tour ist gespeichert",
+"This trip is saved"
+],
+"حفظ هذه الرحلة": [
+"Diese Tour speichern",
+"Save this trip"
+],
+"حذف؟": [
+"Löschen?",
+"Delete?"
+],
+"تجهيز الرحلة والدول": [
+"Tour vorbereiten und Länder",
+"Trip preparation and countries"
+],
+"نوادي السيارات ÖAMTC وADAC، وموقع الحكومة البريطانية، والبنك الوطني السلوفاكي (العطل)، وقوانين العطل في كل دولة، و§ 30 StVO للعطل في الولايات الألمانية": [
+"Automobilclubs ÖAMTC und ADAC, britische Regierung (gov.uk), Slowakische Nationalbank (Feiertage), Feiertagsgesetze der Länder und § 30 StVO für Feiertage in den Bundesländern",
+"Motoring clubs ÖAMTC and ADAC, UK government (gov.uk), National Bank of Slovakia (holidays), each country's holiday laws, and § 30 StVO for holidays in the German states"
 ]
 }

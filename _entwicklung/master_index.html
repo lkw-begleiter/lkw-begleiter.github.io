@@ -1004,15 +1004,26 @@ LU:'F01-01:ny E1:em F05-01:lab F05-09:eu E39:asc E50:wm F06-23:nat F08-15:ass F1
 HU:'F01-01:ny F03-15:nat E-2:gf E1:em F05-01:lab E50:wm F08-20:nat F10-23:nat F11-01:as F12-24:xe F12-25:x1 F12-26:x2',
 SI:'F01-01:ny F01-02:ny2 F02-08:cul E1:em F04-27:nat F05-01:lab F05-02:lab2 F06-25:nat F08-15:ass F10-31:ref F11-01:as F12-25:x1 F12-26:nat',
 SE:'F01-01:ny F01-06:epi E-2:gf E1:em F05-01:lab E39:asc F06-06:nat S06-20:mid S10-31:as F12-25:x1 F12-26:x2',
+SK:'F01-01:nat F01-06:epi E-2:gf E1:em F05-01:lab F07-05:nat F08-29:nat F11-01:as F12-24:xe F12-25:x1 F12-26:x2',
+HR:'F01-01:ny F01-06:epi E0:es E1:em F05-01:lab F05-30:nat E60:cc F06-22:mem F08-05:nat F08-15:ass F11-01:as F11-18:mem F12-25:x1 F12-26:x2',
+GB:'Y01-01:ny E-2:gf E1:em M05-1:bank M05-L:bank M08-L:bank Z12-25:x1',
 RO:'F01-01:ny F01-02:ny2 F01-06:epi F01-07:joh F01-24:nat O-2:ogf O0:oes O1:oem F05-01:lab F06-01:kid O49:ows O50:owm F08-15:ass F11-30:and F12-01:nat F12-25:x1 F12-26:x2'};/*/KEEP*/
-const HN={ny:'رأس السنة',ny2:'اليوم الثاني من السنة',epi:'عيد الغطاس',mth:'خميس العهد',gf:'الجمعة العظيمة',es:'عيد الفصح',em:'اثنين الفصح',lab:'عيد العمال',lab2:'اليوم الثاني لعيد العمال',asc:'عيد الصعود',ws:'أحد العنصرة',wm:'اثنين العنصرة',cc:'عيد الجسد',ass:'عيد انتقال العذراء',as:'عيد جميع القديسين',imm:'عيد الحبل بلا دنس',xe:'ليلة عيد الميلاد',x1:'عيد الميلاد',x2:'اليوم الثاني لعيد الميلاد',nat:'عيد وطني',mem:'يوم ذكرى وطني',eu:'يوم أوروبا',cul:'يوم الثقافة',ref:'يوم الإصلاح الديني',mid:'عيد منتصف الصيف',kid:'يوم الطفل',and:'عيد القديس أندراوس',joh:'عيد القديس يوحنا',ogf:'الجمعة العظيمة الأرثوذكسية',oes:'عيد الفصح الأرثوذكسي',oem:'اثنين الفصح الأرثوذكسي',ows:'أحد العنصرة الأرثوذكسي',owm:'اثنين العنصرة الأرثوذكسي'};
+/* German holidays that count for the truck ban only in some states (§ 30 Abs. 4 StVO) */
+/*KEEP*/const HOLR={DE:[['E60:cc','BW, BY, HE, NW, RP, SL'],['F10-31:ref','BB, HB, HH, MV, NI, SN, ST, SH, TH'],['F11-01:as','BW, BY, NW, RP, SL']]};/*/KEEP*/
+const HN={bank:'عطلة بنكية',ny:'رأس السنة',ny2:'اليوم الثاني من السنة',epi:'عيد الغطاس',mth:'خميس العهد',gf:'الجمعة العظيمة',es:'عيد الفصح',em:'اثنين الفصح',lab:'عيد العمال',lab2:'اليوم الثاني لعيد العمال',asc:'عيد الصعود',ws:'أحد العنصرة',wm:'اثنين العنصرة',cc:'عيد الجسد',ass:'عيد انتقال العذراء',as:'عيد جميع القديسين',imm:'عيد الحبل بلا دنس',xe:'ليلة عيد الميلاد',x1:'عيد الميلاد',x2:'اليوم الثاني لعيد الميلاد',nat:'عيد وطني',mem:'يوم ذكرى وطني',eu:'يوم أوروبا',cul:'يوم الثقافة',ref:'يوم الإصلاح الديني',mid:'عيد منتصف الصيف',kid:'يوم الطفل',and:'عيد القديس أندراوس',joh:'عيد القديس يوحنا',ogf:'الجمعة العظيمة الأرثوذكسية',oes:'عيد الفصح الأرثوذكسي',oem:'اثنين الفصح الأرثوذكسي',ows:'أحد العنصرة الأرثوذكسي',owm:'اثنين العنصرة الأرثوذكسي'};
 function easterG(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31);return new Date(y,mo-1,(h+l-7*m+114)%31+1)}
 function easterO(y){const a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,mo=Math.floor((d+e+114)/31),j=new Date(y,mo-1,(d+e+114)%31+1);j.setDate(j.getDate()+13);return j}
 function holidays(cc,days){const out=[],t0=new Date();t0.setHours(0,0,0,0);const t1=new Date(t0);t1.setDate(t1.getDate()+days);
- [t0.getFullYear(),t0.getFullYear()+1].forEach(y=>(HOL[cc]||'').split(' ').forEach(it=>{const[r,code]=it.split(':'),ty=r[0],v=r.slice(1);let d;
+ const regs={};(HOLR[cc]||[]).forEach(r=>regs[r[0]]=r[1]);const all=[...(HOL[cc]||'').split(' '),...Object.keys(regs)];
+ [t0.getFullYear(),t0.getFullYear()+1].forEach(y=>all.forEach(it=>{const st=regs[it];let[r,code]=it.split(':');const ty=r[0],v=r.slice(1);let d;
+  const add=x=>{if(x>=t0&&x<t1)out.push(st?[x,code,st]:[x,code])};
+  if(ty==='M'){const[mm,n]=v.split('-');if(n==='L'){d=new Date(y,+mm,0);while(d.getDay()!==1)d.setDate(d.getDate()-1)}else{d=new Date(y,+mm-1,1);while(d.getDay()!==1)d.setDate(d.getDate()+1);d.setDate(d.getDate()+7*(+n-1))}return add(d)}
+  /* UK: a holiday on a weekend moves to the next working day */
+  if(ty==='Y'){d=new Date(y,0,1);while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()+1);return add(d)}
+  if(ty==='Z'){const c=new Date(y,11,25),b=new Date(y,11,26),w=c.getDay();if(w===6){c.setDate(27);b.setDate(28)}else if(w===0){c.setDate(27)}else if(w===5){b.setDate(28)}add(c);const keep=code;code='x2';add(b);code=keep;return}
   if(ty==='F'||ty==='S'||ty==='K'){const[mm,dd]=v.split('-').map(Number);d=new Date(y,mm-1,dd);if(ty==='S')while(d.getDay()!==6)d.setDate(d.getDate()+1);if(ty==='K'&&d.getDay()===0)d.setDate(d.getDate()-1)}
   else{d=ty==='E'?easterG(y):easterO(y);d.setDate(d.getDate()+(+v))}
-  if(d>=t0&&d<t1)out.push([d,code])}));return out.sort((a,b)=>a[0]-b[0])}
+  add(d)}));return out.sort((a,b)=>a[0]-b[0])}
 const dmy=d=>String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0');
 /* documents: [name in the app language, German name] */
 function tripDocs(){const k=tKind(),R=tRoute(),intl=k!=='nat',L=[];const P=(a,g)=>L.push([a,g]);
@@ -1023,7 +1034,8 @@ function tripDocs(){const k=tKind(),R=tRoute(),intl=k!=='nat',L=[];const P=(a,g)
  if(TR.drv==='non'){P('شهادة السائق (سائق من خارج الاتحاد)','Fahrerbescheinigung');P('تصريح الإقامة والعمل','Aufenthaltstitel mit Arbeitserlaubnis')}
  if(intl)P('شهادة الضمان الاجتماعي A1','A1-Bescheinigung');
  if(k==='ct'||k==='cab')P('إعلان الإيفاد IMI (نسخة أو رمز QR)','Entsendeerklärung (IMI)');
- if(k==='world'||R.includes('CH')){P('وثيقة العبور T1 أو التصريح الجمركي','Versandbegleitdokument T1 oder Zollanmeldung');P('فاتورة تجارية وقائمة تعبئة','Handelsrechnung und Packliste')}
+ if(R.includes('GB')){P('جواز سفر ساري (بطاقة الهوية لا تكفي)','Reisepass (Personalausweis reicht nicht)');P('تصريح السفر الإلكتروني ETA للسائقين من الاتحاد الأوروبي','Electronic Travel Authorisation (ETA)');P('مرجع الحمولة GMR من نظام GVMS','Goods Movement Reference (GMR)');P('إثبات دفع ضريبة الطرق للشاحنات من 12 طن','HGV Road User Levy')}
+ if(k==='world'||R.includes('CH')||R.includes('GB')){P('وثيقة العبور T1 أو التصريح الجمركي','Versandbegleitdokument T1 oder Zollanmeldung');P('فاتورة تجارية وقائمة تعبئة','Handelsrechnung und Packliste')}
  if(k==='world'){P('بيان التصدير MRN','Ausfuhranmeldung (MRN)');P('شهادة المنشأ EUR.1 أو A.TR حسب البلد','Ursprungsnachweis EUR.1 / A.TR');P('تصريح CEMT أو تصريح ثنائي','CEMT-Genehmigung oder bilaterale Genehmigung');P('البطاقة الخضراء للتأمين إن طُلبت','Grüne Versicherungskarte');P('جواز سفر مع تأشيرة إن لزمت','Reisepass mit Visum')}
  if(TR.adr){P('وثيقة نقل المواد الخطرة','Beförderungspapier (ADR)');P('التعليمات المكتوبة بلغتك','schriftliche Weisungen');P('شهادة ADR للسائق','ADR-Schulungsbescheinigung');P('معدات ADR واللوحات البرتقالية','ADR-Ausrüstung und orangefarbene Warntafeln')}
  if(TR.cool)P('طباعة سجل درجة الحرارة','Temperaturausdruck des Kühlgeräts');
@@ -1046,13 +1058,14 @@ function tripCountry(k,i,n){if(k==='XX')return`<div class="card"><h3>${i+1}. ${c
  const ban=BANS.find(b=>b[0].split('، ').includes(c[0]));const H=holidays(k,30);
  return`<div class="card"><h3>${i+1}. ${c[0]} <span class="pill">${role}</span></h3>
  <table class="kv"><tbody><tr><td>السرعة (مدينة / خارجها / سريع)</td><td>${c[2].join(' / ')} كم/س</td></tr><tr><td>رسوم الطرق</td><td>${c[3]}</td></tr><tr><td>الطوارئ</td><td>${c[4]}</td></tr><tr><td>حظر القيادة</td><td>${ban?(ban[1]==='—'?ban[2]:ban[1]+': '+ban[2]):'لا يوجد حظر عام مسجّل في التطبيق. تحقق من القيود المحلية.'}</td></tr></tbody></table>
- <p style="margin:10px 0 4px"><b>العطل الرسمية خلال 30 يوماً</b></p>${H.length?`<ul style="margin:0">${H.map(h=>`<li><bdi>${dmy(h[0])}</bdi> ${DAYS[h[0].getDay()]}: ${HN[h[1]]}</li>`).join('')}</ul>`:'<p class="mut" style="margin:0">لا توجد عطل رسمية وطنية.</p>'}
+ <p style="margin:10px 0 4px"><b>العطل الرسمية خلال 30 يوماً</b></p>${H.length?`<ul style="margin:0">${H.map(h=>`<li><bdi>${dmy(h[0])}</bdi> ${DAYS[h[0].getDay()]}: ${HN[h[1]]}${h[2]?`<br><span class="mut">فقط في الولايات: <bdi dir="ltr">${h[2]}</bdi></span>`:''}</li>`).join('')}</ul>${H.some(h=>h[2])?`<p class="mut" style="margin:6px 0 0">${D('BW Baden-Württemberg · BY Bayern · BB Brandenburg · HB Bremen · HH Hamburg · HE Hessen · MV Mecklenburg-Vorpommern · NI Niedersachsen · NW Nordrhein-Westfalen · RP Rheinland-Pfalz · SL Saarland · SN Sachsen · ST Sachsen-Anhalt · SH Schleswig-Holstein · TH Thüringen')}</p>`:''}`:'<p class="mut" style="margin:0">لا توجد عطل رسمية وطنية.</p>'}
  <p style="margin:10px 0 4px"><b>قواعد خاصة</b></p><ul style="margin:0">${c[5].map(x=>`<li>${x}</li>`).join('')}</ul></div>`}
 function tripOut(){const R=tRoute(),D2=tripDocs();
- return`<div class="card"><h3>الأوراق لرحلتك</h3><p class="mut">نوع الرحلة: <b>${TKIND[tKind()]}</b></p>${D2.map((x,i)=>`<label class="chk"><input type="checkbox" data-t="${i}"><span>${x[0]}${LANG==='de'?'':`<span class="de deb" lang="de"${RTL?' style="text-align:right"':''}>${x[1]}</span>`}</span></label>`).join('')}<a href="#docs">تفاصيل كل وثيقة ←</a></div>
+ const dn=TR.done||{},nd=D2.filter(x=>dn[x[1]]).length;
+ return`<div class="card"><h3>الأوراق لرحلتك</h3><p class="mut">نوع الرحلة: <b>${TKIND[tKind()]}</b></p><p class="mut" id="tdcount">جاهز: <b><bdi>${nd} / ${D2.length}</bdi></b></p>${D2.map((x,i)=>`<label class="chk"><input type="checkbox" data-tk="${esc(x[1])}" ${dn[x[1]]?'checked':''}><span>${x[0]}${LANG==='de'?'':`<span class="de deb" lang="de"${RTL?' style="text-align:right"':''}>${x[1]}</span>`}</span></label>`).join('')}${nd?'<button class="btn" id="tdclr" style="margin:8px 0">مسح العلامات لرحلة جديدة</button><br>':''}<a href="#docs">تفاصيل كل وثيقة ←</a></div>
  <div class="card"><h3>انتبه في هذه الرحلة</h3><ul>${tripRules().map(x=>`<li>${x}</li>`).join('')}</ul></div>
  <h3 style="margin:16px 4px 8px">الدول على طريقك</h3>${R.map((k,i)=>tripCountry(k,i,R.length)).join('')}
- <p class="mut">العطل الوطنية فقط. قد توجد عطل محلية في بعض المناطق، وقواعد الحظر تختلف وتتغير كل سنة. تحقق قبل الرحلة.</p>`}
+ <p class="mut">تظهر العطل الوطنية، ولألمانيا أيضاً العطل التي يُمنع فيها سير الشاحنات في بعض الولايات فقط. قد توجد عطل محلية أخرى، وقواعد الحظر تتغير كل سنة. تحقق قبل الرحلة.</p>`}
 const sel=(id,lbl,opts)=>`<label class="f">${lbl}<select id="${id}">${opts.map(o=>`<option value="${o[0]}" ${TR[id]===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label>`;
 const cb=(id,lbl)=>`<label class="chk"><input type="checkbox" id="${id}" ${TR[id]?'checked':''}><span>${lbl}</span></label>`;
 const cOpts=x=>[...CTRY.map(c=>[c[1],c[0]]),...(x?[['XX','دولة خارج الاتحاد الأوروبي']]:[])];
@@ -1060,8 +1073,15 @@ function viaHTML(){const R=tRoute();return`<p class="mut" style="margin:6px 0">�
  <p class="mut" style="margin:10px 0 6px">دول العبور بالترتيب: اضغط على كل دولة ستمر بها، بالترتيب من البداية إلى النهاية.</p>
  <div class="seg" style="flex-wrap:wrap">${CTRY.filter(c=>c[1]!==TR.from&&c[1]!==TR.to).map(c=>{const n=TR.via.indexOf(c[1]);return`<button data-tc="${c[1]}" aria-pressed="${n>=0}">${n>=0?(n+1)+'. ':''}${c[0]}</button>`}).join('')}</div>
  ${TR.via.length?'<button class="btn" id="tcclr" style="margin-top:8px">مسح دول العبور</button>':''}`}
-function tripRefresh(){$('#tvia').innerHTML=viaHTML();$('#tripo').innerHTML=tripOut();if(LANG!=='ar')polish($('#app'));natWatch();nobr($('#app'));requestAnimationFrame(()=>fitWords($('#app')))}
+function tripRefresh(){$('#tvia').innerHTML=viaHTML();$('#tripo').innerHTML=tripOut();const sv=$('#tsaved');if(sv)sv.outerHTML=trSavedHTML();if(LANG!=='ar')polish($('#app'));natWatch();nobr($('#app'));requestAnimationFrame(()=>fitWords($('#app')))}
+let TRS=store.get('lkw-trips',[]);
+const TKEYS=['co','from','to','via','drv','veh','adr','cool','cust','sun'];
+const trName=t=>{const r=[t.from,...(t.via||[]).filter(k=>k!==t.from&&k!==t.to)];if(t.to!==t.from)r.push(t.to);return r.map(cName).join(RTL?' ← ':' → ')};
+function trSavedHTML(){const cur=JSON.stringify(TKEYS.map(k=>TR[k])),has=TRS.some(t=>JSON.stringify(TKEYS.map(k=>t[k]))===cur);
+ return`<div class="card" id="tsaved"><h3>رحلاتي المحفوظة</h3>${TRS.length?TRS.map(t=>`<div class="row" style="justify-content:space-between;align-items:center;gap:8px;margin:6px 0"><button class="btn" data-tload="${t.id}" style="flex:1;text-align:start">${trName(t)}${t.adr?' · ADR':''}</button><button class="btn" data-tdel="${t.id}" aria-label="حذف">✕</button></div>`).join(''):'<p class="mut" style="margin:0 0 8px">لا توجد رحلات محفوظة بعد. احفظ رحلة تتكرر لتفتحها بضغطة واحدة.</p>'}
+ ${has?'<p class="mut" style="margin:8px 0 0">هذه الرحلة محفوظة ✓</p>':'<button class="btn pri" id="tsave" style="width:100%;margin-top:8px">حفظ هذه الرحلة</button>'}</div>`}
 function vTrip(){return`<h2>تجهيز الرحلة</h2><p class="mut">اختر من أين تنطلق وإلى أين، والدول التي تعبرها. تحصل على الأوراق اللازمة، وقوانين السير والعطل والحظر لكل دولة على طريقك.</p>
+ ${trSavedHTML()}
  <div class="card" id="tripf"><h3>طريق الرحلة</h3>${sel('co','شركتي مسجلة في',cOpts(false))}<div class="two">${sel('from','أنطلق من',cOpts(true))}${sel('to','أوصل الحمولة إلى',cOpts(true))}</div>
  <div id="tvia">${viaHTML()}</div>
  <h3 style="margin-top:14px">أنا والشاحنة</h3><div class="two">${sel('drv','جنسيتي',[['eu','من الاتحاد الأوروبي'],['non','من خارج الاتحاد']])}${sel('veh','المركبة',[['h','فوق 7.5 طن'],['m','3.5–7.5 طن'],['l','2.5–3.5 طن']])}</div>
@@ -1098,6 +1118,7 @@ const SRCS=[
  ['check','التفتيش على الطريق','BALM: مهام وصلاحيات التفتيش',INFODATE,'balm.bund.de'],
  ['rights','حقوق السائق','Faire Mobilität، والحكومة الاتحادية (الحد الأدنى للأجر)، واللائحة 561/2006 بعد تعديلها 2020/1054',INFODATE,''],
  ['safety','الأمن والتعب','ADAC، ومجلس سلامة الطرق الألماني DVR',INFODATE,''],
+ ['trip','تجهيز الرحلة والدول','نوادي السيارات ÖAMTC وADAC، وموقع الحكومة البريطانية، والبنك الوطني السلوفاكي (العطل)، وقوانين العطل في كل دولة، و§ 30 StVO للعطل في الولايات الألمانية','14.12.2026','oeamtc.at · adac.de · gov.uk · nbs.sk · gesetze-im-internet.de'],
  ['news','الأخبار والتحديثات','مصدر كل خبر مكتوب تحته مع الرابط',INFODATE,'']];
 function vSources(){return`<h2>مصادر المعلومات</h2>
  <p class="mut">هنا الأساس القانوني لكل قسم، وتاريخ آخر مراجعة له. الأقسام الأخرى مصادرها مكتوبة داخلها.</p>
@@ -1476,6 +1497,7 @@ const BANS=[
  ['المجر','فوق 7.5 طن','من السبت أو يوم قبل العيد 22:00 حتى الأحد أو العيد 22:00'],
  ['لوكسمبورغ','فوق 7.5 طن (عبور نحو فرنسا)','من السبت 21:30 حتى الأحد 21:45'],
  ['سلوفينيا','فوق 7.5 طن','الأحد والأعياد 08–22، وأيام السبت في الصيف 08–13'],
+ ['كرواتيا','فوق 7.5 طن أو أطول من 14 م','صيفاً 15.6–15.9 على طرق محددة في إستريا والساحل: السبت 04–14، الأحد والأعياد 12–23. الطرق السريعة مستثناة'],
  ['إسبانيا','فوق 7.5 طن','طرق ومناطق محددة في العطل (مدريد، كتالونيا، الباسك)'],
  ['هولندا، بلجيكا، الدنمارك، السويد، بريطانيا','—','لا يوجد حظر عام في نهاية الأسبوع']];
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -1630,6 +1652,9 @@ const CTRY=[
  ['المجر','HU',['50','70','80'],'HU-GO: رسوم حسب المسافة للشاحنات فوق 3.5 طن، بجهاز OBU أو بتذكرة مسار تشتريها قبل الرحلة.','112 · الشرطة 107',['حظر الشاحنات فوق 7.5 طن من السبت 22:00 حتى الأحد 22:00، ومن مساء اليوم الذي قبل العيد 22:00 حتى العيد 22:00.','في الصيف يبدأ حظر نهاية الأسبوع أبكر.']],
  ['سلوفينيا','SI',['50','80','80'],'DarsGo: رسوم حسب المسافة للشاحنات فوق 3.5 طن على الطرق السريعة. تحتاج جهاز DarsGo وتسجيلاً قبل الرحلة.','112 · الشرطة 113',['حظر الشاحنات فوق 7.5 طن في الأحد والأعياد 08–22، وأيام السبت في الصيف 08–13.','منذ 1 أغسطس 2026: منع تجاوز للشاحنات فوق 7.5 طن معظم ساعات اليوم على أكثر المقاطع ازدحاماً في A1 وH4.','في الشتاء: إطارات شتوية على محور الدفع على الأقل للشاحنات فوق 3.5 طن.']],
  ['السويد','SE',['50','70','90 (مع مقطورة: 80)'],'Eurovignette: للشاحنات من 12 طن على الطرق السريعة وبعض الطرق المهمة. من 26 مارس 2027 تشمل الشاحنات فوق 3.5 طن. ورسوم إضافية في ستوكهولم وغوتنبرغ وبعض الجسور.','112 · الشرطة 114 14',['السرعة تحددها اللافتات غالباً، وتختلف كثيراً من طريق لآخر.','حد الكحول 0.2 في الألف.','في الشتاء: إطارات شتوية إلزامية للشاحنات في ظروف الشتاء.']],
+ ['سلوفاكيا','SK',['50','90','90 (طرق سريعة داخل المدن: 80)'],'رسوم إلكترونية حسب المسافة للشاحنات فوق 3.5 طن على الطرق السريعة وبعض الطرق، بجهاز OBU. نظام رسوم جديد تديره شركة الطرق السريعة الحكومية NDS.','112 · الشرطة 158',['حظر الأحد والأعياد 06–22 فوق 7.5 طن (منذ 1 سبتمبر 2026).','منع التجاوز للشاحنات فوق 7.5 طن على الطرق السريعة والسريعة الجديدة.','من 15 نوفمبر إلى 31 مارس: إطارات شتوية إلزامية فوق 3.5 طن، وسلاسل ثلج في الشاحنة فوق 12 طن.','حد الكحول 0.0 في الألف.']],
+ ['كرواتيا','HR',['50','80 (طرق سريعة: 80)','90'],'رسوم على الطرق السريعة عند محطات الدفع أو بجهاز ENC. من مارس 2027 (مخطط) نظام رقمي بدون حواجز.','112 · الشرطة 192',['صيفاً من 15 يونيو حتى 15 سبتمبر حظر على طرق محددة في إستريا والساحل للشاحنات فوق 7.5 طن أو أطول من 14 م: السبت 04–14، الأحد والأعياد 12–23. الطرق السريعة مستثناة.','حد الكحول 0.0 في الألف لسائقي المركبات فوق 3.5 طن.']],
+ ['بريطانيا','GB',['48 (30 ميل/س)','80 (50 ميل/س)، طريق مزدوج 96 (60 ميل/س)، في اسكتلندا أقل','96 (60 ميل/س)، ومحدد السرعة 90 كم/س'],'ضريبة استخدام الطرق '+D('HGV Road User Levy')+' للشاحنات من 12 طن، تُدفع قبل الرحلة. ورسوم عبور Dartford '+D('Dart Charge')+'.','999 أو 112',['القيادة على اليسار.','خارج الاتحاد الأوروبي: الجمارك، ومرجع الحمولة GMR من نظام '+D('GVMS')+' قبل الوصول إلى الميناء.','منذ 25 فبراير 2026: تصريح السفر الإلكتروني ETA إلزامي للسائقين من الاتحاد الأوروبي.','افحص الشاحنة ضد المهاجرين المختبئين واملأ قائمة الفحص، الغرامة حتى 10,000 £ عن كل شخص.','لا يوجد حظر عام في نهاية الأسبوع.','العطل المعروضة هي العطل البنكية في إنجلترا وويلز، وتختلف قليلاً في اسكتلندا.']],
  ['رومانيا','RO',['50','80 (طرق E: 90)','110'],'TollRo: منذ 1 أكتوبر 2026 رسوم حسب المسافة للشاحنات فوق 3.5 طن، بدلاً من الرسوم الزمنية. ورسوم إضافية على جسر Fetești–Cernavodă.','112',['على الطرق السريعة من نوع drum expres: حتى 100 كم/س للشاحنات.','قيود دخول للشاحنات الثقيلة في بوخارست.','أضواء النهار إلزامية على الطرق الوطنية والسريعة.']]
 ];
 let ctrySel=store.get('lkw-ctry','AT');
@@ -1811,6 +1836,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.id==='bkpaste'){const m=$('#bkmsg');try{navigator.clipboard.readText().then(t=>{$('#bktext').value=(t||'').trim();m.textContent=(t||'').trim().startsWith('LKWB1:')?'تم لصق الرمز ✓ اضغط «استرجاع الآن».':'ما لُصق ليس رمز النسخة الاحتياطية. انسخ الرمز مرة أخرى.'},()=>{m.textContent='لم يسمح الهاتف باللصق التلقائي. ضع إصبعك طويلاً في المربع واختر «لصق».'})}catch(e){m.textContent='لم يسمح الهاتف باللصق التلقائي. ضع إصبعك طويلاً في المربع واختر «لصق».'}return}
  if(b.id==='bkimp2'){const m=$('#bkmsg');try{const t=($('#bktext').value||'').trim();if(!t.startsWith('LKWB1:'))throw 0;const d=JSON.parse(decodeURIComponent(escape(atob(t.slice(6)))));let n=0;Object.entries(d).forEach(([k,v])=>{if(k.startsWith('lkw-')&&typeof v==='string'){localStorage.setItem(k,v);n++}});m.textContent='تم الاسترجاع ✓ سيُعاد تحميل التطبيق.';setTimeout(()=>location.reload(),1200)}catch(e){m.textContent='الرمز غير صحيح. تأكد أنك نسخته كاملاً.'}return}
  if(b.dataset.tc){const k=b.dataset.tc;TR.via=TR.via.includes(k)?TR.via.filter(x=>x!==k):[...TR.via,k];store.set('lkw-trip',TR);tripRefresh();return}
+ if(b.id==='tsave'){const t={id:Date.now()};TKEYS.forEach(k=>t[k]=Array.isArray(TR[k])?[...TR[k]]:TR[k]);TRS=[t,...TRS].slice(0,20);store.set('lkw-trips',TRS);$('#tsaved').outerHTML=trSavedHTML();return}
+ if(b.dataset.tload){const t=TRS.find(x=>x.id===+b.dataset.tload);if(t){TKEYS.forEach(k=>TR[k]=Array.isArray(t[k])?[...t[k]]:t[k]);TR.done={};store.set('lkw-trip',TR);lastRoute=null;render();window.scrollTo(0,0)}return}
+ if(b.dataset.tdel){if(b.dataset.ok){TRS=TRS.filter(x=>x.id!==+b.dataset.tdel);store.set('lkw-trips',TRS);$('#tsaved').outerHTML=trSavedHTML()}else{b.dataset.ok=1;b.classList.add('yel');b.textContent='حذف؟'}return}
+ if(b.id==='tdclr'){TR.done={};store.set('lkw-trip',TR);tripRefresh();return}
  if(b.id==='tcclr'){TR.via=[];store.set('lkw-trip',TR);tripRefresh();return}
  if(b.dataset.truck){if(b.dataset.truck==='new'){MT=MT_NEW();TRUCKS.push(MT)}else MT=TRUCKS.find(t=>t.id===b.dataset.truck)||MT;delArm=false;saveTrucks();mtApply();lastRoute='';render();return}
  if(b.id==='trdel'){if(!delArm){delArm=true;b.textContent='اضغط مرة أخرى لتأكيد الحذف';b.classList.add('pri');return}TRUCKS=TRUCKS.filter(t=>t.id!==MT.id);MT=TRUCKS[0];delArm=false;saveTrucks();mtApply();lastRoute='';render();return}
@@ -1828,6 +1857,7 @@ document.addEventListener('submit',e=>{if(e.target.id==='askf'){e.preventDefault
 document.addEventListener('keydown',e=>{if(e.target.id==='aiin'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();askAi(e.target.value)}});
 document.addEventListener('change',e=>{const t=e.target,c=t.dataset.c;
  if(c!==undefined){chk[c]=t.checked;store.set('lkw-chk',chk);store.set('lkw-chk-day',new Date().toISOString().slice(0,10));const p=document.querySelector('.card .pill');if(p)p.textContent=CHECK.filter((_,i)=>chk[i]).length+'/'+CHECK.length;return}
+ if(t.dataset&&t.dataset.tk!==undefined){TR.done=TR.done||{};if(t.checked)TR.done[t.dataset.tk]=1;else delete TR.done[t.dataset.tk];store.set('lkw-trip',TR);const D2=tripDocs(),c=$('#tdcount');if(c)c.innerHTML=`جاهز: <b><bdi>${D2.filter(x=>TR.done[x[1]]).length} / ${D2.length}</bdi></b>`;return}
  if(t.closest('#tripf')&&t.id){const k=t.id;TR[k]=t.type==='checkbox'?t.checked:t.value;if(k==='from'||k==='to')TR.via=TR.via.filter(x=>x!==TR.from&&x!==TR.to);store.set('lkw-trip',TR);const y=window.scrollY;lastRoute=null;render();window.scrollTo(0,y);return}
  if(t.id==='pext'){PL.ext=t.checked;store.set('lkw-plan',PL);$('#plo').innerHTML=planHTML();return}
  if(t.id==='lwall'||t.id==='lback'||t.id==='lside'||t.id==='lmu'){const k={lwall:'wall',lback:'back',lside:'side',lmu:'mu'}[t.id];LD[k]=t.id==='lmu'?t.value:t.checked;store.set('lkw-load',LD);$('#lo').innerHTML=loadCalc();lrSync();return}
