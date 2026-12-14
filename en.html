@@ -157,7 +157,7 @@ const LANG='en',RTL=LANG==='ar',LANGFILE={ar:'index.html',de:'de.html',en:'en.ht
 try{const pref=localStorage.getItem('lkw-lang');if(pref&&pref!==LANG&&LANGFILE[pref]&&!sessionStorage.getItem('lkw-noredir')){location.replace(LANGFILE[pref]+location.hash)}}catch(e){}
 const $=s=>document.querySelector(s);
 const D=t=>`<span class="de">${t}</span>`;
-const INFODATE='12.12.2026';
+const INFODATE='14.12.2026';
 const SITE=!!window.LKW_SITE;
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
@@ -592,6 +592,8 @@ const CHECK=[
 
 const NEWS=[
  {d:'2027-01-01',t:'Coming up: ADR 2027 for dangerous goods',b:'The new ADR rules apply from January 2027. Most important for drivers: new written instructions in the vehicle. The old version may be carried until 31 December 2027. Also changes to UN numbers, an extra document for damaged batteries and a tyre pressure monitoring system for new EX, FL and AT vehicles.',src:[['firmenauto','https://www.firmenauto.de/fahrzeuge/transporter/adr-2027-gefahrgut-neue-vorschriften-speditionen-schriftliche-weisungen-schulung-fristen/'],['VerkehrsRundschau','https://www.verkehrsrundschau.de/nachrichten/transport-logistik/viele-details-neu-3911701']]},
+ {d:'2027-01-01',t:'Coming soon: minimum wage €14.60 from 1 January 2027',b:'The minimum wage in Germany rises from €13.90 to €14.60 gross per hour. It applies to all drivers working in Germany; expense allowances do not count towards it.',src:[['Bundesregierung','https://www.bundesregierung.de/breg-de/aktuelles/mindestlohn-faq-1688186']]},
+ {d:'2026-09-01',t:'Slovakia: Sunday driving ban now starts at 6 am',b:'Since 1 September 2026, the Sunday and public holiday ban for trucks over 7.5 t in Slovakia applies from 06:00 to 22:00. The summer bans also changed, and overloading by 10% or more is now a serious offence.',src:[['trans.info','https://trans.info/de/september-2026-neue-bussgelder-niedrigere-maut-und-digitale-zollmeldungen-499250']]},
  {d:'2026-12-03',t:'EU: load securing checks become mandatory in roadside inspections',b:'EU negotiators agreed new rules for technical roadside inspections: mandatory visual checks of load securing in all countries, inclusion of light commercial vehicles, and new ways to check emissions and noise.',src:[['VerkehrsRundschau','https://www.verkehrsrundschau.de/nachrichten/recht-geld/eu-plant-neue-regeln-fuer-unterwegskontrollen-von-lkw-3944877']]},
  {d:'2026-12-01',t:'Traffic fines follow you across borders',b:'New offences will be pursued between EU countries, including tailgating, dangerous overtaking and crossing solid lines. Countries must apply this by 20 July 2027.',src:[['VerkehrsRundschau','https://www.verkehrsrundschau.de/nachrichten/vermischtes/spritpreis-fuehrerschein-bussgeldverfolgung-das-ist-2027-neu-im-verkehr-3944003']]},
  {d:'2026-11-21',t:'Long trucks: Type 1 until 2033',b:'Rules for long truck Type 1 (extended semi-trailer) now apply until 31 December 2033. A length of 18.41 m is allowed only for Type 1 with a two-axle tractor and a longer cab.',src:[['BMV','https://www.bmv.de/SharedDocs/DE/Pressemitteilungen/2026/110-bilger-wir-schaffen-planungssicherheit-fuer-die-logistik.html'],['VerkehrsRundschau','https://www.verkehrsrundschau.de/nachrichten/nfz-fuhrpark/lang-lkw-typ-1-duerfen-bis-2033-weiterfahren-3939259']]},
@@ -1021,19 +1023,19 @@ function tcOut(){const L=(TR.ctry||[]).map(k=>CTRY.find(c=>c[1]===k)).filter(Boo
 
 /* ---------- driving ---------- */
 let PL=store.get('lkw-plan',{km:600,v:65,start:'06:00',ext:false});
-function plan(){let left=PL.km/PL.v*60,t=0,day=0,cont=0,days=1,brk=0;const dmax=(PL.ext?600:540);
+function plan(){let left=PL.km/PL.v*60,t=0,day=0,cont=0,days=1,brk=0,dmax=(PL.ext?600:540);/* a 10-hour day is allowed at most twice a week */
  while(left>0.01){const chunk=Math.min(left,270-cont,dmax-day);t+=chunk;left-=chunk;cont+=chunk;day+=chunk;
-  if(left<=0.01)break;if(day>=dmax-0.01){t+=660;day=0;cont=0;days++}else if(cont>=269.99){t+=45;brk++;cont=0}}
+  if(left<=0.01)break;if(day>=dmax-0.01){t+=660;day=0;cont=0;days++;dmax=(PL.ext&&days<=2?600:540)}else if(cont>=269.99){t+=45;brk++;cont=0}}
  const [h,m]=PL.start.split(':').map(Number),end=new Date(2000,0,1,h||0,m||0);end.setMinutes(end.getMinutes()+Math.round(t));
  return{drive:PL.km/PL.v*60,total:t,brk,days,eta:end.toTimeString().slice(0,5),plusDays:Math.floor((end-new Date(2000,0,1))/864e5)}}
-function planHTML(){const p=plan();return`<div class="res"><span class="mut">Expected arrival</span><div class="big">${p.eta}${p.plusDays?` <span style="font-size:16px">+${p.plusDays} day</span>`:''}</div></div>
+function planHTML(){const p=plan();return`<div class="res"><span class="mut">Expected arrival</span><div class="big">${p.eta}${p.plusDays?` <span style="font-size:16px">+${p.plusDays} ${p.plusDays>1?'days':'day'}</span>`:''}</div></div>
  <table><tbody><tr><td>Net driving time</td><td class="num">${fmt(p.drive*M)}</td></tr><tr><td>45-minute breaks</td><td class="num">${p.brk}</td></tr><tr><td>11-hour daily rests</td><td class="num">${p.days-1}</td></tr><tr><td>Total duration</td><td class="num">${fmt(p.total*M)}</td></tr></tbody></table>
  <p class="mut">Estimate without traffic jams, loading waits or weekly limits.</p>`}
 function vDrive(){return`<h2>Driving and rest</h2>${timerHTML()}
  <div class="card"><h3>This week</h3>${weekSummary()}<a href="#week">Weekly tracker in detail →</a></div>
  ${reportBtn()}
  <div class="card"><h3>Trip plan</h3><div class="two"><label class="f">Distance km<input type="number" inputmode="numeric" id="pkm" value="${PL.km}" min="1"></label><label class="f">Average speed km/h<input type="number" inputmode="numeric" id="pv" value="${PL.v}" min="10" max="90"></label></div>
- <label class="f">Departure time<input type="time" id="pst" value="${PL.start}"></label><label class="chk"><input type="checkbox" id="pext" ${PL.ext?'checked':''}><span>10-hour day</span></label>
+ <label class="f">Departure time<input type="time" id="pst" value="${PL.start}"></label><label class="chk"><input type="checkbox" id="pext" ${PL.ext?'checked':''}><span>10-hour day (at most twice a week)</span></label>
  <div id="plo">${planHTML()}</div></div>
  <div class="card"><h3>Rules in short</h3><table><tbody>${LAWS[0].rows.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join('')}</tbody></table><a href="#laws">All laws →</a></div>`}
 
@@ -1168,8 +1170,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 /* ---------- calculators ---------- */
 let CA=store.get('lkw-calc',{v:80,road:'5',zgg:40000,leer:15000,lad:22000,km:500,cons:30,price:1.65});
 function stopHTML(){const v=+CA.v/3.6,a=+CA.road,r=v*1,b=v*v/(2*a);return`<div class="res"><span class="mut">Stopping distance</span><div class="big">${Math.round(r+b)} m</div></div><table><tbody><tr><td>Reaction distance (1 s)</td><td class="num">${Math.round(r)} m</td></tr><tr><td>Braking distance</td><td class="num">${Math.round(b)} m</td></tr></tbody></table>`}
-function wHTML(){const pay=CA.zgg-CA.leer,rest=pay-CA.lad;return`<div class="res ${rest<0?'bad':''}"><span class="mut">${rest<0?'Overloaded!':'You can still load'}</span><div class="big">${Math.abs(rest).toLocaleString('de-DE')} kg</div></div><p class="mut">Permitted payload: ${pay.toLocaleString('de-DE')} kg. Check the axle loads too.</p>`}
-function fHTML(){const l=CA.km*CA.cons/100;return`<div class="res"><span class="mut">Approximate fuel cost</span><div class="big">${Math.round(l*CA.price).toLocaleString('de-DE')} €</div></div><p class="mut">${Math.round(l)} litres of diesel</p>`}
+function wHTML(){const pay=CA.zgg-CA.leer,rest=pay-CA.lad;return`<div class="res ${rest<0?'bad':''}"><span class="mut">${rest<0?'Overloaded!':'You can still load'}</span><div class="big">${Math.abs(rest).toLocaleString(LOC)} kg</div></div><p class="mut">Permitted payload: ${pay.toLocaleString(LOC)} kg. Check the axle loads too.</p>`}
+function fHTML(){const l=CA.km*CA.cons/100;return`<div class="res"><span class="mut">Approximate fuel cost</span><div class="big">${Math.round(l*CA.price).toLocaleString(LOC)} €</div></div><p class="mut">${Math.round(l)} litres of diesel</p>`}
 const nin=(id,lbl,v)=>`<label class="f">${lbl}<input type="number" inputmode="decimal" id="c_${id}" value="${v}"></label>`;
 function vCalc(){return`<h2>Calculators</h2>
  <div class="card"><h3>Stopping distance</h3><div class="two">${nin('v','Speed km/h',CA.v)}<label class="f">Road<select id="c_road">${[['5','dry'],['3.5','wet'],['1.5','snow'],['0.8','ice']].map(o=>`<option value="${o[0]}" ${CA.road===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label></div><div id="o_stop">${stopHTML()}</div><p class="mut">Estimate for a loaded truck. Air brakes also need a moment to act.</p></div>
@@ -1206,7 +1208,7 @@ function vLaws(){return`<h2>Key laws</h2><p class="mut">Summary of the rules in 
 function vTruck(){return`<h2>Know your truck</h2>${TECH.map((x,i)=>`<details ${i===0?'open':''}><summary>${x.t} ${D(x.de)}</summary><div>${PICS[x.t]||''}${x.b}</div></details>`).join('')}`}
 
 const fdate=d=>String(d).split('-').reverse().join('.');
-function vNews(){const s=[...NEWS].sort((a,b)=>b.d.localeCompare(a.d));return`<h2>News and changes</h2><p class="mut">Last updated: 11.12.2026</p>
+function vNews(){const s=[...NEWS].sort((a,b)=>b.d.localeCompare(a.d));return`<h2>News and changes</h2><p class="mut">Last updated: 14.12.2026</p>
  ${s.map(n=>`<div class="card news"><span class="d">${fdate(n.d)}${n.d>ymd(new Date())?' · coming':''}</span><h3>${n.t}</h3><p>${n.b}</p><p class="mut">Source: ${n.src.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join(' · ')}</p></div>`).join('')}
  <div class="card"><h3>Follow news from official sources</h3><ul>${FEEDS.map(f=>`<li><a href="${f[1]}" target="_blank" rel="noopener">${f[0]}</a></li>`).join('')}</ul></div>`}
 
@@ -1411,7 +1413,7 @@ const BANS=[
  ['Italy','over 7.5 t','Sundays and holidays, hours by a yearly calendar (in winter usually 09–22, longer in summer)'],
  ['Switzerland','over 3.5 t','Sundays and holidays all day, night ban 22–05 every day'],
  ['Czech Republic','over 7.5 t','Sundays and holidays 13–22, extra bans in summer'],
- ['Slovakia','over 7.5 t','Sundays and holidays. Rules changed in September 2026, check before the trip'],
+ ['Slovakia','over 7.5 t','Sundays and public holidays 06–22 (since 1 September 2026), extra bans in summer'],
  ['Poland','over 12 t','Holidays 08–22 and the day before 18–22, in summer Friday, Saturday and Sunday'],
  ['Hungary','over 7.5 t','From Saturday or the day before a holiday 22:00 to Sunday or the holiday 22:00'],
  ['Luxembourg','over 7.5 t (transit towards France)','Saturday 21:30 to Sunday 21:45'],
@@ -1463,7 +1465,7 @@ function mtWarn(){const W=[],t=MTTYPES.find(x=>x[0]===MT.type)||MTTYPES[0],wmax=
  const today=new Date();today.setHours(0,0,0,0);
  [...DATES.map(x=>[x[0],x[1],MT]),...DDATES.map(x=>[x[0],x[1],DRV])].forEach(([k,n,o])=>{if(!o[k])return;const d=Math.round((new Date(o[k])-today)/864e5);if(d<0)W.push(['bad',`${n}: expired ${-d} days ago!`]);else if(d<=30)W.push(['warn',`${n}: Only ${d} days.`])});
  return W}
-function mtSummary(){const w=mtWarn();return`<a href="#mytruck" class="card" style="display:block;text-decoration:none;color:inherit"><div class="row" style="justify-content:space-between;align-items:center"><span class="mut">My truck ${esc(MT.plate)}</span><span class="pill">${(MT.zgg/1000).toLocaleString('de-DE')} t · ${MT.axles} axles</span></div>
+function mtSummary(){const w=mtWarn();return`<a href="#mytruck" class="card" style="display:block;text-decoration:none;color:inherit"><div class="row" style="justify-content:space-between;align-items:center"><span class="mut">My truck ${esc(MT.plate)}</span><span class="pill">${(MT.zgg/1000).toLocaleString(LOC)} t · ${MT.axles} axles</span></div>
  <div class="row" style="gap:18px;align-items:baseline"><div><span class="mut">Height</span><div class="big" style="text-align:start">${(+MT.h).toFixed(2)} m</div></div><div><span class="mut">Width</span><div style="font-size:22px;font-weight:700">${(+MT.w).toFixed(2)} m</div></div><div><span class="mut">Length</span><div style="font-size:22px;font-weight:700">${(+MT.l).toFixed(2)} m</div></div></div>
  ${w.map(x=>`<p class="tip" style="${x[0]==='bad'?'border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,transparent)':''}">${x[1]}</p>`).join('')}</a>`}
 const mfield=(k,l,step)=>`<label class="f">${l}<input type="number" inputmode="decimal" step="${step}" data-mt="${k}" value="${MT[k]}"></label>`;
@@ -1483,7 +1485,7 @@ function modHTML(){const M=(DRV.mods||[]).slice(0,5);while(M.length<5)M.push('')
  return`<h3>Training modules to renew the FQN</h3><p class="mut">The training is 35 hours every 5 years, split into modules of at least 7 hours, with no exam. Enter the date of each completed module.</p><div class="bar"><i style="width:${n*20}%"></i></div><p><b>${n} of 5 modules · ${n*7} of 35 hours</b></p>${w}${M.map((v,i)=>`<label class="f">Module ${i+1}<input type="date" data-drvm="${i}" value="${esc(v)}"></label>`).join('')}<p class="mut" style="font-size:13px">Training centres report each module to the register at the ${D('Kraftfahrt-Bundesamt (BQR)')}; you can see your training status there.</p>`}
 function truckChips(){return`<div class="seg" style="flex-wrap:wrap">${TRUCKS.map(t=>`<button data-truck="${t.id}" aria-pressed="${t.id===MT.id}">${esc(t.plate||'no plate')}</button>`).join('')}<button data-truck="new">+ New truck</button></div>`}
 function mtApply(){CA.zgg=+MT.zgg||CA.zgg;CA.leer=+MT.leer||CA.leer;store.set('lkw-calc',CA);TR.veh=vehClass();store.set('lkw-trip',TR)}
-function banForMe(){const t=(MT.zgg/1000).toLocaleString('de-DE');return MT.zgg>7500||MT.type==='gz'?`<p class="tip">Your truck ${t} t${MT.type==='gz'?' with trailer':''}: The German Sunday and holiday ban applies to you.</p>`:`<p class="tip">Your truck ${t} t without trailer: the German Sunday ban does not apply to you. Check other countries\' rules.</p>`}
+function banForMe(){const t=(MT.zgg/1000).toLocaleString(LOC);return MT.zgg>7500||MT.type==='gz'?`<p class="tip">Your truck ${t} t${MT.type==='gz'?' with trailer':''}: The German Sunday and holiday ban applies to you.</p>`:`<p class="tip">Your truck ${t} t without trailer: the German Sunday ban does not apply to you. Check other countries\' rules.</p>`}
 
 /* ===================== WEEK ===================== */
 let WK=store.get('lkw-week',{days:{},lw:{end:'',h:45}});
@@ -1586,8 +1588,8 @@ function vCountries(){const c=CTRY.find(x=>x[1]===ctrySel)||CTRY[0];return`<h2>C
 /* ===================== MONEY (allowances) ===================== */
 let MN=store.get('lkw-money',{rate:{h:14,f:28,n:9},days:{},sp:{}});
 let mnMonth=ymd(new Date()).slice(0,7);
-function mnCalc(ym){let food=0,night=0,dF=0,dH=0,dN=0;Object.entries(MN.days).forEach(([k,v])=>{if(!k.startsWith(ym))return;if(v.t==='f'){food+=+MN.rate.f;dF++}else if(v.t==='h'){food+=+MN.rate.h;dH++}if(v.n){night+=+MN.rate.n;dN++}});const sp=+(MN.sp[ym]||0);return{food,night,dF,dH,dN,sp,total:food+night,net:Math.max(0,food+night-sp)}}
-const eur=v=>(Math.round(v*100)/100).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+function mnCalc(ym){let food=0,night=0,dF=0,dH=0,dN=0;Object.entries(MN.days).forEach(([k,v])=>{if(!k.startsWith(ym))return;if(v.t==='f'){food+=+MN.rate.f;dF++}else if(v.t==='h'){food+=+MN.rate.h;dH++}if(v.n&&(v.t==='f'||v.t==='h')){night+=+MN.rate.n;dN++}});const sp=+(MN.sp[ym]||0);return{food,night,dF,dH,dN,sp,total:food+night,net:Math.max(0,food+night-sp)}}
+const eur=v=>(Math.round(v*100)/100).toLocaleString(LOC,{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
 function mnSummary(){const c=mnCalc(mnMonth),y=mnMonth.slice(0,4);let yt=0;for(let m=1;m<=12;m++)yt+=mnCalc(y+'-'+String(m).padStart(2,'0')).net;
  return`<div class="res"><span class="mut">Tax-deductible this month</span><div class="big">${eur(c.net)}</div><span class="mut">Year total ${y}: ${eur(yt)}</span></div>
  <table><tbody><tr><td>Full days 24 h × ${eur(MN.rate.f)}</td><td class="num">${c.dF}</td></tr><tr><td>Departure/return days / over 8 h × ${eur(MN.rate.h)}</td><td class="num">${c.dH}</td></tr><tr><td>Nights in the cab × ${eur(MN.rate.n)}</td><td class="num">${c.dN}</td></tr><tr><td>Total</td><td class="num">${eur(c.total)}</td></tr><tr><td>minus tax-free employer payments</td><td class="num">${eur(c.sp)}</td></tr></tbody></table>`}
@@ -1600,7 +1602,8 @@ function vMoney(){return`<h2>Daily allowances</h2><p class="mut">In Germany driv
  <div class="card"><div class="two"><label class="f">Month<input type="month" id="mnmonth" value="${mnMonth}"></label><label class="f">Paid by the employer this month €<input type="number" inputmode="decimal" id="mnsp" value="${esc(MN.sp[mnMonth]||'')}" placeholder="0"></label></div>
  <table style="table-layout:fixed"><colgroup><col style="width:24%"><col style="width:52%"><col style="width:24%"></colgroup><thead><tr><th>Day</th><th>Type of day</th><th>Night in cab</th></tr></thead><tbody id="mnrows">${mnRows()}</tbody></table>
  <button class="btn pri" id="mncopy" style="margin-top:10px">Copy report for the tax adviser</button></div>
- <div class="card"><h3>Amounts in 2026</h3><ul><li>Away over 8 hours, or the departure/return day of a multi-day trip: ${eur(14)}</li><li>Full 24-hour day away from home: ${eur(28)}</li><li>Night in the truck for professional drivers: ${eur(9)}</li></ul>
+ <div class="card"><h3>Amounts in 2026</h3><ul><li>Away over 8 hours, or the departure/return day of a multi-day trip: ${eur(14)}</li><li>Full 24-hour day away from home: ${eur(28)}</li><li>Night in the truck for professional drivers: ${eur(9)}, only on a day with a meal allowance (full day or travel day).</li></ul>
+ <p class="mut">Whether travel days without a night in the truck also count is still pending at the Federal Fiscal Court ${D('BFH VI R 6/25')}. The app only counts days on which you actually slept in the truck.</p>
  <p class="mut">Abroad, amounts differ by country according to the German finance ministry\'s table ${D('BMF')}; you can change the amounts below.</p>
  <div class="two"><label class="f">Full day €<input type="number" inputmode="decimal" data-rate="f" value="${MN.rate.f}"></label><label class="f">over 8 h €<input type="number" inputmode="decimal" data-rate="h" value="${MN.rate.h}"></label></div><label class="f">Night in cab €<input type="number" inputmode="decimal" data-rate="n" value="${MN.rate.n}"></label>
  <p class="tip">This is a calculation aid, not tax advice. Tax-free employer payments are deducted. Keep your tachograph printouts as proof.</p></div>`}
@@ -1622,7 +1625,7 @@ function vAdr(){return`<h2>Dangerous goods ADR</h2><p class="mut">General overvi
 
 /* ===================== FINES ===================== */
 const FINES=[
- ['Driving and rest times',[['Daily driving time exceeded by up to 1 hour','30 €',''],['exceeded by more than 1 and up to 2 hours','30 € per started half hour',''],['Daily rest short by up to 1 hour','30 €',''],['Daily rest short by up to 3 hours','30 € per started hour','Company: 90 €'],['Daily rest short by more than 3 hours','60 € per started hour','Company: 180 €'],['Break shortened by up to 15 minutes','30 €','Company: 90 €']]],
+ ['Driving and rest times',[['Daily driving time exceeded by up to 1 hour','30 €',''],['exceeded by more than 1 and up to 2 hours','30 € per started half hour','Company: 90 €'],['exceeded by more than 2 hours','60 € per started half hour','Company: 180 €'],['Daily rest short by up to 1 hour','30 €',''],['Daily rest short by up to 3 hours','30 € per started hour','Company: 90 €'],['Daily rest short by more than 3 hours','60 € per started hour','Company: 180 €'],['Break shortened by up to 15 minutes','30 €','Company: 90 €'],['Break shortened by more than 15 minutes','60 € per started 15 minutes','Company: 180 €']]],
  ['Overloading (over 7.5 t)',[['2 to 5%','30 €',''],['over 5%','80 € + point',''],['over 10%','110 € + point',''],['over 15%','140 € + point',''],['over 20%','190 € + point',''],['over 25%','285 € + point',''],['over 30%','380 € + point','Owner: €425 + point']]],
  ['Load securing',[['Driving a truck with insufficiently secured load','60 € + point','Whoever orders the trip: €270 + point'],['Load lost due to poor securing','60 € at least + point','more if there is danger or an accident']]],
  ['Speed',[['31 to 40 km/h over the limit outside town','255 € + 2 points + 1-month driving ban',''],['more than 60 km/h over the limit outside town','700 € + 2 points + 3-month ban','']]],
@@ -1634,14 +1637,14 @@ const FINES_AT=[
  ['Tachograph',[['Driving without a card, or with someone else\'s or a forged card','400 to 5,000 €',''],['Tampering with the device or hiding data','400 to 5,000 €',''],['Refusing an inspection','300 to 5,000 €','']]]];
 const FINES_FR=[
  ['Driving and rest times',[['Daily driving exceeded by less than 2 hours, weekly by less than 14 hours, or continuous driving by less than 1:30','Class 4: fixed fine €135, up to 750 €',''],['Larger excess','Class 5: up to 1,500 €','3,000 € for repeat offences'],['Regular weekly rest taken in the cab','Class 5: up to 1,500 €','3,000 € for repeat offences'],['Insufficient rest','The truck is held until the rest is taken','']]]];
-const FINES_EU=[['Austria','0.5','60','up to 7,500','100'],['Belgium','0.5','115','300','115'],['Croatia','0.5','130','1,320','130'],['Czech Republic','0.0','65','290','105'],['Denmark','0.5','180','630','270'],['France','0.5','135','1,500','135'],['Germany','0.5','60','480','100'],['Hungary','0.0','130','255','65'],['Italy','0.5','175','545','250'],['Netherlands','0.5','230','income-based','440'],['Poland','0.2','50','365','120'],['Romania','0.0','80','360','160'],['Slovakia','0.0','40','370','150'],['Slovenia','0.5','40','400','250'],['Spain','0.5','100','400','200'],['Switzerland','0.5','195','in daily rates','110']];
+const FINES_EU=[['Austria','0.5','60','up to 7500','100'],['Belgium','0.5','115','300','115'],['Croatia','0.5','130','1320','130'],['Czech Republic','0.0','65','290','105'],['Denmark','0.5','180','630','270'],['France','0.5','135','1500','135'],['Germany','0.5','60','480','100'],['Hungary','0.0','130','255','65'],['Italy','0.5','175','545','250'],['Netherlands','0.5','230','income-based','440'],['Poland','0.2','50','365','120'],['Romania','0.0','80','360','160'],['Slovakia','0.0','40','370','150'],['Slovenia','0.5','40','400','250'],['Spain','0.5','100','400','200'],['Switzerland','0.5','195','in daily rates','110']];
 let fnSel=store.get('lkw-fn','DE');
 const fnTable=G=>G.map(g=>`<div class="card"><h3>${g[0]}</h3><table class="stack"><thead><tr><th>Offence</th><th>Fine</th><th>Note</th></tr></thead><tbody>${g[1].map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>`).join('');
 function fnBody(){
  if(fnSel==='AT')return`<p class="mut">Driver penalties in Austria under the Motor Vehicles Act ${D('KFG')}, from the summary of the Austrian Economic Chamber ${D('WKO')}. The authority sets the amount within this range; higher for repeat offences.</p>${fnTable(FINES_AT)}<p class="mut">Source: <a href="https://www.wko.at/oe/transport-verkehr/ueberblick-strafen-kfg.pdf" target="_blank" rel="noopener">WKO – Strafen bei Verstößen gegen EU-Sozialvorschriften</a></p>`;
  if(fnSel==='FR')return`<p class="mut">In France offences are graded in classes under the transport code ${D('Code des transports')}. The fixed fine for class 4 is €135.</p>${fnTable(FINES_FR)}<p class="mut">Sources: <a href="https://content.preventionbtp.fr/pdf/droit_de_la_prevention/article-r3315-10-du-code-des-transports-temps-de-conduite-et-de-repos.pdf" target="_blank" rel="noopener">Code des transports R3315-10</a> · <a href="https://www.ecologie.gouv.fr/politiques-publiques/conditions-prise-du-repos-hebdomadaire-normal-conducteurs-routiers-repos" target="_blank" rel="noopener">ecologie.gouv.fr</a> · <a href="https://www.ecologie.gouv.fr/sites/default/files/documents/TR_CONF16042014_915.pdf" target="_blank" rel="noopener">Ministère – montants des amendes</a></p>`;
- if(fnSel==='EU')return`<p class="mut">General traffic fines in 16 countries, approximately in euros. Guideline values from the motoring clubs ${D('ÖAMTC')} and ${D('ADAC')}, as of March 2026. The actual fine can be higher.</p>
- <div class="card"><table class="stack"><thead><tr><th>Country</th><th>Alcohol limit ‰</th><th>20 km/h too fast</th><th>over 50 km/h too fast</th><th>Phone in hand</th></tr></thead><tbody>${FINES_EU.map(r=>`<tr><td><b>${r[0]}</b></td><td class="num">${r[1]}</td><td class="num">${/^[0-9]/.test(r[2])?r[2]+' € or more':r[2]}</td><td class="num">${/^[0-9]/.test(r[3])?r[3]+' € or more':r[3]}</td><td class="num">${/^[0-9]/.test(r[4])?r[4]+' € or more':r[4]}</td></tr>`).join('')}</tbody></table></div>
+ if(fnSel==='EU')return`<p class="mut">General traffic fines in 16 countries, approximately in euros. Guideline values from the Austrian motoring club ${D('ÖAMTC')} and the German ${D('ADAC')}, as of March 2026. The actual fine can be higher.</p>
+ <div class="card"><table class="stack"><thead><tr><th>Country</th><th>Alcohol limit ‰</th><th>20 km/h too fast</th><th>over 50 km/h too fast</th><th>Phone in hand</th></tr></thead><tbody>${FINES_EU.map(r=>{const n=x=>x.replace(/\d+(\.\d+)?/g,m=>(+m).toLocaleString(LOC,m.includes('.')?{minimumFractionDigits:1}:{})),e=x=>/^[0-9]/.test(x)?n(x)+' € or more':n(x);return`<tr><td><b>${r[0]}</b></td><td class="num">${n(r[1])}</td><td class="num">${e(r[2])}</td><td class="num">${e(r[3])}</td><td class="num">${e(r[4])}</td></tr>`}).join('')}</tbody></table></div>
  <p class="tip">Professional drivers have a lower alcohol limit in many countries, often 0.0. Never drink before driving.</p>
  <p class="mut">Source: <a href="https://www.oeamtc.at/Strafenkatalog+%26+Promillegrenzen+in+Europa+2026.pdf/78.088.209" target="_blank" rel="noopener">ÖAMTC/ADAC – Strafenkatalog & Promillegrenzen Europa 2026</a></p>`;
  return`<p class="mut">Examples from the 2026 German fines catalogue for the driver. Fees are added; with danger, an accident or repeat offences often much more.</p>${FINES.map(g=>`<div class="card"><h3>${g[0]}</h3><table class="stack"><thead><tr><th>Offence</th><th>Driver</th><th>Note</th></tr></thead><tbody>${g[1].map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>`).join('')}
@@ -1705,7 +1708,7 @@ function polish(root){dedupe(root);
   if(/[A-Za-zÄÖÜäöüß0-9)»“"]\s*$/.test(bt)&&!/[(:]\s*$/.test(bt)&&!/(^|\s)(und|and|oder|or|sowie|bzw\.|von|mit|nach|of|with|the|der|die|das|den|dem|des|im|in|am|an|auf|für|for|to|a|ein|eine|einen|einem|einer|under|gemäß|per|by|from|as|wie|such|your|dein|deine|deinen|z\. B\.|e\.g\.)\s*$/i.test(bt)){sp.textContent='('+t+')';if(b&&b.nodeType===3&&!/\s$/.test(bt))b.textContent=bt+' '}
   else if(!bt.trim()&&/^\s+[A-ZÄÖÜ]/.test(ft)&&!/[:.]$/.test(t)){sp.textContent=t+':'}});
  if(LANG==='de')root.querySelectorAll('svg text').forEach(e=>{const m=e.textContent.trim().match(/^(\S+) (\S+)$/);if(m&&m[1].toLowerCase().endsWith(m[2].toLowerCase()))e.textContent=m[1]});
- const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode()){let v=x.textContent,o=v;v=v.replace(/\.\s+\./g,'.').replace(/ +([,;])/g,'$1').replace(/^\s+([.:])(?=\s|$)/,'$1').replace(/ +\.$/,'.');if(LANG==='de')v=v.replace(/(\d)\.(\d+)(?=\s?(t|m|km|kg|bar|l|mm|Promille|%)\b|[–-]\d)/g,'$1,$2');if(v!==o)x.textContent=v}}
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode()){let v=x.textContent,o=v;v=v.replace(/\.\s+\./g,'.').replace(/ +([,;])/g,'$1').replace(/^\s+([.:])(?=\s|$)/,'$1').replace(/ +\.$/,'.');if(LANG==='de')v=v.replace(/\b0\.(\d)\b(?!\.)/g,'0,$1');if(LANG==='de')v=v.replace(/(\d)\.(?!\d{3}(?!\d))(\d+)(?=\s?(t|m|km|kg|bar|l|mm|Promille|%)\b|[–-]\d)/g,'$1,$2');if(v!==o)x.textContent=v}}
 
 document.addEventListener('click',e=>{if(favEdit){const t=e.target.closest('[data-tile]');if(t){e.preventDefault();const k=t.dataset.tile;FAV=FAV.includes(k)?FAV.filter(x=>x!==k):[...FAV,k];store.set('lkw-fav',FAV);$('#hometiles').innerHTML=homeTiles();return}}},true);
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
@@ -2092,8 +2095,8 @@ const MAUTE6={2:[14.7,17.3,23.4,29.7,31.8,34.0],3:[14.4,16.9,22.8,29.0,31.0,33.2
 const MWL=['Over 3.5 to 7.49 t','7.5 to 11.99 t','12 to 18 t','Over 18 t, up to 3 axles','Over 18 t, 4 axles','Over 18 t, 5 or more axles'];
 const mwAuto=()=>{const z=+MT.zgg||40000,a=+MT.axles||5;return z<7500?0:z<12000?1:z<=18000?2:a<=3?3:a===4?4:5};
 let MZ=store.get('lkw-maut',{w:null,e:'e6',c:'1',km:300});
-function mautRate(){const w=MZ.w==null?mwAuto():+MZ.w;if(MZ.c==='5'&&MZ.e==='e6')return 0;if(MZ.e==='e6'&&MZ.c!=='1')return MAUTE6[MZ.c][w];return MAUTC1[MZ.e][w]}
-function mautOut(){const r=mautRate(),km=+MZ.km||0,e=r*km/100;return`<div class="res"><span class="mut">Approximate toll in Germany</span><div class="big"><bdi dir="ltr">${e.toLocaleString(LOC,{minimumFractionDigits:2,maximumFractionDigits:2})} €</bdi></div></div><p class="mut"><bdi dir="ltr">${r.toLocaleString(LOC)} ct/km</bdi>${MZ.c==='5'&&MZ.e==='e6'?' — Zero-emission trucks are currently exempt.':''}</p>`}
+function mautRate(){const w=MZ.w==null?mwAuto():+MZ.w;if(MZ.c==='5')return 0;if(MZ.e==='e6'&&MZ.c!=='1')return MAUTE6[MZ.c][w];return MAUTC1[MZ.e][w]}
+function mautOut(){const r=mautRate(),km=+MZ.km||0,e=r*km/100;return`<div class="res"><span class="mut">Approximate toll in Germany</span><div class="big"><bdi dir="ltr">${e.toLocaleString(LOC,{minimumFractionDigits:2,maximumFractionDigits:2})} €</bdi></div></div><p class="mut"><bdi dir="ltr">${r.toLocaleString(LOC)} ct/km</bdi>${MZ.c==='5'?' — Zero-emission trucks are currently exempt.':''}</p>`}
 function mautCard(){const w=MZ.w==null?mwAuto():+MZ.w;return`<div class="card" id="mautc"><h3>Truck toll in Germany ${D('Lkw-Maut')}</h3>
  <label class="f">Weight and axle class<select id="mz_w">${MWL.map((l,i)=>`<option value="${i}" ${i===w?'selected':''}>${l}</option>`).join('')}</select></label>
  <div class="two"><label class="f">Emission class<select id="mz_e">${[['e6','Euro 6'],['e5','Euro 5 / EEV 1'],['e4','Euro 4'],['e3','Euro 3'],['e2','Euro 2'],['e1','Euro 1 / 0']].map(o=>`<option value="${o[0]}" ${MZ.e===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label>

@@ -4952,12 +4952,12 @@
 "Sources:"
 ],
 "غرامات المرور العامة في 16 دولة، باليورو تقريباً. أرقام إرشادية من نادي السيارات النمساوي": [
-"Allgemeine Verkehrsbußgelder in 16 Ländern, ungefähr in Euro. Richtwerte der Automobilclubs",
-"General traffic fines in 16 countries, approximately in euros. Guideline values from the motoring clubs"
+"Allgemeine Verkehrsbußgelder in 16 Ländern, ungefähr in Euro. Richtwerte des österreichischen Automobilclubs",
+"General traffic fines in 16 countries, approximately in euros. Guideline values from the Austrian motoring club"
 ],
 "والألماني": [
-"und",
-"and"
+"und des deutschen",
+"and the German"
 ],
 "، بتاريخ مارس 2026. الغرامة الفعلية قد تكون أعلى.": [
 ", Stand März 2026. Das tatsächliche Bußgeld kann höher sein.",
@@ -12518,5 +12518,69 @@
 "قانون وقت العمل الألماني ArbZG، المواد 3 و4 و21": [
 "Arbeitszeitgesetz (ArbZG), §§ 3, 4 und 21",
 "German Working Hours Act (ArbZG), sections 3, 4 and 21"
+],
+"تجاوزه أكثر من ساعتين": [
+"mehr als 2 Stunden überschritten",
+"exceeded by more than 2 hours"
+],
+"60 € عن كل نصف ساعة بدأت": [
+"60 € je angefangene halbe Stunde",
+"€60 per started half hour"
+],
+"تقصير الاستراحة أكثر من 15 دقيقة": [
+"Fahrtunterbrechung mehr als 15 Minuten verkürzt",
+"Break shortened by more than 15 minutes"
+],
+"60 € عن كل 15 دقيقة بدأت": [
+"60 € je angefangene 15 Minuten",
+"€60 per started 15 minutes"
+],
+"حتى 7500": [
+"bis 7500",
+"up to 7500"
+],
+"عن كل 15 دقيقة بدأت": [
+"je angefangene 15 Minuten",
+"per started 15 minutes"
+],
+"الأحد والأعياد 06–22 (منذ 1 سبتمبر 2026)، وقيود إضافية في الصيف": [
+"Sonn- und Feiertage 06–22 (seit 1. September 2026), zusätzliche Verbote im Sommer",
+"Sundays and public holidays 06–22 (since 1 September 2026), extra bans in summer"
+],
+"قادم: الحد الأدنى للأجور 14,60 € من 1 يناير 2027": [
+"Demnächst: Mindestlohn 14,60 € ab 1. Januar 2027",
+"Coming soon: minimum wage €14.60 from 1 January 2027"
+],
+"يرتفع الحد الأدنى للأجور في ألمانيا من 13,90 € إلى 14,60 € إجمالي في الساعة. يشمل كل السائقين الذين يعملون في ألمانيا، وتعويضات المصاريف ليست جزءاً منه.": [
+"Der Mindestlohn in Deutschland steigt von 13,90 € auf 14,60 € brutto pro Stunde. Er gilt für alle Fahrer, die in Deutschland arbeiten; Spesen zählen nicht dazu.",
+"The minimum wage in Germany rises from €13.90 to €14.60 gross per hour. It applies to all drivers working in Germany; expense allowances do not count towards it."
+],
+"سلوفاكيا: حظر الأحد يبدأ الآن الساعة 6 صباحاً": [
+"Slowakei: Sonntagsfahrverbot beginnt jetzt um 6 Uhr",
+"Slovakia: Sunday driving ban now starts at 6 am"
+],
+"منذ 1 سبتمبر 2026 يسري حظر الأحد والأعياد للشاحنات فوق 7.5 طن في سلوفاكيا من 06:00 إلى 22:00. وتغيّرت أيضاً قواعد الحظر في الصيف، وأصبحت زيادة الوزن 10 % أو أكثر مخالفة خطيرة.": [
+"Seit 1. September 2026 gilt das Sonn- und Feiertagsfahrverbot für Lkw über 7,5 t in der Slowakei von 06:00 bis 22:00. Auch die Sommerverbote wurden geändert, und eine Überladung von 10 % oder mehr ist jetzt ein schwerer Verstoß.",
+"Since 1 September 2026, the Sunday and public holiday ban for trucks over 7.5 t in Slovakia applies from 06:00 to 22:00. The summer bans also changed, and overloading by 10% or more is now a serious offence."
+],
+"آخر تحديث: 14.12.2026": [
+"Stand: 14.12.2026",
+"Last updated: 14.12.2026"
+],
+"، فقط في يوم له بدل وجبات (يوم كامل أو يوم سفر).": [
+", nur an einem Tag mit Verpflegungspauschale (voller Tag oder An-/Abreisetag).",
+", only on a day with a meal allowance (full day or travel day)."
+],
+"هل تُحسب أيضاً أيام السفر والعودة دون نوم في الشاحنة؟ هذا لم يُحسم بعد أمام المحكمة المالية الاتحادية": [
+"Ob auch An- und Abreisetage ohne Übernachtung im Lkw zählen, ist beim Bundesfinanzhof noch offen",
+"Whether travel days without a night in the truck also count is still pending at the Federal Fiscal Court"
+],
+"التطبيق يحسب فقط الأيام التي نمت فيها فعلاً في الشاحنة.": [
+"Die App zählt nur Tage, an denen du wirklich im Lkw übernachtet hast.",
+"The app only counts days on which you actually slept in the truck."
+],
+"يوم 10 ساعات (مرتين في الأسبوع كحد أقصى)": [
+"10-Stunden-Tag (höchstens zweimal pro Woche)",
+"10-hour day (at most twice a week)"
 ]
 }
