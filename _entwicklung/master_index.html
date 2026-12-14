@@ -136,6 +136,8 @@ label.f select,label.f input{display:block;width:100%;margin-top:4px;font:inheri
 .nw{white-space:nowrap}
 
 .bigfs .card.sign{flex-direction:column}.bigfs .tiles{grid-template-columns:1fr}
+
+details.hgrp{background:none;border:0;box-shadow:none;padding:0;margin:0}details.hgrp>summary{font-size:1.12rem;font-weight:700;padding:12px 14px;padding-inline-end:40px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 10px}details.hgrp[open]>summary{margin-bottom:10px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -935,7 +937,8 @@ const tileHTML=k=>{const t=TILES.find(x=>x[0]===k);if(!t)return'';const on=FAV.i
 function homeTiles(){const U=store.get('lkw-use',{}),top=Object.entries(U).filter(([k,v])=>v>=3&&TILES.some(t=>t[0]===k)&&!FAV.includes(k)).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0]);return`${top.length?`<h3 style="margin:4px 0 8px">الأكثر استعمالاً</h3><div class="tiles">${top.map(tileHTML).join('')}</div>`:''}<div class="row" style="justify-content:space-between;align-items:center;margin:4px 0 8px"><h3 style="margin:0">المفضلة</h3><button class="btn" id="favedit">${favEdit?'تم':'تخصيص'}</button></div>
  ${favEdit?'<p class="mut">اضغط على النجمة لإضافة البطاقة إلى المفضلة أو إزالتها.</p>':''}
  <div class="tiles">${FAV.length?FAV.map(tileHTML).join(''):'<p class="mut">لا توجد بطاقات مفضلة. اضغط «تخصيص».</p>'}</div>
- ${GROUPS.map(g=>`<h3 style="margin:14px 0 8px">${g[0]}</h3><div class="tiles">${g[1].map(tileHTML).join('')}</div>`).join('')}`}
+ ${GROUPS.map((g,i)=>`<details class="hgrp" data-hg="${i}" ${favEdit||HGO.includes(i)?'open':''}><summary>${g[0]} <span class="mut">(${g[1].length})</span></summary><div class="tiles">${g[1].map(tileHTML).join('')}</div></details>`).join('')}`}
+let HGO=store.get('lkw-hgo',[]);
 const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[k]}"/></svg>`;
 let docScope=store.get('lkw-scope','de');
 
@@ -1791,7 +1794,7 @@ document.addEventListener('input',e=>{const t=e.target,id=t.id;
  else if(id==='rplace'||id==='rnote'||id==='rpg'||id==='rpr'||id==='rps'){RL.cur[{rplace:'place',rnote:'note',rpg:'pg',rpr:'pr',rps:'ps'}[id]]=t.value;store.set('lkw-ramp',RL)}
  else if(id.startsWith('c_')&&id!=='c_road'){CA[id.slice(2)]=+t.value||0;store.set('lkw-calc',CA);$('#o_stop').innerHTML=stopHTML();$('#o_w').innerHTML=wHTML();$('#o_f').innerHTML=fHTML()}});
 window.addEventListener('hashchange',render);
-document.addEventListener('toggle',e=>{if(e.target.open)requestAnimationFrame(()=>fitWords(e.target))},true);
+document.addEventListener('toggle',e=>{const d=e.target;if(d.open)requestAnimationFrame(()=>fitWords(d));if(d.classList&&d.classList.contains('hgrp')&&!favEdit){const i=+d.dataset.hg;HGO=HGO.filter(x=>x!==i);if(d.open)HGO.push(i);store.set('lkw-hgo',HGO)}},true);
 const tick=setInterval(()=>{const r=route();if(r==='ramp'&&RL.cur.a&&!RL.cur.b&&$('#rcur')){$('#rcur').innerHTML=rampCur();return}if((r==='home'||r==='drive')&&(T.mode!=='off'||T.restFrom||(T.offAt&&(T.day>0||T.wd>0)))&&!document.activeElement?.matches('input,select,textarea'))render()},15000);
 document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
 function applyFs(){const v=store.get('lkw-fs',1);const a=$('#app');if(a)a.style.zoom=v===1?'':String(v);document.body.classList.toggle('bigfs',v>=1.3)}
