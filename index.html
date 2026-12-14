@@ -1020,7 +1020,7 @@ function holidays(cc,days){const out=[],t0=new Date();t0.setHours(0,0,0,0);const
 const dmy=d=>String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0');
 /* documents: [name in the app language, German name] */
 function tripDocs(){const k=tKind(),R=tRoute(),intl=k!=='nat',L=[];const P=(a,g)=>L.push([a,g]);
- P('رخصة القيادة C أو CE','Führerschein Klasse C/CE');P('بطاقة تأهيل السائق المهني، أو الرمز 95 القديم في الرخصة حتى تاريخ انتهائه','Fahrerqualifizierungsnachweis (FQN)');P('بطاقة السائق','Fahrerkarte');P('بطاقة الهوية أو جواز السفر','Personalausweis oder Reisepass');
+ P('رخصة القيادة C أو CE','Führerschein Klasse C/CE');P('بطاقة تأهيل السائق المهني (أو الرمز 95 قديماً)','Fahrerqualifizierungsnachweis (FQN)');P('بطاقة السائق','Fahrerkarte');P('بطاقة الهوية أو جواز السفر','Personalausweis oder Reisepass');
  P('شهادة تسجيل الشاحنة والمقطورة','Zulassungsbescheinigung Teil I (Lkw und Anhänger)');P('سجلات اليوم و56 يوماً قبله','Aufzeichnungen von heute und den letzten 56 Tagen');
  P(intl?'نسخة مصدّقة من رخصة الجماعة الأوروبية':'نسخة مصدّقة من ترخيص النقل',intl?'beglaubigte Kopie der Gemeinschaftslizenz':'beglaubigte Abschrift der Erlaubnis nach GüKG');
  if(k==='nat'&&TR.co==='DE')P('ورقة مرافقة أو سند تسليم','Begleitpapier / Lieferschein');else P('بوليصة الشحن CMR','CMR-Frachtbrief');

@@ -1020,7 +1020,7 @@ function holidays(cc,days){const out=[],t0=new Date();t0.setHours(0,0,0,0);const
 const dmy=d=>String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0');
 /* documents: [name in the app language, German name] */
 function tripDocs(){const k=tKind(),R=tRoute(),intl=k!=='nat',L=[];const P=(a,g)=>L.push([a,g]);
- P('Driving licence category C or CE','Führerschein Klasse C/CE');P('Driver qualification card (FQN), or the old code 95 in the licence until its expiry date','Fahrerqualifizierungsnachweis (FQN)');P('Driver card','Fahrerkarte');P('ID card or passport','Personalausweis oder Reisepass');
+ P('Driving licence category C or CE','Führerschein Klasse C/CE');P('Driver qualification card (formerly code 95)','Fahrerqualifizierungsnachweis (FQN)');P('Driver card','Fahrerkarte');P('ID card or passport','Personalausweis oder Reisepass');
  P('Registration certificate of truck and trailer','Zulassungsbescheinigung Teil I (Lkw und Anhänger)');P('Records for today and the 56 days before','Aufzeichnungen von heute und den letzten 56 Tagen');
  P(intl?'Certified copy of the Community licence':'Certified copy of the transport licence',intl?'beglaubigte Kopie der Gemeinschaftslizenz':'beglaubigte Abschrift der Erlaubnis nach GüKG');
  if(k==='nat'&&TR.co==='DE')P('Accompanying document or delivery note','Begleitpapier / Lieferschein');else P('Consignment note CMR','CMR-Frachtbrief');

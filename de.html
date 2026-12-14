@@ -1020,7 +1020,7 @@ function holidays(cc,days){const out=[],t0=new Date();t0.setHours(0,0,0,0);const
 const dmy=d=>String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0');
 /* documents: [name in the app language, German name] */
 function tripDocs(){const k=tKind(),R=tRoute(),intl=k!=='nat',L=[];const P=(a,g)=>L.push([a,g]);
- P('Führerschein Klasse C oder CE','Führerschein Klasse C/CE');P('Fahrerqualifizierungsnachweis (FQN), oder die alte Schlüsselzahl 95 im Führerschein bis zu ihrem Ablaufdatum','Fahrerqualifizierungsnachweis (FQN)');P('Fahrerkarte','Fahrerkarte');P('Personalausweis oder Reisepass','Personalausweis oder Reisepass');
+ P('Führerschein Klasse C oder CE','Führerschein Klasse C/CE');P('Fahrerqualifizierungsnachweis (früher Schlüsselzahl 95)','Fahrerqualifizierungsnachweis (FQN)');P('Fahrerkarte','Fahrerkarte');P('Personalausweis oder Reisepass','Personalausweis oder Reisepass');
  P('Zulassungsbescheinigung von Lkw und Anhänger','Zulassungsbescheinigung Teil I (Lkw und Anhänger)');P('Aufzeichnungen von heute und den 56 Tagen davor','Aufzeichnungen von heute und den letzten 56 Tagen');
  P(intl?'Beglaubigte Kopie der Gemeinschaftslizenz':'Beglaubigte Kopie der Transporterlaubnis',intl?'beglaubigte Kopie der Gemeinschaftslizenz':'beglaubigte Abschrift der Erlaubnis nach GüKG');
  if(k==='nat'&&TR.co==='DE')P('Begleitpapier oder Lieferschein','Begleitpapier / Lieferschein');else P('Frachtbrief CMR','CMR-Frachtbrief');
