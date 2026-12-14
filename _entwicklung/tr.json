@@ -12366,5 +12366,125 @@
 "تم حفظ الملف": [
 "Datei gespeichert",
 "File saved"
+],
+"مصادر المعلومات": [
+"Quellen der Informationen",
+"Information sources"
+],
+"الأساس القانوني وتاريخ المراجعة": [
+"Rechtsgrundlage und Prüfdatum",
+"Legal basis and review date"
+],
+"الأكثر استعمالاً": [
+"Am häufigsten genutzt",
+"Most used"
+],
+"مصادر كل قسم": [
+"Quellen je Bereich",
+"Sources for each section"
+],
+"القيادة والراحة، حساب الأسبوع، السجل اليومي": [
+"Lenken und Ruhen, Wochenrechnung, Tagesprotokoll",
+"Driving and rest, weekly count, daily log"
+],
+"اللائحة الأوروبية 561/2006 (EUR-Lex)": [
+"Verordnung (EG) Nr. 561/2006 (EUR-Lex)",
+"Regulation (EC) No 561/2006 (EUR-Lex)"
+],
+"قانون وقت العمل الألماني ArbZG، المواد 3 و4 و21a (gesetze-im-internet.de)": [
+"Arbeitszeitgesetz (ArbZG), §§ 3, 4 und 21a (gesetze-im-internet.de)",
+"German Working Hours Act (ArbZG), sections 3, 4 and 21a (gesetze-im-internet.de)"
+],
+"اللائحة الأوروبية 165/2014 (EUR-Lex)": [
+"Verordnung (EU) Nr. 165/2014 (EUR-Lex)",
+"Regulation (EU) No 165/2014 (EUR-Lex)"
+],
+"قانون المرور الألماني StVO، الملاحق 1 و2 و3 (gesetze-im-internet.de)": [
+"StVO, Anlagen 1, 2 und 3 (gesetze-im-internet.de)",
+"German road traffic rules StVO, annexes 1, 2 and 3 (gesetze-im-internet.de)"
+],
+"، والمعايير EN 12195-1 وEN 12642 وEN 12640، وتوجيهات VDI 2700، ومنشورات BG BAU و": [
+", Normen EN 12195-1, EN 12642 und EN 12640, Richtlinie VDI 2700, Veröffentlichungen von BG BAU und",
+", standards EN 12195-1, EN 12642 and EN 12640, guideline VDI 2700, publications of BG BAU and"
+],
+"اتفاقية CMR، والنماذج الرسمية من EUR-Lex وgesetze-im-internet.": [
+"CMR-Übereinkommen und amtliche Formulare von EUR-Lex und gesetze-im-internet.",
+"CMR Convention and official forms from EUR-Lex and gesetze-im-internet."
+],
+"مهام وصلاحيات التفتيش": [
+"Aufgaben und Befugnisse bei Kontrollen",
+"inspection tasks and powers"
+],
+"، والحكومة الاتحادية (الحد الأدنى للأجر)، واللائحة 561/2006 بعد تعديلها 2020/1054": [
+", Bundesregierung (Mindestlohn), VO 561/2006 in der Fassung 2020/1054",
+", the Federal Government (minimum wage), Regulation 561/2006 as amended by 2020/1054"
+],
+"، ومجلس سلامة الطرق الألماني": [
+", Deutscher Verkehrssicherheitsrat",
+", German Road Safety Council"
+],
+"مصدر كل خبر مكتوب تحته مع الرابط": [
+"Die Quelle steht mit Link unter jeder Meldung",
+"The source is shown with a link under each item"
+],
+"هنا الأساس القانوني لكل قسم، وتاريخ آخر مراجعة له. الأقسام الأخرى مصادرها مكتوبة داخلها.": [
+"Hier stehen die Rechtsgrundlage jedes Bereichs und das Datum der letzten Prüfung. Bei anderen Bereichen stehen die Quellen auf der Seite selbst.",
+"Here is the legal basis of each section and the date it was last reviewed. Other sections show their sources on the page itself."
+],
+"تعويض الراحة الأسبوعية المختصرة": [
+"Ausgleich verkürzter Wochenruhezeiten",
+"Compensation for reduced weekly rests"
+],
+"الراحة الأسبوعية من 24 إلى أقل من 45 ساعة مختصرة. الفرق يجب أن تعوّضه مرة واحدة متصلة، قبل نهاية الأسبوع الثالث بعد الأسبوع الذي أخذتها فيه، وتضيفه إلى راحة أخرى مدتها 9 ساعات على الأقل.": [
+"Eine Wochenruhezeit von 24 bis unter 45 Stunden ist verkürzt. Die Differenz musst du am Stück ausgleichen, vor Ende der dritten Woche nach der betreffenden Woche, angehängt an eine andere Ruhezeit von mindestens 9 Stunden.",
+"A weekly rest of 24 to under 45 hours is reduced. You must make up the difference in one block, before the end of the third week after the week concerned, attached to another rest of at least 9 hours."
+],
+"س": [
+"Std.",
+"h"
+],
+"التعويض:": [
+"Ausgleich:",
+"Compensation:"
+],
+"فات الموعد": [
+"Frist verpasst",
+"Deadline missed"
+],
+"عوّضتها": [
+"Ausgeglichen",
+"Done"
+],
+"لا توجد راحة أسبوعية مختصرة تحتاج تعويضاً.": [
+"Keine verkürzte Wochenruhezeit muss ausgeglichen werden.",
+"No reduced weekly rest needs to be made up."
+],
+"آخر راحتين أسبوعيتين كانتا مختصرتين. في كل أسبوعين متتاليين يجب أن تكون واحدة على الأقل عادية (45 ساعة). الاستثناء فقط في النقل الدولي خارج بلد الشركة وبلد سكنك، وبشروط.": [
+"Die letzten beiden Wochenruhezeiten waren verkürzt. In zwei aufeinanderfolgenden Wochen muss mindestens eine regelmäßig sein (45 Stunden). Ausnahme nur im grenzüberschreitenden Verkehr außerhalb des Landes der Firma und deines Wohnlandes, mit Bedingungen.",
+"Your last two weekly rests were reduced. In any two weeks in a row at least one must be regular (45 hours). The only exception is international transport outside the company's country and your home country, under conditions."
+],
+"التطبيق يعتبر التعويض تمّ تلقائياً إذا كانت راحة أسبوعية لاحقة طويلة بما يكفي (45 ساعة + الفرق). إذا عوّضته مع راحة يومية، اضغط «عوّضتها». الراحة الأسبوعية العادية، وكل راحة أسبوعية فوق 45 ساعة للتعويض، لا يجوز قضاؤها في الشاحنة.": [
+"Die App wertet den Ausgleich automatisch als erledigt, wenn eine spätere Wochenruhezeit lang genug war (45 Stunden + Differenz). Hast du ihn an eine Tagesruhezeit angehängt, tippe auf «Ausgeglichen». Regelmäßige Wochenruhezeiten und jede Wochenruhezeit über 45 Stunden als Ausgleich dürfen nicht im Fahrzeug verbracht werden.",
+"The app counts the compensation as done automatically if a later weekly rest was long enough (45 hours + the difference). If you added it to a daily rest, tap «Done». Regular weekly rests, and any weekly rest over 45 hours taken as compensation, may not be spent in the vehicle."
+],
+"فات موعد تعويض الراحة الأسبوعية المختصرة": [
+"Frist für den Ausgleich der verkürzten Wochenruhezeit verpasst",
+"Deadline to make up the reduced weekly rest has passed"
+],
+"س).": [
+"Std.)",
+"h)"
+],
+"باقي أقل من أسبوع لتعويض": [
+"Weniger als eine Woche, um",
+"Less than a week left to make up"
+],
+"س من الراحة الأسبوعية.": [
+"Std. Wochenruhezeit auszugleichen.",
+"h of weekly rest."
+],
+"التفاصيل": [
+"Details",
+"Details"
 ]
 }

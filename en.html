@@ -844,7 +844,7 @@ function autoRest(){try{const now=Date.now();if(T.fi)return false;const from=res
 function ferryEnd(){if(!T.fi)return;T.ft=(T.ft||0)+(Date.now()-T.fi);T.fi=0;store.set('lkw-timer',T)}
 function setMode(m){ferryEnd();autoRest();const carry=ISW(m)?(T.ft||0):0;
  if(ISW(m)&&T.restFrom){const g=restEl(Date.now());
-  if(g>=24*H){WK.lw={end:ldt(Date.now()),h:Math.floor(g/H)};store.set('lkw-week',WK);sayNote(`Weekly rest recorded automatically: ${Math.floor(g/H)} hours.`)}
+  if(g>=24*H){WK.lw={end:ldt(Date.now()),h:Math.floor(g/H)};wrAdd(WK.lw);store.set('lkw-week',WK);sayNote(`Weekly rest recorded automatically: ${Math.floor(g/H)} hours.`)}
   else if(g>=9*H){const fOK=!(T.fn>0)||(ferryOK()&&g>=11*H);const ty=g>=11*H||T.team?'n':T.psp3?'s':'r';
    try{if(ty==='r')WK.rr=(WK.rr||[]).concat([{t:Date.now(),k:T.pk}]).slice(-30);if(T.pk){const r=WK.days[T.pk]||{},rank={n:1,s:2,r:3};if(!r.r||(r.ra&&rank[ty]>=rank[r.r])){r.r=ty;r.ra=1;WK.days[T.pk]=r}}store.set('lkw-week',WK)}catch(e){}
    const red=weekStats().red;
@@ -925,14 +925,14 @@ function timerHTML(){const L=lims(),{c,d,b,wc,wd}=L;
  <p class="mut" style="margin-top:8px">«Other work»: loading, unloading, checks, paperwork. «Waiting (availability)»: waiting whose length is known in advance. The limit reached first applies. The time to start the daily rest counts from the first work after the last daily rest. A helper only; the tachograph is the legal record.</p></div>`}
 
 /* ===================== VIEWS ===================== */
-const IC={log:'M8 3h8v3H8zM6 5H5v16h14V5h-1M8 11h8M8 15h8M8 19h5',help:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01',feedback:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',signs:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM5 5l14 14',check:'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9',rights:'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z',safety:'M12 3a6 6 0 0 0-6 6v3l-2 4h16l-2-4V9a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0',work:'M12 7v5l3 2M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0M9 2h6',fuel:'M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M7 8h4M14 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V9l-3-3',quiz:'M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14M12 17.5v.01M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z',home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',docs:'M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8',laws:'M12 3v18M5 7h14M7 7l-3 7h6zM17 7l-3 7h6z',truck:'M2 6h11v10H2zM13 9h5l3 4v3h-8zM6 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1',news:'M4 5h13v14H4zM17 8h3v10a1 1 0 0 1-2 0M7 9h7M7 13h7',tools:'M14 7a4 4 0 0 0-5 5l-6 6 3 3 6-6a4 4 0 0 0 5-5l-3 3-3-3z',trip:'M5 21V4M5 4h11l-2 4 2 4H5',drive:'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',load:'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10',sos:'M12 3l10 18H2zM12 10v5M12 18v.1',calc:'M6 2h12v20H6zM9 6h6M9 11h.1M12 11h.1M15 11h.1M9 15h.1M12 15h.1M15 15h.1M9 18h6',ai:'M5 8h14v10H5zM12 4v4M9 13h.1M15 13h.1M2 12v3M22 12v3',park:'M5 3h14v18H5zM10 17V7h3a3 3 0 0 1 0 6h-3',ramp:'M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6',mytruck:'M2 6h11v10H2zM13 9h5l3 4v3h-8zM6 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1M5 9h5',money:'M3 7h18v12H3zM3 11h18M7 15h3M16 15h1',adr:'M12 2l10 10-10 10L2 12zM12 8v5M12 16v.1',fines:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',week:'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4M8 14h3M13 14h3M8 17h3',tacho:'M3 6h18v12H3zM7 10h4M7 14h10M15 10h2',countries:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',bans:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM5.6 5.6l12.8 12.8'};
+const IC={sources:'M4 4h10l6 6v10H4zM14 4v6h6M8 13h8M8 17h6',log:'M8 3h8v3H8zM6 5H5v16h14V5h-1M8 11h8M8 15h8M8 19h5',help:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01',feedback:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',signs:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM5 5l14 14',check:'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9',rights:'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z',safety:'M12 3a6 6 0 0 0-6 6v3l-2 4h16l-2-4V9a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0',work:'M12 7v5l3 2M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0M9 2h6',fuel:'M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M7 8h4M14 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V9l-3-3',quiz:'M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14M12 17.5v.01M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z',home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',docs:'M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8',laws:'M12 3v18M5 7h14M7 7l-3 7h6zM17 7l-3 7h6z',truck:'M2 6h11v10H2zM13 9h5l3 4v3h-8zM6 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1',news:'M4 5h13v14H4zM17 8h3v10a1 1 0 0 1-2 0M7 9h7M7 13h7',tools:'M14 7a4 4 0 0 0-5 5l-6 6 3 3 6-6a4 4 0 0 0 5-5l-3 3-3-3z',trip:'M5 21V4M5 4h11l-2 4 2 4H5',drive:'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',load:'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10',sos:'M12 3l10 18H2zM12 10v5M12 18v.1',calc:'M6 2h12v20H6zM9 6h6M9 11h.1M12 11h.1M15 11h.1M9 15h.1M12 15h.1M15 15h.1M9 18h6',ai:'M5 8h14v10H5zM12 4v4M9 13h.1M15 13h.1M2 12v3M22 12v3',park:'M5 3h14v18H5zM10 17V7h3a3 3 0 0 1 0 6h-3',ramp:'M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6',mytruck:'M2 6h11v10H2zM13 9h5l3 4v3h-8zM6 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1M5 9h5',money:'M3 7h18v12H3zM3 11h18M7 15h3M16 15h1',adr:'M12 2l10 10-10 10L2 12zM12 8v5M12 16v.1',fines:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',week:'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4M8 14h3M13 14h3M8 17h3',tacho:'M3 6h18v12H3zM7 10h4M7 14h10M15 10h2',countries:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',bans:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM5.6 5.6l12.8 12.8'};
 const TABS=[['home','Home'],['drive','Driving'],['docs','Documents'],['laws','Laws'],['sos','Emergency'],['tools','Tools']];
-const TILES=[['mytruck','My truck','Dimensions, weights and dates'],['trip','Trip preparation','Documents and rules for your trip'],['docs','Documents and papers','Forms and how to fill them in'],['laws','Laws and regulations','Germany and Europe'],['truck','Truck technology','Brakes, engine and systems'],['drive','Driving and rest','Driving clock and trip plan'],['week','Weekly tracker','56 and 90 hours and weekly rest'],['log','Daily log','Work days and export for your company'],['tacho','Tachograph guide','Symbols, manual entries and printing'],['countries','Countries','Speeds, tolls and emergency numbers'],['park','Parking','Find parking in good time'],['money','Daily allowances','Meal and overnight allowances for tax'],['adr','Dangerous goods ADR','Plates, equipment and tunnels'],['fines','Fines','Germany and Europe'],['bans','Driving ban','Sundays, holidays and Europe'],['ramp','Loading dock','Phrases in many languages and waiting log'],['load','Load securing','Strap calculator and guidance'],['news','News and updates','Legal changes'],['work','Working time','Working hours and breaks by law'],['fuel','Fuel and expenses','Refuelling, receipts and consumption'],['signs','Traffic signs','Truck signs and their meaning'],['check','Roadside inspection','Papers, duties and ready phrases'],['rights','Driver rights','Rest, pay and who can help you'],['safety','Security and fatigue','Theft, fatigue and traffic conditions'],['help','User guide','How to use the app'],['feedback','Feedback','Send a bug or suggestion'],['quiz','Practice test','Questions with explanations for exam preparation'],['sos','Breakdowns and emergencies','Act correctly and safely'],['calc','Calculators','Stopping distance, weight and fuel'],['ai','AI assistant','Ask and get an explanation'],['tools','Tools','Daily check, dictionary, quiz']];
+const TILES=[['mytruck','My truck','Dimensions, weights and dates'],['trip','Trip preparation','Documents and rules for your trip'],['docs','Documents and papers','Forms and how to fill them in'],['laws','Laws and regulations','Germany and Europe'],['truck','Truck technology','Brakes, engine and systems'],['drive','Driving and rest','Driving clock and trip plan'],['week','Weekly tracker','56 and 90 hours and weekly rest'],['log','Daily log','Work days and export for your company'],['sources','Information sources','Legal basis and review date'],['tacho','Tachograph guide','Symbols, manual entries and printing'],['countries','Countries','Speeds, tolls and emergency numbers'],['park','Parking','Find parking in good time'],['money','Daily allowances','Meal and overnight allowances for tax'],['adr','Dangerous goods ADR','Plates, equipment and tunnels'],['fines','Fines','Germany and Europe'],['bans','Driving ban','Sundays, holidays and Europe'],['ramp','Loading dock','Phrases in many languages and waiting log'],['load','Load securing','Strap calculator and guidance'],['news','News and updates','Legal changes'],['work','Working time','Working hours and breaks by law'],['fuel','Fuel and expenses','Refuelling, receipts and consumption'],['signs','Traffic signs','Truck signs and their meaning'],['check','Roadside inspection','Papers, duties and ready phrases'],['rights','Driver rights','Rest, pay and who can help you'],['safety','Security and fatigue','Theft, fatigue and traffic conditions'],['help','User guide','How to use the app'],['feedback','Feedback','Send a bug or suggestion'],['quiz','Practice test','Questions with explanations for exam preparation'],['sos','Breakdowns and emergencies','Act correctly and safely'],['calc','Calculators','Stopping distance, weight and fuel'],['ai','AI assistant','Ask and get an explanation'],['tools','Tools','Daily check, dictionary, quiz']];
 const NAMES=Object.fromEntries(TILES.map(t=>[t[0],t[1]]));
-const GROUPS=[['Before the trip',['trip','docs','mytruck','countries','bans']],['On the road',['drive','week','work','park','ramp','tacho','safety']],['When something goes wrong',['sos','check','rights'].concat(SITE?[]:['ai'])],['Knowledge',['laws','signs','truck','load','adr','fines','quiz','news']],['Calculators and tools',['fuel','calc','money','tools','help','feedback']]];
+const GROUPS=[['Before the trip',['trip','docs','mytruck','countries','bans']],['On the road',['drive','week','log','work','park','ramp','tacho','safety']],['When something goes wrong',['sos','check','rights'].concat(SITE?[]:['ai'])],['Knowledge',['laws','signs','truck','load','adr','fines','quiz','news']],['Calculators and tools',['fuel','calc','money','tools','sources','help','feedback']]];
 let FAV=store.get('lkw-fav',['drive','ramp','park']).filter(k=>!(SITE&&k==='ai')),favEdit=false;
 const tileHTML=k=>{const t=TILES.find(x=>x[0]===k);if(!t)return'';const on=FAV.includes(k);return`<a class="tile ${k==='sos'?'sos':''}" href="#${k}" data-tile="${k}" style="position:relative">${ico(k)}<b>${t[1]}</b><span>${t[2]}</span>${k==='feedback'&&((store.get('lkw-fb',{}).t||'').trim())?'<i class="dot" aria-label="Unsent draft"></i>':''}${favEdit?`<span class="star ${on?'on':''}" aria-label="${on?'Remove from favourites':'Add to favourites'}"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>`:''}</a>`};
-function homeTiles(){return`<div class="row" style="justify-content:space-between;align-items:center;margin:4px 0 8px"><h3 style="margin:0">Favourites</h3><button class="btn" id="favedit">${favEdit?'Done':'Customise'}</button></div>
+function homeTiles(){const U=store.get('lkw-use',{}),top=Object.entries(U).filter(([k,v])=>v>=3&&TILES.some(t=>t[0]===k)&&!FAV.includes(k)).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0]);return`${top.length?`<h3 style="margin:4px 0 8px">Most used</h3><div class="tiles">${top.map(tileHTML).join('')}</div>`:''}<div class="row" style="justify-content:space-between;align-items:center;margin:4px 0 8px"><h3 style="margin:0">Favourites</h3><button class="btn" id="favedit">${favEdit?'Done':'Customise'}</button></div>
  ${favEdit?'<p class="mut">Tap the star to add a card to your favourites or remove it.</p>':''}
  <div class="tiles">${FAV.length?FAV.map(tileHTML).join(''):'<p class="mut">No favourites yet. Tap "Customise".</p>'}</div>
  ${GROUPS.map(g=>`<h3 style="margin:14px 0 8px">${g[0]}</h3><div class="tiles">${g[1].map(tileHTML).join('')}</div>`).join('')}`}
@@ -941,7 +941,7 @@ let docScope=store.get('lkw-scope','de');
 
 /* ===================== DISCLAIMER + BACKUP REMINDER ===================== */
 function discHTML(){return`<div class="card" id="disc"><h3>Limits of the information</h3>
- <p>The information in this app is for guidance only. It comes from official and reliable sources and was last checked on ${INFODATE}.</p>
+ <p>The information in this app is for guidance only. It comes from official and reliable sources and was last checked on ${INFODATE}. <a href="#sources">Sources for each section</a>.</p>
  <ul><li>Laws, fines and charges change; some may have changed after this date.</li>
  <li>What is binding is always: the official legal text, the tachograph record, the road signs and the instructions of your company and the authorities.</li>
  <li>The app does not replace legal or tax advice.</li></ul>
@@ -1030,6 +1030,23 @@ function vDrive(){return`<h2>Driving and rest</h2>${timerHTML()}
  <div id="plo">${planHTML()}</div></div>
  <div class="card"><h3>Rules in short</h3><table><tbody>${LAWS[0].rows.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join('')}</tbody></table><a href="#laws">All laws →</a></div>`}
 
+
+/* ---------- sources and review dates ---------- */
+const SRCS=[
+ ['drive','Driving and rest, weekly count, daily log','Regulation (EC) No 561/2006 (EUR-Lex)','14.12.2026'],
+ ['work','Working time','German Working Hours Act (ArbZG), sections 3, 4 and 21a (gesetze-im-internet.de)','13.12.2026'],
+ ['tacho','Tachograph guide','Regulation (EU) No 165/2014 (EUR-Lex)',INFODATE],
+ ['signs','Traffic signs','German road traffic rules StVO, annexes 1, 2 and 3 (gesetze-im-internet.de)','13.12.2026'],
+ ['load','Load securing','§ 22 StVO, standards EN 12195-1, EN 12642 and EN 12640, guideline VDI 2700, publications of BG BAU andTÜV','13.12.2026'],
+ ['docs','Documents and papers','CMR Convention and official forms from EUR-Lex and gesetze-im-internet.de',INFODATE],
+ ['check','Roadside inspection','BALM: inspection tasks and powers',INFODATE],
+ ['rights','Driver rights','Faire Mobilität, the Federal Government (minimum wage), Regulation 561/2006 as amended by 2020/1054',INFODATE],
+ ['safety','Security and fatigue','ADAC, German Road Safety Council DVR',INFODATE],
+ ['news','News and updates','The source is shown with a link under each item',INFODATE]];
+function vSources(){return`<h2>Information sources</h2>
+ <p class="mut">Here is the legal basis of each section and the date it was last reviewed. Other sections show their sources on the page itself.</p>
+ <div class="card"><table><tbody>${SRCS.map(x=>`<tr><td><a href="#${x[0]}"><b>${x[1]}</b></a><br><span class="mut">${x[2]}</span></td><td class="num"><bdi dir="ltr">${x[3]}</bdi></td></tr>`).join('')}</tbody></table></div>
+ ${discHTML()}`}
 
 /* ---------- daily log ---------- */
 let LOGD=store.get('lkw-log',[]);
@@ -1472,8 +1489,22 @@ function weekStats(){const now=new Date(),m0=monday(now),p0=new Date(m0);p0.setD
  {const ld=cur().d,ts=T.start||Date.now();if(ld>540*M&&ts>=m0&&ts<m1){const rec=WK.days[ymd(new Date(ts))];if(rec&&rec.au)ext++}}
  let red=0,lwEnd=WK.lw.end?new Date(WK.lw.end):null;Object.entries(WK.days).forEach(([k,r])=>{if(r.r==='r'&&!r.ra&&(!lwEnd||D0(k)>=lwEnd))red++});(WK.rr||[]).forEach(q=>{if(!lwEnd||q.t>=lwEnd.getTime())red++});
  const left=Math.max(0,Math.min(56*60-thisW,90*60-prevW-thisW));
- let due=null,comp=0,compBy=null;if(lwEnd){due=new Date(lwEnd.getTime()+144*H);const h=+WK.lw.h||45;if(h<45&&h>=24){comp=45-h;compBy=monday(lwEnd);compBy.setDate(compBy.getDate()+28)}}
+ let due=null,comp=0,compBy=null;if(lwEnd)due=new Date(lwEnd.getTime()+144*H);{const P=wrComp().filter(c=>!c.done).sort((a,b)=>a.by-b.by)[0];if(P){comp=P.need;compBy=P.by}}
  return{thisW,prevW,ext,red,left,due,comp,compBy}}
+
+/* weekly rest history and compensation of reduced weekly rests (EU 561/2006 Art. 8(6b), (7), (8)) */
+function wrAdd(lw){if(!lw||!lw.end)return;WK.wrh=WK.wrh||[];const e=new Date(lw.end).getTime();if(!isFinite(e))return;
+ const x=WK.wrh.find(y=>Math.abs(y.e-e)<12*H);if(x){x.e=e;x.h=+lw.h||45}else WK.wrh.push({e,h:+lw.h||45});WK.wrh.sort((a,b)=>a.e-b.e);WK.wrh=WK.wrh.slice(-20)}
+function wrComp(){const L=(WK.wrh||[]).slice();if(!L.length&&WK.lw.end){const e=new Date(WK.lw.end).getTime();if(isFinite(e))L.push({e,h:+WK.lw.h||45})}
+ return L.map((x,i)=>{if(!(x.h>=24&&x.h<45))return null;const st=new Date(x.e-x.h*H),by=monday(st);by.setDate(by.getDate()+28);const need=45-x.h;
+  const auto=L.slice(i+1).some(y=>y.e<=by.getTime()&&y.h>=45+need);return{...x,need,by,done:!!x.done||auto,auto}}).filter(Boolean)}
+function wrHTML(){const C=wrComp().filter(c=>c.by.getTime()>Date.now()-21*864e5);const L=WK.wrh||[];
+ const two=L.length>=2&&L.slice(-2).every(x=>x.h>=24&&x.h<45);
+ return`<div class="card" id="wrcomp"><h3>Compensation for reduced weekly rests</h3>
+ <p class="mut">A weekly rest of 24 to under 45 hours is reduced. You must make up the difference in one block, before the end of the third week after the week concerned, attached to another rest of at least 9 hours.</p>
+ ${C.length?`<table><tbody>${C.map(c=>`<tr><td><bdi dir="ltr">${fdt(new Date(c.e))}</bdi> · ${c.h} h<br><span class="mut">Compensation: ${c.need} h by <bdi dir="ltr">${fdt(c.by)}</bdi></span></td><td class="num">${c.done?'✓'+(c.auto?'':''):c.by.getTime()<Date.now()?'<b style="color:var(--red)">Deadline missed</b>':`<button class="btn" data-wrdone="${c.e}">Done</button>`}</td></tr>`).join('')}</tbody></table>`:'<p>No reduced weekly rest needs to be made up.</p>'}
+ ${two?'<p class="tip">Your last two weekly rests were reduced. In any two weeks in a row at least one must be regular (45 hours). The only exception is international transport outside the company\'s country and your home country, under conditions.</p>':''}
+ <p class="mut">The app counts the compensation as done automatically if a later weekly rest was long enough (45 hours + the difference). If you added it to a daily rest, tap «Done». Regular weekly rests, and any weekly rest over 45 hours taken as compensation, may not be spent in the vehicle.</p></div>`}
 const fmtM=m=>fmt(m*M);
 const fdt=d=>d?d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})+' '+d.toTimeString().slice(0,5):'—';
 function weekSummary(){const s=weekStats(),cls=(v,a,b)=>v<=a?'bad':v<=b?'warn':'';const hd=s.due?(s.due-Date.now())/H:null;
@@ -1484,7 +1515,7 @@ function weekSummary(){const s=weekStats(),cls=(v,a,b)=>v<=a?'bad':v<=b?'warn':'
  <tr><td>Reduced daily rests since the last weekly rest</td><td class="num">${s.red} / 3</td></tr>
  <tr><td>Latest start of weekly rest</td><td class="num">${s.due?fdt(s.due):'—'}</td></tr>
  ${s.comp?`<tr><td>Compensation for reduced rest</td><td class="num">${s.comp} h by ${fdt(s.compBy).slice(0,5)}</td></tr>`:''}</tbody></table>
- ${s.ext>2?'<p class="tip">More than two 10-hour days this week!</p>':''}${s.red>3?'<p class="tip">More than 3 reduced daily rests between two weekly rests!</p>':''}
+ ${s.compBy&&s.compBy.getTime()<Date.now()?`<p class="tip">⚠ Deadline to make up the reduced weekly rest has passed (${s.comp} h)</p>`:s.compBy&&s.compBy.getTime()-Date.now()<7*864e5?`<p class="tip">Less than a week left to make up ${s.comp} h of weekly rest. <a href="#week">Details</a></p>`:''}${s.ext>2?'<p class="tip">More than two 10-hour days this week!</p>':''}${s.red>3?'<p class="tip">More than 3 reduced daily rests between two weekly rests!</p>':''}
  ${hd!==null&&hd<24?`<p class="tip">${hd<0?'Weekly rest start is overdue!':'Less than 24 hours until your weekly rest must start.'}</p>`:''}`}
 function weekRows(){const out=[],d=new Date();d.setHours(12,0,0,0);for(let i=0;i<14;i++){const k=ymd(d),r=WK.days[k]||{},live=i===0?cur().d/M:0;
  out.push(`<tr><td><b>${DAYS[d.getDay()]}</b><br><span class="mut">${k.slice(8)}.${k.slice(5,7)}</span></td><td><input type="number" inputmode="decimal" step="0.25" min="0" max="15" data-wd="${k}" value="${r.d?+(r.d/60).toFixed(2):''}" placeholder="${live?(live/60).toFixed(1):'0'}" aria-label="Driving hours" style="width:100%;font:inherit;font-size:16px;min-height:44px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></td>
@@ -1492,6 +1523,7 @@ function weekRows(){const out=[],d=new Date();d.setHours(12,0,0,0);for(let i=0;i
 function vWeek(){return`<h2>Weekly tracker</h2><div class="card" id="wksum">${weekSummary()}</div>
  <div class="card"><h3>Last weekly rest</h3><div class="two"><label class="f">Ended at<input type="datetime-local" id="lwend" value="${esc(WK.lw.end)}"></label><label class="f">Length in hours<input type="number" inputmode="numeric" id="lwh" min="24" max="200" value="${esc(WK.lw.h)}"></label></div>
  <p class="mut">45 hours or more = regular. 24 to 45 = reduced, and the difference must be made up.</p></div>
+ ${wrHTML()}
  <div class="card"><h3>Past days</h3><p class="mut">Pressing "New day" on the driving clock saves the day here automatically. You can also type in your driving hours from the tachograph printout.</p>
  <table style="table-layout:fixed"><colgroup><col style="width:26%"><col style="width:30%"><col style="width:44%"></colgroup><thead><tr><th>Day</th><th>Driving hours</th><th>Rest after</th></tr></thead><tbody>${weekRows()}</tbody></table></div>
  <p class="mut">The week starts Monday 00:00. Only a helper: legally the tachograph counts.</p>`}
@@ -1633,10 +1665,10 @@ function natify(root){if(LANG!=='ar'||!root)return;const w=document.createTreeWa
 let natObs=null;
 function natWatch(){const app=$('#app');natify(app);natify($('#ttl'));if(LANG!=='ar'||natObs||!window.MutationObserver)return;natObs=new MutationObserver(()=>{natObs.disconnect();natify(app);natObs.observe(app,{childList:true,subtree:true})});natObs.observe(app,{childList:true,subtree:true})}
 /* ===================== ROUTER ===================== */
-const VIEWS={log:vLog,help:vHelp,feedback:vFeedback,signs:vSigns,check:vCheck,rights:vRights,safety:vSafety,work:vWork,fuel:vFuel,quiz:vQuiz,money:vMoney,adr:vAdr,fines:vFines,week:vWeek,tacho:vTacho,countries:vCountries,mytruck:vMyTruck,park:vPark,ramp:vRamp,bans:vBans,home:vHome,docs:vDocs,laws:vLaws,truck:vTruck,news:vNews,tools:vTools,trip:vTrip,drive:vDrive,load:vLoad,sos:vSos,calc:vCalc,ai:vAi};
+const VIEWS={sources:vSources,log:vLog,help:vHelp,feedback:vFeedback,signs:vSigns,check:vCheck,rights:vRights,safety:vSafety,work:vWork,fuel:vFuel,quiz:vQuiz,money:vMoney,adr:vAdr,fines:vFines,week:vWeek,tacho:vTacho,countries:vCountries,mytruck:vMyTruck,park:vPark,ramp:vRamp,bans:vBans,home:vHome,docs:vDocs,laws:vLaws,truck:vTruck,news:vNews,tools:vTools,trip:vTrip,drive:vDrive,load:vLoad,sos:vSos,calc:vCalc,ai:vAi};
 function route(){const r=location.hash.slice(1);return VIEWS[r]&&!(SITE&&r==='ai')?r:'home'}
 let lastRoute='';
-function render(){const r=route();if(r!==lastRoute&&speaking!==null)stopSpeak();
+function render(){const r=route();if(r!==lastRoute&&r!=='home'){try{const U=store.get('lkw-use',{});U[r]=(U[r]||0)+1;store.set('lkw-use',U)}catch(e){}}if(r!==lastRoute&&speaking!==null)stopSpeak();
  if(r===lastRoute&&$('#timer')&&(r==='home'||r==='drive')){$('#timer').outerHTML=timerHTML();return}
  $('#app').innerHTML=VIEWS[r]();setTimeout(()=>phHydrate($('#app')),0);if(SJUMP)setTimeout(doJump,80);
  if(r==='docs'){const fl=a=>a.map(f=>`<div class="field"><div class="n${f[0].length>2?' sm':''}">${f[0]}</div><div><b>${f[1]}</b><br><span class="mut">${f[2]}</span></div></div>`).join('');const c=$('#cmr');if(c)c.innerHTML=fl(CMR);const t=$('#att');if(t)t.innerHTML=fl(ATT);const u=$('#unf');if(u)u.innerHTML=fl(UNF);const a=$('#adrp');if(a)a.innerHTML=fl(ADRP)}
@@ -1667,6 +1699,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.id==='logshare'){logShare();return}
  if(b.id==='logcopy'){const m=$('#logmsg');try{navigator.clipboard.writeText(logText()).then(()=>m.textContent='Copied ✓',()=>m.textContent='The phone does not allow copying.')}catch(e){m.textContent='The phone does not allow copying.'}return}
  if(b.id==='logprint'){logPrint();return}
+ if(b.dataset.wrdone){const e=+b.dataset.wrdone;if(!(WK.wrh||[]).length)wrAdd(WK.lw);const x=(WK.wrh||[]).find(y=>Math.abs(y.e-e)<12*H);if(x){x.done=1;store.set('lkw-week',WK)}render();return}
  if(b.id==='team'){T.team=!T.team;store.set('lkw-timer',T);render();return}
  if(b.id==='lreset'){LD={...LD0,mode:LD.mode};store.set('lkw-load',LD);render();return}
  if(b.dataset.lmode){LD.mode=b.dataset.lmode;store.set('lkw-load',LD);render();return}
@@ -1729,7 +1762,7 @@ document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&(t.dataset
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.rate||t.id==='mnsp')mnSet(t)});
 function wkSet(t){if(t.dataset.wd){const k=t.dataset.wd,r=WK.days[k]||{};const v=parseFloat(t.value);if(isNaN(v))delete r.d;else r.d=Math.round(v*60);delete r.au;WK.days[k]=r}
  else if(t.dataset.wr){const k=t.dataset.wr,r=WK.days[k]||{};if(r.ra&&WK.rr)WK.rr=WK.rr.filter(q=>q.k!==k);r.r=t.value;delete r.ra;WK.days[k]=r}
- else if(t.id==='lwend')WK.lw.end=t.value;else if(t.id==='lwh')WK.lw.h=+t.value||45;
+ else if(t.id==='lwend'){WK.lw.end=t.value;wrAdd(WK.lw)}else if(t.id==='lwh'){WK.lw.h=+t.value||45;wrAdd(WK.lw)}
  store.set('lkw-week',WK);const s=$('#wksum');if(s)s.innerHTML=weekSummary()}
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&(t.dataset.wd||t.dataset.wr)||t.id==='lwend'||t.id==='lwh')wkSet(t)});
 function mtSet(t){if(t.dataset.drv){DRV[t.dataset.drv]=t.value;store.set('lkw-driver',DRV);const s=$('#mtsum');if(s)s.innerHTML=mtSummary();return}const k=t.dataset.mt;MT[k]=t.type==='checkbox'?t.checked:(t.type==='number'?(+t.value||0):t.value);saveTrucks();if(k==='plate'){const c=$('#trchips');if(c)c.innerHTML=truckChips()}mtApply();const s=$('#mtsum');if(s)s.innerHTML=mtSummary()}
