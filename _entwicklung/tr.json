@@ -2404,7 +2404,7 @@
 "Instructions in writing in your language"
 ],
 "شهادة ADR للسائق": [
-"ADR-Schulungsbescheinigung",
+"ADR-Bescheinigung des Fahrers",
 "ADR driver training certificate"
 ],
 "معدات ADR ولوحات برتقالية": [
@@ -12582,5 +12582,321 @@
 "يوم 10 ساعات (مرتين في الأسبوع كحد أقصى)": [
 "10-Stunden-Tag (höchstens zweimal pro Woche)",
 "10-hour day (at most twice a week)"
+],
+"انتهى وقت القيادة لهذا الأسبوع": [
+"Lenkzeit für diese Woche ist aufgebraucht",
+"Driving time for this week is used up"
+],
+"انتهى وقت القيادة لهذا اليوم": [
+"Lenkzeit für heute ist aufgebraucht",
+"Driving time for today is used up"
+],
+"تجاوزت الحد بـ": [
+"Grenze überschritten um",
+"Limit exceeded by"
+],
+"توقّف في أقرب مكان آمن. انظر في الأسفل: «لم أجد موقفاً ووقتي انتهى».": [
+"Halte am nächsten sicheren Ort an. Siehe unten: «Kein Parkplatz und die Zeit ist um».",
+"Stop at the nearest safe place. See below: «No parking space and time is up»."
+],
+"قبل الاستراحة الإلزامية": [
+"bis zur Pflichtpause",
+"until the required break"
+],
+"قبل نهاية وقت قيادة الأسبوع": [
+"bis zum Ende der Wochenlenkzeit",
+"until weekly driving time ends"
+],
+"قبل نهاية وقت القيادة اليوم": [
+"bis zum Ende der Tageslenkzeit",
+"until daily driving time ends"
+],
+"المسافة التي يمكنك قطعها قبل أن تضطر للتوقف. الحساب: الوقت المتبقي في ساعة القيادة × متوسط السرعة": [
+"So weit kannst du noch fahren, bevor du anhalten musst. Rechnung: Restzeit der Lenkzeituhr × Durchschnitt",
+"How far you can still drive before you must stop. Calculation: time left on the driving clock × average speed"
+],
+"كم/س (تغيّره في خطة الرحلة). ابحث عن موقف قبل هذه المسافة، وأدخل الوقت في تطبيق المواقف.": [
+"km/h (änderbar im Tourenplan). Such dir einen Parkplatz vor dieser Strecke und gib die Zeit in der Parkplatz-App ein.",
+"km/h (change it in the trip plan). Look for a parking space before this distance and enter the time in the parking app."
+],
+"وقت قيادة": [
+"Lenkzeit",
+"driving time"
+],
+"دولة خارج الاتحاد الأوروبي": [
+"Land außerhalb der EU",
+"Country outside the EU"
+],
+"نقل وطني داخل بلد شركتك": [
+"Inlandsverkehr im Land deiner Firma",
+"Domestic transport in your company's country"
+],
+"نقل دولي ثنائي (من بلد شركتك أو إليه)": [
+"Bilateraler Verkehr (aus dem Land deiner Firma oder dorthin)",
+"Bilateral transport (from or to your company's country)"
+],
+"نقل بين بلدين أجنبيين": [
+"Drittlandverkehr zwischen zwei anderen Ländern",
+"Cross-trade between two other countries"
+],
+"كابوتاج (نقل داخل بلد أجنبي)": [
+"Kabotage (Transport innerhalb eines anderen Landes)",
+"Cabotage (transport inside another country)"
+],
+"نقل إلى دولة خارج الاتحاد الأوروبي أو منها": [
+"Transport in ein Land außerhalb der EU oder von dort",
+"Transport to or from a country outside the EU"
+],
+"اليوم الثاني من السنة": [
+"2. Januar",
+"2 January"
+],
+"عيد الغطاس": [
+"Heilige Drei Könige",
+"Epiphany"
+],
+"خميس العهد": [
+"Gründonnerstag",
+"Maundy Thursday"
+],
+"عيد الفصح": [
+"Ostersonntag",
+"Easter Sunday"
+],
+"اليوم الثاني لعيد العمال": [
+"2. Mai (Tag der Arbeit)",
+"2 May (Labour Day)"
+],
+"أحد العنصرة": [
+"Pfingstsonntag",
+"Whit Sunday"
+],
+"عيد الجسد": [
+"Fronleichnam",
+"Corpus Christi"
+],
+"عيد انتقال العذراء": [
+"Mariä Himmelfahrt",
+"Assumption Day"
+],
+"عيد جميع القديسين": [
+"Allerheiligen",
+"All Saints' Day"
+],
+"عيد الحبل بلا دنس": [
+"Mariä Empfängnis",
+"Immaculate Conception"
+],
+"ليلة عيد الميلاد": [
+"Heiligabend",
+"Christmas Eve"
+],
+"عيد الميلاد": [
+"1. Weihnachtstag",
+"Christmas Day"
+],
+"اليوم الثاني لعيد الميلاد": [
+"2. Weihnachtstag",
+"Second day of Christmas"
+],
+"عيد وطني": [
+"Nationalfeiertag",
+"National holiday"
+],
+"يوم ذكرى وطني": [
+"Nationaler Gedenktag",
+"National remembrance day"
+],
+"يوم أوروبا": [
+"Europatag",
+"Europe Day"
+],
+"يوم الثقافة": [
+"Kulturfeiertag",
+"Culture Day"
+],
+"يوم الإصلاح الديني": [
+"Reformationstag",
+"Reformation Day"
+],
+"عيد منتصف الصيف": [
+"Mittsommertag",
+"Midsummer Day"
+],
+"يوم الطفل": [
+"Kindertag",
+"Children's Day"
+],
+"عيد القديس أندراوس": [
+"Andreastag",
+"St Andrew's Day"
+],
+"عيد القديس يوحنا": [
+"Johannestag",
+"St John's Day"
+],
+"الجمعة العظيمة الأرثوذكسية": [
+"Orthodoxer Karfreitag",
+"Orthodox Good Friday"
+],
+"عيد الفصح الأرثوذكسي": [
+"Orthodoxer Ostersonntag",
+"Orthodox Easter Sunday"
+],
+"اثنين الفصح الأرثوذكسي": [
+"Orthodoxer Ostermontag",
+"Orthodox Easter Monday"
+],
+"أحد العنصرة الأرثوذكسي": [
+"Orthodoxer Pfingstsonntag",
+"Orthodox Whit Sunday"
+],
+"اثنين العنصرة الأرثوذكسي": [
+"Orthodoxer Pfingstmontag",
+"Orthodox Whit Monday"
+],
+"رخصة القيادة C أو CE مع الرمز 95": [
+"Führerschein C oder CE mit Schlüsselzahl 95",
+"Driving licence C or CE with code 95"
+],
+"بطاقة الهوية أو جواز السفر": [
+"Personalausweis oder Reisepass",
+"ID card or passport"
+],
+"نسخة مصدّقة من رخصة الجماعة الأوروبية": [
+"Beglaubigte Kopie der Gemeinschaftslizenz",
+"Certified copy of the Community licence"
+],
+"ورقة مرافقة أو سند تسليم": [
+"Begleitpapier oder Lieferschein",
+"Accompanying document or delivery note"
+],
+"شهادة السائق (سائق من خارج الاتحاد)": [
+"Fahrerbescheinigung (Fahrer aus einem Nicht-EU-Land)",
+"Driver attestation (driver from a non-EU country)"
+],
+"إعلان الإيفاد IMI (نسخة أو رمز QR)": [
+"Entsendeerklärung IMI (Kopie oder QR-Code)",
+"IMI posting declaration (copy or QR code)"
+],
+"وثيقة العبور T1 أو التصريح الجمركي": [
+"Versandbegleitdokument T1 oder Zollanmeldung",
+"T1 transit document or customs declaration"
+],
+"شهادة المنشأ EUR.1 أو A.TR حسب البلد": [
+"Ursprungsnachweis EUR.1 oder A.TR je nach Land",
+"Proof of origin EUR.1 or A.TR depending on the country"
+],
+"جواز سفر مع تأشيرة إن لزمت": [
+"Reisepass mit Visum, falls nötig",
+"Passport with visa if needed"
+],
+"وثيقة نقل المواد الخطرة": [
+"Beförderungspapier für Gefahrgut",
+"Dangerous goods transport document"
+],
+"معدات ADR واللوحات البرتقالية": [
+"ADR-Ausrüstung und orange Warntafeln",
+"ADR equipment and orange plates"
+],
+"الكابوتاج: حتى 3 عمليات خلال 7 أيام بعد تفريغ نقل دولي، ثم 4 أيام انتظار قبل كابوتاج جديد في نفس البلد.": [
+"Kabotage: bis zu 3 Fahrten innerhalb von 7 Tagen nach dem Entladen einer internationalen Fahrt, danach 4 Tage Pause vor neuer Kabotage im selben Land.",
+"Cabotage: up to 3 operations within 7 days after unloading an international transport, then a 4-day cooling-off period before new cabotage in the same country."
+],
+"هذا إيفاد: تنطبق قواعد الأجور في البلد الذي تعمل فيه.": [
+"Das ist eine Entsendung: Es gelten die Lohnregeln des Landes, in dem du arbeitest.",
+"This is a posting: the wage rules of the country where you work apply."
+],
+"النقل الثنائي والعبور فقط لا يُعدّان إيفاداً.": [
+"Bilaterale Fahrten und reiner Transit gelten nicht als Entsendung.",
+"Bilateral transport and pure transit do not count as posting."
+],
+"عبور الحدود يُسجّل في التاكوغراف (تلقائياً في V2، ويدوياً في الأجهزة الأقدم عند أول توقف بعد الحدود).": [
+"Grenzübertritte werden im Fahrtenschreiber erfasst (automatisch bei V2, bei älteren Geräten von Hand am ersten Halt nach der Grenze).",
+"Border crossings are recorded in the tachograph (automatically with V2, by hand at the first stop after the border on older units)."
+],
+"رسوم الطرق: تحتاج جهاز أو تسجيلاً لكل دولة على طريقك. انظر كل دولة في الأسفل.": [
+"Maut: Du brauchst für jedes Land auf deiner Route ein Gerät oder eine Registrierung. Siehe jedes Land unten.",
+"Tolls: you need a device or registration for each country on your route. See each country below."
+],
+"لا تكسر الأختام الجمركية، والتزم بالطريق ومكاتب الجمارك المحددة في الأوراق.": [
+"Zollverschluss nicht brechen und die in den Papieren genannte Route und Zollstellen einhalten.",
+"Do not break customs seals, and keep to the route and customs offices named in the documents."
+],
+"تقود يوم أحد أو عطلة: انظر الحظر والعطل لكل دولة في الأسفل.": [
+"Du fährst an einem Sonn- oder Feiertag: Siehe Fahrverbote und Feiertage für jedes Land unten.",
+"You drive on a Sunday or holiday: see the bans and holidays for each country below."
+],
+"هذه الدولة ليست في التطبيق بعد. تحقق من قواعدها وأوراقها الجمركية من مصادر رسمية قبل الرحلة.": [
+"Dieses Land ist noch nicht in der App. Prüfe seine Regeln und Zollpapiere vor der Fahrt bei offiziellen Stellen.",
+"This country is not in the app yet. Check its rules and customs documents with official sources before the trip."
+],
+"الانطلاق": [
+"Start",
+"Start"
+],
+"الوجهة": [
+"Ziel",
+"Destination"
+],
+"عبور": [
+"Transit",
+"Transit"
+],
+"لا يوجد حظر عام مسجّل في التطبيق. تحقق من القيود المحلية.": [
+"Kein allgemeines Fahrverbot in der App erfasst. Prüfe örtliche Beschränkungen.",
+"No general driving ban recorded in the app. Check local restrictions."
+],
+"العطل الرسمية خلال 30 يوماً": [
+"Gesetzliche Feiertage in den nächsten 30 Tagen",
+"Public holidays in the next 30 days"
+],
+"لا توجد عطل رسمية وطنية.": [
+"Keine landesweiten gesetzlichen Feiertage.",
+"No nationwide public holidays."
+],
+"نوع الرحلة:": [
+"Art der Tour:",
+"Type of trip:"
+],
+"العطل الوطنية فقط. قد توجد عطل محلية في بعض المناطق، وقواعد الحظر تختلف وتتغير كل سنة. تحقق قبل الرحلة.": [
+"Nur landesweite Feiertage. In manchen Regionen gibt es zusätzliche Feiertage, und die Fahrverbote ändern sich jedes Jahr. Prüfe vor der Fahrt.",
+"Nationwide holidays only. Some regions have extra holidays, and driving bans change every year. Check before the trip."
+],
+"طريقك:": [
+"Deine Route:",
+"Your route:"
+],
+"دول العبور بالترتيب: اضغط على كل دولة ستمر بها، بالترتيب من البداية إلى النهاية.": [
+"Transitländer der Reihe nach: Tippe jedes Land an, durch das du fährst, vom Start bis zum Ziel.",
+"Transit countries in order: tap each country you pass through, from start to destination."
+],
+"مسح دول العبور": [
+"Transitländer löschen",
+"Clear transit countries"
+],
+"اختر من أين تنطلق وإلى أين، والدول التي تعبرها. تحصل على الأوراق اللازمة، وقوانين السير والعطل والحظر لكل دولة على طريقك.": [
+"Wähle Start, Ziel und die Länder, durch die du fährst. Du bekommst die nötigen Papiere sowie Verkehrsregeln, Feiertage und Fahrverbote für jedes Land auf deiner Route.",
+"Choose where you start, where you deliver, and the countries you pass through. You get the documents you need plus traffic rules, holidays and bans for each country on your route."
+],
+"شركتي مسجلة في": [
+"Meine Firma sitzt in",
+"My company is registered in"
+],
+"أنطلق من": [
+"Start in",
+"I start in"
+],
+"أوصل الحمولة إلى": [
+"Ziel der Ladung",
+"I deliver to"
+],
+"أنا والشاحنة": [
+"Ich und mein Lkw",
+"Me and my truck"
+],
+"طريق الرحلة": [
+"Route",
+"Route"
 ]
 }

@@ -128,7 +128,7 @@ label.f select,label.f input{display:block;width:100%;margin-top:4px;font:inheri
 @media (prefers-reduced-motion:no-preference){.truck{animation:drive 9s linear infinite}@keyframes drive{from{transform:translateX(-160px)}to{transform:translateX(560px)}}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 .phs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ph{position:relative;width:76px;height:76px;border-radius:8px;overflow:hidden;background:var(--line,#ddd)}.ph img{width:100%;height:100%;object-fit:cover;cursor:pointer}.phx{position:absolute;top:2px;inset-inline-end:2px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:16px;line-height:26px;padding:0}
-#app{overflow-wrap:break-word;-webkit-hyphens:manual;hyphens:manual}#app td.num{white-space:normal}#app td.num bdi,#app .mini td.num{white-space:nowrap}#app a,#app td{overflow-wrap:break-word}.tile b,.tile span{overflow-wrap:break-word}
+#app{overflow-wrap:break-word;-webkit-hyphens:manual;hyphens:manual}#app table.kv td:first-child{width:34%;font-weight:600;vertical-align:top}#app td.num{white-space:normal}#app td.num bdi,#app .mini td.num{white-space:nowrap}#app a,#app td{overflow-wrap:break-word}.tile b,.tile span{overflow-wrap:break-word}
 .sign{display:flex;gap:12px;align-items:flex-start}.sgi{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px}.zz{border:2px solid #111;background:#fff;color:#111;border-radius:4px;padding:2px 8px;font-weight:700;font-family:Arial,sans-serif;text-align:center;direction:ltr}
 .tile .dot{position:absolute;top:8px;inset-inline-end:8px;width:12px;height:12px;border-radius:50%;background:#e53935;box-shadow:0 0 0 2px #fff}
 #timer .btn[aria-pressed=true]{box-shadow:inset 0 0 0 3px #f5b400}
@@ -985,44 +985,95 @@ function vHome(){return`<div class="road" aria-hidden="true"><svg viewBox="0 0 4
  <div class="card"><h3>Wichtigste Änderung</h3><p><span class="pill">${fdate(NEWS[0].d)}</span> ${NEWS[0].t}</p><a href="#news">Alle Nachrichten →</a></div>`}
 
 /* ---------- trip prep ---------- */
-let TR=store.get('lkw-trip',{route:'de',drv:'eu',veh:'h',kind:'bi',adr:false,cool:false,cust:false,sun:false});
-function tripOut(){const r=TR.route,L=[],R=[];
- L.push('Führerschein mit Schlüsselzahl 95','Fahrerkarte','Personalausweis oder Reisepass','Zulassungsbescheinigung von Lkw und Anhänger','Aufzeichnungen von heute und den 56 Tagen davor','Beglaubigte Kopie der Transporterlaubnis');
- L.push(r==='de'?'Begleitpapier / Lieferschein':'Vom Absender unterschriebener CMR-Frachtbrief');
- if(TR.drv==='non')L.push('Fahrerbescheinigung (Fahrer aus Drittstaat)','Aufenthalts- und Arbeitserlaubnis');
- if(r!=='de')L.push('Sozialversicherungsnachweis A1');
- if(r==='eu'&&TR.kind!=='bi')L.push('Entsendemeldung IMI (Kopie oder QR)');
- if(r==='world')L.push('Ausfuhranmeldung MRN','Versandschein T1 oder Carnet TIR','Handelsrechnung und Packliste','Ursprungsnachweis EUR.1 / A.TR je nach Land','CEMT-Genehmigung oder bilaterale Genehmigung','Grüne Versicherungskarte, falls verlangt','Reisepass und Visum');
- if(TR.adr)L.push('Beförderungspapier ADR','Schriftliche Weisungen in deiner Sprache','ADR-Schulungsbescheinigung','ADR-Ausrüstung und orange Warntafeln');
- if(TR.cool)L.push('Ausdruck des Temperaturschreibers');
- if(TR.cust)L.push('Plombennummern in den Papieren eingetragen');
- if(TR.veh==='l'&&r!=='de')R.push('Fahrzeug 2,5–3,5 t im internationalen Verkehr: braucht seit 1.7.2026 einen Smart-Tachographen V2.');
- if(TR.veh!=='l')R.push('Lkw-Maut in Deutschland ab 3,5 t, dazu Maut in jedem Transitland.');
- if(TR.sun&&TR.veh==='h')R.push('Sonn- und Feiertagsfahrverbot in Deutschland 00–22 für Lkw über 7,5 t, außer bei ausgenommener Ware.');
- if(r==='eu'&&TR.kind==='cab')R.push('Kabotage: 3 Beförderungen in 7 Tagen nach der internationalen Entladung, dann 4 Tage Pause.');
- if(r!=='de')R.push('Grenzübertritte werden im Tachographen erfasst (automatisch bei V2, manuell bei älteren Geräten).');
- if(TR.drv==='non'&&r==='world')R.push('An der Schengen-Grenze: Fingerabdrücke und Foto im EES. Wartezeit einplanen.');
- if(r==='world')R.push('Zollverschlüsse nicht öffnen und die im T1 vorgeschriebene Route nicht ändern.');
- if(TR.adr)R.push('ADR-Tunnelbeschränkungen und Parkregeln für Gefahrgut.');
- R.push('Pausen planen: 45 Minuten nach 4,5 Stunden, höchstens 9 Stunden Lenkzeit am Tag.');
- return`<div class="card"><h3>Papiere für deine Tour</h3>${L.map((x,i)=>`<label class="chk"><input type="checkbox" data-t="${i}"><span>${x}</span></label>`).join('')}</div>
- <div class="card"><h3>Achte auf dieser Tour auf</h3><ul>${R.map(x=>`<li>${x}</li>`).join('')}</ul><a href="#docs">Details zu jedem Dokument →</a></div>`}
+let TR=store.get('lkw-trip',{});TR={co:'DE',from:'DE',to:'DE',via:[],drv:'eu',veh:'h',adr:false,cool:false,cust:false,sun:false,...TR};if(TR.ctry&&!TR.via.length){TR.via=TR.ctry;delete TR.ctry}
+const cName=k=>k==='XX'?'Land außerhalb der EU':(CTRY.find(c=>c[1]===k)||[''])[0];
+/* the route in order: start, transit countries, destination */
+const tRoute=()=>{const r=[TR.from,...TR.via.filter(k=>k!==TR.from&&k!==TR.to)];if(TR.to!==TR.from||!r.length)r.push(TR.to);return r.filter((k,i,a)=>a.indexOf(k)===i)};
+/* kind of transport: national, bilateral, cross-trade, cabotage, or with a non-EU country */
+function tKind(){const R=tRoute();if(R.includes('XX'))return'world';if(TR.from===TR.to&&!TR.via.length)return TR.from===TR.co?'nat':'cab';if(TR.from===TR.co||TR.to===TR.co)return'bi';return'ct'}
+const TKIND={nat:'Inlandsverkehr im Land deiner Firma',bi:'Bilateraler Verkehr (aus dem Land deiner Firma oder dorthin)',ct:'Drittlandverkehr zwischen zwei anderen Ländern',cab:'Kabotage (Transport innerhalb eines anderen Landes)',world:'Transport in ein Land außerhalb der EU oder von dort'};
+/* national public holidays: F = fixed date, E = days after Easter Sunday, O = after Orthodox Easter, S = Saturday on or after the date */
+/*KEEP*/const HOL={DE:'F01-01:ny E-2:gf E1:em F05-01:lab E39:asc E50:wm F10-03:nat F12-25:x1 F12-26:x2',
+AT:'F01-01:ny F01-06:epi E1:em F05-01:lab E39:asc E50:wm E60:cc F08-15:ass F10-26:nat F11-01:as F12-08:imm F12-25:x1 F12-26:x2',
+CH:'F01-01:ny E-2:gf E1:em E39:asc E50:wm F08-01:nat F12-25:x1 F12-26:x2',
+FR:'F01-01:ny E1:em F05-01:lab F05-08:mem E39:asc E50:wm F07-14:nat F08-15:ass F11-01:as F11-11:mem F12-25:x1',
+IT:'F01-01:ny F01-06:epi E1:em F04-25:mem F05-01:lab F06-02:nat F08-15:ass F11-01:as F12-08:imm F12-25:x1 F12-26:x2',
+NL:'F01-01:ny E1:em K04-27:nat F05-05:mem E39:asc E50:wm F12-25:x1 F12-26:x2',
+BE:'F01-01:ny E1:em F05-01:lab E39:asc E50:wm F07-21:nat F08-15:ass F11-01:as F11-11:mem F12-25:x1',
+PL:'F01-01:ny F01-06:epi E0:es E1:em F05-01:lab F05-03:nat E49:ws E60:cc F08-15:ass F11-01:as F11-11:nat F12-24:xe F12-25:x1 F12-26:x2',
+CZ:'F01-01:ny E-2:gf E1:em F05-01:lab F05-08:mem F07-05:nat F07-06:nat F09-28:nat F10-28:nat F11-17:nat F12-24:xe F12-25:x1 F12-26:x2',
+ES:'F01-01:ny F01-06:epi E-2:gf F05-01:lab F08-15:ass F10-12:nat F11-01:as F12-06:nat F12-08:imm F12-25:x1',
+DK:'F01-01:ny E-3:mth E-2:gf E1:em E39:asc E50:wm F12-25:x1 F12-26:x2',
+LU:'F01-01:ny E1:em F05-01:lab F05-09:eu E39:asc E50:wm F06-23:nat F08-15:ass F11-01:as F12-25:x1 F12-26:x2',
+HU:'F01-01:ny F03-15:nat E-2:gf E1:em F05-01:lab E50:wm F08-20:nat F10-23:nat F11-01:as F12-24:xe F12-25:x1 F12-26:x2',
+SI:'F01-01:ny F01-02:ny2 F02-08:cul E1:em F04-27:nat F05-01:lab F05-02:lab2 F06-25:nat F08-15:ass F10-31:ref F11-01:as F12-25:x1 F12-26:nat',
+SE:'F01-01:ny F01-06:epi E-2:gf E1:em F05-01:lab E39:asc F06-06:nat S06-20:mid S10-31:as F12-25:x1 F12-26:x2',
+RO:'F01-01:ny F01-02:ny2 F01-06:epi F01-07:joh F01-24:nat O-2:ogf O0:oes O1:oem F05-01:lab F06-01:kid O49:ows O50:owm F08-15:ass F11-30:and F12-01:nat F12-25:x1 F12-26:x2'};/*/KEEP*/
+const HN={ny:'Neujahr',ny2:'2. Januar',epi:'Heilige Drei Könige',mth:'Gründonnerstag',gf:'Karfreitag',es:'Ostersonntag',em:'Ostermontag',lab:'Tag der Arbeit',lab2:'2. Mai (Tag der Arbeit)',asc:'Christi Himmelfahrt',ws:'Pfingstsonntag',wm:'Pfingstmontag',cc:'Fronleichnam',ass:'Mariä Himmelfahrt',as:'Allerheiligen',imm:'Mariä Empfängnis',xe:'Heiligabend',x1:'1. Weihnachtstag',x2:'2. Weihnachtstag',nat:'Nationalfeiertag',mem:'Nationaler Gedenktag',eu:'Europatag',cul:'Kulturfeiertag',ref:'Reformationstag',mid:'Mittsommertag',kid:'Kindertag',and:'Andreastag',joh:'Johannestag',ogf:'Orthodoxer Karfreitag',oes:'Orthodoxer Ostersonntag',oem:'Orthodoxer Ostermontag',ows:'Orthodoxer Pfingstsonntag',owm:'Orthodoxer Pfingstmontag'};
+function easterG(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31);return new Date(y,mo-1,(h+l-7*m+114)%31+1)}
+function easterO(y){const a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,mo=Math.floor((d+e+114)/31),j=new Date(y,mo-1,(d+e+114)%31+1);j.setDate(j.getDate()+13);return j}
+function holidays(cc,days){const out=[],t0=new Date();t0.setHours(0,0,0,0);const t1=new Date(t0);t1.setDate(t1.getDate()+days);
+ [t0.getFullYear(),t0.getFullYear()+1].forEach(y=>(HOL[cc]||'').split(' ').forEach(it=>{const[r,code]=it.split(':'),ty=r[0],v=r.slice(1);let d;
+  if(ty==='F'||ty==='S'||ty==='K'){const[mm,dd]=v.split('-').map(Number);d=new Date(y,mm-1,dd);if(ty==='S')while(d.getDay()!==6)d.setDate(d.getDate()+1);if(ty==='K'&&d.getDay()===0)d.setDate(d.getDate()-1)}
+  else{d=ty==='E'?easterG(y):easterO(y);d.setDate(d.getDate()+(+v))}
+  if(d>=t0&&d<t1)out.push([d,code])}));return out.sort((a,b)=>a[0]-b[0])}
+const dmy=d=>String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0');
+/* documents: [name in the app language, German name] */
+function tripDocs(){const k=tKind(),R=tRoute(),intl=k!=='nat',L=[];const P=(a,g)=>L.push([a,g]);
+ P('Führerschein C oder CE mit Schlüsselzahl 95','Führerschein Klasse C/CE mit Schlüsselzahl 95');P('Fahrerkarte','Fahrerkarte');P('Personalausweis oder Reisepass','Personalausweis oder Reisepass');
+ P('Zulassungsbescheinigung von Lkw und Anhänger','Zulassungsbescheinigung Teil I (Lkw und Anhänger)');P('Aufzeichnungen von heute und den 56 Tagen davor','Aufzeichnungen von heute und den letzten 56 Tagen');
+ P(intl?'Beglaubigte Kopie der Gemeinschaftslizenz':'Beglaubigte Kopie der Transporterlaubnis',intl?'beglaubigte Kopie der Gemeinschaftslizenz':'beglaubigte Abschrift der Erlaubnis nach GüKG');
+ if(k==='nat'&&TR.co==='DE')P('Begleitpapier oder Lieferschein','Begleitpapier / Lieferschein');else P('Frachtbrief CMR','CMR-Frachtbrief');
+ if(TR.drv==='non'){P('Fahrerbescheinigung (Fahrer aus einem Nicht-EU-Land)','Fahrerbescheinigung');P('Aufenthalts- und Arbeitserlaubnis','Aufenthaltstitel mit Arbeitserlaubnis')}
+ if(intl)P('Sozialversicherungsnachweis A1','A1-Bescheinigung');
+ if(k==='ct'||k==='cab')P('Entsendeerklärung IMI (Kopie oder QR-Code)','Entsendeerklärung (IMI)');
+ if(k==='world'||R.includes('CH')){P('Versandbegleitdokument T1 oder Zollanmeldung','Versandbegleitdokument T1 oder Zollanmeldung');P('Handelsrechnung und Packliste','Handelsrechnung und Packliste')}
+ if(k==='world'){P('Ausfuhranmeldung MRN','Ausfuhranmeldung (MRN)');P('Ursprungsnachweis EUR.1 oder A.TR je nach Land','Ursprungsnachweis EUR.1 / A.TR');P('CEMT-Genehmigung oder bilaterale Genehmigung','CEMT-Genehmigung oder bilaterale Genehmigung');P('Grüne Versicherungskarte, falls verlangt','Grüne Versicherungskarte');P('Reisepass mit Visum, falls nötig','Reisepass mit Visum')}
+ if(TR.adr){P('Beförderungspapier für Gefahrgut','Beförderungspapier (ADR)');P('Schriftliche Weisungen in deiner Sprache','schriftliche Weisungen');P('ADR-Bescheinigung des Fahrers','ADR-Schulungsbescheinigung');P('ADR-Ausrüstung und orange Warntafeln','ADR-Ausrüstung und orangefarbene Warntafeln')}
+ if(TR.cool)P('Ausdruck des Temperaturschreibers','Temperaturausdruck des Kühlgeräts');
+ if(TR.cust)P('Plombennummern in den Papieren eingetragen','Zollplomben-Nummern in den Papieren');
+ return L}
+function tripRules(){const k=tKind(),R=tRoute(),X=[];
+ if(k==='cab')X.push('Kabotage: bis zu 3 Fahrten innerhalb von 7 Tagen nach dem Entladen einer internationalen Fahrt, danach 4 Tage Pause vor neuer Kabotage im selben Land.');
+ if(k==='ct'||k==='cab')X.push('Das ist eine Entsendung: Es gelten die Lohnregeln des Landes, in dem du arbeitest.');
+ if(k==='bi')X.push('Bilaterale Fahrten und reiner Transit gelten nicht als Entsendung.');
+ if(k!=='nat')X.push('Grenzübertritte werden im Fahrtenschreiber erfasst (automatisch bei V2, bei älteren Geräten von Hand am ersten Halt nach der Grenze).');
+ if(TR.veh==='l'&&k!=='nat')X.push('Fahrzeug 2,5–3,5 t im internationalen Verkehr: braucht seit 1.7.2026 einen Smart-Tachographen V2.');
+ if(TR.veh!=='l')X.push('Maut: Du brauchst für jedes Land auf deiner Route ein Gerät oder eine Registrierung. Siehe jedes Land unten.');
+ if(k==='world'||R.includes('CH'))X.push('Zollverschluss nicht brechen und die in den Papieren genannte Route und Zollstellen einhalten.');
+ if(TR.drv==='non'&&k==='world')X.push('An der Schengen-Grenze: Fingerabdrücke und Foto im EES. Wartezeit einplanen.');
+ if(TR.adr)X.push('ADR-Tunnelbeschränkungen und Parkregeln für Gefahrgut.');
+ if(TR.sun)X.push('Du fährst an einem Sonn- oder Feiertag: Siehe Fahrverbote und Feiertage für jedes Land unten.');
+ X.push('Pausen planen: 45 Minuten nach 4,5 Stunden, höchstens 9 Stunden Lenkzeit am Tag.');return X}
+function tripCountry(k,i,n){if(k==='XX')return`<div class="card"><h3>${i+1}. ${cName(k)}</h3><p class="mut">Dieses Land ist noch nicht in der App. Prüfe seine Regeln und Zollpapiere vor der Fahrt bei offiziellen Stellen.</p></div>`;
+ const c=CTRY.find(x=>x[1]===k);if(!c)return'';const role=i===0?'Start':i===n-1?'Ziel':'Transit';
+ const ban=BANS.find(b=>b[0].split(', ').includes(c[0]));const H=holidays(k,30);
+ return`<div class="card"><h3>${i+1}. ${c[0]} <span class="pill">${role}</span></h3>
+ <table class="kv"><tbody><tr><td>Tempo (innerorts / außerorts / Autobahn)</td><td>${c[2].join(' / ')} km/h</td></tr><tr><td>Lkw-Maut</td><td>${c[3]}</td></tr><tr><td>Notfall</td><td>${c[4]}</td></tr><tr><td>Fahrverbot</td><td>${ban?(ban[1]==='—'?ban[2]:ban[1]+': '+ban[2]):'Kein allgemeines Fahrverbot in der App erfasst. Prüfe örtliche Beschränkungen.'}</td></tr></tbody></table>
+ <p style="margin:10px 0 4px"><b>Gesetzliche Feiertage in den nächsten 30 Tagen</b></p>${H.length?`<ul style="margin:0">${H.map(h=>`<li><bdi>${dmy(h[0])}</bdi> ${DAYS[h[0].getDay()]}: ${HN[h[1]]}</li>`).join('')}</ul>`:'<p class="mut" style="margin:0">Keine landesweiten gesetzlichen Feiertage.</p>'}
+ <p style="margin:10px 0 4px"><b>Besondere Regeln</b></p><ul style="margin:0">${c[5].map(x=>`<li>${x}</li>`).join('')}</ul></div>`}
+function tripOut(){const R=tRoute(),D2=tripDocs();
+ return`<div class="card"><h3>Papiere für deine Tour</h3><p class="mut">Art der Tour: <b>${TKIND[tKind()]}</b></p>${D2.map((x,i)=>`<label class="chk"><input type="checkbox" data-t="${i}"><span>${x[0]}${LANG==='de'?'':' '+D(x[1])}</span></label>`).join('')}<a href="#docs">Details zu jedem Dokument →</a></div>
+ <div class="card"><h3>Achte auf dieser Tour auf</h3><ul>${tripRules().map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <h3 style="margin:16px 4px 8px">Länder auf deiner Route</h3>${R.map((k,i)=>tripCountry(k,i,R.length)).join('')}
+ <p class="mut">Nur landesweite Feiertage. In manchen Regionen gibt es zusätzliche Feiertage, und die Fahrverbote ändern sich jedes Jahr. Prüfe vor der Fahrt.</p>`}
 const sel=(id,lbl,opts)=>`<label class="f">${lbl}<select id="${id}">${opts.map(o=>`<option value="${o[0]}" ${TR[id]===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label>`;
 const cb=(id,lbl)=>`<label class="chk"><input type="checkbox" id="${id}" ${TR[id]?'checked':''}><span>${lbl}</span></label>`;
-function vTrip(){return`<h2>Tour vorbereiten</h2><p class="mut">Wähle die Art deiner Tour und erhalte die passenden Papiere und Regeln.</p>
- <div class="card" id="tripf">${sel('route','Wohin?',[['de','Innerhalb Deutschlands'],['eu','Innerhalb der EU'],['world','Außerhalb der EU']])}
- ${TR.route==='eu'?sel('kind','Art der Beförderung',[['bi','von/nach dem Land meines Unternehmens'],['ct','zwischen zwei anderen Ländern'],['cab','Kabotage in einem anderen Land']]):''}
- <div class="two">${sel('drv','Meine Staatsangehörigkeit',[['eu','aus der EU'],['non','aus einem Drittstaat']])}${sel('veh','Fahrzeug',[['h','über 7,5 t'],['m','3.5–7.5 t'],['l','2.5–3.5 t']])}</div>
+const cOpts=x=>[...CTRY.map(c=>[c[1],c[0]]),...(x?[['XX','Land außerhalb der EU']]:[])];
+function viaHTML(){const R=tRoute();return`<p class="mut" style="margin:6px 0">Deine Route: <b>${R.map(cName).join(RTL?' ← ':' → ')}</b></p>
+ <p class="mut" style="margin:10px 0 6px">Transitländer der Reihe nach: Tippe jedes Land an, durch das du fährst, vom Start bis zum Ziel.</p>
+ <div class="seg" style="flex-wrap:wrap">${CTRY.filter(c=>c[1]!==TR.from&&c[1]!==TR.to).map(c=>{const n=TR.via.indexOf(c[1]);return`<button data-tc="${c[1]}" aria-pressed="${n>=0}">${n>=0?(n+1)+'. ':''}${c[0]}</button>`}).join('')}</div>
+ ${TR.via.length?'<button class="btn" id="tcclr" style="margin-top:8px">Transitländer löschen</button>':''}`}
+function tripRefresh(){$('#tvia').innerHTML=viaHTML();$('#tripo').innerHTML=tripOut();if(LANG!=='ar')polish($('#app'));natWatch();nobr($('#app'));requestAnimationFrame(()=>fitWords($('#app')))}
+function vTrip(){return`<h2>Tour vorbereiten</h2><p class="mut">Wähle Start, Ziel und die Länder, durch die du fährst. Du bekommst die nötigen Papiere sowie Verkehrsregeln, Feiertage und Fahrverbote für jedes Land auf deiner Route.</p>
+ <div class="card" id="tripf"><h3>Route</h3>${sel('co','Meine Firma sitzt in',cOpts(false))}<div class="two">${sel('from','Start in',cOpts(true))}${sel('to','Ziel der Ladung',cOpts(true))}</div>
+ <div id="tvia">${viaHTML()}</div>
+ <h3 style="margin-top:14px">Ich und mein Lkw</h3><div class="two">${sel('drv','Meine Staatsangehörigkeit',[['eu','aus der EU'],['non','aus einem Drittstaat']])}${sel('veh','Fahrzeug',[['h','über 7,5 t'],['m','3.5–7.5 t'],['l','2.5–3.5 t']])}</div>
  ${cb('adr','Gefahrgut ADR')}${cb('cool','Kühlware')}${cb('cust','Ladung unter Zollverschluss')}${cb('sun','Ich fahre an einem Sonn- oder Feiertag')}</div>
- <div class="card"><h3>Länder auf deiner Route</h3><p class="mut">Wähle die Länder, durch die du fährst, um ihre Regeln zusammen zu sehen.</p><div class="seg" style="flex-wrap:wrap" id="tcsel">${tcSel()}</div><div id="tcout">${tcOut()}</div></div>
  <div id="tripo">${tripOut()}</div>`}
-const tcSel=()=>CTRY.map(c=>`<button data-tc="${c[1]}" aria-pressed="${(TR.ctry||[]).includes(c[1])}">${c[0]}</button>`).join('');
-function tcOut(){const L=(TR.ctry||[]).map(k=>CTRY.find(c=>c[1]===k)).filter(Boolean);if(!L.length)return'';
- return`<table class="stack"><thead><tr><th>Land</th><th>Tempo (innerorts / außerorts / Autobahn)</th><th>Maut</th><th>Notfall</th></tr></thead><tbody>${L.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[2].join(' / ')}</td><td>${c[3]}</td><td>${c[4]}</td></tr>`).join('')}</tbody></table>
- <ul style="margin-top:8px">${L.map(c=>c[5].map(r=>`<li><b>${c[0]}:</b> ${r}</li>`).join('')).join('')}</ul>`}
 
 /* ---------- driving ---------- */
-let PL=store.get('lkw-plan',{km:600,v:65,start:'06:00',ext:false});
+const PL0={km:600,v:65,start:'06:00',ext:false};let PL=store.get('lkw-plan',{...PL0});
 function plan(){let left=PL.km/PL.v*60,t=0,day=0,cont=0,days=1,brk=0,dmax=(PL.ext?600:540);/* a 10-hour day is allowed at most twice a week */
  while(left>0.01){const chunk=Math.min(left,270-cont,dmax-day);t+=chunk;left-=chunk;cont+=chunk;day+=chunk;
   if(left<=0.01)break;if(day>=dmax-0.01){t+=660;day=0;cont=0;days++;dmax=(PL.ext&&days<=2?600:540)}else if(cont>=269.99){t+=45;brk++;cont=0}}
@@ -1034,7 +1085,7 @@ function planHTML(){const p=plan();return`<div class="res"><span class="mut">Vor
 function vDrive(){return`<h2>Lenken und Ruhen</h2>${timerHTML()}
  <div class="card"><h3>Diese Woche</h3>${weekSummary()}<a href="#week">Wochenrechner im Detail →</a></div>
  ${reportBtn()}
- <div class="card"><h3>Tourenplan</h3><div class="two"><label class="f">Strecke km<input type="number" inputmode="numeric" id="pkm" value="${PL.km}" min="1"></label><label class="f">Durchschnitt km/h<input type="number" inputmode="numeric" id="pv" value="${PL.v}" min="10" max="90"></label></div>
+ <div class="card"><h3>Tourenplan</h3>${rsBtn('plan')}<div class="two"><label class="f">Strecke km<input type="number" inputmode="numeric" id="pkm" value="${PL.km}" min="1"></label><label class="f">Durchschnitt km/h<input type="number" inputmode="numeric" id="pv" value="${PL.v}" min="10" max="90"></label></div>
  <label class="f">Abfahrtszeit<input type="time" id="pst" value="${PL.start}"></label><label class="chk"><input type="checkbox" id="pext" ${PL.ext?'checked':''}><span>10-Stunden-Tag (höchstens zweimal pro Woche)</span></label>
  <div id="plo">${planHTML()}</div></div>
  <div class="card"><h3>Die Regeln kurz</h3><table><tbody>${LAWS[0].rows.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join('')}</tbody></table><a href="#laws">Alle Gesetze →</a></div>`}
@@ -1168,15 +1219,22 @@ function vSos(){return`<h2>Pannen und Notfälle</h2>
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- calculators ---------- */
-let CA=store.get('lkw-calc',{v:80,road:'5',zgg:40000,leer:15000,lad:22000,km:500,cons:30,price:1.65});
+const CA0={v:80,road:'5',zgg:40000,leer:15000,lad:22000,km:500,cons:30,price:1.65};let CA=store.get('lkw-calc',{...CA0});
+/* reset-to-defaults buttons for every calculator: the button turns yellow when a value differs from its default */
+const RS={stop:{k:['v','road']},w:{k:['zgg','leer','lad']},f:{k:['km','cons','price']}};
+function rsMod(id){const df=(o,d,k)=>k.some(x=>String(o[x])!==String(d[x]));if(RS[id])return df(CA,CA0,RS[id].k);if(id==='maut')return df(MZ,MZ0,['w','e','c','km']);if(id==='plan')return df(PL,PL0,['km','v','start','ext']);if(id==='rate')return df(MN.rate,{h:14,f:28,n:9},['h','f','n']);return false}
+const rsBtn=id=>`<button class="btn ${rsMod(id)?'yel':''}" data-reset="${id}" style="width:100%;margin:4px 0 10px">↺ Auf Anfangswerte zurücksetzen</button>`;
+function rsSync(){document.querySelectorAll('[data-reset]').forEach(b=>b.classList.toggle('yel',rsMod(b.dataset.reset)))}
+function rsDo(id){if(RS[id])RS[id].k.forEach(x=>CA[x]=CA0[x]),store.set('lkw-calc',CA);else if(id==='maut')MZ={...MZ0},store.set('lkw-maut',MZ);else if(id==='plan')PL={...PL0},store.set('lkw-plan',PL);else if(id==='rate')MN.rate={h:14,f:28,n:9},store.set('lkw-money',MN);const y=window.scrollY;lastRoute=null;render();window.scrollTo(0,y)}
+document.addEventListener('input',()=>setTimeout(rsSync));document.addEventListener('change',()=>setTimeout(rsSync));
 function stopHTML(){const v=+CA.v/3.6,a=+CA.road,r=v*1,b=v*v/(2*a);return`<div class="res"><span class="mut">Anhalteweg</span><div class="big">${Math.round(r+b)} m</div></div><table><tbody><tr><td>Reaktionsweg (1 s)</td><td class="num">${Math.round(r)} m</td></tr><tr><td>Bremsweg</td><td class="num">${Math.round(b)} m</td></tr></tbody></table>`}
 function wHTML(){const pay=CA.zgg-CA.leer,rest=pay-CA.lad;return`<div class="res ${rest<0?'bad':''}"><span class="mut">${rest<0?'Überladen!':'Du kannst noch laden'}</span><div class="big">${Math.abs(rest).toLocaleString(LOC)} kg</div></div><p class="mut">Zulässige Nutzlast: ${pay.toLocaleString(LOC)} kg. Prüfe auch die Achslasten.</p>`}
 function fHTML(){const l=CA.km*CA.cons/100;return`<div class="res"><span class="mut">Ungefähre Dieselkosten</span><div class="big">${Math.round(l*CA.price).toLocaleString(LOC)} €</div></div><p class="mut">${Math.round(l)} Liter Diesel</p>`}
 const nin=(id,lbl,v)=>`<label class="f">${lbl}<input type="number" inputmode="decimal" id="c_${id}" value="${v}"></label>`;
 function vCalc(){return`<h2>Rechner</h2>
- <div class="card"><h3>Anhalteweg</h3><div class="two">${nin('v','Geschwindigkeit km/h',CA.v)}<label class="f">Straße<select id="c_road">${[['5','trocken'],['3.5','nass'],['1.5','Schnee'],['0.8','Eis']].map(o=>`<option value="${o[0]}" ${CA.road===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label></div><div id="o_stop">${stopHTML()}</div><p class="mut">Schätzung für einen beladenen Lkw. Die Druckluftbremse braucht außerdem einen Moment, bis sie greift.</p></div>
- <div class="card"><h3>Gewicht und Nutzlast</h3><div class="two">${nin('zgg','Zulässiges Gesamtgewicht kg',CA.zgg)}${nin('leer','Leergewicht des Lkw kg',CA.leer)}</div>${nin('lad','Aktuelles Ladungsgewicht kg',CA.lad)}<div id="o_w">${wHTML()}</div></div>
- <div class="card"><h3>Diesel</h3><div class="two">${nin('km','Strecke km',CA.km)}${nin('cons','Verbrauch l/100 km',CA.cons)}</div>${nin('price','Literpreis €',CA.price)}<div id="o_f">${fHTML()}</div></div>
+ <div class="card"><h3>Anhalteweg</h3>${rsBtn('stop')}<div class="two">${nin('v','Geschwindigkeit km/h',CA.v)}<label class="f">Straße<select id="c_road">${[['5','trocken'],['3.5','nass'],['1.5','Schnee'],['0.8','Eis']].map(o=>`<option value="${o[0]}" ${CA.road===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label></div><div id="o_stop">${stopHTML()}</div><p class="mut">Schätzung für einen beladenen Lkw. Die Druckluftbremse braucht außerdem einen Moment, bis sie greift.</p></div>
+ <div class="card"><h3>Gewicht und Nutzlast</h3>${rsBtn('w')}<div class="two">${nin('zgg','Zulässiges Gesamtgewicht kg',CA.zgg)}${nin('leer','Leergewicht des Lkw kg',CA.leer)}</div>${nin('lad','Aktuelles Ladungsgewicht kg',CA.lad)}<div id="o_w">${wHTML()}</div></div>
+ <div class="card"><h3>Diesel</h3>${rsBtn('f')}<div class="two">${nin('km','Strecke km',CA.km)}${nin('cons','Verbrauch l/100 km',CA.cons)}</div>${nin('price','Literpreis €',CA.price)}<div id="o_f">${fHTML()}</div></div>
 ${mautCard()}
  <div class="card"><h3>Weitere Rechner</h3><p><a href="#load">Gurtrechner für die Ladung →</a></p><p><a href="#drive">Tourenplan und Ankunftszeiten →</a></p></div>`}
 
@@ -1307,9 +1365,13 @@ const kmLeft=ms=>Math.max(0,Math.round(ms/H*(PL.v||65)));
 function parkAlert(){const{c,d}=cur(),cl=4.5*H-c,dl=(T.ext?10:9)*H-d,m=Math.min(cl,dl);
  if(T.mode!=='drive'||m>45*M||m<0)return'';const which=dl<=cl?'Ende der Tageslenkzeit':'Pause';
  return`<a href="#park" class="tip" style="display:block;text-decoration:none;color:inherit;background:color-mix(in srgb,var(--red) 16%,transparent);border-color:var(--red)"><b>Noch ${fmt(m)} bis ${which}</b><br>etwa ${kmLeft(m)} km. Jetzt Parkplatz suchen →</a>`}
-function vPark(){const{c,d}=cur(),cl=4.5*H-c,dl=(T.ext?10:9)*H-d;return`<h2>Parkplätze</h2>
- <div class="card"><h3>Wie weit kann ich noch fahren?</h3><div class="two"><div class="res"><span class="mut">bis zur Pause</span><div class="big">${kmLeft(cl)} km</div><span class="mut">${fmt(cl)}</span></div><div class="res"><span class="mut">bis Tagesende</span><div class="big">${kmLeft(dl)} km</div><span class="mut">${fmt(dl)}</span></div></div>
- <p class="mut">Nach Lenkzeituhr und Durchschnitt ${PL.v} km/h aus dem Tourenplan. Gib diese Zeit in der Parkplatz-App ein.</p></div>
+function vPark(){const{c,d}=cur(),wl=weekStats().left*M,dd=(T.ext?10:9)*H-d,dl=Math.min(dd,wl),cl=Math.min(4.5*H-c,dl),byWeek=wl<dd;
+ const tile=(lbl,ms)=>`<div class="res"><span class="mut">${lbl}</span><div class="big">${kmLeft(ms)} km</div><span class="mut">${fmt(ms)} Lenkzeit</span></div>`;
+ const top=dl<=0?`<div class="res bad"><span class="mut">${byWeek?'Lenkzeit für diese Woche ist aufgebraucht':'Lenkzeit für heute ist aufgebraucht'}</span><div class="big">0 km</div><span>Grenze überschritten um ${fmt(-dl)}</span></div><p class="tip">Halte am nächsten sicheren Ort an. Siehe unten: «Kein Parkplatz und die Zeit ist um».</p>`
+  :4.5*H-c>=dl?tile(byWeek?'bis zum Ende der Wochenlenkzeit':'bis zum Ende der Tageslenkzeit',dl):`<div class="two">${tile('bis zur Pflichtpause',cl)}${tile(byWeek?'bis zum Ende der Wochenlenkzeit':'bis zum Ende der Tageslenkzeit',dl)}</div>`;
+ return`<h2>Parkplätze</h2>
+ <div class="card"><h3>Wie weit kann ich noch fahren?</h3>${top}
+ <p class="mut">So weit kannst du noch fahren, bevor du anhalten musst. Rechnung: Restzeit der Lenkzeituhr × Durchschnitt ${PL.v} km/h (änderbar im Tourenplan). Such dir einen Parkplatz vor dieser Strecke und gib die Zeit in der Parkplatz-App ein.</p><a href="#drive">Lenkzeituhr →</a></div>
  <div class="card"><h3>Apps für die Parkplatzsuche</h3>${PARKAPPS.map(a=>`<p><a href="${a[2]}" target="_blank" rel="noopener"><b>${a[0]}</b></a><br><span class="mut">${a[1]}</span></p>`).join('')}</div>
  <div class="card"><h3>Kein Parkplatz und die Zeit ist um</h3><p>Das Gesetz erlaubt eine Überschreitung der Lenkzeit nur in Ausnahmefällen ${D('Art. 12 VO 561/2006')}:</p>
  <ul><li>Bis zu einer Stunde, um einen geeigneten Platz für die Tages- oder Wochenruhezeit zu erreichen.</li><li>Bis zu zwei Stunden, um für die regelmäßige Wochenruhezeit nach Hause oder zum Unternehmenssitz zu kommen, mit 30 Minuten Pause davor.</li><li>nur wenn die Sicherheit nicht gefährdet wird.</li><li>Schreib bei Ankunft den Grund von Hand auf den Tachographen-Ausdruck oder das Schaublatt, z. B.: ${D('Kein Parkplatz gefunden, Art. 12')}.</li><li>Die Mehrzeit wird bis Ende der dritten Woche durch eine gleich lange Ruhezeit ausgeglichen.</li></ul></div>
@@ -1605,7 +1667,7 @@ function vMoney(){return`<h2>Spesen und Pauschalen</h2><p class="mut">In Deutsch
  <div class="card"><h3>Beträge 2026</h3><ul><li>Abwesenheit über 8 Stunden oder An-/Abreisetag einer mehrtägigen Tour: ${eur(14)}</li><li>Voller Tag 24 Stunden außer Haus: ${eur(28)}</li><li>Übernachtung im Lkw für Berufskraftfahrer: ${eur(9)}, nur an einem Tag mit Verpflegungspauschale (voller Tag oder An-/Abreisetag).</li></ul>
  <p class="mut">Ob auch An- und Abreisetage ohne Übernachtung im Lkw zählen, ist beim Bundesfinanzhof noch offen ${D('BFH VI R 6/25')}. Die App zählt nur Tage, an denen du wirklich im Lkw übernachtet hast.</p>
  <p class="mut">Im Ausland gelten je nach Land andere Beträge nach der Tabelle des Bundesfinanzministeriums ${D('BMF')}; du kannst die Beträge unten ändern.</p>
- <div class="two"><label class="f">Voller Tag €<input type="number" inputmode="decimal" data-rate="f" value="${MN.rate.f}"></label><label class="f">mehr als 8 Std. €<input type="number" inputmode="decimal" data-rate="h" value="${MN.rate.h}"></label></div><label class="f">Nacht im Lkw €<input type="number" inputmode="decimal" data-rate="n" value="${MN.rate.n}"></label>
+ <div class="two"><label class="f">Voller Tag €<input type="number" inputmode="decimal" data-rate="f" value="${MN.rate.f}"></label><label class="f">mehr als 8 Std. €<input type="number" inputmode="decimal" data-rate="h" value="${MN.rate.h}"></label></div><label class="f">Nacht im Lkw €<input type="number" inputmode="decimal" data-rate="n" value="${MN.rate.n}"></label>${rsBtn('rate')}
  <p class="tip">Das ist eine Rechenhilfe und keine Steuerberatung. Steuerfreie Zahlungen des Arbeitgebers werden abgezogen. Bewahre die Tachographen-Ausdrucke als Nachweis auf.</p></div>`}
 
 /* ===================== ADR ===================== */
@@ -1724,6 +1786,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.id==='logprint'){logPrint();return}
  if(b.dataset.wrdone){const e=+b.dataset.wrdone;if(!(WK.wrh||[]).length)wrAdd(WK.lw);const x=(WK.wrh||[]).find(y=>Math.abs(y.e-e)<12*H);if(x){x.done=1;store.set('lkw-week',WK)}render();return}
  if(b.id==='team'){T.team=!T.team;store.set('lkw-timer',T);render();return}
+ if(b.dataset.reset){rsDo(b.dataset.reset);return}
  if(b.id==='lreset'){LD={...LD0,mode:LD.mode};store.set('lkw-load',LD);render();return}
  if(b.dataset.lmode){LD.mode=b.dataset.lmode;store.set('lkw-load',LD);render();return}
  if(b.id==='feron'){T.fer=true;store.set('lkw-timer',T);render();return}
@@ -1751,7 +1814,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.id==='bkimpopen'){$('#bkimp').classList.toggle('hide');return}
  if(b.id==='bkpaste'){const m=$('#bkmsg');try{navigator.clipboard.readText().then(t=>{$('#bktext').value=(t||'').trim();m.textContent=(t||'').trim().startsWith('LKWB1:')?'Code eingefügt ✓ Tippe auf «Jetzt wiederherstellen».':'Das ist kein Sicherungscode. Kopiere den Code noch einmal.'},()=>{m.textContent='Das Handy erlaubt das automatische Einfügen nicht. Halte den Finger lange in das Feld und wähle «Einfügen».'})}catch(e){m.textContent='Das Handy erlaubt das automatische Einfügen nicht. Halte den Finger lange in das Feld und wähle «Einfügen».'}return}
  if(b.id==='bkimp2'){const m=$('#bkmsg');try{const t=($('#bktext').value||'').trim();if(!t.startsWith('LKWB1:'))throw 0;const d=JSON.parse(decodeURIComponent(escape(atob(t.slice(6)))));let n=0;Object.entries(d).forEach(([k,v])=>{if(k.startsWith('lkw-')&&typeof v==='string'){localStorage.setItem(k,v);n++}});m.textContent='Wiederhergestellt ✓ Die App wird neu geladen.';setTimeout(()=>location.reload(),1200)}catch(e){m.textContent='Ungültiger Code. Prüfe, ob du ihn vollständig kopiert hast.'}return}
- if(b.dataset.tc){const k=b.dataset.tc;TR.ctry=TR.ctry||[];TR.ctry=TR.ctry.includes(k)?TR.ctry.filter(x=>x!==k):[...TR.ctry,k];store.set('lkw-trip',TR);$('#tcsel').innerHTML=tcSel();$('#tcout').innerHTML=tcOut();return}
+ if(b.dataset.tc){const k=b.dataset.tc;TR.via=TR.via.includes(k)?TR.via.filter(x=>x!==k):[...TR.via,k];store.set('lkw-trip',TR);tripRefresh();return}
+ if(b.id==='tcclr'){TR.via=[];store.set('lkw-trip',TR);tripRefresh();return}
  if(b.dataset.truck){if(b.dataset.truck==='new'){MT=MT_NEW();TRUCKS.push(MT)}else MT=TRUCKS.find(t=>t.id===b.dataset.truck)||MT;delArm=false;saveTrucks();mtApply();lastRoute='';render();return}
  if(b.id==='trdel'){if(!delArm){delArm=true;b.textContent='Zum Löschen noch einmal tippen';b.classList.add('pri');return}TRUCKS=TRUCKS.filter(t=>t.id!==MT.id);MT=TRUCKS[0];delArm=false;saveTrucks();mtApply();lastRoute='';render();return}
  if(b.dataset.fn){fnSel=b.dataset.fn;store.set('lkw-fn',fnSel);lastRoute='';render();return}
@@ -1768,7 +1832,7 @@ document.addEventListener('submit',e=>{if(e.target.id==='askf'){e.preventDefault
 document.addEventListener('keydown',e=>{if(e.target.id==='aiin'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();askAi(e.target.value)}});
 document.addEventListener('change',e=>{const t=e.target,c=t.dataset.c;
  if(c!==undefined){chk[c]=t.checked;store.set('lkw-chk',chk);store.set('lkw-chk-day',new Date().toISOString().slice(0,10));const p=document.querySelector('.card .pill');if(p)p.textContent=CHECK.filter((_,i)=>chk[i]).length+'/'+CHECK.length;return}
- if(t.closest('#tripf')){const k=t.id;TR[k]=t.type==='checkbox'?t.checked:t.value;store.set('lkw-trip',TR);if(k==='route'){lastRoute='';render()}else $('#tripo').innerHTML=tripOut();return}
+ if(t.closest('#tripf')&&t.id){const k=t.id;TR[k]=t.type==='checkbox'?t.checked:t.value;if(k==='from'||k==='to')TR.via=TR.via.filter(x=>x!==TR.from&&x!==TR.to);store.set('lkw-trip',TR);const y=window.scrollY;lastRoute=null;render();window.scrollTo(0,y);return}
  if(t.id==='pext'){PL.ext=t.checked;store.set('lkw-plan',PL);$('#plo').innerHTML=planHTML();return}
  if(t.id==='lwall'||t.id==='lback'||t.id==='lside'||t.id==='lmu'){const k={lwall:'wall',lback:'back',lside:'side',lmu:'mu'}[t.id];LD[k]=t.id==='lmu'?t.value:t.checked;store.set('lkw-load',LD);$('#lo').innerHTML=loadCalc();lrSync();return}
  if(t.id==='plmine'||t.id==='plother'){PLS[t.id==='plmine'?'mine':'other']=t.value;store.set('lkw-pl',PLS);$('#phl').innerHTML=phList();return}
@@ -2094,10 +2158,10 @@ const MAUTC1={e6:[15.1,17.7,23.8,30.3,32.4,34.8],e5:[18.9,20.5,27.5,35.3,36.3,38
 const MAUTE6={2:[14.7,17.3,23.4,29.7,31.8,34.0],3:[14.4,16.9,22.8,29.0,31.0,33.2],4:[11.4,13.7,18.8,24.2,25.8,26.9]};
 const MWL=['Über 3,5 bis 7,49 t','7,5 bis 11,99 t','12 bis 18 t','Über 18 t, bis 3 Achsen','Über 18 t, 4 Achsen','Über 18 t, ab 5 Achsen'];
 const mwAuto=()=>{const z=+MT.zgg||40000,a=+MT.axles||5;return z<7500?0:z<12000?1:z<=18000?2:a<=3?3:a===4?4:5};
-let MZ=store.get('lkw-maut',{w:null,e:'e6',c:'1',km:300});
+const MZ0={w:null,e:'e6',c:'1',km:300};let MZ=store.get('lkw-maut',{...MZ0});
 function mautRate(){const w=MZ.w==null?mwAuto():+MZ.w;if(MZ.c==='5')return 0;if(MZ.e==='e6'&&MZ.c!=='1')return MAUTE6[MZ.c][w];return MAUTC1[MZ.e][w]}
 function mautOut(){const r=mautRate(),km=+MZ.km||0,e=r*km/100;return`<div class="res"><span class="mut">Ungefähre Maut in Deutschland</span><div class="big"><bdi dir="ltr">${e.toLocaleString(LOC,{minimumFractionDigits:2,maximumFractionDigits:2})} €</bdi></div></div><p class="mut"><bdi dir="ltr">${r.toLocaleString(LOC)} ct/km</bdi>${MZ.c==='5'?' — Emissionsfreie Lkw sind derzeit befreit.':''}</p>`}
-function mautCard(){const w=MZ.w==null?mwAuto():+MZ.w;return`<div class="card" id="mautc"><h3>Lkw-Maut in Deutschland ${D('Lkw-Maut')}</h3>
+function mautCard(){const w=MZ.w==null?mwAuto():+MZ.w;return`<div class="card" id="mautc"><h3>Lkw-Maut in Deutschland ${D('Lkw-Maut')}</h3>${rsBtn('maut')}
  <label class="f">Gewichts- und Achsklasse<select id="mz_w">${MWL.map((l,i)=>`<option value="${i}" ${i===w?'selected':''}>${l}</option>`).join('')}</select></label>
  <div class="two"><label class="f">Schadstoffklasse<select id="mz_e">${[['e6','Euro 6'],['e5','Euro 5 / EEV 1'],['e4','Euro 4'],['e3','Euro 3'],['e2','Euro 2'],['e1','Euro 1 / 0']].map(o=>`<option value="${o[0]}" ${MZ.e===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label>
  <label class="f">Klasse CO₂<select id="mz_c" ${MZ.e!=='e6'?'disabled':''}>${['1','2','3','4','5'].map(c=>`<option value="${c}" ${MZ.c===c?'selected':''}>${c}${c==='1'?' (am häufigsten)':c==='5'?' (emissionsfrei)':''}</option>`).join('')}</select></label></div>
