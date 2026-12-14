@@ -938,11 +938,11 @@ const NAMES=Object.fromEntries(TILES.map(t=>[t[0],t[1]]));
 const GROUPS=[['Vor der Fahrt',['trip','docs','mytruck','countries','bans']],['Während der Fahrt',['drive','week','log','work','park','ramp','tacho','safety']],['Bei Problemen',['sos','check','rights'].concat(SITE?[]:['ai'])],['Wissen',['laws','signs','truck','load','adr','fines','quiz','news']],['Rechner und Tools',['fuel','calc','money','tools','sources','help','feedback']]];
 let FAV=store.get('lkw-fav',['drive','ramp','park']).filter(k=>!(SITE&&k==='ai')),favEdit=false;
 const tileHTML=k=>{const t=TILES.find(x=>x[0]===k);if(!t)return'';const on=FAV.includes(k);return`<a class="tile ${k==='sos'?'sos':''}" href="#${k}" data-tile="${k}" style="position:relative">${ico(k)}<b>${t[1]}</b><span>${t[2]}</span>${k==='feedback'&&((store.get('lkw-fb',{}).t||'').trim())?'<i class="dot" aria-label="Nicht gesendeter Entwurf"></i>':''}${favEdit?`<span class="star ${on?'on':''}" aria-label="${on?'Aus Favoriten entfernen':'Zu Favoriten hinzufügen'}"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>`:''}</a>`};
-function homeTiles(){const U=store.get('lkw-use',{}),top=Object.entries(U).filter(([k,v])=>v>=3&&TILES.some(t=>t[0]===k)&&!FAV.includes(k)).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0]);return`${top.length?`<h3 style="margin:4px 0 8px">Am häufigsten genutzt</h3><div class="tiles">${top.map(tileHTML).join('')}</div>`:''}<div class="row" style="justify-content:space-between;align-items:center;margin:4px 0 8px"><h3 style="margin:0">Favoriten</h3><button class="btn" id="favedit">${favEdit?'Fertig':'Anpassen'}</button></div>
+function homeTiles(){return`<div class="row" style="justify-content:space-between;align-items:center;margin:4px 0 8px"><h3 style="margin:0">Favoriten</h3><button class="btn" id="favedit">${favEdit?'Fertig':'Anpassen'}</button></div>
  ${favEdit?'<p class="mut">Tippe auf den Stern, um eine Karte zu den Favoriten hinzuzufügen oder zu entfernen.</p>':''}
  <div class="tiles">${FAV.length?FAV.map(tileHTML).join(''):'<p class="mut">Keine Favoriten. Tippe auf „Anpassen“.</p>'}</div>
  ${GROUPS.map((g,i)=>`<details class="hgrp" data-hg="${i}" ${favEdit||HGO.includes(i)?'open':''}><summary>${g[0]} <span class="mut">(${g[1].length})</span></summary><div class="tiles">${g[1].map(tileHTML).join('')}</div></details>`).join('')}`}
-let HGO=store.get('lkw-hgo',[]);
+let HGO=store.get('lkw-hgo',[]);try{localStorage.removeItem('lkw-use')}catch(e){}
 const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[k]}"/></svg>`;
 let docScope=store.get('lkw-scope','de');
 
@@ -1675,7 +1675,7 @@ function natWatch(){const app=$('#app');natify(app);natify($('#ttl'));if(LANG!==
 const VIEWS={sources:vSources,log:vLog,help:vHelp,feedback:vFeedback,signs:vSigns,check:vCheck,rights:vRights,safety:vSafety,work:vWork,fuel:vFuel,quiz:vQuiz,money:vMoney,adr:vAdr,fines:vFines,week:vWeek,tacho:vTacho,countries:vCountries,mytruck:vMyTruck,park:vPark,ramp:vRamp,bans:vBans,home:vHome,docs:vDocs,laws:vLaws,truck:vTruck,news:vNews,tools:vTools,trip:vTrip,drive:vDrive,load:vLoad,sos:vSos,calc:vCalc,ai:vAi};
 function route(){const r=location.hash.slice(1);return VIEWS[r]&&!(SITE&&r==='ai')?r:'home'}
 let lastRoute='';
-function render(){const r=route();if(r!==lastRoute&&r!=='home'){try{const U=store.get('lkw-use',{});U[r]=(U[r]||0)+1;store.set('lkw-use',U)}catch(e){}}if(r!==lastRoute&&speaking!==null)stopSpeak();
+function render(){const r=route();if(r!==lastRoute&&speaking!==null)stopSpeak();
  if(r===lastRoute&&$('#timer')&&(r==='home'||r==='drive')){$('#timer').outerHTML=timerHTML();return}
  $('#app').innerHTML=VIEWS[r]();setTimeout(()=>phHydrate($('#app')),0);if(SJUMP)setTimeout(doJump,80);
  if(r==='docs'){const fl=a=>a.map(f=>`<div class="field"><div class="n${f[0].length>2?' sm':''}">${f[0]}</div><div><b>${f[1]}</b><br><span class="mut">${f[2]}</span></div></div>`).join('');const c=$('#cmr');if(c)c.innerHTML=fl(CMR);const t=$('#att');if(t)t.innerHTML=fl(ATT);const u=$('#unf');if(u)u.innerHTML=fl(UNF);const a=$('#adrp');if(a)a.innerHTML=fl(ADRP)}
