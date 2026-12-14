@@ -12898,5 +12898,21 @@
 "طريق الرحلة": [
 "Route",
 "Route"
+],
+"رخصة القيادة C أو CE": [
+"Führerschein Klasse C oder CE",
+"Driving licence category C or CE"
+],
+"بطاقة تأهيل السائق المهني، أو الرمز 95 القديم في الرخصة حتى تاريخ انتهائه": [
+"Fahrerqualifizierungsnachweis (FQN), oder die alte Schlüsselzahl 95 im Führerschein bis zu ihrem Ablaufdatum",
+"Driver qualification card (FQN), or the old code 95 in the licence until its expiry date"
+],
+"رخصة القيادة C أو": [
+"Führerschein Klasse C oder",
+"Driving licence category C or"
+],
+"إثبات التأهيل المهني (بطاقة FQN أو الرمز 95 القديم)": [
+"Nachweis der Berufskraftfahrerqualifikation (FQN-Karte oder alte Schlüsselzahl 95)",
+"Proof of professional driver qualification (FQN card or old code 95)"
 ]
 }

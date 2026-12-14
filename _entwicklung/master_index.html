@@ -51,7 +51,7 @@ ul,ol{margin:0 0 8px;padding-inline-start:20px}
 li{margin:0 0 4px}
 .nat{font-family:system-ui,sans-serif;direction:ltr;unicode-bidi:isolate;color:var(--blue2);font-size:.85em;font-weight:400}
 [aria-pressed=true] .nat,.btn.pri .nat,header .nat{color:inherit;opacity:.85}
-.de{font-family:system-ui,sans-serif;direction:ltr;unicode-bidi:isolate;color:var(--blue2);font-size:.92em;overflow-wrap:break-word}
+.deb{display:block;margin-top:2px}.de{font-family:system-ui,sans-serif;direction:ltr;unicode-bidi:isolate;color:var(--blue2);font-size:.92em;overflow-wrap:break-word}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--mut);font-weight:600;font-size:13px}
@@ -1016,7 +1016,7 @@ function holidays(cc,days){const out=[],t0=new Date();t0.setHours(0,0,0,0);const
 const dmy=d=>String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0');
 /* documents: [name in the app language, German name] */
 function tripDocs(){const k=tKind(),R=tRoute(),intl=k!=='nat',L=[];const P=(a,g)=>L.push([a,g]);
- P('رخصة القيادة C أو CE مع الرمز 95','Führerschein Klasse C/CE mit Schlüsselzahl 95');P('بطاقة السائق','Fahrerkarte');P('بطاقة الهوية أو جواز السفر','Personalausweis oder Reisepass');
+ P('رخصة القيادة C أو CE','Führerschein Klasse C/CE');P('بطاقة تأهيل السائق المهني، أو الرمز 95 القديم في الرخصة حتى تاريخ انتهائه','Fahrerqualifizierungsnachweis (FQN)');P('بطاقة السائق','Fahrerkarte');P('بطاقة الهوية أو جواز السفر','Personalausweis oder Reisepass');
  P('شهادة تسجيل الشاحنة والمقطورة','Zulassungsbescheinigung Teil I (Lkw und Anhänger)');P('سجلات اليوم و56 يوماً قبله','Aufzeichnungen von heute und den letzten 56 Tagen');
  P(intl?'نسخة مصدّقة من رخصة الجماعة الأوروبية':'نسخة مصدّقة من ترخيص النقل',intl?'beglaubigte Kopie der Gemeinschaftslizenz':'beglaubigte Abschrift der Erlaubnis nach GüKG');
  if(k==='nat'&&TR.co==='DE')P('ورقة مرافقة أو سند تسليم','Begleitpapier / Lieferschein');else P('بوليصة الشحن CMR','CMR-Frachtbrief');
@@ -1049,7 +1049,7 @@ function tripCountry(k,i,n){if(k==='XX')return`<div class="card"><h3>${i+1}. ${c
  <p style="margin:10px 0 4px"><b>العطل الرسمية خلال 30 يوماً</b></p>${H.length?`<ul style="margin:0">${H.map(h=>`<li><bdi>${dmy(h[0])}</bdi> ${DAYS[h[0].getDay()]}: ${HN[h[1]]}</li>`).join('')}</ul>`:'<p class="mut" style="margin:0">لا توجد عطل رسمية وطنية.</p>'}
  <p style="margin:10px 0 4px"><b>قواعد خاصة</b></p><ul style="margin:0">${c[5].map(x=>`<li>${x}</li>`).join('')}</ul></div>`}
 function tripOut(){const R=tRoute(),D2=tripDocs();
- return`<div class="card"><h3>الأوراق لرحلتك</h3><p class="mut">نوع الرحلة: <b>${TKIND[tKind()]}</b></p>${D2.map((x,i)=>`<label class="chk"><input type="checkbox" data-t="${i}"><span>${x[0]}${LANG==='de'?'':' '+D(x[1])}</span></label>`).join('')}<a href="#docs">تفاصيل كل وثيقة ←</a></div>
+ return`<div class="card"><h3>الأوراق لرحلتك</h3><p class="mut">نوع الرحلة: <b>${TKIND[tKind()]}</b></p>${D2.map((x,i)=>`<label class="chk"><input type="checkbox" data-t="${i}"><span>${x[0]}${LANG==='de'?'':`<span class="de deb" lang="de"${RTL?' style="text-align:right"':''}>${x[1]}</span>`}</span></label>`).join('')}<a href="#docs">تفاصيل كل وثيقة ←</a></div>
  <div class="card"><h3>انتبه في هذه الرحلة</h3><ul>${tripRules().map(x=>`<li>${x}</li>`).join('')}</ul></div>
  <h3 style="margin:16px 4px 8px">الدول على طريقك</h3>${R.map((k,i)=>tripCountry(k,i,R.length)).join('')}
  <p class="mut">العطل الوطنية فقط. قد توجد عطل محلية في بعض المناطق، وقواعد الحظر تختلف وتتغير كل سنة. تحقق قبل الرحلة.</p>`}
@@ -1762,7 +1762,7 @@ function fitWords(root){if(!root)return;const MINF=0.7/(+store.get('lkw-fs',1)||
  const L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(n=>{const t=n.nodeValue,f=document.createDocumentFragment();let last=0,m;re.lastIndex=0;while((m=re.exec(t))){if(m[0].length>30)continue;f.append(t.slice(last,m.index));const sp=document.createElement('span');sp.className='nw';sp.textContent=m[0];f.append(sp);last=m.index+m[0].length}if(last){f.append(t.slice(last));n.replaceWith(f)}})}
 function dedupe(root){const n=s=>s.toLowerCase().replace(/[^a-zäöüß0-9]/g,'');const stems=s=>s.toLowerCase().replace(/\([^)]*\)/g,' ').split(/[^a-zäöüß0-9]+/).filter(w=>w.length>=4).map(w=>w.slice(0,6));root.querySelectorAll('.de').forEach(sp=>{const t=n(sp.textContent);let p=sp.previousSibling,prev='';for(let k=0;k<3&&p;k++){prev=(p.textContent||'')+prev;p=p.previousSibling}const np=n(prev),st=stems(sp.textContent);const dup=t.length>=4&&(np.includes(t)||(st.length>0&&st.every(w=>np.includes(w))));if(dup){const b=sp.previousSibling,f=sp.nextSibling;sp.remove();if(b&&b.nodeType===3&&f&&f.nodeType===3&&/^\s*[:,.;)]/.test(f.textContent)){b.textContent=b.textContent.replace(/\s+$/,'');f.textContent=f.textContent.replace(/^\s+/,'')}}})}
 function polish(root){dedupe(root);
- root.querySelectorAll('.de').forEach(sp=>{let t=sp.textContent.trim();if(!t||/^[(\[]/.test(t))return;const b=sp.previousSibling,f=sp.nextSibling;let bt=b?(b.textContent||''):'';if(b&&!bt.trim()&&b.previousSibling)bt=(b.previousSibling.textContent||'')+bt;if((bt.match(/\(/g)||[]).length>(bt.match(/\)/g)||[]).length)return;t=t.replace(/\s*\(([^)]*)\)$/,', $1');const ft=f&&f.nodeType===3?f.textContent:'';
+ root.querySelectorAll('.de:not(.deb)').forEach(sp=>{let t=sp.textContent.trim();if(!t||/^[(\[]/.test(t))return;const b=sp.previousSibling,f=sp.nextSibling;let bt=b?(b.textContent||''):'';if(b&&!bt.trim()&&b.previousSibling)bt=(b.previousSibling.textContent||'')+bt;if((bt.match(/\(/g)||[]).length>(bt.match(/\)/g)||[]).length)return;t=t.replace(/\s*\(([^)]*)\)$/,', $1');const ft=f&&f.nodeType===3?f.textContent:'';
   if(/[A-Za-zÄÖÜäöüß0-9)»“"]\s*$/.test(bt)&&!/[(:]\s*$/.test(bt)&&!/(^|\s)(und|and|oder|or|sowie|bzw\.|von|mit|nach|of|with|the|der|die|das|den|dem|des|im|in|am|an|auf|für|for|to|a|ein|eine|einen|einem|einer|under|gemäß|per|by|from|as|wie|such|your|dein|deine|deinen|z\. B\.|e\.g\.)\s*$/i.test(bt)){sp.textContent='('+t+')';if(b&&b.nodeType===3&&!/\s$/.test(bt))b.textContent=bt+' '}
   else if(!bt.trim()&&/^\s+[A-ZÄÖÜ]/.test(ft)&&!/[:.]$/.test(t)){sp.textContent=t+':'}});
  if(LANG==='de')root.querySelectorAll('svg text').forEach(e=>{const m=e.textContent.trim().match(/^(\S+) (\S+)$/);if(m&&m[1].toLowerCase().endsWith(m[2].toLowerCase()))e.textContent=m[1]});
@@ -2017,7 +2017,7 @@ function vSigns(){return`<h2>لافتات المرور للشاحنات</h2><p c
  <p class="mut" style="font-size:13px">المصدر: ${D('StVO Anlagen 1, 2 und 3')} (gesetze-im-internet.de). صور اللافتات: Wikimedia Commons (ملكية عامة).</p>`}
 
 /* ===================== ROADSIDE INSPECTION ===================== */
-const CHKDOCS=['رخصة القيادة المناسبة (C أو CE)','بطاقة السائق، وسجلات اليوم و56 يوماً قبله','جواز السفر أو بطاقة الهوية','إثبات التأهيل المهني (الرمز 95)','أوراق المركبة والمقطورة','نسخة الرخصة الأوروبية للنقل '+D('Gemeinschaftslizenz'),'بوليصة الشحن CMR وأوراق الحمولة','تصريح الإرسال للعمل '+D('Entsendeerklärung (IMI)')+' في الكابوتاج والنقل بين دولتين أجنبيتين','شهادة السائق '+D('Fahrerbescheinigung')+' إذا كنت من خارج الاتحاد الأوروبي وتعمل لشركة أوروبية','أوراق ADR إذا كنت تنقل مواد خطرة'];
+const CHKDOCS=['رخصة القيادة المناسبة (C أو CE)','بطاقة السائق، وسجلات اليوم و56 يوماً قبله','جواز السفر أو بطاقة الهوية','إثبات التأهيل المهني (بطاقة FQN أو الرمز 95 القديم)','أوراق المركبة والمقطورة','نسخة الرخصة الأوروبية للنقل '+D('Gemeinschaftslizenz'),'بوليصة الشحن CMR وأوراق الحمولة','تصريح الإرسال للعمل '+D('Entsendeerklärung (IMI)')+' في الكابوتاج والنقل بين دولتين أجنبيتين','شهادة السائق '+D('Fahrerbescheinigung')+' إذا كنت من خارج الاتحاد الأوروبي وتعمل لشركة أوروبية','أوراق ADR إذا كنت تنقل مواد خطرة'];
 const CHKPH=[['Guten Tag. Hier sind meine Papiere.','مرحباً. هذه أوراقي.'],['Ich spreche nur wenig Deutsch. Bitte sprechen Sie langsam.','أتكلم الألمانية قليلاً. تكلم ببطء من فضلك.'],['Ich verstehe das nicht. Können Sie es mir bitte übersetzen?','لا أفهم هذا. هل يمكنك أن تترجمه لي من فضلك؟'],['Hier ist meine Fahrerkarte.','هذه بطاقة السائق.'],['Ich möchte zuerst meine Firma anrufen.','أريد أن أتصل بشركتي أولاً.'],['Kann ich bitte eine Kopie bekommen?','هل يمكنني أن آخذ نسخة من فضلك؟'],['Wie lange dauert die Kontrolle?','كم من الوقت يستغرق التفتيش؟'],['Wo kann ich die Sicherheitsleistung bezahlen?','أين أستطيع دفع مبلغ الضمان؟']];
 function vCheck(){return`<h2>التفتيش على الطريق</h2><p class="mut">في ألمانيا تفتّش الشرطة ومكتب ${D('BALM')} (المكتب الاتحادي للوجستيات والتنقل).</p>
  <div class="card"><h3>ماذا يفحصون؟</h3><ul><li>الأوراق المطلوبة لنقل البضائع.</li><li>التاكوغراف وأوقات القيادة والراحة (اليوم و56 يوماً قبله).</li><li>الإقامة وتصريح العمل والتأمين الاجتماعي.</li><li>الأبعاد والأوزان والحمولة على المحاور، وتثبيت الحمولة، وحالة الشاحنة الفنية.</li><li>المواد الخطرة والنفايات، والضجيج والعادم.</li><li>حظر القيادة أيام الأحد والعطل.</li></ul></div>
