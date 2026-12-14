@@ -128,7 +128,7 @@ label.f select,label.f input{display:block;width:100%;margin-top:4px;font:inheri
 @media (prefers-reduced-motion:no-preference){.truck{animation:drive 9s linear infinite}@keyframes drive{from{transform:translateX(-160px)}to{transform:translateX(560px)}}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 .phs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ph{position:relative;width:76px;height:76px;border-radius:8px;overflow:hidden;background:var(--line,#ddd)}.ph img{width:100%;height:100%;object-fit:cover;cursor:pointer}.phx{position:absolute;top:2px;inset-inline-end:2px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:16px;line-height:26px;padding:0}
-#app{overflow-wrap:break-word;-webkit-hyphens:manual;hyphens:manual}#app td.num{white-space:normal}#app a,#app td{overflow-wrap:break-word}.tile b,.tile span{overflow-wrap:break-word}
+#app{overflow-wrap:break-word;-webkit-hyphens:manual;hyphens:manual}#app td.num{white-space:normal}#app td.num bdi,#app .mini td.num{white-space:nowrap}#app a,#app td{overflow-wrap:break-word}.tile b,.tile span{overflow-wrap:break-word}
 .sign{display:flex;gap:12px;align-items:flex-start}.sgi{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px}.zz{border:2px solid #111;background:#fff;color:#111;border-radius:4px;padding:2px 8px;font-weight:700;font-family:Arial,sans-serif;text-align:center;direction:ltr}
 .tile .dot{position:absolute;top:8px;inset-inline-end:8px;width:12px;height:12px;border-radius:50%;background:#e53935;box-shadow:0 0 0 2px #fff}
 #timer .btn[aria-pressed=true]{box-shadow:inset 0 0 0 3px #f5b400}
@@ -865,7 +865,7 @@ function setMode(m){ferryEnd();autoRest();const carry=ISW(m)?(T.ft||0):0;
   if(gap>=3*H&&gap<9*H&&ISW(m))T.sp3=true;
   if(gap>=45*M){T.cont=0;T.split=false;T.al={}}
   else if(T.split&&gap>=30*M){T.cont=0;T.split=false;T.al={}}
-  else if(!T.split&&gap>=15*M){T.split=true}}
+  else if(!T.split&&gap>=15*M&&T.cont<4.5*H){T.split=true}}
  /* ferry/train interruptions (driving on or off) are counted as driving, to be safe */
  if(ISW(m)){if(carry){T.cont+=carry;T.day+=carry;T.wc+=carry;T.wd+=carry}T.fer=false;T.fn=0;T.ft=0;T.fi1=0}
  if(m==='off')T.offAt=now;T.mode=m;T.since=m==='off'?0:now;store.set('lkw-timer',T);wtSync();render()}
@@ -899,7 +899,7 @@ function timerHTML(){const L=lims(),{c,d,b,wc,wd}=L;
  cand.sort((x,y)=>x[0]-y[0]);const[bl,bname,bpc]=cand[0];
  const tile1=resting?`<div class="g ${T.mode==='break'&&rb<need*M?'warn':''}"><span class="mut">${T.fi?'مقاطعة الراحة الآن':T.mode==='off'?'مدة الراحة الآن':'مدة الاستراحة الآن'}</span><b>${T.fi?fmt(now-T.fi):fmt(rb)}</b><div class="bar"><i style="width:${T.mode==='break'?pc(rb,need*M):pc(rb,11*H)}%"></i></div></div>`
   :`<div class="g ${cls(bl)}"><span class="mut">${bl<0?'تجاوزت: '+bname:'باقي حتى '+bname}</span><b>${bl<0?'+'+fmt(-bl):fmtUp(bl)}</b><div class="bar"><i style="width:${bpc}%"></i></div></div>`;
- let hint=[];if(T.mode==='break'){hint.push(b>=need*M?'استراحة القيادة كافية ✓ عدّاد القيادة صار 0:00':`استراحة القيادة: باقي ${fmtUp(need*M-b)} حتى تكتمل ${need} دقيقة`+(T.split?'.':' (أو خذ الآن 15 دقيقة، ثم 30 دقيقة لاحقاً).'));
+ let hint=[];if(T.mode==='break'){hint.push(b>=need*M?'استراحة القيادة كافية ✓ عدّاد القيادة صار 0:00':`استراحة القيادة: باقي ${fmtUp(need*M-b)} حتى تكتمل ${need} دقيقة`+(T.split||c>=4.5*H?'.':' (أو خذ الآن 15 دقيقة، ثم 30 دقيقة لاحقاً).'));
   if(wd>0)hint.push(b>=15*M?'قانون العمل: هذه الاستراحة تُحسب ✓ عدّاد العمل المتواصل صار 0:00':`قانون العمل: تُحسب الاستراحة بعد 15 دقيقة. باقي ${fmtUp(15*M-b)}.`)}
  else if(T.split)hint.push(c>4.5*H?'أخذت الجزء الأول من استراحة القيادة. تحتاج الآن 30 دقيقة أخرى.':'أخذت الجزء الأول من استراحة القيادة. تحتاج 30 دقيقة أخرى قبل أن تكمل 4.5 ساعات قيادة.');
  if(T.mode!=='break'&&L.needP&&L.wp<L.needP){const tk=Math.floor(L.wp/M);hint.push(`قانون العمل: مع ${fmt(wd)} عمل اليوم تحتاج ${L.needP/M} دقيقة استراحة بالمجموع. `+(tk?`أخذت ${tk} دقيقة.`:'لم تأخذ استراحة بعد.'))}
@@ -1796,7 +1796,7 @@ document.addEventListener('input',e=>{const t=e.target,id=t.id;
  else if(id.startsWith('c_')&&id!=='c_road'){CA[id.slice(2)]=+t.value||0;store.set('lkw-calc',CA);$('#o_stop').innerHTML=stopHTML();$('#o_w').innerHTML=wHTML();$('#o_f').innerHTML=fHTML()}});
 window.addEventListener('hashchange',render);
 document.addEventListener('toggle',e=>{if(e.target.open)requestAnimationFrame(()=>fitWords(e.target))},true);
-const tick=setInterval(()=>{const r=route();if(r==='ramp'&&RL.cur.a&&!RL.cur.b&&$('#rcur')){$('#rcur').innerHTML=rampCur();return}if((r==='home'||r==='drive')&&T.mode!=='off'&&!document.activeElement?.matches('input,select,textarea'))render()},15000);
+const tick=setInterval(()=>{const r=route();if(r==='ramp'&&RL.cur.a&&!RL.cur.b&&$('#rcur')){$('#rcur').innerHTML=rampCur();return}if((r==='home'||r==='drive')&&(T.mode!=='off'||T.restFrom||(T.offAt&&(T.day>0||T.wd>0)))&&!document.activeElement?.matches('input,select,textarea'))render()},15000);
 document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
 function applyFs(){const v=store.get('lkw-fs',1);const a=$('#app');if(a)a.style.zoom=v===1?'':String(v);document.body.classList.toggle('bigfs',v>=1.3)}
 const LOC=LANG==='ar'?'ar-u-nu-latn':LANG==='de'?'de-DE':'en-GB';
