@@ -13008,8 +13008,8 @@
 "Road user levy"
 ],
 "للشاحنات من 12 طن، تُدفع قبل الرحلة. ورسوم عبور": [
-"für Lkw ab 12 t, vor der Fahrt zu bezahlen. Dazu die Gebühr für die Dartford-Querung",
-"for trucks from 12 t, paid before the trip. Plus the Dartford crossing charge"
+"für Lkw ab 12 t, vor der Fahrt zu bezahlen. Dazu die Gebühr für die Querung",
+"for trucks from 12 t, paid before the trip. Plus the crossing charge for"
 ],
 "أو 112": [
 "oder 112",
@@ -13122,5 +13122,9 @@
 "لافتات السرعة في بريطانيا بالميل في الساعة: 30 ميل = 48 كم، 50 ميل = 80 كم، 60 ميل = 96 كم.": [
 "Tempo-Schilder in Großbritannien zeigen Meilen pro Stunde: 30 mph = 48 km/h, 50 mph = 80 km/h, 60 mph = 96 km/h.",
 "Speed signs in the UK are in miles per hour: 30 mph = 48 km/h, 50 mph = 80 km/h, 60 mph = 96 km/h."
+],
+"خارج الاتحاد الأوروبي: الجمارك، ومرجع الحمولة GMR من نظام GVMS قبل الوصول إلى الميناء.": [
+"Außerhalb der EU: Zoll, und eine Goods Movement Reference (GMR) aus dem GVMS vor der Ankunft am Hafen.",
+"Outside the EU: customs, and a Goods Movement Reference (GMR) from GVMS before arriving at the port."
 ]
 }
