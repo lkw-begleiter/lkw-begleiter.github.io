@@ -13634,5 +13634,441 @@
 "ساعة أو أكثر.": [
 "Stunden oder mehr.",
 "hours or more."
+],
+"الحاسبات والقواعد": [
+"Rechner und Regeln",
+"Calculators and rules"
+],
+"المسافة والوقت والتوقف والكحول": [
+"Strecke, Zeit, Anhalteweg, Alkohol",
+"Distance, time, stopping, alcohol"
+],
+"أدخل المسافة والسرعة.": [
+"Gib Strecke und Geschwindigkeit ein.",
+"Enter distance and speed."
+],
+"استراحات إجبارية (45 دقيقة)": [
+"Pflichtpausen (45 Minuten)",
+"Mandatory breaks (45 minutes)"
+],
+"المجموع مع الاستراحات": [
+"Gesamt mit Pausen",
+"Total with breaks"
+],
+"وقت الوصول تقريباً": [
+"Ankunft ungefähr",
+"Approximate arrival"
+],
+"اليوم التالي)": [
+"nächster Tag)",
+"next day)"
+],
+"أكثر من 10 ساعات قيادة: لا تكفي رحلة يوم واحد. تحتاج راحة يومية. خطط الرحلة في": [
+"Mehr als 10 Stunden Lenkzeit: An einem Tag nicht zu schaffen. Du brauchst eine tägliche Ruhezeit. Plane die Fahrt im",
+"More than 10 hours of driving: not possible in one day. You need a daily rest. Plan the trip in the"
+],
+"أكثر من 9 ساعات: هذا ممكن فقط في يوم من يومَي الـ10 ساعات في الأسبوع.": [
+"Mehr als 9 Stunden: nur an einem der zwei 10-Stunden-Tage pro Woche möglich.",
+"More than 9 hours: only possible on one of the two 10-hour days per week."
+],
+"أدخل الساعات والسرعة.": [
+"Gib Stunden und Geschwindigkeit ein.",
+"Enter hours and speed."
+],
+"أدخل السرعة.": [
+"Gib die Geschwindigkeit ein.",
+"Enter the speed."
+],
+"المسافة المناسبة على الأقل": [
+"Empfohlener Mindestabstand",
+"Recommended minimum gap"
+],
+"نصف عداد السرعة": [
+"Halber Tacho",
+"Half the speedometer"
+],
+"قاعدة الثانيتين": [
+"2-Sekunden-Regel",
+"2-second rule"
+],
+"حد الشاحنة على الطريق السريع": [
+"LKW-Mindestabstand auf der Autobahn",
+"Truck minimum gap on the motorway"
+],
+"مسافتك": [
+"Dein Abstand",
+"Your gap of"
+],
+"م تعني": [
+"m bedeutet",
+"m means"
+],
+"ثانية": [
+"Sekunden",
+"seconds"
+],
+"أقل من 50 متراً على الطريق السريع: مخالفة للشاحنة فوق 3.5 طن.": [
+"Unter 50 m auf der Autobahn: Verstoß für LKW über 3,5 t.",
+"Under 50 m on the motorway: an offence for trucks over 3.5 t."
+],
+"أقل من ثانيتين: المسافة قصيرة جداً.": [
+"Unter 2 Sekunden: Abstand zu kurz.",
+"Under 2 seconds: the gap is too short."
+],
+"مسافة التوقف عند الفرملة العادية": [
+"Anhalteweg bei normaler Bremsung",
+"Stopping distance, normal braking"
+],
+"مسافة رد الفعل": [
+"Reaktionsweg",
+"Reaction distance"
+],
+"مسافة الفرملة العادية": [
+"Bremsweg normal",
+"Normal braking distance"
+],
+"مسافة التوقف عند الفرملة الطارئة": [
+"Anhalteweg bei Gefahrenbremsung",
+"Stopping distance, emergency braking"
+],
+"على طريق مبلل أو عليه ثلج أو جليد تصير المسافة أطول بكثير. والشاحنة الثقيلة قد تحتاج مسافة أطول من هذه القاعدة.": [
+"Bei Nässe, Schnee oder Glätte wird der Weg viel länger. Ein schwerer LKW kann mehr brauchen als diese Faustformel.",
+"On wet, snowy or icy roads the distance is much longer. A heavy truck may need more than this rule of thumb."
+],
+"بيرة 0.5 لتر (5٪)": [
+"Bier 0,5 l (5 %)",
+"Beer 0.5 l (5%)"
+],
+"نبيذ 0.2 لتر (12٪)": [
+"Wein 0,2 l (12 %)",
+"Wine 0.2 l (12%)"
+],
+"نبيذ فوار 0.1 لتر (11٪)": [
+"Sekt 0,1 l (11 %)",
+"Sparkling wine 0.1 l (11%)"
+],
+"مشروب قوي 2 سنتيلتر (40٪)": [
+"Schnaps 2 cl (40 %)",
+"Spirits 2 cl (40%)"
+],
+"أدخل وزنك وما شربته.": [
+"Gib dein Gewicht und deine Getränke ein.",
+"Enter your weight and what you drank."
+],
+"التقدير الآن": [
+"Schätzung jetzt",
+"Estimate now"
+],
+"الكحول الصافي": [
+"Reiner Alkohol",
+"Pure alcohol"
+],
+"غرام": [
+"g",
+"g"
+],
+"أعلى قيمة تقريباً": [
+"Höchstwert ungefähr",
+"Approximate peak"
+],
+"معامل التوزيع": [
+"Reduktionsfaktor",
+"Distribution factor"
+],
+"حسب الطول والعمر)": [
+"nach Größe und Alter)",
+"by height and age)"
+],
+"متوسط)": [
+"Durchschnitt)",
+"average)"
+],
+"حتى يصل إلى صفر تقريباً": [
+"Bis ungefähr 0,0",
+"Until about 0.0"
+],
+"في الألف أو أكثر: جريمة جنائية حتى بدون أي خطأ في القيادة.": [
+"Promille oder mehr: Straftat, auch ohne Fahrfehler.",
+"per mille or more: a criminal offence even without any driving error."
+],
+"في الألف أو أكثر: مخالفة، غرامة 500 يورو ونقطتان ومنع من القيادة شهراً.": [
+"Promille oder mehr: Ordnungswidrigkeit, 500 €, 2 Punkte und 1 Monat Fahrverbot.",
+"per mille or more: an offence, €500 fine, 2 points and a 1-month driving ban."
+],
+"من 0.3 في الألف: إذا ظهر أي خطأ في القيادة فهي جريمة جنائية.": [
+"Ab 0,3 Promille: Bei Fahrfehlern ist es eine Straftat.",
+"From 0.3 per mille: any driving error makes it a criminal offence."
+],
+"هذا تقدير فقط، وليس إذناً بالقيادة.": [
+"Nur eine Schätzung, keine Erlaubnis zum Fahren.",
+"This is only an estimate, not permission to drive."
+],
+"الجسم يختلف من شخص لآخر، والقيمة الحقيقية قد تكون أعلى. حتى إذا كان التقدير صفراً: إذا شعرت بأي أثر للكحول فلا تقد.": [
+"Jeder Körper ist anders, der echte Wert kann höher sein. Auch bei einer Schätzung von 0: Wenn du noch etwas vom Alkohol spürst, fahr nicht.",
+"Every body is different, and the real value can be higher. Even if the estimate is zero: if you feel any effect of alcohol, do not drive."
+],
+"كل حاسبة معها القاعدة ومثال محسوب، لتفهم الحساب وتستطيع أن تحسبه بنفسك.": [
+"Jeder Rechner zeigt die Regel und ein Rechenbeispiel, damit du es verstehst und selbst rechnen kannst.",
+"Each calculator shows the rule and a worked example, so you understand it and can work it out yourself."
+],
+"المسافة والوقت والسرعة": [
+"Strecke, Zeit und Geschwindigkeit",
+"Distance, time and speed"
+],
+"كم أحتاج من الوقت، ومتى أصل؟": [
+"Wie lange brauche ich, und wann komme ich an?",
+"How long do I need, and when do I arrive?"
+],
+"كم كيلومتراً أقطع؟": [
+"Wie viele Kilometer schaffe ich?",
+"How many kilometres do I cover?"
+],
+"الساعات": [
+"Stunden",
+"Hours"
+],
+"القاعدة وكيف تحسبها": [
+"Die Regel und wie man rechnet",
+"The rule and how to calculate"
+],
+"الوقت:": [
+"Zeit:",
+"Time:"
+],
+"اقسم المسافة على السرعة.": [
+"Strecke geteilt durch Geschwindigkeit.",
+"Distance divided by speed."
+],
+"المسافة:": [
+"Strecke:",
+"Distance:"
+],
+"اضرب السرعة في الوقت.": [
+"Geschwindigkeit mal Zeit.",
+"Speed times time."
+],
+"السرعة:": [
+"Geschwindigkeit:",
+"Speed:"
+],
+"اقسم المسافة على الوقت.": [
+"Strecke geteilt durch Zeit.",
+"Distance divided by time."
+],
+"مثال: 350 كم بسرعة 70 كم/س تحتاج 5 ساعات قيادة. بعد 4.5 ساعات قيادة تجب استراحة 45 دقيقة، فالمجموع 5:45 ساعات.": [
+"Beispiel: 350 km bei 70 km/h sind 5 Stunden Lenkzeit. Nach 4,5 Stunden ist eine Pause von 45 Minuten Pflicht, also insgesamt 5:45 Stunden.",
+"Example: 350 km at 70 km/h is 5 hours of driving. After 4.5 hours a 45-minute break is required, so 5:45 hours in total."
+],
+"استعمل متوسط السرعة الحقيقي مع الزحام والمدن، وليس السرعة القصوى. على الطريق السريع يكون المتوسط عادة أقل من 80.": [
+"Nimm die echte Durchschnittsgeschwindigkeit mit Stau und Ortsdurchfahrten, nicht die Höchstgeschwindigkeit. Auf der Autobahn liegt der Schnitt meist unter 80.",
+"Use your real average speed including traffic and towns, not the top speed. On the motorway the average is usually below 80."
+],
+"مسافة رد الفعل:": [
+"Reaktionsweg:",
+"Reaction distance:"
+],
+"اقسم السرعة على 10، ثم اضرب الناتج في 3.": [
+"Geschwindigkeit durch 10, dann mal 3.",
+"Speed divided by 10, then times 3."
+],
+"مسافة الفرملة:": [
+"Bremsweg:",
+"Braking distance:"
+],
+"اقسم السرعة على 10، ثم اضرب الناتج في نفسه.": [
+"Geschwindigkeit durch 10, dann mit sich selbst malnehmen.",
+"Speed divided by 10, then multiplied by itself."
+],
+"عند الفرملة الطارئة:": [
+"Bei Gefahrenbremsung:",
+"Emergency braking:"
+],
+"مسافة الفرملة تصير النصف تقريباً.": [
+"Der Bremsweg halbiert sich ungefähr.",
+"The braking distance is roughly halved."
+],
+"مسافة التوقف:": [
+"Anhalteweg:",
+"Stopping distance:"
+],
+"مسافة رد الفعل مع مسافة الفرملة.": [
+"Reaktionsweg plus Bremsweg.",
+"Reaction distance plus braking distance."
+],
+"مثال على سرعة 80 كم/س: 80 مقسومة على 10 تساوي 8. رد الفعل: 8 في 3 تساوي 24 متراً. الفرملة: 8 في 8 تساوي 64 متراً. التوقف: 24 و64 معاً 88 متراً.": [
+"Beispiel bei 80 km/h: 80 durch 10 ist 8. Reaktionsweg: 8 mal 3 sind 24 m. Bremsweg: 8 mal 8 sind 64 m. Anhalteweg: 24 plus 64 sind 88 m.",
+"Example at 80 km/h: 80 divided by 10 is 8. Reaction: 8 times 3 is 24 m. Braking: 8 times 8 is 64 m. Stopping: 24 plus 64 is 88 m."
+],
+"هذه قواعد مدرسة القيادة على طريق جاف. المصدر: ADAC.": [
+"Fahrschul-Faustformeln für trockene Straße. Quelle: ADAC.",
+"Driving-school rules of thumb for a dry road. Source: ADAC."
+],
+"مسافة الأمان من المركبة التي أمامك": [
+"Sicherheitsabstand zum Vordermann",
+"Safety gap to the vehicle ahead"
+],
+"مسافتك الآن بالمتر": [
+"Dein Abstand jetzt in m",
+"Your current gap in m"
+],
+"نصف عداد السرعة:": [
+"Halber Tacho:",
+"Half the speedometer:"
+],
+"المسافة بالمتر هي نصف السرعة. على سرعة 80 كم/س تكون 40 متراً.": [
+"Abstand in Metern ist die halbe Geschwindigkeit. Bei 80 km/h also 40 m.",
+"The gap in metres is half the speed. At 80 km/h that is 40 m."
+],
+"قاعدة الثانيتين:": [
+"2-Sekunden-Regel:",
+"2-second rule:"
+],
+"اختر علامة على الطريق. عندما تمر بها المركبة التي أمامك، عُدّ «واحد وعشرون، اثنان وعشرون». يجب أن تصل إليها بعد ذلك، وليس قبله.": [
+"Wähle einen Punkt am Straßenrand. Wenn der Vordermann ihn passiert, zähle „einundzwanzig, zweiundzwanzig“. Du darfst den Punkt erst danach erreichen.",
+"Pick a mark by the road. When the vehicle ahead passes it, count “one thousand one, one thousand two”. You should reach it only after that."
+],
+"قانون الشاحنة:": [
+"LKW-Vorschrift:",
+"Truck rule:"
+],
+"شاحنة فوق 3.5 طن على الطريق السريع وسرعتها فوق 50 كم/س يجب أن تترك 50 متراً على الأقل": [
+"LKW über 3,5 t müssen auf der Autobahn bei mehr als 50 km/h mindestens 50 m Abstand halten",
+"Trucks over 3.5 t on the motorway above 50 km/h must keep at least 50 m"
+],
+"للتقدير:": [
+"Zum Schätzen:",
+"To estimate:"
+],
+"الأعمدة البيضاء على جانب الطريق تقف عادة كل 50 متراً على الطريق المستقيم.": [
+"Die Leitpfosten stehen auf gerader Strecke meist alle 50 m.",
+"The white roadside posts usually stand every 50 m on straight roads."
+],
+"، ACE، BG Verkehr.": [
+", ACE, BG Verkehr.",
+", ACE, BG Verkehr."
+],
+"نسبة الكحول في الدم": [
+"Blutalkohol (Promille)",
+"Blood alcohol"
+],
+"القاعدة الآمنة الوحيدة: لا تشرب قبل القيادة.": [
+"Die einzige sichere Regel: Kein Alkohol vor dem Fahren.",
+"The only safe rule: do not drink before driving."
+],
+"هذه الحاسبة للفهم فقط. لا تستعملها لتقرر إن كنت تستطيع القيادة.": [
+"Dieser Rechner dient nur zum Verstehen. Entscheide damit nicht, ob du fahren kannst.",
+"This calculator is for understanding only. Do not use it to decide whether you can drive."
+],
+"رجل": [
+"Mann",
+"Man"
+],
+"امرأة": [
+"Frau",
+"Woman"
+],
+"الوزن كغ": [
+"Gewicht kg",
+"Weight kg"
+],
+"بدأت الشرب منذ كم ساعة": [
+"Trinkbeginn vor … Stunden",
+"Started drinking … hours ago"
+],
+"الطول سم (اختياري)": [
+"Größe cm (optional)",
+"Height cm (optional)"
+],
+"العمر (اختياري)": [
+"Alter (optional)",
+"Age (optional)"
+],
+"ماذا شربت؟ (عدد الكؤوس)": [
+"Was hast du getrunken? (Anzahl)",
+"What did you drink? (number)"
+],
+"مشروب آخر: الكمية مل": [
+"Anderes Getränk: Menge ml",
+"Other drink: amount ml"
+],
+"نسبة الكحول ٪": [
+"Alkohol %",
+"Alcohol %"
+],
+"الكحول الصافي بالغرام:": [
+"Reiner Alkohol in Gramm:",
+"Pure alcohol in grams:"
+],
+"اضرب الكمية بالمل في نسبة الكحول، ثم اقسم على 100، ثم اضرب في 0.8. مثال: بيرة 500 مل ونسبتها 5٪ فيها 20 غراماً.": [
+"Menge in ml mal Alkoholgehalt, durch 100, dann mal 0,8. Beispiel: 500 ml Bier mit 5 % enthalten 20 g.",
+"Amount in ml times alcohol percentage, divided by 100, then times 0.8. Example: 500 ml of 5% beer contains 20 g."
+],
+"النسبة في الدم": [
+"Promille im Blut",
+"Level in the blood"
+],
+"معادلة": [
+"Formel",
+"formula"
+],
+"اقسم الكحول بالغرام على حاصل ضرب الوزن في معامل التوزيع. المعامل للرجل 0.7 وللمرأة 0.6، لأن جسم المرأة فيه ماء أقل في المتوسط. الحاسبة تطرح أيضاً 10٪ لا تصل إلى الدم، مثل حاسبة ADAC.": [
+"Alkohol in Gramm geteilt durch (Gewicht mal Reduktionsfaktor). Der Faktor ist 0,7 für Männer und 0,6 für Frauen, weil Frauen im Schnitt weniger Körperwasser haben. Wie beim ADAC-Rechner werden 10 % abgezogen, die nicht ins Blut gelangen.",
+"Alcohol in grams divided by (weight times distribution factor). The factor is 0.7 for men and 0.6 for women, because women have less body water on average. Like the ADAC calculator, it subtracts 10% that never reaches the blood."
+],
+"الطول والعمر:": [
+"Größe und Alter:",
+"Height and age:"
+],
+"إذا أدخلتهما تحسب الحاسبة المعامل بدقة أكبر بمعادلة": [
+"Wenn du sie eingibst, berechnet der Rechner den Faktor genauer mit der",
+"If you enter them, the calculator works out the factor more precisely with the"
+],
+"، لأنها تقدّر كمية الماء في الجسم من الطول والوزن والعمر.": [
+"-Formel, die das Körperwasser aus Größe, Gewicht und Alter schätzt.",
+" formula, which estimates body water from height, weight and age."
+],
+"التخلص من الكحول:": [
+"Alkoholabbau:",
+"Alcohol breakdown:"
+],
+"الجسم يتخلص من حوالي 0.1 إلى 0.2 في الألف في الساعة. الحاسبة تستعمل 0.1، وهو الحساب الحذر الذي يستعمله ADAC. القهوة والماء والنوم والاستحمام لا تسرّع ذلك.": [
+"Der Körper baut etwa 0,1 bis 0,2 Promille pro Stunde ab. Der Rechner nimmt vorsichtig 0,1 wie der ADAC. Kaffee, Wasser, Schlaf oder Duschen beschleunigen das nicht.",
+"The body breaks down about 0.1 to 0.2 per mille per hour. The calculator uses the cautious 0.1, as ADAC does. Coffee, water, sleep or a shower do not speed this up."
+],
+"مثال: رجل وزنه 80 كغ شرب بيرتين، أي 40 غراماً. بعد طرح 10٪ يبقى 36 غراماً. نقسمها على 80 في 0.7، أي على 56، فتكون النسبة حوالي 0.64 في الألف. يحتاج حوالي 6.5 ساعات حتى يصل إلى صفر.": [
+"Beispiel: Ein Mann mit 80 kg trinkt zwei Bier, also 40 g. Minus 10 % bleiben 36 g. Geteilt durch 80 mal 0,7, also durch 56, ergibt etwa 0,64 Promille. Bis 0,0 dauert es etwa 6,5 Stunden.",
+"Example: a man weighing 80 kg drinks two beers, i.e. 40 g. Minus 10% leaves 36 g. Divided by 80 times 0.7, i.e. by 56, gives about 0.64 per mille. It takes about 6.5 hours to reach zero."
+],
+"الحدود في ألمانيا": [
+"Grenzwerte in Deutschland",
+"Limits in Germany"
+],
+"للسائق تحت 21 سنة وفي فترة التجربة": [
+"für Fahrer unter 21 Jahren und in der Probezeit",
+"for drivers under 21 and in the probation period"
+],
+"من هذه القيمة: إذا ظهر أي خطأ في القيادة أو وقع حادث، فهي جريمة جنائية.": [
+"Ab diesem Wert: Bei Fahrfehlern oder Unfall ist es eine Straftat.",
+"From this level: any driving error or accident makes it a criminal offence."
+],
+"مخالفة": [
+"Ordnungswidrigkeit",
+"Offence"
+],
+"أول مرة 500 يورو ونقطتان ومنع من القيادة شهراً.": [
+"Beim ersten Mal 500 €, 2 Punkte und 1 Monat Fahrverbot.",
+"First time: €500, 2 points and a 1-month driving ban."
+],
+"جريمة جنائية دائماً، حتى بدون أي خطأ في القيادة.": [
+"Immer eine Straftat, auch ohne Fahrfehler.",
+"Always a criminal offence, even without any driving error."
+],
+"القانون نفسه ينطبق على سائق الشاحنة، لكن شركات كثيرة تفرض 0.0. وفي دول كثيرة حد السائق المهني أقل. انظر صفحة": [
+"Für LKW-Fahrer gilt dasselbe Gesetz, aber viele Firmen verlangen 0,0. In vielen Ländern ist die Grenze für Berufsfahrer niedriger. Siehe",
+"The same law applies to truck drivers, but many companies require 0.0. In many countries the limit for professional drivers is lower. See"
+],
+"المصادر: ADAC، KBA.": [
+"Quellen: ADAC, KBA.",
+"Sources: ADAC, KBA."
 ]
 }
