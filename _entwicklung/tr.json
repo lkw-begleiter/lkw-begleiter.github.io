@@ -15002,5 +15002,13 @@
 "تصريح النقل بين الدول": [
 "Genehmigung für Transporte zwischen Ländern:",
 "Permit for transport between countries:"
+],
+"رسم واضح بنفس شكل نموذج CMR الألماني الحقيقي وبنفس أرقامه. الخانات الصفراء هي خانات الناقل، أي خاناتك. اضغط على الرسم لتكبيره.": [
+"Klare Zeichnung im Aufbau des echten deutschen CMR-Formulars mit denselben Nummern. Gelbe Felder sind die Felder des Frachtführers, also deine. Tippe zum Vergrößern.",
+"Clear drawing in the layout of the real German CMR form, with the same numbers. Yellow boxes are the carrier's boxes, i.e. yours. Tap to enlarge."
+],
+"رسم واضح بنفس شكل النموذج الحقيقي (لونه أصفر). الأرقام الحمراء أضافها التطبيق للتوضيح. اضغط على الرسم لتكبيره.": [
+"Klare Zeichnung im Aufbau des echten Formulars (gelb). Die roten Nummern hat die App ergänzt. Tippe zum Vergrößern.",
+"Clear drawing in the layout of the real form (yellow). The red numbers were added by the app. Tap to enlarge."
 ]
 }
