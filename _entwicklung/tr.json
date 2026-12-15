@@ -13138,5 +13138,41 @@
 "من 2). حدك اليوم 10 ساعات.": [
 "von 2). Deine Grenze heute: 10 Stunden.",
 "of 2). Your limit today is 10 hours."
+],
+"مسح": [
+"Löschen",
+"Clear"
+],
+"اضغط مرة ثانية للتأكيد": [
+"Zum Bestätigen noch einmal tippen",
+"Tap again to confirm"
+],
+"مسح كل الحقول": [
+"Alle Felder löschen",
+"Clear all fields"
+],
+"مسح كل التواريخ": [
+"Alle Daten löschen",
+"Clear all dates"
+],
+"مسح كل الدورات": [
+"Alle Module löschen",
+"Clear all courses"
+],
+"مسح كل الأيام المسجلة": [
+"Alle erfassten Tage löschen",
+"Clear all recorded days"
+],
+"مسح أيام هذا الشهر": [
+"Tage dieses Monats löschen",
+"Clear this month's days"
+],
+"مسح بيانات هذا اليوم": [
+"Daten dieses Tages löschen",
+"Clear this day's data"
+],
+"مسح كل المعلومات": [
+"Alle Angaben löschen",
+"Clear all details"
 ]
 }

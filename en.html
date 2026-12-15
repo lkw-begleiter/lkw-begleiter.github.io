@@ -128,7 +128,7 @@ label.f select,label.f input{display:block;width:100%;margin-top:4px;font:inheri
 @media (prefers-reduced-motion:no-preference){.truck{animation:drive 9s linear infinite}@keyframes drive{from{transform:translateX(-160px)}to{transform:translateX(560px)}}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 .phs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ph{position:relative;width:76px;height:76px;border-radius:8px;overflow:hidden;background:var(--line,#ddd)}.ph img{width:100%;height:100%;object-fit:cover;cursor:pointer}.phx{position:absolute;top:2px;inset-inline-end:2px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:16px;line-height:26px;padding:0}
-#app{overflow-wrap:break-word;-webkit-hyphens:manual;hyphens:manual}#app table.kv td:first-child{width:34%;font-weight:600;vertical-align:top}#app td.num{white-space:normal}#app td.num bdi,#app .mini td.num{white-space:nowrap}#app a,#app td{overflow-wrap:break-word}.tile b,.tile span{overflow-wrap:break-word}
+#app{overflow-wrap:break-word;-webkit-hyphens:manual;hyphens:manual}#app table.kv td:first-child{width:34%;font-weight:600;vertical-align:top}#app .clrw{display:flex;gap:6px;align-items:center}#app .clrw input{flex:1;min-width:0}#app .xclr{flex:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line,#ccd);background:var(--card,#fff);font-size:18px;line-height:1;color:inherit}#app .xclr[hidden]{display:none}#app td.num{white-space:normal}#app td.num bdi,#app .mini td.num{white-space:nowrap}#app a,#app td{overflow-wrap:break-word}.tile b,.tile span{overflow-wrap:break-word}
 .sign{display:flex;gap:12px;align-items:flex-start}.sgi{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px}.zz{border:2px solid #111;background:#fff;color:#111;border-radius:4px;padding:2px 8px;font-weight:700;font-family:Arial,sans-serif;text-align:center;direction:ltr}
 .tile .dot{position:absolute;top:8px;inset-inline-end:8px;width:12px;height:12px;border-radius:50%;background:#e53935;box-shadow:0 0 0 2px #fff}
 #timer .btn[aria-pressed=true]{box-shadow:inset 0 0 0 3px #f5b400}
@@ -1093,7 +1093,7 @@ function vTrip(){return`<h2>Trip preparation</h2><p class="mut">Choose where you
  <div class="card" id="tripf"><h3>Route</h3>${sel('co','My company is registered in',cOpts(false))}<div class="two">${sel('from','I start in',cOpts(true))}${sel('to','I deliver to',cOpts(true))}</div>
  <div id="tvia">${viaHTML()}</div>
  <h3 style="margin-top:14px">Me and my truck</h3><div class="two">${sel('drv','My nationality',[['eu','from the EU'],['non','from outside the EU']])}${sel('veh','Vehicle',[['h','over 7.5 t'],['m','3.5–7.5 t'],['l','2.5–3.5 t']])}</div>
- ${cb('adr','Dangerous goods ADR')}${cb('cool','Refrigerated goods')}${cb('cust','Load under customs seal')}${cb('sun','I drive on a Sunday or holiday')}</div>
+ ${cb('adr','Dangerous goods ADR')}${cb('cool','Refrigerated goods')}${cb('cust','Load under customs seal')}${cb('sun','I drive on a Sunday or holiday')}${srBtn('trip','Reset to starting values')}</div>
  <div id="tripo">${tripOut()}</div>`}
 
 /* ---------- driving ---------- */
@@ -1110,7 +1110,7 @@ function vDrive(){return`<h2>Driving and rest</h2>${timerHTML()}
  <div class="card"><h3>This week</h3>${weekSummary()}<a href="#week">Weekly tracker in detail →</a></div>
  ${reportBtn()}
  <div class="card"><h3>Trip plan</h3>${rsBtn('plan')}<div class="two"><label class="f">Distance km<input type="number" inputmode="numeric" id="pkm" value="${PL.km}" min="1"></label><label class="f">Average speed km/h<input type="number" inputmode="numeric" id="pv" value="${PL.v}" min="10" max="90"></label></div>
- <label class="f">Departure time<input type="time" id="pst" value="${PL.start}"></label><label class="chk"><input type="checkbox" id="pext" ${PL.ext?'checked':''}><span>10-hour day (at most twice a week)</span></label>
+ <label class="f">Departure time<input type="time" id="pst" data-noclr value="${PL.start}"></label><label class="chk"><input type="checkbox" id="pext" ${PL.ext?'checked':''}><span>10-hour day (at most twice a week)</span></label>
  <div id="plo">${planHTML()}</div></div>
  <div class="card"><h3>Rules in short</h3><table><tbody>${LAWS[0].rows.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join('')}</tbody></table><a href="#laws">All laws →</a></div>`}
 
@@ -1244,6 +1244,28 @@ function vSos(){return`<h2>Breakdowns and emergencies</h2>
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- calculators ---------- */
+/* section reset: two taps, because it deletes what the person typed */
+const CLRL='Clear',SRCONF='Tap again to confirm';
+new MutationObserver(()=>addClr(document.getElementById('app'))).observe(document.documentElement,{childList:true,subtree:true});
+let SRARM={id:'',t:0};const srArmed=id=>SRARM.id===id&&Date.now()-SRARM.t<5000;
+const srBtn=(id,l)=>`<button class="btn ${srArmed(id)?'yel':''}" data-sreset="${id}" data-l="${esc(l)}" style="width:100%;margin:10px 0 2px">${srArmed(id)?SRCONF:'↺ '+l}</button>`;
+const SR={
+ mtv:()=>{const n=MT_NEW();['plate','type','h','w','l','axles','zgg','leer','cool'].forEach(k=>MT[k]=n[k]);saveTrucks();mtApply()},
+ mtd:()=>{DATES.forEach(([k])=>MT[k]='');saveTrucks()},
+ drvd:()=>{DDATES.forEach(([k])=>DRV[k]='');store.set('lkw-driver',DRV)},
+ mods:()=>{DRV.mods=[];store.set('lkw-driver',DRV)},
+ work:()=>{delete WT.days[wtDay];store.set('lkw-work',WT)},
+ fuel:()=>{(FL.cur.ph||[]).forEach(phDel);FL.cur={type:FL.cur.type||'diesel'};store.set('lkw-fuel',FL)},
+ mnm:()=>{Object.keys(MN.days).forEach(k=>{if(k.startsWith(mnMonth))delete MN.days[k]});delete MN.sp[mnMonth];store.set('lkw-money',MN)},
+ wklw:()=>{WK.lw={end:'',h:45};store.set('lkw-week',WK)},
+ wkdays:()=>{WK.days={};WK.per=[];WK.rr=[];store.set('lkw-week',WK)},
+ ramp:()=>{(RL.cur.ph||[]).forEach(phDel);RL.cur={};store.set('lkw-ramp',RL)},
+ ice:()=>{ICE={};store.set('lkw-ice',ICE)},
+ trip:()=>{TR={co:'DE',from:'DE',to:'DE',via:[],drv:'eu',veh:vehClass(),adr:false,cool:!!MT.cool,cust:false,sun:false,done:{}};store.set('lkw-trip',TR)}};
+/* a clear button (✕) next to every date and time field */
+function addClr(root){if(!root)return;root.querySelectorAll('input[type=date],input[type=time],input[type=datetime-local]').forEach(i=>{if(i.dataset.noclr!==undefined||i.parentNode.classList.contains('clrw'))return;
+ const w=document.createElement('span');w.className='clrw';i.parentNode.insertBefore(w,i);w.appendChild(i);const b=document.createElement('button');b.type='button';b.className='xclr';b.textContent='✕';b.setAttribute('aria-label',CLRL);b.hidden=!i.value;w.appendChild(b);
+ i.addEventListener('input',()=>{b.hidden=!i.value})})}
 const CA0={v:80,road:'5',zgg:40000,leer:15000,lad:22000,km:500,cons:30,price:1.65};let CA=store.get('lkw-calc',{...CA0});
 /* reset-to-defaults buttons for every calculator: the button turns yellow when a value differs from its default */
 const RS={stop:{k:['v','road']},w:{k:['zgg','leer','lad']},f:{k:['km','cons','price']}};
@@ -1480,7 +1502,7 @@ function vRamp(){return`<h2>Loading dock</h2>
  <label class="f">Pallet receipt number ${D('Palettenschein')}<input id="rps" value="${esc(RL.cur.ps||'')}"></label>
  <p class="mut">If you don\'t get the same number back, ask for a pallet receipt ${D('Palettenschein')} with signature and stamp, and note the difference on the consignment note.</p>
  <h3 style="margin-top:14px">Delivery photos</h3><p class="mut">Photograph the load before and after unloading, damage, seals and signed papers. The photos are your evidence in a dispute.</p>
- ${phBtn('rph','Add photo')}<div id="rphs">${phThumbs(RL.cur.ph,true)}</div></div>
+ ${phBtn('rph','Add photo')}<div id="rphs">${phThumbs(RL.cur.ph,true)}</div>${srBtn('ramp','Clear all fields')}</div>
  <div class="card"><h3>Ready phrases</h3>
  <div class="two"><label class="f">My language<select id="plmine">${PL_LANGS.map(l=>`<option value="${l[0]}" ${PLS.mine===l[0]?'selected':''}>${l[1]}</option>`).join('')}</select></label><label class="f">Other person\'s language<select id="plother">${PL_LANGS.map(l=>`<option value="${l[0]}" ${PLS.other===l[0]?'selected':''}>${l[1]}</option>`).join('')}</select></label></div>
  <button class="btn" id="plswap">Swap languages</button>
@@ -1565,12 +1587,12 @@ function vMyTruck(){return`<h2>My truck</h2><p class="mut">Enter your truck\'s d
  <div class="two">${mfield('h','Height m','0.01')}${mfield('w','Width m','0.01')}</div>
  <div class="two">${mfield('l','Length m','0.01')}${mfield('axles','Number of axles','1')}</div>
  <div class="two">${mfield('zgg','Permitted gross weight kg','100')}${mfield('leer','Empty weight kg','100')}</div>
- <label class="chk"><input type="checkbox" data-mt="cool" ${MT.cool?'checked':''}><span>Refrigerated vehicle (permitted width 2.60 m)</span></label></div>
- <div class="card"><h3>Dates for this truck</h3><p class="mut">A reminder appears 30 days before each date.</p>${DATES.map(([k,n])=>`<label class="f">${n}<input type="date" data-mt="${k}" value="${esc(MT[k]||'')}"></label>`).join('')}</div>
- <div class="card"><h3>Driver dates</h3><p class="mut">These are yours and stay the same for every truck.</p>${DDATES.map(([k,n])=>`<label class="f">${n}<input type="date" data-drv="${k}" value="${esc(DRV[k]||'')}"></label>`).join('')}<p class="mut" style="font-size:13px">The ADR certificate is valid for 5 years.</p></div>
+ <label class="chk"><input type="checkbox" data-mt="cool" ${MT.cool?'checked':''}><span>Refrigerated vehicle (permitted width 2.60 m)</span></label>${srBtn('mtv','Reset to starting values')}</div>
+ <div class="card"><h3>Dates for this truck</h3><p class="mut">A reminder appears 30 days before each date.</p>${DATES.map(([k,n])=>`<label class="f">${n}<input type="date" data-mt="${k}" value="${esc(MT[k]||'')}"></label>`).join('')}${srBtn('mtd','Clear all dates')}</div>
+ <div class="card"><h3>Driver dates</h3><p class="mut">These are yours and stay the same for every truck.</p>${DDATES.map(([k,n])=>`<label class="f">${n}<input type="date" data-drv="${k}" value="${esc(DRV[k]||'')}"></label>`).join('')}<p class="mut" style="font-size:13px">The ADR certificate is valid for 5 years.</p>${srBtn('drvd','Clear all dates')}</div>
  <div class="card" id="modcard">${modHTML()}</div>`}
 function modHTML(){const M=(DRV.mods||[]).slice(0,5);while(M.length<5)M.push('');const n=M.filter(Boolean).length;let w='';if(DRV.c95&&n<5){const d=Math.round((new Date(DRV.c95)-new Date())/864e5);if(d<=365)w=`<p class="tip">${5-n} modules still missing, and the FQN expires in ${Math.max(d,0)} days.</p>`}
- return`<h3>Training modules to renew the FQN</h3><p class="mut">The training is 35 hours every 5 years, split into modules of at least 7 hours, with no exam. Enter the date of each completed module.</p><div class="bar"><i style="width:${n*20}%"></i></div><p><b>${n} of 5 modules · ${n*7} of 35 hours</b></p>${w}${M.map((v,i)=>`<label class="f">Module ${i+1}<input type="date" data-drvm="${i}" value="${esc(v)}"></label>`).join('')}<p class="mut" style="font-size:13px">Training centres report each module to the register at the ${D('Kraftfahrt-Bundesamt (BQR)')}; you can see your training status there.</p>`}
+ return`<h3>Training modules to renew the FQN</h3><p class="mut">The training is 35 hours every 5 years, split into modules of at least 7 hours, with no exam. Enter the date of each completed module.</p><div class="bar"><i style="width:${n*20}%"></i></div><p><b>${n} of 5 modules · ${n*7} of 35 hours</b></p>${w}${M.map((v,i)=>`<label class="f">Module ${i+1}<input type="date" data-drvm="${i}" value="${esc(v)}"></label>`).join('')}<p class="mut" style="font-size:13px">Training centres report each module to the register at the ${D('Kraftfahrt-Bundesamt (BQR)')}; you can see your training status there.</p>${srBtn('mods','Clear all courses')}`}
 function truckChips(){return`<div class="seg" style="flex-wrap:wrap">${TRUCKS.map(t=>`<button data-truck="${t.id}" aria-pressed="${t.id===MT.id}">${esc(t.plate||'no plate')}</button>`).join('')}<button data-truck="new">+ New truck</button></div>`}
 function mtApply(){CA.zgg=+MT.zgg||CA.zgg;CA.leer=+MT.leer||CA.leer;store.set('lkw-calc',CA);TR.veh=vehClass();store.set('lkw-trip',TR)}
 function banForMe(){const t=(MT.zgg/1000).toLocaleString(LOC);return MT.zgg>7500||MT.type==='gz'?`<p class="tip">Your truck ${t} t${MT.type==='gz'?' with trailer':''}: The German Sunday and holiday ban applies to you.</p>`:`<p class="tip">Your truck ${t} t without trailer: the German Sunday ban does not apply to you. Check other countries\' rules.</p>`}
@@ -1619,10 +1641,10 @@ function weekRows(){const out=[],d=new Date();d.setHours(12,0,0,0);for(let i=0;i
  <td><select data-wr="${k}" aria-label="Rest after" style="width:100%;font:inherit;font-size:14px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%">${[['','—'],['n','11 h or more'],['r','reduced 9–11 h'],['s','split 3 + 9']].map(o=>`<option value="${o[0]}" ${r.r===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></td></tr>`);d.setDate(d.getDate()-1)}return out.join('')}
 function vWeek(){return`<h2>Weekly tracker</h2><div class="card" id="wksum">${weekSummary()}</div>
  <div class="card"><h3>Last weekly rest</h3><div class="two"><label class="f">Ended at<input type="datetime-local" id="lwend" value="${esc(WK.lw.end)}"></label><label class="f">Length in hours<input type="number" inputmode="numeric" id="lwh" min="24" max="200" value="${esc(WK.lw.h)}"></label></div>
- <p class="mut">45 hours or more = regular. 24 to 45 = reduced, and the difference must be made up.</p></div>
+ <p class="mut">45 hours or more = regular. 24 to 45 = reduced, and the difference must be made up.</p>${srBtn('wklw','Reset to starting values')}</div>
  ${wrHTML()}
  <div class="card"><h3>Past days</h3><p class="mut">Pressing "New day" on the driving clock saves the day here automatically. You can also type in your driving hours from the tachograph printout.</p>
- <table style="table-layout:fixed"><colgroup><col style="width:26%"><col style="width:30%"><col style="width:44%"></colgroup><thead><tr><th>Day</th><th>Driving hours</th><th>Rest after</th></tr></thead><tbody>${weekRows()}</tbody></table></div>
+ <table style="table-layout:fixed"><colgroup><col style="width:26%"><col style="width:30%"><col style="width:44%"></colgroup><thead><tr><th>Day</th><th>Driving hours</th><th>Rest after</th></tr></thead><tbody>${weekRows()}</tbody></table>${srBtn('wkdays','Clear all recorded days')}</div>
  <p class="mut">The week starts Monday 00:00. Only a helper: legally the tachograph counts.</p>`}
 
 /* ===================== TACHOGRAPH GUIDE ===================== */
@@ -1694,9 +1716,9 @@ function mnText(){const c=mnCalc(mnMonth),days=Object.entries(MN.days).filter(([
  return`Verpflegungsmehraufwand / Übernachtungspauschale ${mnMonth}\n`+days.map(([k,v])=>`${k.slice(8)}.${k.slice(5,7)}.: ${v.t==='f'?'24 Std. ('+MN.rate.f+' €)':v.t==='h'?'An-/Abreise bzw. >8 Std. ('+MN.rate.h+' €)':'-'}${v.n?' + Übernachtung Lkw ('+MN.rate.n+' €)':''}`).join('\n')+`\nSumme: ${eur(c.total)} | steuerfreie Erstattung Arbeitgeber: ${eur(c.sp)} | Werbungskosten: ${eur(c.net)}`}
 function vMoney(){return`<h2>Daily allowances</h2><p class="mut">In Germany drivers can deduct fixed amounts from tax for days away from home ${D('Verpflegungsmehraufwand')}, and for nights in the cab ${D('Übernachtungspauschale')}.</p>
  <div class="card" id="mnsum">${mnSummary()}</div>
- <div class="card"><div class="two"><label class="f">Month<input type="month" id="mnmonth" value="${mnMonth}"></label><label class="f">Paid by the employer this month €<input type="number" inputmode="decimal" id="mnsp" value="${esc(MN.sp[mnMonth]||'')}" placeholder="0"></label></div>
+ <div class="card"><div class="two"><label class="f">Month<input type="month" id="mnmonth" data-noclr value="${mnMonth}"></label><label class="f">Paid by the employer this month €<input type="number" inputmode="decimal" id="mnsp" value="${esc(MN.sp[mnMonth]||'')}" placeholder="0"></label></div>
  <table style="table-layout:fixed"><colgroup><col style="width:24%"><col style="width:52%"><col style="width:24%"></colgroup><thead><tr><th>Day</th><th>Type of day</th><th>Night in cab</th></tr></thead><tbody id="mnrows">${mnRows()}</tbody></table>
- <button class="btn pri" id="mncopy" style="margin-top:10px">Copy report for the tax adviser</button></div>
+ <button class="btn pri" id="mncopy" style="margin-top:10px">Copy report for the tax adviser</button>${srBtn('mnm','Clear this month\'s days')}</div>
  <div class="card"><h3>Amounts in 2026</h3><ul><li>Away over 8 hours, or the departure/return day of a multi-day trip: ${eur(14)}</li><li>Full 24-hour day away from home: ${eur(28)}</li><li>Night in the truck for professional drivers: ${eur(9)}, only on a day with a meal allowance (full day or travel day).</li></ul>
  <p class="mut">Whether travel days without a night in the truck also count is still pending at the Federal Fiscal Court ${D('BFH VI R 6/25')}. The app only counts days on which you actually slept in the truck.</p>
  <p class="mut">Abroad, amounts differ by country according to the German finance ministry\'s table ${D('BMF')}; you can change the amounts below.</p>
@@ -1782,7 +1804,7 @@ function render(){const r=route();if(r!==lastRoute&&speaking!==null)stopSpeak();
  $('#back').classList.toggle('hide',r==='home');document.querySelector('header .sign').style.display=r==='home'?'':'none';
  $('#ttl').innerHTML=r==='home'?'LKW Begleiter <span style="display:block;font-weight:400;font-size:13px;opacity:.85">Your driver companion</span>':(NAMES[r]||'LKW Begleiter');
  if(LANG!=='ar')polish($('#app'));
- natWatch();nobr($('#app'));requestAnimationFrame(()=>fitWords($('#app')));
+ natWatch();nobr($('#app'));addClr($('#app'));requestAnimationFrame(()=>fitWords($('#app')));
  if(r!==lastRoute)window.scrollTo(0,0);lastRoute=r}
 /* a long word that does not fit its box: make that text a little smaller (down to 70 %) instead of splitting the word */
 function fitWords(root){if(!root)return;const MINF=0.7/(+store.get('lkw-fs',1)||1);const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest('svg,script,style,textarea,input,select,option'))return NodeFilter.FILTER_REJECT;return/\S{4,}/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
@@ -1807,6 +1829,9 @@ function polish(root){dedupe(root);
 
 document.addEventListener('click',e=>{if(favEdit){const t=e.target.closest('[data-tile]');if(t){e.preventDefault();const k=t.dataset.tile;FAV=FAV.includes(k)?FAV.filter(x=>x!==k):[...FAV,k];store.set('lkw-fav',FAV);$('#hometiles').innerHTML=homeTiles();return}}},true);
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.classList.contains('xclr')){const i=b.parentNode.querySelector('input');i.value='';i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));b.hidden=true;return}
+ if(b.dataset.sreset){const id=b.dataset.sreset;if(!srArmed(id)){SRARM={id,t:Date.now()};document.querySelectorAll(`[data-sreset="${id}"]`).forEach(x=>{x.classList.add('yel');x.textContent=SRCONF});setTimeout(()=>{if(!srArmed(id))document.querySelectorAll(`[data-sreset="${id}"]`).forEach(x=>{x.classList.remove('yel');x.textContent='↺ '+x.dataset.l})},5100);return}
+  SRARM={id:'',t:0};SR[id]();const y=window.scrollY;lastRoute=null;render();window.scrollTo(0,y);return}
  if(b.dataset.lang){const l=b.dataset.lang;try{localStorage.setItem('lkw-lang',l);sessionStorage.removeItem('lkw-noredir')}catch(e){}if(l!==LANG)location.href=LANGFILE[l]+location.hash;return}
  if(b.dataset.m){setMode(b.dataset.m);return}
  if(b.id==='ext'){if(!T.ext){const used=weekStats().ext-(cur().d>540*M?1:0);if(used>=2){sayNote('You have already used two 10-hour days this week. Today your limit is 9 hours.');return}}T.ext=!T.ext;store.set('lkw-timer',T);render();return}
@@ -1936,13 +1961,13 @@ function wtStats(){const m0=monday(new Date()),wk=[];for(let i=0;i<16;i++){const
 const h2=m=>fmt(m*M);
 function wtDayHTML(){const r=WT.days[wtDay]||{},w=wtMin(r),need=w!=null?wtNeedBreak(w+(+r.p||0)):0,warn=[];
  if(w!=null){if(w>600)warn.push('More than 10 hours of work in a day. The maximum is 10 hours.');if((+r.p||0)<need)warn.push(` Break too short: with this working time you need at least ${need} minutes.`)}
- return`<label class="f">Day<input type="date" id="wtd" value="${wtDay}"></label>
+ return`<label class="f">Day<input type="date" id="wtd" data-noclr value="${wtDay}"></label>
  <div class="two"><label class="f">Start of work<input type="time" id="wts" value="${r.s||''}"></label><label class="f">End of work<input type="time" id="wte" value="${r.e||''}"></label></div>
  <div class="two"><button class="btn ${r.s?'':'pri'}" id="wtnows">Started now</button><button class="btn ${r.s&&!r.e?'pri':''}" id="wtnowe">Finished now</button></div>
  <div class="two" style="margin-top:8px"><label class="f">Breaks (minutes)<input type="number" inputmode="numeric" min="0" id="wtp" value="${r.p??''}"></label><label class="f">Availability time (minutes) ${D('Bereitschaftszeit')}<input type="number" inputmode="numeric" min="0" id="wtb" value="${r.b??''}"></label></div>
  <div class="big" style="margin-top:6px"><span class="mut">Working time</span> <b style="font-size:26px">${w!=null?h2(w):'—'}</b></div>
  ${r.auto?'<p class="mut" style="font-size:13px">✓ Calculated automatically from the driving and work clock. If you change any number here, the entry becomes manual.</p>':''}
- ${warn.map(x=>`<p class="tip warn">${x}</p>`).join('')}`}
+ ${warn.map(x=>`<p class="tip warn">${x}</p>`).join('')}${srBtn('work','Clear this day\'s data')}`}
 function wtWeekHTML(){const s=wtStats(),cur=s.wk[0],warn=[];
  if(cur.t>3600)warn.push('More than 60 hours of work this week. That is the maximum.');else if(cur.t>2880)warn.push('More than 48 hours this week. Up to 60 hours are allowed if the average stays at 48 hours or less.');
  if(s.avg>2880)warn.push('The average of the recorded weeks is above 48 hours.');
@@ -1974,12 +1999,12 @@ function flCons(){const d=FL.list.filter(x=>x.type==='diesel'&&fnum(x.km)>0).sor
  for(const x of d){if(last&&x.plate===last.plate){lit+=fnum(x.l);if(x.full){const km=fnum(x.km)-fnum(last.km);if(km>0)out[x.id]=lit/km*100;last=x;lit=0}}else if(x.full){last=x;lit=0}}return out}
 function flForm(){const c=FL.cur,fuel=c.type==='diesel'||c.type==='adblue';
  return`<label class="f">Type<select id="flt">${FTYPES.map(t=>`<option value="${t[0]}" ${c.type===t[0]?'selected':''}>${t[1]}</option>`).join('')}</select></label>
- <div class="two"><label class="f">Date<input type="date" id="fld" value="${c.d||ymd(new Date())}"></label><label class="f">Amount (€)<input inputmode="decimal" id="fla" value="${esc(c.a||'')}"></label></div>
+ <div class="two"><label class="f">Date<input type="date" id="fld" data-noclr value="${c.d||ymd(new Date())}"></label><label class="f">Amount (€)<input inputmode="decimal" id="fla" value="${esc(c.a||'')}"></label></div>
  ${fuel?`<div class="two"><label class="f">Litres<input inputmode="decimal" id="fll" value="${esc(c.l||'')}"></label><label class="f">Odometer (km)<input inputmode="numeric" id="flk" value="${esc(c.km||'')}"></label></div>`:''}
  ${c.type==='diesel'?`<label class="chk"><input type="checkbox" id="flf" ${c.full!==false?'checked':''}><span>Full tank (for consumption)</span></label>`:''}
  <label class="f">Place or note<input id="fln" value="${esc(c.n||'')}" placeholder="e.g.: Aral Autohof Kassel"></label>
  <div class="row" style="gap:8px;flex-wrap:wrap">${phBtn('flph','Receipt photo')}<button class="btn pri" id="flsave">Save</button></div>
- <div id="flphs">${phThumbs(c.ph,true)}</div>`}
+ <div id="flphs">${phThumbs(c.ph,true)}</div>${srBtn('fuel','Clear all fields')}`}
 function flList(){const cons=flCons(),L=FL.list.filter(x=>(x.d||'').startsWith(flMon)).sort((a,b)=>(b.d||'').localeCompare(a.d||''));
  const sum={};L.forEach(x=>sum[x.type]=(sum[x.type]||0)+fnum(x.a));const tot=L.reduce((s,x)=>s+fnum(x.a),0);
  const months=[...new Set(FL.list.map(x=>(x.d||'').slice(0,7)).concat([ymd(new Date()).slice(0,7)]))].sort().reverse();
@@ -2189,7 +2214,7 @@ function iceView(){const f=ICEF.filter(x=>ICE[x[0]]);if(!f.length)return'<p clas
 function iceCard(){return`<details class="ice"><summary>Personal emergency card ${D('Notfall-Info')}</summary><div>
  <p class="mut">Enter your details once. After an accident, paramedics or police can read them in German. The data stays on your phone only.</p>
  ${ICEF.map(x=>`<label class="f">${x[1]}<input data-ice="${x[0]}" value="${esc(ICE[x[0]]||'')}"></label>`).join('')}
- <button class="btn pri" id="iceshow" style="margin-top:6px">Show card to paramedics</button><div id="iceout" style="margin-top:10px">${iceView()}</div></div></details>`}
+ <button class="btn pri" id="iceshow" style="margin-top:6px">Show card to paramedics</button><div id="iceout" style="margin-top:10px">${iceView()}</div>${srBtn('ice','Clear all details')}</div></details>`}
 
 /* ===================== GERMAN TOLL CALCULATOR ===================== */
 /* Toll Collect: Mautsätze seit 1.7.2024 (ct/km), weight classes: >3.5-7.49 | 7.5-11.99 | 12-18 | >18 ≤3 axles | >18 4 axles | >18 ≥5 axles */
