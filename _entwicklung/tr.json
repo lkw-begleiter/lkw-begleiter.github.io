@@ -13414,5 +13414,113 @@
 "تنتهي:": [
 "Ende:",
 "Ends:"
+],
+"الولاية التي تقود فيها": [
+"Bundesland, in dem du fährst",
+"State you are driving in"
+],
+"لا أعرف أو عدة ولايات": [
+"Weiß nicht / mehrere Bundesländer",
+"Don't know / several states"
+],
+"في ولايتك": [
+"in deinem Bundesland",
+"in your state"
+],
+"في ولايتك)": [
+"in deinem Bundesland)",
+"in your state)"
+],
+"عطلة في كل ألمانيا": [
+"Feiertag in ganz Deutschland",
+"holiday in all of Germany"
+],
+"يُمنع سير الشاحنات فوق 7.5 طن والشاحنات مع مقطورة من 0 إلى 22.": [
+"Fahrverbot für LKW über 7,5 t und LKW mit Anhänger von 0 bis 22 Uhr.",
+"Trucks over 7.5 t and trucks with a trailer may not drive from 0:00 to 22:00."
+],
+"حظر سير من 0 إلى 22 فقط في الولايات": [
+"Fahrverbot von 0 bis 22 Uhr nur in den Bundesländern",
+"Driving ban 0:00–22:00 only in the states"
+],
+"اختر ولايتك في الأعلى.": [
+"Wähle oben dein Bundesland.",
+"Choose your state above."
+],
+"سبت في الصيف": [
+"Samstag im Sommer",
+"Summer Saturday"
+],
+"من 7 إلى 20 يُمنع سير الشاحنات على طرق سريعة محددة.": [
+"Von 7 bis 20 Uhr Fahrverbot für LKW auf bestimmten Autobahnen.",
+"Trucks may not drive on certain motorways from 7:00 to 20:00."
+],
+"انظر قائمة الطرق": [
+"Liste der Strecken",
+"See the list of roads"
+],
+"الخطة تفترض قيادة متواصلة مع الاستراحات فقط، بدون تحميل أو انتظار. حظر الأحد والأعياد وحظر السبت في الصيف محسوبان لألمانيا فقط. الحظر يسري حسب الولاية التي تكون فيها على الطريق. للتخطيط فقط: المرجع القانوني هو التاكوغراف.": [
+"Der Plan geht von reiner Fahrzeit mit Pausen aus, ohne Laden oder Warten. Sonn- und Feiertagsfahrverbot und Ferienreiseverordnung sind nur für Deutschland berücksichtigt. Das Verbot gilt in dem Bundesland, in dem du gerade fährst. Nur zur Planung: Maßgeblich ist der Fahrtenschreiber.",
+"The plan assumes driving with breaks only, no loading or waiting. The Sunday/holiday ban and the summer Saturday ban are included for Germany only. The ban applies in the state where you are on the road. For planning only: the tachograph is the legal reference."
+],
+"فقط في": [
+"nur in",
+"only in"
+],
+"الآن يوجد حظر السبت في الصيف": [
+"Jetzt gilt das Sommer-Samstagsfahrverbot",
+"The summer Saturday ban applies now"
+],
+"حتى الساعة 20:00 على الطرق المذكورة في الأسفل.": [
+"Bis 20:00 Uhr auf den unten genannten Strecken.",
+"Until 20:00 on the roads listed below."
+],
+"عطل الولايات غير محسوبة. اختر ولايتك.": [
+"Feiertage der Bundesländer nicht berücksichtigt. Wähle dein Bundesland.",
+"State holidays are not included. Choose your state."
+],
+"الأعياد التي يُمنع فيها السير، حسب الولاية": [
+"Feiertage mit Fahrverbot nach Bundesland",
+"Holidays with driving ban by state"
+],
+"من 0 إلى 22 للشاحنات فوق 7.5 طن وكل شاحنة مع مقطورة.": [
+"Von 0 bis 22 Uhr für LKW über 7,5 t und alle LKW mit Anhänger.",
+"From 0:00 to 22:00 for trucks over 7.5 t and all trucks with a trailer."
+],
+"في كل ألمانيا": [
+"In ganz Deutschland",
+"In all of Germany"
+],
+"رأس السنة، الجمعة العظيمة، اثنين الفصح، 1 مايو، عيد الصعود، اثنين العنصرة، يوم الوحدة الألمانية 3 أكتوبر، عيدا الميلاد 25 و26 ديسمبر": [
+"Neujahr, Karfreitag, Ostermontag, 1. Mai, Christi Himmelfahrt, Pfingstmontag, Tag der Deutschen Einheit (3. Oktober), 1. und 2. Weihnachtstag",
+"New Year, Good Friday, Easter Monday, 1 May, Ascension Day, Whit Monday, German Unity Day (3 October), Christmas Day and Boxing Day"
+],
+"يوم الإصلاح الديني 31 أكتوبر": [
+"Reformationstag (31. Oktober)",
+"Reformation Day (31 October)"
+],
+"عيد جميع القديسين 1 نوفمبر": [
+"Allerheiligen (1. November)",
+"All Saints' Day (1 November)"
+],
+"عطل أخرى في بعض الولايات، مثل عيد الغطاس 6 يناير، ويوم المرأة 8 مارس في برلين وميكلنبورغ فوربومرن، وعيد انتقال العذراء 15 أغسطس، ويوم الطفل 20 سبتمبر في تورينغن، ويوم التوبة والصلاة في ساكسونيا: هي عطل رسمية، لكنها ليست في قائمة حظر السير. السير فيها مسموح.": [
+"Andere Feiertage einzelner Länder, z. B. Heilige Drei Könige (6. Januar), Frauentag (8. März) in Berlin und Mecklenburg-Vorpommern, Mariä Himmelfahrt (15. August), Weltkindertag (20. September) in Thüringen und Buß- und Bettag in Sachsen, sind gesetzliche Feiertage, stehen aber nicht in der Fahrverbotsliste. Fahren ist dort erlaubt.",
+"Other state holidays, e.g. Epiphany (6 January), Women's Day (8 March) in Berlin and Mecklenburg-Western Pomerania, Assumption Day (15 August), Children's Day (20 September) in Thuringia and Day of Repentance in Saxony, are public holidays but are not on the driving-ban list. Driving is allowed."
+],
+"حظر السبت في الصيف": [
+"Sommer-Samstagsfahrverbot",
+"Summer Saturday ban"
+],
+"الطريقان B 31 و B 96 خارج المدن فقط. الاستثناءات مثل حظر الأحد: البضائع الطازجة، والنقل المشترك، وغيرها.": [
+"B 31 und B 96 nur außerorts. Ausnahmen wie beim Sonntagsfahrverbot: frische Waren, kombinierter Verkehr usw.",
+"B 31 and B 96 outside built-up areas only. Exceptions as for the Sunday ban: fresh goods, combined transport, etc."
+],
+"كل سبت من 1 يوليو إلى 31 أغسطس، من 7 إلى 20، للشاحنات فوق 7.5 طن وكل شاحنة مع مقطورة. فقط على هذه الطرق، في الاتجاهين إلا إذا ذُكر غير ذلك:": [
+"Jeden Samstag vom 1. Juli bis 31. August, 7 bis 20 Uhr, für LKW über 7,5 t und alle LKW mit Anhänger. Nur auf diesen Strecken, in beiden Richtungen, sofern nicht anders angegeben:",
+"Every Saturday from 1 July to 31 August, 7:00–20:00, for trucks over 7.5 t and all trucks with a trailer. Only on these roads, in both directions unless stated otherwise:"
+],
+"اختصارات الولايات": [
+"Abkürzungen der Bundesländer",
+"State abbreviations"
 ]
 }
