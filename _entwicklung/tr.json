@@ -13522,5 +13522,117 @@
 "اختصارات الولايات": [
 "Abkürzungen der Bundesländer",
 "State abbreviations"
+],
+"يحق للسائق العودة إلى البيت أو مقر الشركة كل 4 أسابيع (أو 3 إذا أخذ راحتين أسبوعيتين مختصرتين متتاليتين).": [
+"Der Fahrer hat alle 4 Wochen das Recht, nach Hause oder zum Unternehmenssitz zurückzukehren (oder nach 3 Wochen bei zwei aufeinanderfolgenden verkürzten Wochenruhezeiten).",
+"The driver has the right to return home or to the company base every 4 weeks (or 3 weeks after two consecutive reduced weekly rests)."
+],
+"أو 3 + 9، أو مختصرة 9 ساعات (3 مرات بين راحتين أسبوعيتين)": [
+"oder 3 + 9, oder verkürzt 9 Stunden (3-mal zwischen zwei Wochenruhezeiten)",
+"or 3 + 9, or reduced to 9 hours (3 times between two weekly rests)"
+],
+"مختصرة 24 ساعة مع تعويض قبل نهاية الأسبوع الثالث": [
+"verkürzt 24 Stunden mit Ausgleich bis Ende der dritten Woche",
+"reduced to 24 hours with compensation by the end of the third week"
+],
+"تعويض الراحة المختصرة": [
+"Ausgleich für verkürzte Ruhezeit",
+"Compensation for reduced rest"
+],
+"أكثر من 3 راحات يومية مختصرة بين راحتين أسبوعيتين!": [
+"Mehr als 3 verkürzte Tagesruhezeiten zwischen zwei Wochenruhezeiten!",
+"More than 3 reduced daily rests between two weekly rests!"
+],
+"مختصرة 9–11 س": [
+"verkürzt 9–11 Std.",
+"reduced 9–11 h"
+],
+"ساعة أو أكثر = عادية. من 24 إلى 45 = مختصرة، ويجب تعويض الفرق.": [
+"Stunden oder mehr = regelmäßig. 24 bis 45 = verkürzt, die Differenz muss ausgeglichen werden.",
+"hours or more = regular. 24 to 45 = reduced, and the difference must be made up."
+],
+"يُسمح بقطع الراحة اليومية أو الأسبوعية المختصرة مرتين فقط للصعود والنزول، بمجموع ساعة واحدة كحد أقصى.": [
+"Die Tagesruhezeit oder verkürzte Wochenruhezeit darf nur zweimal für das Auf- und Abfahren unterbrochen werden, insgesamt höchstens eine Stunde.",
+"The daily rest or reduced weekly rest may be interrupted only twice for boarding and leaving, one hour in total at most."
+],
+"يُسمح بقطع الراحة اليومية العادية أو الراحة الأسبوعية المختصرة مرتين فقط للصعود والنزول، بمجموع ساعة واحدة كحد أقصى.": [
+"Die regelmäßige Tagesruhezeit oder die reduzierte Wochenruhezeit darf höchstens zweimal für Ein- und Ausschiffen unterbrochen werden, insgesamt höchstens 1 Stunde.",
+"A regular daily rest or a reduced weekly rest may be interrupted at most twice for boarding and leaving, for 1 hour in total at most."
+],
+"أو مقسّمة 3 ثم 9 ساعات، أو مختصرة 9 ساعات (3 مرات كحد أقصى بين راحتين أسبوعيتين)": [
+"oder aufgeteilt in 3 + 9 Stunden, oder verkürzt auf 9 Stunden (höchstens 3-mal zwischen zwei wöchentlichen Ruhezeiten)",
+"or split into 3 + 9 hours, or reduced to 9 hours (at most 3 times between two weekly rests)"
+],
+"أو مختصرة 24 ساعة على الأقل، مع تعويض الساعات الناقصة قبل نهاية الأسبوع الثالث": [
+"oder verkürzt auf mindestens 24 Stunden; die fehlenden Stunden bis Ende der dritten Woche ausgleichen",
+"or reduced to at least 24 hours; make up the missing hours by the end of the third week"
+],
+"ذراع الريتاردر بجانب المقود. الوضع 0: مطفأ": [
+"Retarderhebel am Lenkrad. Stufe 0: aus",
+"Retarder lever by the steering wheel. Position 0: off"
+],
+"كلها في اتجاه واحد: الصواميل مشدودة": [
+"Alle in einer Richtung: Muttern fest",
+"All pointing the same way: nuts tight"
+],
+"هواء من دواسة الفرامل: فرملة": [
+"Luft vom Bremspedal: Bremsen",
+"Air from the brake pedal: braking"
+],
+"الهواء يضغط النابض: الفرامل تتحرر": [
+"Luft drückt die Feder: Bremse gelöst",
+"Air compresses the spring: brake released"
+],
+"يحمل هواء الاحتياط": [
+"führt die Vorratsluft",
+"carries the supply air"
+],
+"، و": [
+"; ",
+"; "
+],
+"يحمل هواء التحكم بالفرامل": [
+"führt die Bremssteuerluft",
+"carries the brake control air"
+],
+"مختصرة: 9 إلى أقل من 11 س": [
+"verkürzt: 9 bis unter 11 Std.",
+"reduced: 9 to under 11 h"
+],
+"الراحة الأسبوعية العادية: 45 ساعة أو أكثر. الراحة الأسبوعية المختصرة: من 24 ساعة إلى أقل من 45 ساعة، وعندها يجب تعويض الساعات الناقصة.": [
+"Regelmäßige wöchentliche Ruhezeit: 45 Stunden oder mehr. Verkürzte wöchentliche Ruhezeit: 24 bis unter 45 Stunden; die fehlenden Stunden müssen ausgeglichen werden.",
+"Regular weekly rest: 45 hours or more. Reduced weekly rest: 24 to under 45 hours; the missing hours must be made up."
+],
+"لافتات السرعة في بريطانيا بالميل في الساعة: 30 ميلاً تعني 48 كم/س، و50 ميلاً تعني 80 كم/س، و60 ميلاً تعني 96 كم/س.": [
+"Geschwindigkeitsschilder in Großbritannien zeigen Meilen pro Stunde: 30 mph sind 48 km/h, 50 mph sind 80 km/h, 60 mph sind 96 km/h.",
+"Speed signs in Great Britain show miles per hour: 30 mph is 48 km/h, 50 mph is 80 km/h, 60 mph is 96 km/h."
+],
+"مثلاً: لوحة البنزين عليها 33 في الأعلى و1203 في الأسفل، ولوحة الديزل عليها 30 في الأعلى و1202 في الأسفل.": [
+"Beispiel: Benzin hat oben 33 und unten 1203, Diesel hat oben 30 und unten 1202.",
+"Example: petrol has 33 on top and 1203 below, diesel has 30 on top and 1202 below."
+],
+"غفوة ثانية واحدة على سرعة 80 كم/س تعني أنك تقطع حوالي 22 متراً دون أن ترى شيئاً.": [
+"Eine Sekunde Sekundenschlaf bei 80 km/h bedeutet etwa 22 Meter Blindflug.",
+"One second of microsleep at 80 km/h means about 22 metres driven blind."
+],
+"الراحة الأسبوعية العادية:": [
+"Regelmäßige wöchentliche Ruhezeit:",
+"Regular weekly rest:"
+],
+"45 ساعة أو أكثر.": [
+"45 Stunden oder mehr.",
+"45 hours or more."
+],
+"الراحة الأسبوعية المختصرة:": [
+"Verkürzte wöchentliche Ruhezeit:",
+"Reduced weekly rest:"
+],
+"من 24 ساعة إلى أقل من 45 ساعة، وعندها يجب تعويض الساعات الناقصة.": [
+"24 bis unter 45 Stunden; die fehlenden Stunden müssen ausgeglichen werden.",
+"24 to under 45 hours; the missing hours must be made up."
+],
+"ساعة أو أكثر.": [
+"Stunden oder mehr.",
+"hours or more."
 ]
 }
