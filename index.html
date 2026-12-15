@@ -108,6 +108,7 @@ figcaption{margin-bottom:8px}
 .tile b{display:block;font-size:16px;line-height:1.3}
 .tile span{font-size:13px;color:var(--mut)}
 .tile.sos svg{color:var(--red)}
+.wpd{border-top:1px solid var(--line);padding:10px 0}.wpd p{margin:4px 0}.wpd.bad{border-inline-start:4px solid var(--bad,#c62828);padding-inline-start:10px}.wph{display:flex;justify-content:space-between;align-items:center;gap:10px}.wph label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}.wph input{width:76px;min-height:40px;font:inherit;font-size:16px;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:center}
 label.f{display:block;margin:0 0 10px;font-size:14px;color:var(--mut)}
 label.f select,label.f input{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;min-height:46px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -128,7 +129,7 @@ label.f select,label.f input{display:block;width:100%;margin-top:4px;font:inheri
 @media (prefers-reduced-motion:no-preference){.truck{animation:drive 9s linear infinite}@keyframes drive{from{transform:translateX(-160px)}to{transform:translateX(560px)}}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 .phs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ph{position:relative;width:76px;height:76px;border-radius:8px;overflow:hidden;background:var(--line,#ddd)}.ph img{width:100%;height:100%;object-fit:cover;cursor:pointer}.phx{position:absolute;top:2px;inset-inline-end:2px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:16px;line-height:26px;padding:0}
-#app{overflow-wrap:break-word;-webkit-hyphens:manual;hyphens:manual}#app table.kv td:first-child{width:34%;font-weight:600;vertical-align:top}#app .clrw{display:flex;gap:6px;align-items:center}#app .clrw input{flex:1;min-width:0}#app .xclr{flex:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line,#ccd);background:var(--card,#fff);font-size:18px;line-height:1;color:inherit}#app .xclr[hidden]{display:none}#app td.num{white-space:normal}#app td.num bdi,#app .mini td.num{white-space:nowrap}#app a,#app td{overflow-wrap:break-word}.tile b,.tile span{overflow-wrap:break-word}
+#app{overflow-wrap:break-word;-webkit-hyphens:manual;hyphens:manual}#app table.kv td:first-child{width:34%;font-weight:600;vertical-align:top}#undobar{position:fixed;bottom:84px;inset-inline:12px;z-index:10;background:#111a25;color:#fff;padding:10px 12px;border-radius:12px;font-size:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 4px 16px rgba(0,0,0,.3)}#undobar[hidden]{display:none}#undobar button{flex:none;background:#f5c400;color:#111;border:0;border-radius:10px;padding:10px 14px;font-size:16px;font-weight:700;white-space:nowrap}#app .clrw{display:flex;gap:6px;align-items:center}#app .clrw input{flex:1;min-width:0}#app .xclr{flex:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line,#ccd);background:var(--card,#fff);font-size:18px;line-height:1;color:inherit}#app .xclr[hidden]{display:none}#app td.num{white-space:normal}#app td.num bdi,#app .mini td.num{white-space:nowrap}#app a,#app td{overflow-wrap:break-word}.tile b,.tile span{overflow-wrap:break-word}
 .sign{display:flex;gap:12px;align-items:flex-start}.sgi{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px}.zz{border:2px solid #111;background:#fff;color:#111;border-radius:4px;padding:2px 8px;font-weight:700;font-family:Arial,sans-serif;text-align:center;direction:ltr}
 .tile .dot{position:absolute;top:8px;inset-inline-end:8px;width:12px;height:12px;border-radius:50%;background:#e53935;box-shadow:0 0 0 2px #fff}
 #timer .btn[aria-pressed=true]{box-shadow:inset 0 0 0 3px #f5b400}
@@ -838,7 +839,7 @@ function wtSync(){try{if(!T.start)return;const k=ymd(new Date(T.start)),r=WT.day
 let actx=null;
 function beep(){try{if(!actx)return;const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=880;g.gain.setValueAtTime(.0001,actx.currentTime);g.gain.exponentialRampToValueAtTime(.4,actx.currentTime+.05);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+.6);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.65);setTimeout(()=>{try{const o2=actx.createOscillator();o2.frequency.value=660;o2.connect(g);o2.start();o2.stop(actx.currentTime+.4)}catch(e){}},700)}catch(e){}}
 function alertCheck(){if(!ISW(T.mode)||!store.get('lkw-alert',true))return;const L=lims(),cand=[['w',L.wl,'استراحة العمل (6 ساعات عمل متواصل)'],['x',L.wdl,'نهاية وقت العمل اليومي (10 ساعات)']];
- if(T.mode==='drive')cand.push(['c',L.cl,'استراحة القيادة'],['d',L.dl,'نهاية يوم القيادة']);cand.sort((a,b)=>a[1]-b[1]);const[k0,m,which]=cand[0];
+ if(T.mode==='drive'){cand.push(['c',L.cl,'استراحة القيادة'],['d',L.dl,'نهاية يوم القيادة']);const p=wpToday();if(p&&p.rem>0)cand.push(['p',p.rem*M,'نهاية القيادة حسب خطتك'])}cand.sort((a,b)=>a[1]-b[1]);const[k0,m,which]=cand[0];
  T.al=T.al||{};const ob=m<0?Math.floor(-m/(15*M)):0;const key=ob>=1?k0+':o'+ob:k0+':'+[30,15,0].find(x=>m<=x*M);if(m>30*M||T.al[key])return;T.al[key]=1;store.set('lkw-timer',T);
  beep();try{navigator.vibrate&&navigator.vibrate([400,200,400])}catch(e){}const msg=ob>=1?`ما زلت فوق الوقت المسموح (${which}). مدة التجاوز: ${durTxt(m)}. توقّف في أقرب مكان آمن.`:m<=0?`وصلت إلى الحد: ${which}. توقف في أقرب مكان آمن.`:`باقي ${fmt(m)} حتى ${which}.`;sayNote(msg);setTimeout(()=>sayAlert(msg),1300)}
 setInterval(alertCheck,20000);
@@ -929,19 +930,19 @@ function timerHTML(){const L=lims(),{c,d,b,wc,wd}=L;
  ${overHTML(L)}${parkAlert()}${hint.map(x=>`<p class="tip">${x}</p>`).join('')}${fer}
  <div class="two"><button class="btn pri" data-m="drive" aria-pressed="${T.mode==='drive'}">▶ قيادة</button><button class="btn" data-m="work" aria-pressed="${T.mode==='work'}">⚒ عمل آخر</button></div>
  <div class="row" style="margin-top:8px"><button class="btn yel" data-m="break" aria-pressed="${T.mode==='break'}">استراحة</button><button class="btn" data-m="avail" aria-pressed="${T.mode==='avail'}">انتظار (استعداد)</button><button class="btn" data-m="off">توقف</button></div>
- <div class="row" style="margin-top:8px"><button class="btn" id="ext">${extOn()?'يوم 10 ساعات ✓':'يوم 10 ساعات'} <span class="mut" style="font-size:13px">(${Math.min(2,typeof weekStats==='function'?weekStats().ext:0)}/2)</span></button><button class="btn" id="rst">يوم جديد</button></div>
- <button class="btn" id="team" aria-pressed="${!!T.team}" style="width:100%;margin-top:8px">${T.team?'👥 سائقان (Mehrfahrerbetrieb) ✓':'👥 القيادة بسائقين اثنين'}</button>
+ <div class="row" style="margin-top:8px"><button class="btn ${srArmed('ext')?'yel':''}" id="ext">${srArmed('ext')?SRCONF:extOn()?'يوم 10 ساعات ✓':'يوم 10 ساعات'} <span class="mut" style="font-size:13px">(${Math.min(2,typeof weekStats==='function'?weekStats().ext:0)}/2)</span></button><button class="btn ${srArmed('rst')?'yel':''}" id="rst">${srArmed('rst')?SRCONF:'يوم جديد'}</button></div>
+ <button class="btn ${srArmed('team')?'yel':''}" id="team" aria-pressed="${!!T.team}" style="width:100%;margin-top:8px">${srArmed('team')?SRCONF:T.team?'👥 سائقان (Mehrfahrerbetrieb) ✓':'👥 القيادة بسائقين اثنين'}</button>
  <a class="btn" href="#log" style="display:block;text-align:center;margin-top:8px">📋 السجل اليومي والتصدير</a>
  <button class="btn" id="wakebtn" aria-pressed="${store.get('lkw-wake',false)}" style="width:100%;margin-top:8px">${store.get('lkw-wake',false)?'🔆 الشاشة تبقى مضاءة ✓':'🔅 إبقاء الشاشة مضاءة'}</button>
  <p class="mut" id="wakemsg" style="margin:4px 0 0;font-size:13px">${store.get('lkw-wake',false)?'ضع الهاتف في حامل ثابت ولا تلمسه أثناء القيادة. الإضاءة تستهلك البطارية أكثر.':''}</p>
- <p class="mut" style="margin-top:8px">«عمل آخر»: تحميل، تفريغ، فحص، أوراق. «انتظار (استعداد)»: انتظار مدته معروفة مسبقاً. الحد الأقرب هو الذي يُطبَّق. وقت بدء الراحة اليومية يُحسب من أول عمل بعد آخر راحة يومية. أداة مساعدة فقط، والمرجع القانوني هو التاكوغراف.</p></div>`}
+ ${wpClockHTML()}<p class="mut" style="margin-top:8px">«عمل آخر»: تحميل، تفريغ، فحص، أوراق. «انتظار (استعداد)»: انتظار مدته معروفة مسبقاً. الحد الأقرب هو الذي يُطبَّق. وقت بدء الراحة اليومية يُحسب من أول عمل بعد آخر راحة يومية. أداة مساعدة فقط، والمرجع القانوني هو التاكوغراف.</p></div>`}
 
 /* ===================== VIEWS ===================== */
-const IC={sources:'M4 4h10l6 6v10H4zM14 4v6h6M8 13h8M8 17h6',log:'M8 3h8v3H8zM6 5H5v16h14V5h-1M8 11h8M8 15h8M8 19h5',help:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01',feedback:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',signs:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM5 5l14 14',check:'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9',rights:'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z',safety:'M12 3a6 6 0 0 0-6 6v3l-2 4h16l-2-4V9a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0',work:'M12 7v5l3 2M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0M9 2h6',fuel:'M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M7 8h4M14 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V9l-3-3',quiz:'M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14M12 17.5v.01M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z',home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',docs:'M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8',laws:'M12 3v18M5 7h14M7 7l-3 7h6zM17 7l-3 7h6z',truck:'M2 6h11v10H2zM13 9h5l3 4v3h-8zM6 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1',news:'M4 5h13v14H4zM17 8h3v10a1 1 0 0 1-2 0M7 9h7M7 13h7',tools:'M14 7a4 4 0 0 0-5 5l-6 6 3 3 6-6a4 4 0 0 0 5-5l-3 3-3-3z',trip:'M5 21V4M5 4h11l-2 4 2 4H5',drive:'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',load:'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10',sos:'M12 3l10 18H2zM12 10v5M12 18v.1',calc:'M6 2h12v20H6zM9 6h6M9 11h.1M12 11h.1M15 11h.1M9 15h.1M12 15h.1M15 15h.1M9 18h6',ai:'M5 8h14v10H5zM12 4v4M9 13h.1M15 13h.1M2 12v3M22 12v3',park:'M5 3h14v18H5zM10 17V7h3a3 3 0 0 1 0 6h-3',ramp:'M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6',mytruck:'M2 6h11v10H2zM13 9h5l3 4v3h-8zM6 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1M5 9h5',money:'M3 7h18v12H3zM3 11h18M7 15h3M16 15h1',adr:'M12 2l10 10-10 10L2 12zM12 8v5M12 16v.1',fines:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',week:'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4M8 14h3M13 14h3M8 17h3',tacho:'M3 6h18v12H3zM7 10h4M7 14h10M15 10h2',countries:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',bans:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM5.6 5.6l12.8 12.8'};
+const IC={wplan:'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4M8 15l2 2 4-4',sources:'M4 4h10l6 6v10H4zM14 4v6h6M8 13h8M8 17h6',log:'M8 3h8v3H8zM6 5H5v16h14V5h-1M8 11h8M8 15h8M8 19h5',help:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01',feedback:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',signs:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM5 5l14 14',check:'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9',rights:'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z',safety:'M12 3a6 6 0 0 0-6 6v3l-2 4h16l-2-4V9a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0',work:'M12 7v5l3 2M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0M9 2h6',fuel:'M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M7 8h4M14 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V9l-3-3',quiz:'M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14M12 17.5v.01M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z',home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',docs:'M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8',laws:'M12 3v18M5 7h14M7 7l-3 7h6zM17 7l-3 7h6z',truck:'M2 6h11v10H2zM13 9h5l3 4v3h-8zM6 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1',news:'M4 5h13v14H4zM17 8h3v10a1 1 0 0 1-2 0M7 9h7M7 13h7',tools:'M14 7a4 4 0 0 0-5 5l-6 6 3 3 6-6a4 4 0 0 0 5-5l-3 3-3-3z',trip:'M5 21V4M5 4h11l-2 4 2 4H5',drive:'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',load:'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10',sos:'M12 3l10 18H2zM12 10v5M12 18v.1',calc:'M6 2h12v20H6zM9 6h6M9 11h.1M12 11h.1M15 11h.1M9 15h.1M12 15h.1M15 15h.1M9 18h6',ai:'M5 8h14v10H5zM12 4v4M9 13h.1M15 13h.1M2 12v3M22 12v3',park:'M5 3h14v18H5zM10 17V7h3a3 3 0 0 1 0 6h-3',ramp:'M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6',mytruck:'M2 6h11v10H2zM13 9h5l3 4v3h-8zM6 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1M5 9h5',money:'M3 7h18v12H3zM3 11h18M7 15h3M16 15h1',adr:'M12 2l10 10-10 10L2 12zM12 8v5M12 16v.1',fines:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',week:'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4M8 14h3M13 14h3M8 17h3',tacho:'M3 6h18v12H3zM7 10h4M7 14h10M15 10h2',countries:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',bans:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM5.6 5.6l12.8 12.8'};
 const TABS=[['home','الرئيسية'],['drive','القيادة'],['docs','الأوراق'],['laws','القوانين'],['sos','الطوارئ'],['tools','أدوات']];
-const TILES=[['mytruck','شاحنتي','الأبعاد والأوزان والمواعيد'],['trip','تجهيز الرحلة','أوراق وقواعد رحلتك'],['docs','الوثائق والأوراق','النماذج وطريقة تعبئتها'],['laws','القوانين والأنظمة','ألمانيا وأوروبا'],['truck','تقنيات الشاحنة','الفرامل والمحرك والأنظمة'],['drive','القيادة والراحة','ساعة القيادة وخطة الرحلة'],['week','حساب الأسبوع','56 و90 ساعة والراحة الأسبوعية'],['log','السجل اليومي','أيام العمل والتصدير للشركة'],['sources','مصادر المعلومات','الأساس القانوني وتاريخ المراجعة'],['tacho','دليل التاكوغراف','الرموز والإدخال اليدوي والطباعة'],['countries','الدول','السرعات والرسوم والطوارئ'],['park','المواقف','ابحث عن موقف في الوقت المناسب'],['money','البدلات اليومية','بدل الطعام والمبيت للضرائب'],['adr','المواد الخطرة ADR','اللوحات والمعدات والأنفاق'],['fines','الغرامات','ألمانيا وأوروبا'],['bans','حظر القيادة','الأحد والأعياد ودول أوروبا'],['ramp','رصيف التحميل','عبارات بعدة لغات ومفكرة الانتظار'],['load','تأمين الحمولة','حاسبة الأحزمة والتعليمات'],['news','الأخبار والتحديثات','التغييرات القانونية'],['work','وقت العمل','ساعات العمل والاستراحات حسب القانون'],['fuel','الوقود والمصاريف','التعبئة والإيصالات والاستهلاك'],['signs','لافتات المرور','لافتات الشاحنات ومعناها'],['check','التفتيش على الطريق','الأوراق والواجبات وجمل جاهزة'],['rights','حقوق السائق','الراحة والأجر ومن يساعدك'],['safety','الأمن والتعب','السرقة والنعاس وحالة الطرق'],['help','دليل الاستخدام','كيف أستعمل التطبيق'],['feedback','ملاحظاتك','أرسل خطأً أو اقتراحاً'],['quiz','الاختبار التدريبي','أسئلة مع الشرح للتحضير للامتحان'],['sos','الأعطال والطوارئ','التصرف الصحيح والآمن'],['calc','الحاسبات','التوقف والوزن والوقود'],['ai','المساعد الذكي','اسأل واحصل على شرح'],['tools','أدوات','فحص يومي، قاموس، اختبار']];
+const TILES=[['mytruck','شاحنتي','الأبعاد والأوزان والمواعيد'],['trip','تجهيز الرحلة','أوراق وقواعد رحلتك'],['docs','الوثائق والأوراق','النماذج وطريقة تعبئتها'],['laws','القوانين والأنظمة','ألمانيا وأوروبا'],['truck','تقنيات الشاحنة','الفرامل والمحرك والأنظمة'],['drive','القيادة والراحة','ساعة القيادة وخطة الرحلة'],['week','حساب الأسبوع','56 و90 ساعة والراحة الأسبوعية'],['wplan','خطة الأسبوع','أيام القيادة والاستراحات لأسبوع أو أسبوعين'],['log','السجل اليومي','أيام العمل والتصدير للشركة'],['sources','مصادر المعلومات','الأساس القانوني وتاريخ المراجعة'],['tacho','دليل التاكوغراف','الرموز والإدخال اليدوي والطباعة'],['countries','الدول','السرعات والرسوم والطوارئ'],['park','المواقف','ابحث عن موقف في الوقت المناسب'],['money','البدلات اليومية','بدل الطعام والمبيت للضرائب'],['adr','المواد الخطرة ADR','اللوحات والمعدات والأنفاق'],['fines','الغرامات','ألمانيا وأوروبا'],['bans','حظر القيادة','الأحد والأعياد ودول أوروبا'],['ramp','رصيف التحميل','عبارات بعدة لغات ومفكرة الانتظار'],['load','تأمين الحمولة','حاسبة الأحزمة والتعليمات'],['news','الأخبار والتحديثات','التغييرات القانونية'],['work','وقت العمل','ساعات العمل والاستراحات حسب القانون'],['fuel','الوقود والمصاريف','التعبئة والإيصالات والاستهلاك'],['signs','لافتات المرور','لافتات الشاحنات ومعناها'],['check','التفتيش على الطريق','الأوراق والواجبات وجمل جاهزة'],['rights','حقوق السائق','الراحة والأجر ومن يساعدك'],['safety','الأمن والتعب','السرقة والنعاس وحالة الطرق'],['help','دليل الاستخدام','كيف أستعمل التطبيق'],['feedback','ملاحظاتك','أرسل خطأً أو اقتراحاً'],['quiz','الاختبار التدريبي','أسئلة مع الشرح للتحضير للامتحان'],['sos','الأعطال والطوارئ','التصرف الصحيح والآمن'],['calc','الحاسبات','التوقف والوزن والوقود'],['ai','المساعد الذكي','اسأل واحصل على شرح'],['tools','أدوات','فحص يومي، قاموس، اختبار']];
 const NAMES=Object.fromEntries(TILES.map(t=>[t[0],t[1]]));
-const GROUPS=[['قبل الرحلة',['trip','docs','mytruck','countries','bans']],['أثناء القيادة',['drive','week','log','work','park','ramp','tacho','safety']],['عند المشكلة',['sos','check','rights'].concat(SITE?[]:['ai'])],['المعرفة',['laws','signs','truck','load','adr','fines','quiz','news']],['الحسابات والأدوات',['fuel','calc','money','tools','sources','help','feedback']]];
+const GROUPS=[['قبل الرحلة',['trip','docs','mytruck','countries','bans']],['أثناء القيادة',['drive','wplan','week','log','work','park','ramp','tacho','safety']],['عند المشكلة',['sos','check','rights'].concat(SITE?[]:['ai'])],['المعرفة',['laws','signs','truck','load','adr','fines','quiz','news']],['الحسابات والأدوات',['fuel','calc','money','tools','sources','help','feedback']]];
 let FAV=store.get('lkw-fav',['drive','ramp','park']).filter(k=>!(SITE&&k==='ai')),favEdit=false;
 const tileHTML=k=>{const t=TILES.find(x=>x[0]===k);if(!t)return'';const on=FAV.includes(k);return`<a class="tile ${k==='sos'?'sos':''}" href="#${k}" data-tile="${k}" style="position:relative">${ico(k)}<b>${t[1]}</b><span>${t[2]}</span>${k==='feedback'&&((store.get('lkw-fb',{}).t||'').trim())?'<i class="dot" aria-label="مسودة غير مرسلة"></i>':''}${favEdit?`<span class="star ${on?'on':''}" aria-label="${on?'إزالة من المفضلة':'إضافة إلى المفضلة'}"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>`:''}</a>`};
 function homeTiles(){return`<div class="row" style="justify-content:space-between;align-items:center;margin:4px 0 8px"><h3 style="margin:0">المفضلة</h3><button class="btn" id="favedit">${favEdit?'تم':'تخصيص'}</button></div>
@@ -1107,12 +1108,91 @@ function planHTML(){const p=plan();return`<div class="res"><span class="mut">ا�
  <table><tbody><tr><td>وقت القيادة الصافي</td><td class="num">${fmt(p.drive*M)}</td></tr><tr><td>استراحات 45 دقيقة</td><td class="num">${p.brk}</td></tr><tr><td>راحات يومية 11 ساعة</td><td class="num">${p.days-1}</td></tr><tr><td>المدة الكلية</td><td class="num">${fmt(p.total*M)}</td></tr></tbody></table>
  <p class="mut">تقدير بدون ازدحام أو انتظار التحميل أو حدود الأسبوع.</p>`}
 function vDrive(){return`<h2>القيادة والراحة</h2>${timerHTML()}
+ <a class="btn" href="#wplan" style="display:block;text-align:center;margin:0 0 12px">خطة الأسبوع: خطط أيام القيادة والاستراحات ←</a>
  <div class="card"><h3>هذا الأسبوع</h3>${weekSummary()}<a href="#week">حساب الأسبوع بالتفصيل ←</a></div>
  ${reportBtn()}
  <div class="card"><h3>خطة الرحلة</h3>${rsBtn('plan')}<div class="two"><label class="f">المسافة كم<input type="number" inputmode="numeric" id="pkm" value="${PL.km}" min="1"></label><label class="f">متوسط السرعة كم/س<input type="number" inputmode="numeric" id="pv" value="${PL.v}" min="10" max="90"></label></div>
  <label class="f">وقت الانطلاق<input type="time" id="pst" data-noclr value="${PL.start}"></label><label class="chk"><input type="checkbox" id="pext" ${PL.ext?'checked':''}><span>يوم 10 ساعات (مرتين في الأسبوع كحد أقصى)</span></label>
  <div id="plo">${planHTML()}</div></div>
  <div class="card"><h3>القواعد باختصار</h3><table><tbody>${LAWS[0].rows.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join('')}</tbody></table><a href="#laws">كل القوانين ←</a></div>`}
+
+/* ===================== WEEK PLANNER =====================
+   Plans driving days, breaks, daily and weekly rests for 1 or 2 weeks (Reg. 561/2006 Art. 6–8).
+   Times are minutes from epoch/60000 inside the engine. */
+let WPH=null;const wpHol=()=>WPH||(WPH=new Set(holidays('DE',400).filter(h=>!h[2]).map(h=>ymd(h[0]))));
+let WP=store.get('lkw-wplan',{date:'',tod:'06:00',weeks:1,dpw:5,h:9,rest:11,hrs:{},act:false,now:false,best:false});
+const WP0={date:'',tod:'06:00',weeks:1,dpw:5,h:9,rest:11,hrs:{},act:false,now:false,best:false};
+const wpDefDate=()=>{const d=new Date();d.setDate(d.getDate()+((8-d.getDay())%7||7));return ymd(d)};
+const wpTod=()=>{const m=/^(\d{1,2}):(\d{2})$/.exec(WP.tod||'');return m?Math.min(23,+m[1])*60+Math.min(59,+m[2]):360};
+/* next planned start: the daily start time on the same calendar day as ms, or on the next day if that time has passed */
+function wpNext(ms){const d=new Date(ms),m=wpTod();d.setHours(Math.floor(m/60),m%60,0,0);if(d.getTime()<ms)d.setDate(d.getDate()+1);return d.getTime()}
+function wpBuild(){const MIN=60000,R=[],W={},rows=[];let t,lwEnd=null,first=null;
+ const wk=ms=>ymd(monday(new Date(ms)));
+ const wkGet=k=>W[k]||(W[k]={k,sum:0,ext:0,days:0});
+ if(WP.now){t=Date.now();const c=cur(),s=weekStats(),k=wk(t),w=wkGet(k);
+  if(T.start&&(ISW(T.mode)||T.mode==='break'||T.mode==='avail')){first={start:T.start,done:Math.round(c.d/MIN),cont:Math.round(c.c/MIN)}}
+  w.sum=Math.max(0,s.thisW-(first?first.done:0));w.ext=Math.max(0,s.ext-(first&&first.done>540?1:0));w.prev=s.prevW;w.red0=s.red;
+  if(WK.lw.end)lwEnd=new Date(WK.lw.end).getTime()}
+ else{const d=new Date((WP.date||wpDefDate())+'T00:00');t=isFinite(d)?wpNext(d.getTime()):wpNext(new Date(wpDefDate()+'T00:00').getTime())}
+ const end=t+WP.weeks*7*24*60*MIN;let i=0,wc=0,red=(W[wk(t)]&&W[wk(t)].red0)||0,guard=0;
+ while(t<end&&guard++<60){
+  const est=t+(WP.best?600+90:(+(WP.hrs[i]!=null&&WP.hrs[i]!==''?WP.hrs[i]:WP.h)*60)+Math.floor(((WP.hrs[i]!=null&&WP.hrs[i]!==''?WP.hrs[i]:WP.h)*60-1)/270)*45)*MIN;
+  if(wc>=WP.dpw||(lwEnd&&(wc>0||WP.now)&&est>lwEnd+144*60*MIN)){const pr=rows.length&&rows[rows.length-1].type==='day'?rows[rows.length-1]:null;if(pr){pr.wr=1;pr.rw=[]}const a=pr?pr.dEnd:t;t=a+45*60*MIN;rows.push({type:'wr',a,b:t,late:lwEnd&&a>lwEnd+144*60*MIN});lwEnd=t;wc=0;red=0;{const d=new Date(t),m=wpTod(),x=new Date(t);x.setHours(Math.floor(m/60),m%60,0,0);t=x.getTime()>=t?x.getTime():d.getDay()===0?wpNext(t):t}continue}
+  const k=wk(t),w=wkGet(k),pw=W[ymd(new Date(new Date(k).getTime()-7*864e5))],prev=pw?pw.sum:(w.prev||0);
+  let target;
+  if(WP.best&&!(i===0&&first)){const d=new Date(t);if(d.getDay()===0||wpHol().has(ymd(d))){d.setHours(24,0,0,0);t=wpNext(d.getTime());continue}}
+  {const pr=rows.length?rows[rows.length-1]:null;if(pr&&pr.type==='day'&&t-pr.dEnd>=45*60*MIN){pr.wr=1;pr.rw=[];rows.push({type:'wr',a:pr.dEnd,b:t,late:lwEnd&&pr.dEnd>lwEnd+144*60*MIN});lwEnd=t;wc=0;red=0}}
+  if(WP.best){const budget=Math.min(56*60-w.sum,90*60-prev-w.sum);target=Math.max(0,Math.min(budget,w.ext<2?600:540));if(i===0&&first)target=Math.max(0,Math.min(budget+first.done,w.ext<2?600:540)-first.done);
+   if(target<15&&!(i===0&&first)){if(wc>0){wc=WP.dpw;continue}const nx=new Date(monday(new Date(t)));nx.setDate(nx.getDate()+7);t=wpNext(Math.max(t+60*MIN,nx.getTime()));continue}}
+  else{const hh=WP.hrs[i]!=null&&WP.hrs[i]!==''?+WP.hrs[i]:+WP.h;target=Math.max(0,Math.round(hh*60));if(i===0&&first)target=Math.max(0,target-first.done)}
+  if(WP.best){const d=new Date(t);d.setHours(24,0,0,0);if(d.getDay()===0||wpHol().has(ymd(d))){const room=(d.getTime()-t)/MIN;let c0=i===0&&first?first.cont:0;while(target>0&&target+Math.max(0,Math.ceil((target+c0)/270)-1)*45>room)target-=15}}
+  const dayStart=i===0&&first?first.start:t,breaks=[];let rem=target,cont=i===0&&first?first.cont:0;const drv0=t;
+  while(rem>0){const ch=Math.min(rem,270-cont);t+=ch*MIN;rem-=ch;cont+=ch;if(rem>0&&cont>=270){breaks.push(t);t+=45*MIN;cont=0}}
+  const tot=target+(i===0&&first?first.done:0),restH=WP.rest,dEnd=t,rEnd=t+restH*60*MIN;
+  const warn=[];{const hs=wpHol(),d=new Date(drv0);d.setHours(0,0,0,0);while(d.getTime()<dEnd){const k=ymd(d);if(d.getDay()===0||hs.has(k)){warn.push(`${d.getDay()===0?'يوم أحد':'عطلة رسمية في كل ألمانيا'} (<bdi>${dmy(d)}</bdi>): في ألمانيا يُمنع سير الشاحنات فوق 7.5 طن والشاحنات مع مقطورة من 0 إلى 22.`);break}d.setDate(d.getDate()+1)}}
+  if(tot>600)warn.push('أكثر من 10 ساعات قيادة في يوم واحد.');
+  if(tot>540){w.ext++;if(w.ext>2)warn.push('أكثر من يومَي 10 ساعات في هذا الأسبوع.')}
+  const rw=[];if(restH===9){red++;if(red>3)rw.push('أكثر من 3 راحات يومية مختصرة بين راحتين أسبوعيتين.')}
+  if(rEnd-dayStart>24*60*MIN)rw.push('الراحة اليومية لا تنتهي خلال 24 ساعة من بداية اليوم.');
+  w.sum+=tot;w.days++;if(w.sum>56*60)warn.push('مجموع الأسبوع أكثر من 56 ساعة.');if(prev+w.sum>90*60)warn.push('مجموع أسبوعين متتاليين أكثر من 90 ساعة.');
+  rows.push({type:'day',i,dayStart,drv0,drive:tot,breaks,dEnd,rEnd,restH,ext:tot>540,warn,rw,cont:i===0&&!!first});
+  {const d=new Date(dayStart),m=wpTod();d.setDate(d.getDate()+1);d.setHours(Math.floor(m/60),m%60,0,0);t=Math.max(rEnd,d.getTime())}wc++;i++}
+ const weeks=Object.values(W).sort((a,b)=>a.k.localeCompare(b.k));weeks.forEach((w,j)=>{const p=W[ymd(new Date(new Date(w.k).getTime()-7*864e5))];w.two=w.sum+(p?p.sum:(w.prev||0))});
+ return{rows,weeks}}
+const wpDay=ms=>{const d=new Date(ms);return`${DAYS[d.getDay()]} <bdi>${dmy(d)}</bdi>`};
+const wpT=ms=>`<bdi dir="ltr">${hm(ms)}</bdi>`;
+function wpHTML(){const P=wpBuild(),bad=P.rows.some(r=>r.warn&&(r.warn.length||r.rw.length)||r.late);
+ const rows=P.rows.map(r=>r.type==='wr'?`<div class="res" style="margin:8px 0"><b>راحة أسبوعية 45 ساعة أو أكثر</b><br>تبدأ: ${wpDay(r.a)} ${wpT(r.a)}<br>تنتهي: ${wpDay(r.b)} ${wpT(r.b)}${r.late?'<p class="tip warn">تبدأ متأخرة: يجب أن تبدأ قبل انتهاء 6 فترات من 24 ساعة بعد آخر راحة أسبوعية.</p>':''}</div>`
+  :`<div class="wpd ${r.warn.length||r.rw.length?'bad':''}"><div class="wph"><b>${wpDay(r.dayStart)}</b>${WP.best||r.cont?`<b class="num">${h2(r.drive)}</b>`:`<label>ساعات القيادة<input type="number" inputmode="decimal" step="0.25" min="0" max="10" data-wph="${r.i}" value="${WP.hrs[r.i]!=null&&WP.hrs[r.i]!==''?WP.hrs[r.i]:WP.h}"></label>`}</div>
+  <p><b>القيادة:</b> ${r.cont?`من الآن حتى ${wpT(r.dEnd)}`:`<bdi dir="ltr">${hm(r.drv0)} – ${hm(r.dEnd)}</bdi>`}${r.ext?' · <b>يوم 10 ساعات</b>':''}</p>
+  ${r.breaks.length?`<p><b>استراحة 45 دقيقة:</b> ${r.breaks.map(wpT).join('، ')}</p>`:''}
+  ${r.wr?'':`<p><b>راحة يومية ${r.restH} ${r.restH===11?'ساعة':'ساعات'}:</b> حتى ${wpDay(r.rEnd)} ${wpT(r.rEnd)}</p>`}
+  ${r.warn.concat(r.rw).map(x=>`<p class="tip warn">${x}</p>`).join('')}</div>`).join('');
+ const wk=P.weeks.map(w=>`<tr><td>${dmy(new Date(w.k))}</td><td class="num ${w.sum>56*60?'bad':''}"><bdi>${h2(w.sum)}</bdi> / 56</td><td class="num ${w.two>90*60?'bad':''}"><bdi>${h2(w.two)}</bdi> / 90</td><td class="num ${w.ext>2?'bad':''}">${w.ext} / 2</td></tr>`).join('');
+ return`<div class="card"><h3>ملخص الأسابيع</h3><table><thead><tr><th>الأسبوع من</th><th>القيادة</th><th>مع الأسبوع السابق</th><th>أيام 10 س</th></tr></thead><tbody>${wk}</tbody></table>
+ <p class="${bad?'tip warn':'tip'}">${bad?'في الخطة مخالفات. انظر الأيام المعلّمة بالأحمر.':'الخطة ضمن الحدود القانونية.'}</p></div>
+ <div class="card"><h3>يوماً بيوم</h3>${rows}</div>`}
+function vWplan(){const st=WP.date||wpDefDate();return`<h2>خطة الأسبوع</h2><p class="mut">خطط قيادتك لأسبوع أو أسبوعين. التطبيق يحسب الاستراحات والراحات اليومية والأسبوعية، ويحذرك من أي مخالفة.</p>
+ <div class="card" id="wpf"><h3>الخطة</h3>
+ <div class="seg"><button data-wpm="0" aria-pressed="${!WP.now}">من تاريخ أختاره</button><button data-wpm="1" aria-pressed="${!!WP.now}">من وضعي الآن</button></div>
+ ${WP.now?'<p class="mut">تبدأ الخطة من الآن، وتأخذ ما سجّلته ساعة القيادة هذا الأسبوع: ساعات القيادة وأيام الـ10 ساعات والراحات المختصرة.</p>':''}
+ <div class="two">${WP.now?'':`<label class="f">اليوم الأول<input type="date" id="wpst" data-noclr value="${esc(st)}"></label>`}<label class="f">${WP.now?'وقت البدء في الأيام التالية':'وقت البدء كل يوم'}<input type="time" id="wptod" data-noclr value="${esc(WP.tod||'06:00')}"></label></div>
+ <div class="two"><label class="f">المدة<select id="wpw"><option value="1" ${WP.weeks==1?'selected':''}>أسبوع</option><option value="2" ${WP.weeks==2?'selected':''}>أسبوعان</option></select></label>
+ <label class="f">أيام العمل قبل الراحة الأسبوعية<select id="wpd">${[4,5,6].map(n=>`<option value="${n}" ${WP.dpw==n?'selected':''}>${n}</option>`).join('')}</select></label></div>
+ <div class="two"><label class="f">ساعات القيادة يومياً<input type="number" inputmode="decimal" step="0.25" min="0" max="10" id="wph" value="${WP.h}" ${WP.best?'disabled':''}></label>
+ <label class="f">الراحة اليومية<select id="wpr"><option value="11" ${WP.rest==11?'selected':''}>11 ساعة (عادية)</option><option value="9" ${WP.rest==9?'selected':''}>9 ساعات (مختصرة)</option></select></label></div>
+ <label class="chk"><input type="checkbox" id="wpb" ${WP.best?'checked':''}><span>أعطني أفضل خطة: أكبر وقت قيادة مسموح</span></label>
+ <label class="chk"><input type="checkbox" id="wpa" ${WP.act?'checked':''}><span>هذه خطتي الحالية: اربطها بساعة القيادة</span></label>
+ ${srBtn('wplan','الرجوع إلى القيم الأولية')}</div>
+ <div id="wpo">${wpHTML()}</div>
+ <p class="mut">الخطة تفترض قيادة متواصلة مع الاستراحات فقط، بدون تحميل أو انتظار. حظر الأحد والأعياد محسوب لألمانيا فقط (بدون حظر السبت في الصيف وبدون أعياد الولايات). للتخطيط فقط: المرجع القانوني هو التاكوغراف.</p>`}
+/* the plan for today, measured against what the clock recorded */
+function wpToday(){if(!WP.act)return null;const P=wpBuild(),k=ymd(new Date(T.start||Date.now()));const r=P.rows.find(x=>x.type==='day'&&ymd(new Date(x.dayStart))===k);if(!r)return null;
+ const d=Math.round(cur().d/60000),c=Math.round(cur().c/60000),rem=Math.max(0,r.drive-(r.cont?0:0)-d);return{r,rem,d,c}}
+function wpClockHTML(){const p=wpToday();if(!p)return'';const now=Date.now(),{rem,c}=p;
+ if(rem<=0)return`<p class="tip">حسب خطتك: انتهت قيادة اليوم (${h2(p.r.drive)}).</p>`;
+ const nb=270-c<rem?now+(270-c)*60000:null,brk=Math.max(0,Math.ceil((c+rem)/270)-1),fin=now+(rem+brk*45)*60000;
+ return`<p class="tip">حسب خطتك اليوم: <b>${h2(p.r.drive)}</b> قيادة، باقي ${h2(rem)}.${T.mode==='drive'?`${nb?` الاستراحة القادمة <bdi dir="ltr">${hm(nb)}</bdi>.`:''} نهاية القيادة <bdi dir="ltr">${hm(fin)}</bdi>.`:''} <a href="#wplan">الخطة ←</a></p>`}
 
 
 /* ---------- sources and review dates ---------- */
@@ -1248,8 +1328,18 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const CLRL='مسح',SRCONF='اضغط مرة ثانية للتأكيد';
 new MutationObserver(()=>addClr(document.getElementById('app'))).observe(document.documentElement,{childList:true,subtree:true});
 let SRARM={id:'',t:0};const srArmed=id=>SRARM.id===id&&Date.now()-SRARM.t<5000;
+/* undo for the driving clock: every change can be taken back for 10 seconds */
+const UKEYS=['lkw-timer','lkw-week','lkw-work','lkw-log'];let UNDO=null,lastScroll=0;
+addEventListener('scroll',()=>{lastScroll=Date.now()},{passive:true});
+function undoSnap(){const o={};UKEYS.forEach(k=>{try{o[k]=localStorage.getItem(k)}catch(e){}});return o}
+function undoShow(snap,msg){UNDO={snap,t:Date.now()};let n=$('#undobar');if(!n){n=document.createElement('div');n.id='undobar';document.body.appendChild(n)}
+ n.innerHTML=`<span>${msg}</span><button id="undo" type="button">${UNDOL}</button>`;n.hidden=false;clearTimeout(undoShow.tm);undoShow.tm=setTimeout(()=>{n.hidden=true;UNDO=null},10000)}
+function undoDo(){if(!UNDO)return;UKEYS.forEach(k=>{try{const v=UNDO.snap[k];if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}});
+ T=store.get('lkw-timer',T);WK=store.get('lkw-week',WK);WT=store.get('lkw-work',WT);LOGD=store.get('lkw-log',LOGD);UNDO=null;const n=$('#undobar');if(n)n.hidden=true;const y=window.scrollY;lastRoute=null;render();window.scrollTo(0,y);sayNote(UNDONE)}
+const UNDOL='↶ تراجع',UNDONE='تم التراجع. كل شيء كما كان.';
 const srBtn=(id,l)=>`<button class="btn ${srArmed(id)?'yel':''}" data-sreset="${id}" data-l="${esc(l)}" style="width:100%;margin:10px 0 2px">${srArmed(id)?SRCONF:'↺ '+l}</button>`;
 const SR={
+ wplan:()=>{WP={...WP0,hrs:{}};store.set('lkw-wplan',WP)},
  mtv:()=>{const n=MT_NEW();['plate','type','h','w','l','axles','zgg','leer','cool'].forEach(k=>MT[k]=n[k]);saveTrucks();mtApply()},
  mtd:()=>{DATES.forEach(([k])=>MT[k]='');saveTrucks()},
  drvd:()=>{DDATES.forEach(([k])=>DRV[k]='');store.set('lkw-driver',DRV)},
@@ -1792,7 +1882,7 @@ function natify(root){if(LANG!=='ar'||!root)return;const w=document.createTreeWa
 let natObs=null;
 function natWatch(){const app=$('#app');natify(app);natify($('#ttl'));if(LANG!=='ar'||natObs||!window.MutationObserver)return;natObs=new MutationObserver(()=>{natObs.disconnect();natify(app);natObs.observe(app,{childList:true,subtree:true})});natObs.observe(app,{childList:true,subtree:true})}
 /* ===================== ROUTER ===================== */
-const VIEWS={sources:vSources,log:vLog,help:vHelp,feedback:vFeedback,signs:vSigns,check:vCheck,rights:vRights,safety:vSafety,work:vWork,fuel:vFuel,quiz:vQuiz,money:vMoney,adr:vAdr,fines:vFines,week:vWeek,tacho:vTacho,countries:vCountries,mytruck:vMyTruck,park:vPark,ramp:vRamp,bans:vBans,home:vHome,docs:vDocs,laws:vLaws,truck:vTruck,news:vNews,tools:vTools,trip:vTrip,drive:vDrive,load:vLoad,sos:vSos,calc:vCalc,ai:vAi};
+const VIEWS={wplan:vWplan,sources:vSources,log:vLog,help:vHelp,feedback:vFeedback,signs:vSigns,check:vCheck,rights:vRights,safety:vSafety,work:vWork,fuel:vFuel,quiz:vQuiz,money:vMoney,adr:vAdr,fines:vFines,week:vWeek,tacho:vTacho,countries:vCountries,mytruck:vMyTruck,park:vPark,ramp:vRamp,bans:vBans,home:vHome,docs:vDocs,laws:vLaws,truck:vTruck,news:vNews,tools:vTools,trip:vTrip,drive:vDrive,load:vLoad,sos:vSos,calc:vCalc,ai:vAi};
 function route(){const r=location.hash.slice(1);return VIEWS[r]&&!(SITE&&r==='ai')?r:'home'}
 let lastRoute='';
 function render(){const r=route();if(r!==lastRoute&&speaking!==null)stopSpeak();
@@ -1833,9 +1923,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.dataset.sreset){const id=b.dataset.sreset;if(!srArmed(id)){SRARM={id,t:Date.now()};document.querySelectorAll(`[data-sreset="${id}"]`).forEach(x=>{x.classList.add('yel');x.textContent=SRCONF});setTimeout(()=>{if(!srArmed(id))document.querySelectorAll(`[data-sreset="${id}"]`).forEach(x=>{x.classList.remove('yel');x.textContent='↺ '+x.dataset.l})},5100);return}
   SRARM={id:'',t:0};SR[id]();const y=window.scrollY;lastRoute=null;render();window.scrollTo(0,y);return}
  if(b.dataset.lang){const l=b.dataset.lang;try{localStorage.setItem('lkw-lang',l);sessionStorage.removeItem('lkw-noredir')}catch(e){}if(l!==LANG)location.href=LANGFILE[l]+location.hash;return}
- if(b.dataset.m){setMode(b.dataset.m);return}
- if(b.id==='ext'){if(!T.ext){const used=weekStats().ext-(cur().d>540*M?1:0);if(used>=2){sayNote('استخدمت يومي 10 ساعات هذا الأسبوع. اليوم حدك 9 ساعات.');return}}T.ext=!T.ext;store.set('lkw-timer',T);render();return}
- if(b.id==='rst'){resetDay();return}
+ if(b.id==='undo'){undoDo();return}
+ if(b.dataset.m){if(Date.now()-lastScroll<250)return;if(b.dataset.m===T.mode)return;const sn=undoSnap();setMode(b.dataset.m);undoShow(sn,`بدأت: ${b.textContent.replace(/[▶⚒]/g,'').trim()} · ${hm(Date.now())}`);return}
+ if(b.id==='ext'||b.id==='rst'||b.id==='team'){if(!srArmed(b.id)){SRARM={id:b.id,t:Date.now()};b.classList.add('yel');b.textContent=SRCONF;setTimeout(()=>{if(!srArmed(b.id)&&(route()==='home'||route()==='drive'))render()},5100);return}SRARM={id:'',t:0}}
+ if(b.id==='ext'){const sn=undoSnap();if(!T.ext){const used=weekStats().ext-(cur().d>540*M?1:0);if(used>=2){sayNote('استخدمت يومي 10 ساعات هذا الأسبوع. اليوم حدك 9 ساعات.');return}}T.ext=!T.ext;store.set('lkw-timer',T);render();undoShow(sn,T.ext?'يوم 10 ساعات ✓':'يوم 9 ساعات');return}
+ if(b.id==='rst'){const sn=undoSnap();resetDay();undoShow(sn,'يوم جديد · '+hm(Date.now()));return}
  if(b.dataset.logp){LOGP=b.dataset.logp;store.set('lkw-logp',LOGP);render();return}
  if(b.dataset.logdel){if(b.dataset.ok){LOGD=LOGD.filter(x=>x.id!==+b.dataset.logdel);store.set('lkw-log',LOGD);render()}else{b.dataset.ok=1;b.classList.add('yel');b.textContent='اضغط مرة أخرى للتأكيد'}return}
  if(b.id==='logcsv'){logDownload();return}
@@ -1843,7 +1935,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.id==='logcopy'){const m=$('#logmsg');try{navigator.clipboard.writeText(logText()).then(()=>m.textContent='تم النسخ ✓',()=>m.textContent='لم يسمح الهاتف بالنسخ.')}catch(e){m.textContent='لم يسمح الهاتف بالنسخ.'}return}
  if(b.id==='logprint'){logPrint();return}
  if(b.dataset.wrdone){const e=+b.dataset.wrdone;if(!(WK.wrh||[]).length)wrAdd(WK.lw);const x=(WK.wrh||[]).find(y=>Math.abs(y.e-e)<12*H);if(x){x.done=1;store.set('lkw-week',WK)}render();return}
- if(b.id==='team'){T.team=!T.team;store.set('lkw-timer',T);render();return}
+ if(b.id==='team'){const sn=undoSnap();T.team=!T.team;store.set('lkw-timer',T);render();undoShow(sn,T.team?'القيادة بسائقين اثنين ✓':'سائق واحد');return}
  if(b.dataset.reset){rsDo(b.dataset.reset);return}
  if(b.id==='lreset'){LD={...LD0,mode:LD.mode};store.set('lkw-load',LD);render();return}
  if(b.dataset.lmode){LD.mode=b.dataset.lmode;store.set('lkw-load',LD);render();return}
@@ -2245,6 +2337,15 @@ document.addEventListener('input',e=>{const t=e.target;
  if(t.id==='gq'){const g=$('#glossd');if(g&&t.value)g.open=true}});
 document.addEventListener('change',e=>{const t=e.target;
  if(t.id==='mz_w'||t.id==='mz_e'||t.id==='mz_c'){MZ[t.id.slice(3)]=t.value;if(MZ.e!=='e6')MZ.c='1';store.set('lkw-maut',MZ);$('#mautc').outerHTML=mautCard();return}});
+
+/* week planner inputs */
+const wpSave=(full)=>{store.set('lkw-wplan',WP);if(full){const y=window.scrollY;lastRoute=null;render();window.scrollTo(0,y)}else{const o=$('#wpo');if(o){o.innerHTML=wpHTML();if(LANG!=='ar')polish(o);natWatch();nobr(o);fitWords(o)}}};
+document.addEventListener('change',e=>{const t=e.target,id=t.id;if(!id&&!(t.dataset&&t.dataset.wph!==undefined))return;
+ if(id==='wpst'){WP.date=t.value;wpSave()}else if(id==='wptod'){if(t.value)WP.tod=t.value;wpSave()}else if(id==='wpw'){WP.weeks=+t.value;WP.hrs={};wpSave()}else if(id==='wpd'){WP.dpw=+t.value;WP.hrs={};wpSave()}
+ else if(id==='wpr'){WP.rest=+t.value;wpSave()}else if(id==='wpb'){WP.best=t.checked;wpSave(true)}else if(id==='wpa'){WP.act=t.checked;wpSave()}
+ else if(id==='wph'){const v=parseFloat(String(t.value).replace(',','.'));if(isFinite(v)){WP.h=Math.max(0,Math.min(10,v));WP.hrs={}}wpSave()}
+ else if(t.dataset&&t.dataset.wph!==undefined){const v=parseFloat(String(t.value).replace(',','.'));if(isFinite(v))WP.hrs[t.dataset.wph]=Math.max(0,Math.min(10,v));else delete WP.hrs[t.dataset.wph];wpSave()}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-wpm]');if(!b)return;WP.now=b.dataset.wpm==='1';WP.hrs={};wpSave(true)});
 
 applyFs();
 autoRest();

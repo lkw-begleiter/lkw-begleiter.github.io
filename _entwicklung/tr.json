@@ -13174,5 +13174,245 @@
 "مسح كل المعلومات": [
 "Alle Angaben löschen",
 "Clear all details"
+],
+"تراجع": [
+"Rückgängig",
+"Undo"
+],
+"تم التراجع. كل شيء كما كان.": [
+"Rückgängig gemacht. Alles ist wie vorher.",
+"Undone. Everything is as it was."
+],
+"يوم 9 ساعات": [
+"9-Stunden-Tag",
+"9-hour day"
+],
+"سائق واحد": [
+"Ein Fahrer",
+"One driver"
+],
+"نهاية القيادة حسب خطتك": [
+"Ende der Lenkzeit laut deinem Plan",
+"End of driving according to your plan"
+],
+"خطة الأسبوع": [
+"Wochenplan",
+"Week planner"
+],
+"أيام القيادة والاستراحات لأسبوع أو أسبوعين": [
+"Lenktage und Pausen für 1 oder 2 Wochen",
+"Driving days and breaks for 1 or 2 weeks"
+],
+"خطة الأسبوع: خطط أيام القيادة والاستراحات": [
+"Wochenplan: Lenktage und Pausen planen",
+"Week planner: plan driving days and breaks"
+],
+"يوم أحد": [
+"Sonntag",
+"Sunday"
+],
+"عطلة رسمية في كل ألمانيا": [
+"Bundesweiter Feiertag",
+"Public holiday in all of Germany"
+],
+"في ألمانيا يُمنع سير الشاحنات فوق 7.5 طن والشاحنات مع مقطورة من 0 إلى 22.": [
+"In Deutschland gilt für LKW über 7,5 t und LKW mit Anhänger ein Fahrverbot von 0 bis 22 Uhr.",
+"In Germany, trucks over 7.5 t and trucks with a trailer may not drive from 0:00 to 22:00."
+],
+"أكثر من 10 ساعات قيادة في يوم واحد.": [
+"Mehr als 10 Stunden Lenkzeit an einem Tag.",
+"More than 10 hours of driving in one day."
+],
+"أكثر من يومَي 10 ساعات في هذا الأسبوع.": [
+"Mehr als zwei 10-Stunden-Tage in dieser Woche.",
+"More than two 10-hour days this week."
+],
+"أكثر من 3 راحات يومية مختصرة بين راحتين أسبوعيتين.": [
+"Mehr als 3 verkürzte tägliche Ruhezeiten zwischen zwei wöchentlichen Ruhezeiten.",
+"More than 3 reduced daily rests between two weekly rests."
+],
+"الراحة اليومية لا تنتهي خلال 24 ساعة من بداية اليوم.": [
+"Die tägliche Ruhezeit endet nicht innerhalb von 24 Stunden nach Arbeitsbeginn.",
+"The daily rest does not end within 24 hours of the start of the day."
+],
+"مجموع الأسبوع أكثر من 56 ساعة.": [
+"Wochensumme über 56 Stunden.",
+"Weekly total over 56 hours."
+],
+"مجموع أسبوعين متتاليين أكثر من 90 ساعة.": [
+"Summe von zwei aufeinanderfolgenden Wochen über 90 Stunden.",
+"Total of two consecutive weeks over 90 hours."
+],
+"راحة أسبوعية 45 ساعة": [
+"Wöchentliche Ruhezeit 45 Stunden",
+"Weekly rest 45 hours"
+],
+"تبدأ متأخرة: يجب أن تبدأ قبل انتهاء 6 فترات من 24 ساعة بعد آخر راحة أسبوعية.": [
+"Beginnt zu spät: Sie muss spätestens nach sechs 24-Stunden-Zeiträumen seit der letzten wöchentlichen Ruhezeit beginnen.",
+"Starts too late: it must start no later than six 24-hour periods after the last weekly rest."
+],
+"تكمل من الآن": [
+"Weiter ab jetzt",
+"Continue from now"
+],
+"تبدأ": [
+"Start",
+"Start"
+],
+"تنتهي القيادة": [
+"Lenkzeitende",
+"Driving ends"
+],
+"استراحة 45 دقيقة:": [
+"Pause 45 Minuten:",
+"45-minute break:"
+],
+"ساعات:": [
+"Stunden:",
+"hours:"
+],
+"ملخص الأسابيع": [
+"Wochenübersicht",
+"Weekly summary"
+],
+"الأسبوع من": [
+"Woche ab",
+"Week from"
+],
+"مع الأسبوع السابق": [
+"Mit Vorwoche",
+"With previous week"
+],
+"أيام 10 س": [
+"10-h-Tage",
+"10-h days"
+],
+"في الخطة مخالفات. انظر الأيام المعلّمة بالأحمر.": [
+"Der Plan enthält Verstöße. Sieh dir die rot markierten Tage an.",
+"The plan contains violations. See the days marked in red."
+],
+"الخطة ضمن الحدود القانونية.": [
+"Der Plan liegt innerhalb der gesetzlichen Grenzen.",
+"The plan is within the legal limits."
+],
+"يوماً بيوم": [
+"Tag für Tag",
+"Day by day"
+],
+"خطط قيادتك لأسبوع أو أسبوعين. التطبيق يحسب الاستراحات والراحات اليومية والأسبوعية، ويحذرك من أي مخالفة.": [
+"Plane deine Fahrten für eine oder zwei Wochen. Die App berechnet Pausen sowie tägliche und wöchentliche Ruhezeiten und warnt dich vor Verstößen.",
+"Plan your driving for one or two weeks. The app calculates breaks, daily and weekly rests, and warns you about any violation."
+],
+"الخطة": [
+"Plan",
+"Plan"
+],
+"من تاريخ أختاره": [
+"Ab einem Datum",
+"From a date I choose"
+],
+"من وضعي الآن": [
+"Ab jetzt (mein Stand)",
+"From my current state"
+],
+"تبدأ الخطة من الآن، وتأخذ ما سجّلته ساعة القيادة هذا الأسبوع: ساعات القيادة وأيام الـ10 ساعات والراحات المختصرة.": [
+"Der Plan beginnt jetzt und übernimmt, was die Lenkzeituhr diese Woche erfasst hat: Lenkzeit, 10-Stunden-Tage und verkürzte Ruhezeiten.",
+"The plan starts now and uses what the driving clock recorded this week: driving hours, 10-hour days and reduced rests."
+],
+"اليوم الأول": [
+"Erster Tag",
+"First day"
+],
+"وقت البدء في الأيام التالية": [
+"Startzeit an den Folgetagen",
+"Start time on the following days"
+],
+"وقت البدء كل يوم": [
+"Tägliche Startzeit",
+"Daily start time"
+],
+"المدة": [
+"Zeitraum",
+"Period"
+],
+"أسبوع": [
+"1 Woche",
+"1 week"
+],
+"أسبوعان": [
+"2 Wochen",
+"2 weeks"
+],
+"أيام العمل قبل الراحة الأسبوعية": [
+"Arbeitstage vor der Wochenruhe",
+"Work days before weekly rest"
+],
+"ساعات القيادة يومياً": [
+"Lenkzeit pro Tag (Std.)",
+"Driving hours per day"
+],
+"ساعة (عادية)": [
+"Stunden (regulär)",
+"hours (regular)"
+],
+"ساعات (مختصرة)": [
+"Stunden (verkürzt)",
+"hours (reduced)"
+],
+"أعطني أفضل خطة: أكبر وقت قيادة مسموح": [
+"Bester Plan: maximal erlaubte Lenkzeit",
+"Best plan: maximum legal driving time"
+],
+"هذه خطتي الحالية: اربطها بساعة القيادة": [
+"Das ist mein aktueller Plan: mit der Lenkzeituhr verbinden",
+"This is my current plan: link it to the driving clock"
+],
+"الخطة تفترض قيادة متواصلة مع الاستراحات فقط، بدون تحميل أو انتظار. حظر الأحد والأعياد محسوب لألمانيا فقط (بدون حظر السبت في الصيف وبدون أعياد الولايات). للتخطيط فقط: المرجع القانوني هو التاكوغراف.": [
+"Der Plan geht von reiner Fahrzeit mit Pausen aus, ohne Laden oder Warten. Das Sonn- und Feiertagsfahrverbot ist nur für Deutschland berücksichtigt (ohne Ferienreiseverordnung und ohne Feiertage einzelner Länder). Nur zur Planung: Maßgeblich ist der Fahrtenschreiber.",
+"The plan assumes driving with breaks only, no loading or waiting. The Sunday and holiday ban is included for Germany only (without the summer Saturday ban and without state holidays). For planning only: the tachograph is the legal reference."
+],
+"حسب خطتك: انتهت قيادة اليوم": [
+"Laut deinem Plan: Lenkzeit für heute erreicht",
+"According to your plan: today's driving is done"
+],
+"حسب خطتك اليوم:": [
+"Laut deinem Plan heute:",
+"According to your plan today:"
+],
+"قيادة، باقي": [
+"Lenkzeit, noch",
+"driving, remaining"
+],
+"الاستراحة القادمة": [
+"Nächste Pause",
+"Next break"
+],
+"نهاية القيادة": [
+"Lenkzeitende",
+"End of driving"
+],
+"بدأت:": [
+"Gestartet:",
+"Started:"
+],
+"راحة أسبوعية 45 ساعة أو أكثر": [
+"Wöchentliche Ruhezeit (mindestens 45 Stunden)",
+"Weekly rest (at least 45 hours)"
+],
+"ساعة:": [
+"Stunden:",
+"hours:"
+],
+"من الآن حتى": [
+"ab jetzt bis",
+"from now until"
+],
+"تبدأ:": [
+"Beginn:",
+"Starts:"
+],
+"تنتهي:": [
+"Ende:",
+"Ends:"
 ]
 }
