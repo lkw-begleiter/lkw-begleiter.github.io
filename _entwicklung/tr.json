@@ -14438,5 +14438,569 @@
 "ثم اكتب في الأسفل عدد المربعات التي علّمتها، حتى لا يضيف أحد علامة بعد التوقيع.": [
 "Trage dann unten die Zahl der Kreuze ein, damit nach der Unterschrift niemand ein Kreuz ergänzt.",
 "Then write the number of ticks at the bottom, so nobody can add a tick after signing."
+],
+"نموذج ألماني حقيقي (لونه أصفر). اضغط على الصورة لتكبيرها.": [
+"Echtes deutsches Formular (gelb). Tippe auf das Bild zum Vergrößern.",
+"Real German form (yellow). Tap the image to enlarge it."
+],
+"نموذج CMR حقيقي من مطبعة ألمانية. الأرقام مطبوعة على النموذج نفسه. اضغط على الصورة لتكبيرها.": [
+"Echter CMR-Frachtbrief eines deutschen Verlags. Die Nummern sind aufgedruckt. Tippe auf das Bild zum Vergrößern.",
+"Real CMR form from a German printer. The numbers are printed on the form. Tap the image to enlarge it."
+],
+"غلاف دفتر Carnet TIR حقيقي (مثال من كتاب تدريب). أخفينا الأسماء والتواقيع وأرقام اللوحات. اضغط على الصورة لتكبيرها.": [
+"Echtes Deckblatt eines Carnet TIR (Beispiel aus einem Lehrbuch). Namen, Unterschriften und Kennzeichen sind unkenntlich gemacht. Tippe auf das Bild zum Vergrößern.",
+"Real Carnet TIR cover (example from a training book). Names, signatures and plates are blurred. Tap the image to enlarge it."
+],
+"الاسم والعنوان والبلد.": [
+"Name, Anschrift, Land.",
+"Name, address, country."
+],
+"المدينة والبلد حيث تُفرَّغ البضاعة.": [
+"Ort und Land der Entladung.",
+"Town and country where the goods are unloaded."
+],
+"مكان وتاريخ استلام البضاعة": [
+"Ort und Datum der Übernahme",
+"Place and date of taking over the goods"
+],
+"العلامات والأرقام": [
+"Kennzeichen und Nummern",
+"Marks and numbers"
+],
+"العلامات المكتوبة على الطرود.": [
+"Die Markierungen auf den Packstücken.",
+"The marks on the packages."
+],
+"عدد الطرود": [
+"Anzahl der Packstücke",
+"Number of packages"
+],
+"قارن العدد بما حُمّل فعلاً، مثلاً 33 باليت.": [
+"Vergleiche mit der tatsächlichen Ladung, z. B. 33 Paletten.",
+"Compare with what was really loaded, e.g. 33 pallets."
+],
+"نوع التغليف": [
+"Art der Verpackung",
+"Type of packaging"
+],
+"مثلاً: باليت، كرتون، برميل.": [
+"z. B. Palette, Karton, Fass.",
+"e.g. pallet, carton, drum."
+],
+"وصف البضاعة": [
+"Bezeichnung des Gutes",
+"Description of the goods"
+],
+"وتحتها مربعات للبضائع الخطرة: رقم ملصق الخطر، رقم UN، مجموعة التعبئة.": [
+"Darunter Felder für Gefahrgut: Gefahrzettelmuster, UN-Nummer, Verpackungsgruppe.",
+"Below are boxes for dangerous goods: label number, UN number, packing group."
+],
+"الرقم الإحصائي": [
+"Statistiknummer",
+"Statistical number"
+],
+"رقم التعرفة الجمركية إن وُجد.": [
+"Zolltarifnummer, falls vorhanden.",
+"Customs tariff number, if any."
+],
+"الوزن الإجمالي بالكيلوغرام": [
+"Bruttogewicht in kg",
+"Gross weight in kg"
+],
+"الحجم بالمتر المكعب": [
+"Umfang in m³",
+"Volume in m³"
+],
+"تعليمات الجمارك، أو درجة حرارة التبريد مثلاً.": [
+"z. B. Zollanweisungen oder Kühltemperatur.",
+"e.g. customs instructions or the cooling temperature."
+],
+"مبلغ يُحصَّل عند التسليم": [
+"Nachnahme",
+"Cash on delivery"
+],
+"إذا كان على المستلم أن يدفع مبلغاً عند التسليم.": [
+"Wenn der Empfänger bei Ablieferung zahlen muss.",
+"If the consignee must pay an amount on delivery."
+],
+"طريقة دفع أجرة النقل": [
+"Frachtzahlung",
+"Freight payment"
+],
+"مدفوعة» يعني المرسل يدفع، و«غير مدفوعة» يعني المستلم يدفع.": [
+"frei“ heißt: der Absender zahlt; „unfrei“ heißt: der Empfänger zahlt.",
+"paid” means the sender pays; “unpaid” means the consignee pays."
+],
+"اسم شركتك وعنوانها وبلدها.": [
+"Name, Anschrift und Land deiner Firma.",
+"Your company's name, address and country."
+],
+"إذا تسلّم ناقل آخر الحمولة بعدك.": [
+"Wenn ein anderer Frachtführer die Ladung nach dir übernimmt.",
+"If another carrier takes over the load after you."
+],
+"أهم خانة لك. اكتب أي ضرر أو نقص، أو أن البضاعة مختومة ولم تستطع فحصها.": [
+"Das wichtigste Feld für dich. Trage Schäden oder Fehlmengen ein, oder dass die Ladung verplombt war und nicht geprüft werden konnte.",
+"The most important box for you. Note any damage or shortage, or that the load was sealed and could not be checked."
+],
+"جدول يوزّع أجرة النقل والتكاليف بين المرسل والمستلم. تملؤه الشركة عادة.": [
+"Tabelle, wer Fracht und Kosten zahlt: Absender oder Empfänger. Füllt meist die Firma aus.",
+"Table showing who pays freight and costs: sender or consignee. Usually filled in by the company."
+],
+"مثل موعد التسليم.": [
+"z. B. Liefertermin.",
+"e.g. delivery deadline."
+],
+"مكان وتاريخ تحرير الوثيقة": [
+"Ort und Datum der Ausstellung",
+"Place and date of issue"
+],
+"ختم المرسل": [
+"Stempel des Absenders",
+"Sender's stamp"
+],
+"ختم الناقل": [
+"Stempel des Frachtführers",
+"Carrier's stamp"
+],
+"ختم شركتك.": [
+"Stempel deiner Firma.",
+"Your company's stamp."
+],
+"المستلم يكتب المكان والتاريخ والساعة.": [
+"Der Empfänger trägt Ort, Datum und Uhrzeit ein.",
+"The consignee writes the place, date and time."
+],
+"توقيعك بعد أن تتحقق من البضاعة.": [
+"Deine Unterschrift, nachdem du die Ladung geprüft hast.",
+"Your signature after checking the goods."
+],
+"توقيع المستلم وختمه": [
+"Unterschrift und Stempel des Empfängers",
+"Consignee's signature and stamp"
+],
+"لا تغادر بدون توقيع المستلم.": [
+"Fahr nicht ohne Unterschrift des Empfängers weg.",
+"Do not leave without the consignee's signature."
+],
+"المسافة الكاملة مع نقاط عبور الحدود": [
+"Gesamtentfernung mit Grenzübergängen",
+"Total distance with border crossings"
+],
+"من أين إلى أين، وكم كيلومتراً.": [
+"Von wo nach wo und wie viele Kilometer.",
+"From where to where, and how many kilometres."
+],
+"رقم لوحة الشاحنة والمقطورة والحمولة المسموحة": [
+"Kennzeichen von LKW und Anhänger, Nutzlast",
+"Truck and trailer plates, payload"
+],
+"حساب أجرة النقل": [
+"Berechnung des Beförderungsentgelts",
+"Freight calculation"
+],
+"وفي الأسفل يُعلَّم نوع النقل: داخلي، ثنائي، داخل الاتحاد الأوروبي، أو CEMT.": [
+"Unten wird die Verkehrsart angekreuzt: National, Bilateral, EU oder CEMT.",
+"At the bottom the type of transport is ticked: national, bilateral, EU or CEMT."
+],
+"رقم الإذن": [
+"Nummer der Erlaubnis",
+"Permit number"
+],
+"الولاية": [
+"Bundesland",
+"Federal state"
+],
+"الولاية الألمانية التي أصدرت الإذن.": [
+"Das Bundesland, das die Erlaubnis erteilt hat.",
+"The German state that issued the permit."
+],
+"الجهة المختصة": [
+"Zuständige Behörde",
+"Issuing authority"
+],
+"الشركة": [
+"Unternehmer",
+"Company"
+],
+"اسم الشركة وشكلها القانوني وعنوانها. يجب أن تكون الشركة التي تعمل لها.": [
+"Name, Rechtsform und Anschrift der Firma. Es muss die Firma sein, für die du fährst.",
+"Company name, legal form and address. It must be the company you drive for."
+],
+"الأساس القانوني": [
+"Rechtsgrundlage",
+"Legal basis"
+],
+"يُمنح الإذن للنقل التجاري للبضائع حسب المادة 3 من قانون نقل البضائع.": [
+"Die Erlaubnis für den gewerblichen Güterkraftverkehr wird nach § 3 GüKG erteilt.",
+"The permit for commercial road haulage is granted under § 3 of the Road Haulage Act."
+],
+"شروط أو قيود إن وُجدت.": [
+"Auflagen oder Beschränkungen, falls vorhanden.",
+"Conditions or restrictions, if any."
+],
+"احملها معك في كل رحلة": [
+"Bei jeder Fahrt mitführen",
+"Carry it on every trip"
+],
+"أعطها للمراقب عند الطلب. لا يجوز نقلها إلى شركة أخرى.": [
+"Bei Kontrollen auf Verlangen aushändigen. Sie ist nicht übertragbar.",
+"Hand it to inspectors on request. It cannot be transferred to another company."
+],
+"إذا تغيرت بيانات الشركة": [
+"Wenn sich Firmendaten ändern",
+"If company details change"
+],
+"تُعاد الوثيقة الأصلية والنسخ إلى الجهة لتصحيحها.": [
+"Original und Ausfertigungen müssen der Behörde zur Berichtigung vorgelegt werden.",
+"The original and copies go back to the authority to be corrected."
+],
+"غير محدودة، أو محدودة من تاريخ إلى تاريخ. تأكد أنها لم تنتهِ.": [
+"Unbefristet oder befristet von … bis … Prüfe, dass sie nicht abgelaufen ist.",
+"Unlimited, or limited from one date to another. Check that it has not expired."
+],
+"توقيع الجهة وختمها الرسمي": [
+"Unterschrift und Dienstsiegel der Behörde",
+"Authority's signature and official seal"
+],
+"صالح حتى تاريخ": [
+"Gültig bis",
+"Valid until"
+],
+"آخر يوم يقبل فيه مكتب جمارك الانطلاق الدفتر.": [
+"Letzter Tag, an dem die Abgangszollstelle das Carnet annimmt.",
+"Last day the customs office of departure accepts the carnet."
+],
+"الجهة التي أصدرته": [
+"Ausgegeben von",
+"Issued by"
+],
+"الجمعية الوطنية. في ألمانيا: BGL.": [
+"Der nationale Verband. In Deutschland: BGL.",
+"The national association. In Germany: BGL."
+],
+"صاحب الدفتر": [
+"Inhaber",
+"Holder"
+],
+"الشركة: الاسم والعنوان والبلد ورقمها.": [
+"Die Firma: Name, Anschrift, Land und Kennnummer.",
+"The company: name, address, country and ID number."
+],
+"توقيع الجمعية المصدرة وختمها": [
+"Unterschrift und Stempel des Verbands",
+"Signature and stamp of the issuing association"
+],
+"توقيع الأمانة الدولية": [
+"Unterschrift der internationalen Organisation",
+"Signature of the international organisation"
+],
+"منظمة IRU.": [
+"Die IRU.",
+"The IRU."
+],
+"بلد الانطلاق": [
+"Abgangsland",
+"Country of departure"
+],
+"بلد الوصول": [
+"Bestimmungsland",
+"Country of destination"
+],
+"أرقام لوحات المركبات": [
+"Kennzeichen der Fahrzeuge",
+"Vehicle registration numbers"
+],
+"الشاحنة والمقطورة.": [
+"LKW und Anhänger.",
+"Truck and trailer."
+],
+"شهادة صلاحية المركبة للختم الجمركي": [
+"Zulassungsbescheinigung für den Zollverschluss",
+"Certificate of approval for customs sealing"
+],
+"رقمها وتاريخها. بدونها لا يجوز نقل TIR.": [
+"Nummer und Datum. Ohne sie kein TIR-Transport.",
+"Its number and date. Without it, no TIR transport."
+],
+"أرقام الحاويات": [
+"Containernummern",
+"Container numbers"
+],
+"إن وُجدت.": [
+"Falls vorhanden.",
+"If any."
+],
+"توقيع صاحب الدفتر وختمه": [
+"Unterschrift und Stempel des Inhabers",
+"Holder's signature and stamp"
+],
+"الخانات ذات الإطار السميك يملؤها الناقل. الخانات من 1 إلى 15، و21 و22، يملؤها المرسل أو تحت مسؤوليته. هذا مكتوب على الهامش الأيسر للنموذج.": [
+"Fett umrandete Felder füllt der Frachtführer aus. Felder 1 bis 15 sowie 21 und 22 füllt der Absender aus oder sie werden unter seiner Verantwortung ausgefüllt. Das steht am linken Rand des Formulars.",
+"Boxes with a bold frame are filled in by the carrier. Boxes 1 to 15, and 21 and 22, are filled in by the sender or under his responsibility. This is printed on the left margin of the form."
+],
+"لكل نسخة لون، ولكل لون صاحب. في هذا النموذج: البيضاء فاتورة لصاحب الطلب، والخضراء للناقل، والزرقاء للمستلم، والحمراء للمرسل. في نماذج أخرى يختلف الترتيب، فانظر إلى ما هو مطبوع على الهامش.": [
+"Jede Ausfertigung hat eine Farbe und einen Empfänger. Bei diesem Formular: weiß als Rechnung für den Auftraggeber, grün für den Frachtführer, blau für den Empfänger, rot für den Absender. Bei anderen Formularen kann die Reihenfolge anders sein – schau auf den Rand.",
+"Each copy has a colour and an owner. On this form: white is the invoice for the client, green for the carrier, blue for the consignee, red for the sender. Other forms may differ, so check the margin."
+],
+"أي ورقة تحتاج حسب نوع النقل": [
+"Welche Papiere je nach Verkehrsart",
+"Which papers for which type of transport"
+],
+"تغيّر مهم منذ 27.02.2026:": [
+"Wichtige Änderung seit 27.02.2026:",
+"Important change since 27.02.2026:"
+],
+"ألغت ألمانيا الإذن الوطني": [
+"Deutschland hat die nationale Erlaubnis abgeschafft",
+"Germany abolished the national permit"
+],
+"صارت رخصة الاتحاد الأوروبي هي الأساس للنقل داخل ألمانيا وبين الدول. الإذن القديم يبقى صالحاً حتى نهاية مدته، والإذن غير المحدود صالح حتى 27.02.2036.": [
+"Grundlage für Inlands- und grenzüberschreitenden Verkehr ist jetzt die EU-Gemeinschaftslizenz. Alte Erlaubnisse gelten bis zum Ende ihrer Befristung, unbefristete bis 27.02.2036.",
+"The EU Community licence is now the basis for domestic and cross-border transport. Old permits stay valid until they expire; unlimited ones until 27.02.2036."
+],
+"نقل تجاري داخل ألمانيا": [
+"Gewerblicher Verkehr in Deutschland",
+"Commercial transport within Germany"
+],
+"نسخة مصدّقة من رخصة الاتحاد الأوروبي، أو الإذن الألماني القديم إذا كان ما زال صالحاً.": [
+"Beglaubigte Kopie der Gemeinschaftslizenz oder die alte Erlaubnis, solange sie gilt.",
+"Certified copy of the EU licence, or the old German permit while still valid."
+],
+"ورقة مرافقة فيها البضاعة ومكان التحميل والتفريغ وصاحب الطلب.": [
+"Begleitpapier mit Gut, Be- und Entladeort und Auftraggeber.",
+"Accompanying document with the goods, loading and unloading place, and client."
+],
+"إثبات تأمين المسؤولية": [
+"Versicherungsnachweis",
+"Proof of liability insurance"
+],
+"نقل بين دول الاتحاد الأوروبي وEWR وسويسرا": [
+"Verkehr zwischen EU, EWR und Schweiz",
+"Transport between EU, EEA and Switzerland"
+],
+"نسخة مصدّقة من رخصة الاتحاد الأوروبي.": [
+"Beglaubigte Kopie der Gemeinschaftslizenz.",
+"Certified copy of the EU licence."
+],
+"بوليصة الشحن CMR.": [
+"CMR-Frachtbrief.",
+"CMR consignment note."
+],
+"السائق من خارج الاتحاد الأوروبي: شهادة السائق.": [
+"Fahrer aus Drittstaaten: Fahrerbescheinigung.",
+"Drivers from outside the EU: driver attestation."
+],
+"نقل إلى دولة خارج": [
+"Verkehr in ein Land außerhalb des",
+"Transport to a country outside the"
+],
+"رخصة الاتحاد الأوروبي، ومعها تصريح ثنائي بين الدولتين أو تصريح CEMT.": [
+"Gemeinschaftslizenz plus bilaterale Genehmigung oder CEMT-Genehmigung.",
+"EU licence plus a bilateral permit or a CEMT permit."
+],
+"وأوراق الجمارك، مثل T1 أو Carnet TIR.": [
+"und Zollpapiere, z. B. T1 oder Carnet TIR.",
+"and customs papers, e.g. T1 or Carnet TIR."
+],
+"بتصريح": [
+"Mit Genehmigung",
+"With permit"
+],
+"التصريح الرقمي مطبوعاً أو على الشاشة مع رمز QR.": [
+"Digitale Genehmigung als Ausdruck oder auf dem Bildschirm mit QR-Code.",
+"The digital permit, printed or on screen, with QR code."
+],
+"شهادات «EURO V الآمنة» أو «EURO VI الآمنة» للشاحنة والمقطورة.": [
+"Nachweise „EURO V sicher“ oder „EURO VI sicher“ für LKW und Anhänger.",
+"“EURO V safe” or “EURO VI safe” certificates for truck and trailer."
+],
+"نقل الشركة لبضاعتها هي": [
+"Werkverkehr (eigene Güter)",
+"Own-account transport (company's own goods)"
+],
+"لا يحتاج رخصة نقل ولا تأمين نقل": [
+"Keine Erlaubnis und keine Güterschadenversicherung nötig",
+"No haulage licence and no haulage insurance needed"
+],
+"لكن قوانين القيادة والراحة والتاكوغراف تبقى كما هي.": [
+"Lenk- und Ruhezeiten und Fahrtenschreiber gelten trotzdem.",
+"But driving and rest rules and the tachograph still apply."
+],
+"لا تغلّف هذه الوثائق بالبلاستيك.": [
+"Diese Dokumente nicht laminieren.",
+"Do not laminate these documents."
+],
+"الرخصة والنسخ المصدّقة ممنوع تغليفها حسب": [
+"Lizenz und beglaubigte Kopien dürfen nicht eingeschweißt werden, nach",
+"The licence and certified copies must not be laminated, under"
+],
+"بعض الوثائق يجوز إظهارها رقمياً على الشاشة، فقط إذا سمح القانون بذلك لهذه الوثيقة. المصادر:": [
+"Manche Dokumente dürfen digital auf dem Bildschirm gezeigt werden, aber nur, wenn das Gesetz es für dieses Dokument erlaubt. Quellen:",
+"Some documents may be shown digitally on a screen, but only where the law allows it for that document. Sources:"
+],
+"، IHK.": [
+", IHK.",
+", IHK."
+],
+"الإذن الألماني القديم للنقل التجاري": [
+"Die alte deutsche Erlaubnisurkunde",
+"The old German haulage permit"
+],
+"كان هذا الإذن للنقل التجاري داخل ألمانيا. منذ 27.02.2026 لا تصدر ألمانيا إذناً جديداً منه، لكن الإذن الموجود يبقى صالحاً حتى نهاية مدته، والإذن غير المحدود حتى 27.02.2036. إذا كان معك، تحتاج النسخة المخصصة لشاحنتك": [
+"Diese Erlaubnis galt für den gewerblichen Verkehr in Deutschland. Seit 27.02.2026 wird sie nicht mehr neu erteilt. Bestehende Erlaubnisse gelten bis zum Ende ihrer Befristung, unbefristete bis 27.02.2036. Im LKW brauchst du die Ausfertigung für dein Fahrzeug",
+"This permit was for commercial transport within Germany. Since 27.02.2026 no new ones are issued. Existing permits stay valid until they expire; unlimited ones until 27.02.2036. In the truck you need the copy issued for your vehicle"
+],
+"دفتر Carnet TIR للعبور الجمركي": [
+"Carnet TIR für das Zollversandverfahren",
+"Carnet TIR for customs transit"
+],
+"ما هو؟": [
+"Was ist das?",
+"What is it?"
+],
+"دفتر جمركي دولي. البضاعة تُختم في الشاحنة عند جمارك الانطلاق، وتعبر الحدود بدون فتح ولا دفع رسوم جمركية في دول العبور، حتى جمارك الوصول. الاتحاد الأوروبي كله يُحسب منطقة واحدة في نظام TIR.": [
+"Ein internationales Zolldokument. Die Ladung wird bei der Abgangszollstelle verplombt und fährt ohne Öffnen und ohne Zollabgaben in den Transitländern bis zur Bestimmungszollstelle. Die EU gilt im TIR-Verfahren als ein Gebiet.",
+"An international customs document. The load is sealed at the customs office of departure and crosses borders without being opened and without customs duties in transit countries, up to the office of destination. The whole EU counts as one territory in TIR."
+],
+"الأوراق في الدفتر:": [
+"Die Blätter im Carnet:",
+"Pages in the carnet:"
+],
+"كل ورقة بيضاء معها ورقة خضراء. يوجد دفتر من 4 أو 6 أو 14 أو 20 ورقة. يُستعمل زوج لكل مكان تحميل أو تفريغ ولكل حدود خارج الاتحاد الأوروبي. وفي الدفتر أيضاً بيان البضاعة ومحضر للحوادث.": [
+"Immer ein weißes und ein grünes Blatt gehören zusammen. Es gibt Carnets mit 4, 6, 14 oder 20 Blättern. Ein Paar wird für jede Be- und Entladestelle und jeden Grenzübergang außerhalb der EU gebraucht. Dazu gehören das Warenmanifest und ein Protokoll für Zwischenfälle.",
+"One white and one green page always belong together. Carnets have 4, 6, 14 or 20 pages. One pair is used for each loading or unloading place and each border outside the EU. It also contains the goods manifest and an incident report."
+],
+"دورك كسائق:": [
+"Deine Aufgabe als Fahrer:",
+"Your role as driver:"
+],
+"لا تكسر الختم الجمركي. توقف عند كل مكتب جمارك في الطريق المحدد. الشاحنة تحمل لوحة زرقاء مكتوب عليها TIR، ومعها شهادة أن صندوقها صالح للختم.": [
+"Den Zollverschluss nicht beschädigen. An jeder Zollstelle auf der festgelegten Route halten. Der LKW trägt eine blaue TIR-Tafel und hat eine Zulassung für den Zollverschluss.",
+"Do not break the customs seal. Stop at every customs office on the set route. The truck carries a blue TIR plate and a certificate that its load space can be sealed."
+],
+"تصريح": [
+"CEMT-Genehmigung:",
+"CEMT permit:"
+],
+"تصريح نقل بين 43 دولة أوروبية. يُعطى للشركة، ولا يجوز نقله إلى شركة أخرى.": [
+"ist eine Genehmigung für Transporte zwischen 43 Ländern. Sie wird für die Firma ausgestellt und ist nicht übertragbar.",
+"is a permit for transport between 43 countries. It is issued to the company and cannot be transferred."
+],
+"منذ 2026 صار رقمياً فقط.": [
+"Seit 2026 nur noch digital.",
+"Digital only since 2026."
+],
+"لم يعد هناك تصريح ورقي ولا دفتر رحلات أخضر. في الشاحنة: مستند من المنصة الرقمية فيه رمز QR وآخر الرحلات المسجلة، مطبوعاً أو على الشاشة.": [
+"Es gibt keine Papiergenehmigung und kein grünes Fahrtenberichtheft mehr. Im LKW: ein Dokument aus der digitalen Plattform mit QR-Code und den letzten Fahrten, ausgedruckt oder auf dem Bildschirm.",
+"There is no paper permit and no green logbook any more. In the truck: a document from the digital platform with a QR code and the latest trips, printed or on screen."
+],
+"بعد الخروج من بلد الشركة: حتى 3 رحلات محمّلة بين دول CEMT، ثم العودة إلى بلد الشركة.": [
+"Nach Verlassen des Heimatlandes: bis zu 3 beladene Fahrten zwischen CEMT-Ländern, danach zurück ins Heimatland.",
+"After leaving the home country: up to 3 loaded trips between CEMT countries, then back to the home country."
+],
+"ممنوع النقل داخل دولة أجنبية واحدة، وممنوع النقل إلى دولة ليست في CEMT.": [
+"Keine Kabotage und keine Fahrten in Nicht-CEMT-Länder.",
+"No cabotage and no trips to non-CEMT countries."
+],
+"النمسا واليونان وإيطاليا: أول رحلة من بلد الشركة يجب أن تكون محمّلة.": [
+"Österreich, Griechenland und Italien: Die erste Fahrt aus dem Heimatland muss beladen sein.",
+"Austria, Greece and Italy: the first trip from the home country must be loaded."
+],
+"مع التصريح: شهادات أن الشاحنة والمقطورة «EURO V آمنة» أو «EURO VI آمنة».": [
+"Dazu: Nachweise „EURO V sicher“ oder „EURO VI sicher“ für LKW und Anhänger.",
+"With it: certificates that truck and trailer are “EURO V safe” or “EURO VI safe”."
+],
+"المصادر: ITF، IHK، BAV.": [
+"Quellen: ITF, IHK, BAV.",
+"Sources: ITF, IHK, BAV."
+],
+"الدول: الاتحاد الأوروبي وEWR وCEMT و": [
+"Länder: EU, EWR, CEMT und ",
+"Countries: EU, EEA, CEMT and "
+],
+"الاتحاد الأوروبي (27 دولة):": [
+"Europäische Union (27 Länder):",
+"European Union (27 countries):"
+],
+"النمسا، بلجيكا، بلغاريا، كرواتيا، قبرص، التشيك، الدنمارك، إستونيا، فنلندا، فرنسا، ألمانيا، اليونان، المجر، أيرلندا، إيطاليا، لاتفيا، ليتوانيا، لوكسمبورغ، مالطا، هولندا، بولندا، البرتغال، رومانيا، سلوفاكيا، سلوفينيا، إسبانيا، السويد.": [
+"Österreich, Belgien, Bulgarien, Kroatien, Zypern, Tschechien, Dänemark, Estland, Finnland, Frankreich, Deutschland, Griechenland, Ungarn, Irland, Italien, Lettland, Litauen, Luxemburg, Malta, Niederlande, Polen, Portugal, Rumänien, Slowakei, Slowenien, Spanien, Schweden.",
+"Austria, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Latvia, Lithuania, Luxembourg, Malta, Netherlands, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden."
+],
+"، المنطقة الاقتصادية الأوروبية:": [
+", Europäischer Wirtschaftsraum:",
+", European Economic Area:"
+],
+"دول الاتحاد الأوروبي، ومعها آيسلندا وليختنشتاين والنرويج. رخصة الاتحاد الأوروبي تكفي فيها.": [
+"EU-Länder plus Island, Liechtenstein und Norwegen. Die Gemeinschaftslizenz reicht dort.",
+"EU countries plus Iceland, Liechtenstein and Norway. The EU licence is enough there."
+],
+"سويسرا:": [
+"Schweiz:",
+"Switzerland:"
+],
+"ليست في الاتحاد الأوروبي ولا في EWR، لكن رخصة الاتحاد الأوروبي مقبولة فيها بسبب اتفاق النقل البري.": [
+"Nicht in der EU und nicht im EWR, aber die Gemeinschaftslizenz wird wegen des Landverkehrsabkommens anerkannt.",
+"Not in the EU or EEA, but the EU licence is accepted there under the land transport agreement."
+],
+"دول CEMT (43 دولة):": [
+"CEMT-Länder (43):",
+"CEMT countries (43):"
+],
+"ألبانيا، أرمينيا، النمسا، أذربيجان، بيلاروسيا، بلجيكا، البوسنة والهرسك، بلغاريا، كرواتيا، التشيك، الدنمارك، إستونيا، فنلندا، فرنسا، جورجيا، ألمانيا، اليونان، المجر، أيرلندا، إيطاليا، لاتفيا، ليختنشتاين، ليتوانيا، لوكسمبورغ، مالطا، مولدوفا، الجبل الأسود، هولندا، مقدونيا الشمالية، النرويج، بولندا، البرتغال، رومانيا، روسيا، صربيا، سلوفاكيا، سلوفينيا، إسبانيا، السويد، سويسرا، تركيا، أوكرانيا، المملكة المتحدة.": [
+"Albanien, Armenien, Österreich, Aserbaidschan, Belarus, Belgien, Bosnien und Herzegowina, Bulgarien, Kroatien, Tschechien, Dänemark, Estland, Finnland, Frankreich, Georgien, Deutschland, Griechenland, Ungarn, Irland, Italien, Lettland, Liechtenstein, Litauen, Luxemburg, Malta, Moldau, Montenegro, Niederlande, Nordmazedonien, Norwegen, Polen, Portugal, Rumänien, Russland, Serbien, Slowakei, Slowenien, Spanien, Schweden, Schweiz, Türkei, Ukraine, Vereinigtes Königreich.",
+"Albania, Armenia, Austria, Azerbaijan, Belarus, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Czechia, Denmark, Estonia, Finland, France, Georgia, Germany, Greece, Hungary, Ireland, Italy, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Moldova, Montenegro, Netherlands, North Macedonia, Norway, Poland, Portugal, Romania, Russia, Serbia, Slovakia, Slovenia, Spain, Sweden, Switzerland, Türkiye, Ukraine, United Kingdom."
+],
+"اتفاقية TIR فيها 77 طرفاً، منها الاتحاد الأوروبي ودوله. يمكن بدء نقل TIR في دول الاتحاد الأوروبي وفي هذه الدول: ألبانيا، أرمينيا، أذربيجان، بيلاروسيا، البوسنة والهرسك، الصين، مصر، جورجيا، المملكة المتحدة، الهند، إيران، العراق، إسرائيل، الأردن، كازاخستان، الكويت، قيرغيزستان، لبنان، مولدوفا، منغوليا، الجبل الأسود، المغرب، مقدونيا الشمالية، النرويج، عُمان، باكستان، فلسطين، قطر، روسيا، صربيا، سويسرا، سوريا، طاجيكستان، تونس، تركمانستان، تركيا، أوكرانيا، أوزبكستان.": [
+"Das TIR-Übereinkommen hat 77 Vertragsparteien, darunter die EU und ihre Länder. Ein TIR-Transport kann in den EU-Ländern und in diesen Ländern beginnen: Albanien, Armenien, Aserbaidschan, Belarus, Bosnien und Herzegowina, China, Ägypten, Georgien, Vereinigtes Königreich, Indien, Iran, Irak, Israel, Jordanien, Kasachstan, Kuwait, Kirgisistan, Libanon, Moldau, Mongolei, Montenegro, Marokko, Nordmazedonien, Norwegen, Oman, Pakistan, Palästina, Katar, Russland, Serbien, Schweiz, Syrien, Tadschikistan, Tunesien, Turkmenistan, Türkei, Ukraine, Usbekistan.",
+"The TIR Convention has 77 parties, including the EU and its countries. A TIR transport can start in the EU countries and in these countries: Albania, Armenia, Azerbaijan, Belarus, Bosnia and Herzegovina, China, Egypt, Georgia, United Kingdom, India, Iran, Iraq, Israel, Jordan, Kazakhstan, Kuwait, Kyrgyzstan, Lebanon, Moldova, Mongolia, Montenegro, Morocco, North Macedonia, Norway, Oman, Pakistan, Palestine, Qatar, Russia, Serbia, Switzerland, Syria, Tajikistan, Tunisia, Turkmenistan, Türkiye, Ukraine, Uzbekistan."
+],
+"العقوبات الأوروبية قد تمنع بعض الرحلات، مثلاً إلى روسيا وبيلاروسيا. اسأل شركتك قبل الرحلة.": [
+"EU-Sanktionen können manche Fahrten verbieten, z. B. nach Russland und Belarus. Frag vorher deine Firma.",
+"EU sanctions may forbid some trips, e.g. to Russia and Belarus. Ask your company before the trip."
+],
+"المصادر: ITF (قائمة CEMT)، الجمارك النرويجية (قائمة TIR، تحديث 27.11.2025)، المفوضية الأوروبية.": [
+"Quellen: ITF (CEMT-Liste), norwegischer Zoll (TIR-Liste, Stand 27.11.2025), EU-Kommission.",
+"Sources: ITF (CEMT list), Norwegian Customs (TIR list, updated 27.11.2025), European Commission."
+],
+"وثيقة البضائع الخطرة في النقل البحري": [
+"Gefahrgut-Dokument für den Seeverkehr",
+"Dangerous goods document for sea transport"
+],
+"تحتاجها إذا ركبت الشاحنة مع بضائع خطرة على عبّارة أو سفينة. هي حسب قانون البحر": [
+"Du brauchst es, wenn der LKW mit Gefahrgut auf eine Fähre oder ein Schiff fährt. Es gilt nach dem Seerecht",
+"You need it if the truck with dangerous goods goes on a ferry or ship. It follows the sea rules of the"
+],
+"، وليست حسب ADR.": [
+", nicht nach ADR.",
+", not ADR."
+],
+"بيان المرسل:": [
+"Erklärung des Versenders:",
+"Shipper's declaration:"
+],
+"البضاعة موصوفة بالاسم الصحيح، ومصنّفة ومغلّفة ومعلّمة حسب القوانين. يوقّعه المرسل.": [
+"Die Ladung ist mit dem richtigen Namen beschrieben und vorschriftsmäßig klassifiziert, verpackt und gekennzeichnet. Der Versender unterschreibt.",
+"The goods are described by their proper name and are classified, packed and marked according to the rules. The shipper signs."
+],
+"شهادة تحميل الحاوية أو المركبة:": [
+"Container-/Fahrzeug-Packzertifikat:",
+"Container/vehicle packing certificate:"
+],
+"يوقّعها من حمّل البضاعة، ويؤكد أن التحميل كان حسب القواعد.": [
+"Unterschreibt, wer beladen hat, und bestätigt damit das vorschriftsmäßige Packen.",
+"Signed by whoever loaded the goods, confirming they were packed according to the rules."
+],
+"فيها: الاسم الصحيح للمادة، فئة IMO، رقم UN، مجموعة التعبئة، الكمية، نقطة الاشتعال، رقم بطاقة الطوارئ EmS، وإن كانت المادة ملوّثة للبحر.": [
+"Darin: richtiger technischer Name, IMO-Klasse, UN-Nummer, Verpackungsgruppe, Menge, Flammpunkt, EmS-Nummer und ob es ein Meeresschadstoff ist.",
+"It contains: proper shipping name, IMO class, UN number, packing group, quantity, flashpoint, EmS number, and whether the substance is a marine pollutant."
+],
+"تملؤها الشركة المرسلة. أنت تتأكد أنها موجودة وموقّعة قبل الصعود إلى العبّارة.": [
+"Die Versandfirma füllt es aus. Du prüfst vor der Fähre, dass es da und unterschrieben ist.",
+"The shipping company fills it in. You check it is there and signed before boarding the ferry."
+],
+"تصريح النقل بين الدول": [
+"Genehmigung für Transporte zwischen Ländern:",
+"Permit for transport between countries:"
 ]
 }
