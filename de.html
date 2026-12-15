@@ -828,7 +828,10 @@ function restStart(){return T.mode==='break'?T.since:T.mode==='off'?(T.restFrom|
 function restEl(now){const rs=restStart();if(!rs)return 0;return Math.max(0,now-rs-(T.ft||0)-(T.fi?now-T.fi:0))}
 function ferryOK(){return(T.fn||0)<=2&&(T.ft||0)+(T.fi?Date.now()-T.fi:0)<=H}
 /* limits: EU 561/2006 (driving) + ArbZG §4/§21a (work) */
-function lims(){const x=cur(),dayMax=(T.ext?10:9)*H;return{...x,cl:4.5*H-x.c,dl:dayMax-x.d,wl:6*H-x.wc,wdl:10*H-x.wd,dayMax,
+/* driving more than 9 h automatically uses one of the two 10-hour days of the week (Art. 6 (1) Reg. 561/2006), if one is left */
+function autoExt(){if(T.ext)return false;const d=cur().d;if(d<=9*H)return false;return weekStats().ext-1<2}
+const extOn=()=>T.ext||autoExt();
+function lims(){const x=cur(),dayMax=(extOn()?10:9)*H;return{...x,cl:4.5*H-x.c,dl:dayMax-x.d,wl:6*H-x.wc,wdl:10*H-x.wd,dayMax,
  needP:x.wd>9*H?45*M:x.wd>6*H?30*M:0}}
 function wtSync(){try{if(!T.start)return;const k=ymd(new Date(T.start)),r=WT.days[k];if(r&&r.auto===false)return;const x=cur(),e=ISW(T.mode)?Date.now():(T.lastW||T.start);
  WT.days[k]={s:hm(T.start),e:hm(e),p:Math.round(x.wp/M),b:Math.round(x.av/M),w:Math.round(x.wd/M),auto:true};store.set('lkw-work',WT)}catch(e){}}
@@ -886,7 +889,7 @@ function overHTML(L){if(!ISW(T.mode))return'';const o=[];const R=restDL();
  else if(R&&!R.team&&R.n>R.a&&!T.sp3){const red=weekStats().red;
   if(red>=3)o.push(`<b>⚠ Die Zeit für eine regelmäßige tägliche Ruhezeit (11 Stunden) ist vorbei</b><br>Eine reduzierte Ruhezeit ist jetzt nicht erlaubt. Seit der letzten wöchentlichen Ruhezeit genommen: ${red} von 3. Halte am nächsten sicheren Ort an und beginne die Tagesruhezeit.`);
   else o.push(`<b>⚠ Eine regelmäßige tägliche Ruhezeit (11 Stunden) ist nicht mehr rechtzeitig möglich</b><br>Es bleibt nur die reduzierte Ruhezeit (9 Stunden). Sie muss beginnen vor <bdi dir="ltr">${hm(R.b)}</bdi>. Genommen: ${red} von 3 reduzierten Ruhezeiten seit der letzten wöchentlichen Ruhezeit.`)}
- if(T.mode==='drive'&&L.dl<0)o.push(`<b>⚠ Tageslenkzeit überschritten (${T.ext?10:9} Stunden)</b><br>Überschreitung: ${durTxt(L.dl)}. Halte am nächsten sicheren Ort an und beginne die Tagesruhezeit.`);
+ if(T.mode==='drive'&&L.dl<0)o.push(`<b>⚠ Tageslenkzeit überschritten (${extOn()?10:9} Stunden)</b><br>Überschreitung: ${durTxt(L.dl)}. Halte am nächsten sicheren Ort an und beginne die Tagesruhezeit.`);
  else if(L.c>4.5*H)o.push(`<b>⚠ Du fährst über die erlaubte Zeit hinaus</b><br>Du bist mehr als 4,5 Stunden ohne ausreichende Pause gefahren. Überschreitung: ${durTxt(L.cl)}. Halte am nächsten sicheren Ort an. Nötige Pause: ${T.split?30:45} Minuten.`);
  if(L.wl<0)o.push(`<b>⚠ Du arbeitest mehr als 6 Stunden ohne Pause</b><br>Überschreitung: ${durTxt(L.wl)}. Mach jetzt eine Pause. Insgesamt 30 Minuten am Tag, 45 Minuten bei mehr als 9 Stunden Arbeit. Teilen in Abschnitte von mindestens 15 Minuten ist erlaubt.`);
  if(L.wdl<0)o.push(`<b>⚠ Tägliche Arbeitszeit überschritten (10 Stunden)</b><br>Überschreitung: ${durTxt(L.wdl)}.`);
@@ -910,6 +913,7 @@ function timerHTML(){const L=lims(),{c,d,b,wc,wd}=L;
  if(T.mode==='avail')hint.push('Bereitschaft: Warten, dessen Dauer vorher bekannt ist. Zählt weder als Arbeit noch als Pause.');
  if(resting&&(T.mode==='off'||rb>=3*H))hint.push(`Tägliche Ruhezeit: bisher ${fmt(rb)}. Regelmäßig sind 11 Stunden am Stück, reduziert 9 Stunden.`+(rb>=3*H&&rb<9*H&&!T.sp3?' Wenn du jetzt weiterarbeitest, zählt diese Pause als erster Teil (3 Stunden) einer aufgeteilten Tagesruhezeit. Der zweite Teil muss mindestens 9 Stunden dauern.':''));
  if(T.team)hint.push('Mehrfahrerbetrieb: Die tägliche Ruhezeit beträgt mindestens 9 Stunden und muss innerhalb von 30 Stunden nach dem Ende der letzten Ruhezeit genommen sein. Die 45-Minuten-Pause darfst du im fahrenden Lkw machen, wenn du den Fahrer dabei nicht unterstützt. Für die Zeit neben dem Fahrer während der Fahrt tippe auf «Warten (Bereitschaft)».');
+ if(autoExt())hint.push(`Du bist heute mehr als 9 Stunden gefahren. Damit ist dieser Tag automatisch einer der zwei erlaubten 10-Stunden-Tage der Woche (${Math.min(2,weekStats().ext)} von 2). Deine Grenze heute: 10 Stunden.`);
  if(T.sp3&&!resting)hint.push(`Du hast den ersten Teil der aufgeteilten Tagesruhezeit gemacht (3 Stunden oder mehr). Der zweite Teil: mindestens 9 Stunden am Stück.`);
  let fer='';if(resting){if(!T.fer)fer=`<button class="btn" id="feron" style="width:100%;margin-top:8px">🚢 Ich ruhe auf einer Fähre oder im Zug</button>`;
   else{const ftn=(T.ft||0)+(T.fi?now-T.fi:0),ok=ferryOK();
@@ -920,12 +924,12 @@ function timerHTML(){const L=lims(),{c,d,b,wc,wd}=L;
  const RD=restDL();
  return`<div class="card" id="timer"><div class="row" style="justify-content:space-between;align-items:center"><span class="status">${st}</span><span class="mut">Lenk- und Arbeitszeituhr</span></div>
  <div class="gauge">${tile1}
- <div class="g ${cls(L.dl)}"><span class="mut">${L.dl<0?'Tageslenkzeit überschritten':'Restlenkzeit heute'} <span style="white-space:nowrap">(${T.ext?10:9} Stunden)</span></span><b>${L.dl<0?'+'+fmt(-L.dl):fmtUp(L.dl)}</b><div class="bar"><i style="width:${pc(d,L.dayMax)}%"></i></div></div></div>
+ <div class="g ${cls(L.dl)}"><span class="mut">${L.dl<0?'Tageslenkzeit überschritten':'Restlenkzeit heute'} <span style="white-space:nowrap">(${extOn()?10:9} Stunden)</span></span><b>${L.dl<0?'+'+fmt(-L.dl):fmtUp(L.dl)}</b><div class="bar"><i style="width:${pc(d,L.dayMax)}%"></i></div></div></div>
  <table class="mini" style="margin-top:8px"><tbody><tr><td>Lenkzeit seit letzter Pause</td><td class="num"><bdi dir="ltr">${fmt(c)} / 4:30</bdi></td></tr><tr><td>Arbeit am Stück (mit Fahren)</td><td class="num"><bdi dir="ltr">${fmt(wc)} / 6:00</bdi></td></tr><tr><td>Arbeitszeit heute</td><td class="num"><bdi dir="ltr">${fmt(wd)} / 10:00</bdi></td></tr>${RD&&!resting?`<tr><td>Tägliche Ruhezeit beginnen vor</td><td class="num">${RD.team?`<bdi dir="ltr">${hm(RD.b)}</bdi> (9 Std. innerhalb von 30 Stunden)`:T.sp3?`<bdi dir="ltr">${hm(RD.b)}</bdi> (2. Teil 9 Std.)`:`<bdi dir="ltr">${hm(RD.a)}</bdi> (11 Std.)<br>`+(red>=3?'9 Std.: nicht erlaubt':`<bdi dir="ltr">${hm(RD.b)}</bdi> (9 Std.)`)}</td></tr>`:''}<tr><td>Reduzierte Tagesruhezeiten seit der letzten Wochenruhezeit</td><td class="num">${red} / 3</td></tr></tbody></table>
  ${overHTML(L)}${parkAlert()}${hint.map(x=>`<p class="tip">${x}</p>`).join('')}${fer}
  <div class="two"><button class="btn pri" data-m="drive" aria-pressed="${T.mode==='drive'}">▶ Fahren</button><button class="btn" data-m="work" aria-pressed="${T.mode==='work'}">⚒ Andere Arbeit</button></div>
  <div class="row" style="margin-top:8px"><button class="btn yel" data-m="break" aria-pressed="${T.mode==='break'}">Pause</button><button class="btn" data-m="avail" aria-pressed="${T.mode==='avail'}">Warten (Bereitschaft)</button><button class="btn" data-m="off">Stopp</button></div>
- <div class="row" style="margin-top:8px"><button class="btn" id="ext">${T.ext?'10-Stunden-Tag ✓':'10-Stunden-Tag'} <span class="mut" style="font-size:13px">(${Math.min(2,typeof weekStats==='function'?weekStats().ext:0)}/2)</span></button><button class="btn" id="rst">Neuer Tag</button></div>
+ <div class="row" style="margin-top:8px"><button class="btn" id="ext">${extOn()?'10-Stunden-Tag ✓':'10-Stunden-Tag'} <span class="mut" style="font-size:13px">(${Math.min(2,typeof weekStats==='function'?weekStats().ext:0)}/2)</span></button><button class="btn" id="rst">Neuer Tag</button></div>
  <button class="btn" id="team" aria-pressed="${!!T.team}" style="width:100%;margin-top:8px">${T.team?'👥 Mehrfahrerbetrieb ✓':'👥 Mehrfahrerbetrieb (zwei Fahrer)'}</button>
  <a class="btn" href="#log" style="display:block;text-align:center;margin-top:8px">📋 Tagesprotokoll und Export</a>
  <button class="btn" id="wakebtn" aria-pressed="${store.get('lkw-wake',false)}" style="width:100%;margin-top:8px">${store.get('lkw-wake',false)?'🔆 Bildschirm bleibt an ✓':'🔅 Bildschirm anlassen'}</button>
@@ -1383,10 +1387,10 @@ const PARKTIPS=[
  'Fahrerhaus immer abschließen, auch beim Bezahlen an der Tankstelle. Fremden nicht sagen, was du geladen hast.',
  'Plane und Plomben nach der Pause prüfen. Bei Diebstahl 110 anrufen und nichts anfassen.'];
 const kmLeft=ms=>Math.max(0,Math.round(ms/H*(PL.v||65)));
-function parkAlert(){const{c,d}=cur(),cl=4.5*H-c,dl=(T.ext?10:9)*H-d,m=Math.min(cl,dl);
+function parkAlert(){const{c,d}=cur(),cl=4.5*H-c,dl=(extOn()?10:9)*H-d,m=Math.min(cl,dl);
  if(T.mode!=='drive'||m>45*M||m<0)return'';const which=dl<=cl?'Ende der Tageslenkzeit':'Pause';
  return`<a href="#park" class="tip" style="display:block;text-decoration:none;color:inherit;background:color-mix(in srgb,var(--red) 16%,transparent);border-color:var(--red)"><b>Noch ${fmt(m)} bis ${which}</b><br>etwa ${kmLeft(m)} km. Jetzt Parkplatz suchen →</a>`}
-function vPark(){const{c,d}=cur(),wl=weekStats().left*M,dd=(T.ext?10:9)*H-d,dl=Math.min(dd,wl),cl=Math.min(4.5*H-c,dl),byWeek=wl<dd;
+function vPark(){const{c,d}=cur(),wl=weekStats().left*M,dd=(extOn()?10:9)*H-d,dl=Math.min(dd,wl),cl=Math.min(4.5*H-c,dl),byWeek=wl<dd;
  const tile=(lbl,ms)=>`<div class="res"><span class="mut">${lbl}</span><div class="big">${kmLeft(ms)} km</div><span class="mut">${fmt(ms)} Lenkzeit</span></div>`;
  const top=dl<=0?`<div class="res bad"><span class="mut">${byWeek?'Lenkzeit für diese Woche ist aufgebraucht':'Lenkzeit für heute ist aufgebraucht'}</span><div class="big">0 km</div><span>Grenze überschritten um ${fmt(-dl)}</span></div><p class="tip">Halte am nächsten sicheren Ort an. Siehe unten: «Kein Parkplatz und die Zeit ist um».</p>`
   :4.5*H-c>=dl?tile(byWeek?'bis zum Ende der Wochenlenkzeit':'bis zum Ende der Tageslenkzeit',dl):`<div class="two">${tile('bis zur Pflichtpause',cl)}${tile(byWeek?'bis zum Ende der Wochenlenkzeit':'bis zum Ende der Tageslenkzeit',dl)}</div>`;

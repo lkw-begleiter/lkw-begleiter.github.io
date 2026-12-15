@@ -828,7 +828,10 @@ function restStart(){return T.mode==='break'?T.since:T.mode==='off'?(T.restFrom|
 function restEl(now){const rs=restStart();if(!rs)return 0;return Math.max(0,now-rs-(T.ft||0)-(T.fi?now-T.fi:0))}
 function ferryOK(){return(T.fn||0)<=2&&(T.ft||0)+(T.fi?Date.now()-T.fi:0)<=H}
 /* limits: EU 561/2006 (driving) + ArbZG §4/§21a (work) */
-function lims(){const x=cur(),dayMax=(T.ext?10:9)*H;return{...x,cl:4.5*H-x.c,dl:dayMax-x.d,wl:6*H-x.wc,wdl:10*H-x.wd,dayMax,
+/* driving more than 9 h automatically uses one of the two 10-hour days of the week (Art. 6 (1) Reg. 561/2006), if one is left */
+function autoExt(){if(T.ext)return false;const d=cur().d;if(d<=9*H)return false;return weekStats().ext-1<2}
+const extOn=()=>T.ext||autoExt();
+function lims(){const x=cur(),dayMax=(extOn()?10:9)*H;return{...x,cl:4.5*H-x.c,dl:dayMax-x.d,wl:6*H-x.wc,wdl:10*H-x.wd,dayMax,
  needP:x.wd>9*H?45*M:x.wd>6*H?30*M:0}}
 function wtSync(){try{if(!T.start)return;const k=ymd(new Date(T.start)),r=WT.days[k];if(r&&r.auto===false)return;const x=cur(),e=ISW(T.mode)?Date.now():(T.lastW||T.start);
  WT.days[k]={s:hm(T.start),e:hm(e),p:Math.round(x.wp/M),b:Math.round(x.av/M),w:Math.round(x.wd/M),auto:true};store.set('lkw-work',WT)}catch(e){}}
@@ -886,7 +889,7 @@ function overHTML(L){if(!ISW(T.mode))return'';const o=[];const R=restDL();
  else if(R&&!R.team&&R.n>R.a&&!T.sp3){const red=weekStats().red;
   if(red>=3)o.push(`<b>⚠ The time for a regular daily rest (11 hours) has passed</b><br>A reduced rest is not allowed now. Taken since the last weekly rest: ${red} of 3. Stop at the nearest safe place and start your daily rest.`);
   else o.push(`<b>⚠ A regular daily rest (11 hours) is no longer possible in time</b><br>Only the reduced rest (9 hours) is left, and it must start before <bdi dir="ltr">${hm(R.b)}</bdi>. Used: ${red} of 3 reduced rests since the last weekly rest.`)}
- if(T.mode==='drive'&&L.dl<0)o.push(`<b>⚠ Daily driving time exceeded (${T.ext?10:9} hours)</b><br>Exceeded by: ${durTxt(L.dl)}. Stop at the nearest safe place and start your daily rest.`);
+ if(T.mode==='drive'&&L.dl<0)o.push(`<b>⚠ Daily driving time exceeded (${extOn()?10:9} hours)</b><br>Exceeded by: ${durTxt(L.dl)}. Stop at the nearest safe place and start your daily rest.`);
  else if(L.c>4.5*H)o.push(`<b>⚠ You are driving beyond the permitted time</b><br>You have driven more than 4.5 hours without a sufficient break. Exceeded by: ${durTxt(L.cl)}. Stop at the nearest safe place. Break needed: ${T.split?30:45}  minutes.`);
  if(L.wl<0)o.push(`<b>⚠ You have worked more than 6 hours without a break</b><br>Exceeded by: ${durTxt(L.wl)}. Take a break now. In total 30 minutes a day, 45 minutes if you work more than 9 hours. It can be split into parts of at least 15 minutes.`);
  if(L.wdl<0)o.push(`<b>⚠ Daily working time exceeded (10 hours)</b><br>Exceeded by: ${durTxt(L.wdl)}.`);
@@ -910,6 +913,7 @@ function timerHTML(){const L=lims(),{c,d,b,wc,wd}=L;
  if(T.mode==='avail')hint.push('Availability: waiting whose length is known in advance. Counts as neither work nor break.');
  if(resting&&(T.mode==='off'||rb>=3*H))hint.push(`Daily rest: so far ${fmt(rb)}. Regular is 11 hours in a row, reduced is 9 hours.`+(rb>=3*H&&rb<9*H&&!T.sp3?' If you continue working now, this break counts as the first part (3 hours) of a split daily rest. The second part must be at least 9 hours.':''));
  if(T.team)hint.push('Two drivers: the daily rest is at least 9 hours and must be taken within 30 hours of the end of the last rest. You may take the 45-minute break in the moving truck if you do not help the driver. For the time sitting next to the driver while moving, tap «Waiting (availability)».');
+ if(autoExt())hint.push(`You have driven more than 9 hours today, so this day automatically counts as one of the two allowed 10-hour days of the week (${Math.min(2,weekStats().ext)} of 2). Your limit today is 10 hours.`);
  if(T.sp3&&!resting)hint.push(`You have taken the first part of the split daily rest (3 hours or more). The second part: at least 9 hours in a row.`);
  let fer='';if(resting){if(!T.fer)fer=`<button class="btn" id="feron" style="width:100%;margin-top:8px">🚢 I am resting on a ferry or train</button>`;
   else{const ftn=(T.ft||0)+(T.fi?now-T.fi:0),ok=ferryOK();
@@ -920,12 +924,12 @@ function timerHTML(){const L=lims(),{c,d,b,wc,wd}=L;
  const RD=restDL();
  return`<div class="card" id="timer"><div class="row" style="justify-content:space-between;align-items:center"><span class="status">${st}</span><span class="mut">Driving and work clock</span></div>
  <div class="gauge">${tile1}
- <div class="g ${cls(L.dl)}"><span class="mut">${L.dl<0?'Daily driving exceeded':'Driving left today'} <span style="white-space:nowrap">(${T.ext?10:9} hours)</span></span><b>${L.dl<0?'+'+fmt(-L.dl):fmtUp(L.dl)}</b><div class="bar"><i style="width:${pc(d,L.dayMax)}%"></i></div></div></div>
+ <div class="g ${cls(L.dl)}"><span class="mut">${L.dl<0?'Daily driving exceeded':'Driving left today'} <span style="white-space:nowrap">(${extOn()?10:9} hours)</span></span><b>${L.dl<0?'+'+fmt(-L.dl):fmtUp(L.dl)}</b><div class="bar"><i style="width:${pc(d,L.dayMax)}%"></i></div></div></div>
  <table class="mini" style="margin-top:8px"><tbody><tr><td>Driving since last break</td><td class="num"><bdi dir="ltr">${fmt(c)} / 4:30</bdi></td></tr><tr><td>Continuous work (incl. driving)</td><td class="num"><bdi dir="ltr">${fmt(wc)} / 6:00</bdi></td></tr><tr><td>Working time today</td><td class="num"><bdi dir="ltr">${fmt(wd)} / 10:00</bdi></td></tr>${RD&&!resting?`<tr><td>Start daily rest before</td><td class="num">${RD.team?`<bdi dir="ltr">${hm(RD.b)}</bdi> (9 h within 30 hours)`:T.sp3?`<bdi dir="ltr">${hm(RD.b)}</bdi> (2nd part 9 h)`:`<bdi dir="ltr">${hm(RD.a)}</bdi> (11 h)<br>`+(red>=3?'9 h: not allowed':`<bdi dir="ltr">${hm(RD.b)}</bdi> (9 h)`)}</td></tr>`:''}<tr><td>Reduced daily rests since the last weekly rest</td><td class="num">${red} / 3</td></tr></tbody></table>
  ${overHTML(L)}${parkAlert()}${hint.map(x=>`<p class="tip">${x}</p>`).join('')}${fer}
  <div class="two"><button class="btn pri" data-m="drive" aria-pressed="${T.mode==='drive'}">▶ Drive</button><button class="btn" data-m="work" aria-pressed="${T.mode==='work'}">⚒ Other work</button></div>
  <div class="row" style="margin-top:8px"><button class="btn yel" data-m="break" aria-pressed="${T.mode==='break'}">Break</button><button class="btn" data-m="avail" aria-pressed="${T.mode==='avail'}">Waiting (availability)</button><button class="btn" data-m="off">Stop</button></div>
- <div class="row" style="margin-top:8px"><button class="btn" id="ext">${T.ext?'10-hour day ✓':'10-hour day'} <span class="mut" style="font-size:13px">(${Math.min(2,typeof weekStats==='function'?weekStats().ext:0)}/2)</span></button><button class="btn" id="rst">New day</button></div>
+ <div class="row" style="margin-top:8px"><button class="btn" id="ext">${extOn()?'10-hour day ✓':'10-hour day'} <span class="mut" style="font-size:13px">(${Math.min(2,typeof weekStats==='function'?weekStats().ext:0)}/2)</span></button><button class="btn" id="rst">New day</button></div>
  <button class="btn" id="team" aria-pressed="${!!T.team}" style="width:100%;margin-top:8px">${T.team?'👥 Two drivers (Mehrfahrerbetrieb) ✓':'👥 Driving with two drivers'}</button>
  <a class="btn" href="#log" style="display:block;text-align:center;margin-top:8px">📋 Daily log and export</a>
  <button class="btn" id="wakebtn" aria-pressed="${store.get('lkw-wake',false)}" style="width:100%;margin-top:8px">${store.get('lkw-wake',false)?'🔆 Screen stays on ✓':'🔅 Keep screen on'}</button>
@@ -1383,10 +1387,10 @@ const PARKTIPS=[
  'Always lock the cab, even when paying for fuel. Do not tell strangers what you carry.',
  'Check curtains and seals after the rest. If something is stolen, call 110 and touch nothing.'];
 const kmLeft=ms=>Math.max(0,Math.round(ms/H*(PL.v||65)));
-function parkAlert(){const{c,d}=cur(),cl=4.5*H-c,dl=(T.ext?10:9)*H-d,m=Math.min(cl,dl);
+function parkAlert(){const{c,d}=cur(),cl=4.5*H-c,dl=(extOn()?10:9)*H-d,m=Math.min(cl,dl);
  if(T.mode!=='drive'||m>45*M||m<0)return'';const which=dl<=cl?'end of daily driving':'break';
  return`<a href="#park" class="tip" style="display:block;text-decoration:none;color:inherit;background:color-mix(in srgb,var(--red) 16%,transparent);border-color:var(--red)"><b>Only ${fmt(m)} until ${which}</b><br>about ${kmLeft(m)} km. Start looking for parking now →</a>`}
-function vPark(){const{c,d}=cur(),wl=weekStats().left*M,dd=(T.ext?10:9)*H-d,dl=Math.min(dd,wl),cl=Math.min(4.5*H-c,dl),byWeek=wl<dd;
+function vPark(){const{c,d}=cur(),wl=weekStats().left*M,dd=(extOn()?10:9)*H-d,dl=Math.min(dd,wl),cl=Math.min(4.5*H-c,dl),byWeek=wl<dd;
  const tile=(lbl,ms)=>`<div class="res"><span class="mut">${lbl}</span><div class="big">${kmLeft(ms)} km</div><span class="mut">${fmt(ms)} driving time</span></div>`;
  const top=dl<=0?`<div class="res bad"><span class="mut">${byWeek?'Driving time for this week is used up':'Driving time for today is used up'}</span><div class="big">0 km</div><span>Limit exceeded by ${fmt(-dl)}</span></div><p class="tip">Stop at the nearest safe place. See below: «No parking space and time is up».</p>`
   :4.5*H-c>=dl?tile(byWeek?'until weekly driving time ends':'until daily driving time ends',dl):`<div class="two">${tile('until the required break',cl)}${tile(byWeek?'until weekly driving time ends':'until daily driving time ends',dl)}</div>`;
