@@ -12525,7 +12525,7 @@
 ],
 "60 € عن كل نصف ساعة بدأت": [
 "60 € je angefangene halbe Stunde",
-"€60 per started half hour"
+"60 € per started half hour"
 ],
 "تقصير الاستراحة أكثر من 15 دقيقة": [
 "Fahrtunterbrechung mehr als 15 Minuten verkürzt",
@@ -12533,7 +12533,7 @@
 ],
 "60 € عن كل 15 دقيقة بدأت": [
 "60 € je angefangene 15 Minuten",
-"€60 per started 15 minutes"
+"60 € per started 15 minutes"
 ],
 "حتى 7500": [
 "bis 7500",
@@ -15010,5 +15010,441 @@
 "رسم واضح بنفس شكل النموذج الحقيقي (لونه أصفر). الأرقام الحمراء أضافها التطبيق للتوضيح. اضغط على الرسم لتكبيره.": [
 "Klare Zeichnung im Aufbau des echten Formulars (gelb). Die roten Nummern hat die App ergänzt. Tippe zum Vergrößern.",
 "Clear drawing in the layout of the real form (yellow). The red numbers were added by the app. Tap to enlarge."
+],
+"استعمال الهاتف أو جهاز إلكتروني باليد": [
+"Handy oder elektronisches Gerät in der Hand benutzt",
+"Using a phone or electronic device in the hand"
+],
+"مسموح فقط بجهاز بدون يد، أو إذا كان المحرك متوقفاً تماماً": [
+"Erlaubt nur mit Freisprecheinrichtung oder bei vollständig ausgeschaltetem Motor",
+"Allowed only hands-free or with the engine fully switched off"
+],
+"ومع تعريض الآخرين للخطر": [
+"… mit Gefährdung",
+"… with danger to others"
+],
+"نقطتان + منع شهر": [
+"2 Punkte + 1 Monat Fahrverbot",
+"2 points + 1-month driving ban"
+],
+"ومع حادث أو ضرر": [
+"… mit Sachbeschädigung",
+"… with damage"
+],
+"السرعة داخل المدن (شاحنة فوق 3.5 طن)": [
+"Geschwindigkeit innerorts (LKW über 3,5 t)",
+"Speeding in built-up areas (truck over 3.5 t)"
+],
+"حتى 10 كم/س": [
+"bis 10 km/h",
+"up to 10 km/h"
+],
+"من 11 إلى 15 كم/س": [
+"11 bis 15 km/h",
+"11 to 15 km/h"
+],
+"من 16 إلى 20 كم/س": [
+"16 bis 20 km/h",
+"16 to 20 km/h"
+],
+"من 21 إلى 25 كم/س": [
+"21 bis 25 km/h",
+"21 to 25 km/h"
+],
+"من 26 إلى 30 كم/س": [
+"26 bis 30 km/h",
+"26 to 30 km/h"
+],
+"من 31 إلى 40 كم/س": [
+"31 bis 40 km/h",
+"31 to 40 km/h"
+],
+"من 41 إلى 50 كم/س": [
+"41 bis 50 km/h",
+"41 to 50 km/h"
+],
+"نقطتان + منع شهرين": [
+"2 Punkte + 2 Monate Fahrverbot",
+"2 points + 2-month driving ban"
+],
+"من 51 إلى 60 كم/س": [
+"51 bis 60 km/h",
+"51 to 60 km/h"
+],
+"أكثر من 60 كم/س": [
+"über 60 km/h",
+"over 60 km/h"
+],
+"السرعة خارج المدن (شاحنة فوق 3.5 طن)": [
+"Geschwindigkeit außerorts (LKW über 3,5 t)",
+"Speeding outside built-up areas (truck over 3.5 t)"
+],
+"منع شهر إذا تكرر خلال سنة": [
+"1 Monat Fahrverbot bei Wiederholung innerhalb eines Jahres",
+"1-month ban if repeated within a year"
+],
+"السرعة مع بضائع خطرة (ADR)": [
+"Geschwindigkeit mit Gefahrgut (ADR)",
+"Speeding with dangerous goods (ADR)"
+],
+"داخل المدن 70 €، خارجها 60": [
+"innerorts 70 €, außerorts 60",
+"in town 70 €, outside 60"
+],
+"داخل المدن 120 €، خارجها 70": [
+"innerorts 120 €, außerorts 70",
+"in town 120 €, outside 70"
+],
+"داخل المدن 320 €، خارجها 240": [
+"innerorts 320 €, außerorts 240",
+"in town 320 €, outside 240"
+],
+"داخل المدن 360 € + منع شهر، خارجها 280": [
+"innerorts 360 € + 1 Monat Fahrverbot, außerorts 280",
+"in town 360 € + 1-month ban, outside 280"
+],
+"داخل المدن 480 €، خارجها 400": [
+"innerorts 480 €, außerorts 400",
+"in town 480 €, outside 400"
+],
+"منع شهر": [
+"1 Monat Fahrverbot",
+"1-month driving ban"
+],
+"داخل المدن 640 €، خارجها 560": [
+"innerorts 640 €, außerorts 560",
+"in town 640 €, outside 560"
+],
+"منع شهرين داخل المدن، وشهر خارجها": [
+"innerorts 2 Monate, außerorts 1 Monat Fahrverbot",
+"ban: 2 months in town, 1 month outside"
+],
+"داخل المدن 950 €، خارجها 900": [
+"innerorts 950 €, außerorts 900",
+"in town 950 €, outside 900"
+],
+"منع 3 أشهر": [
+"3 Monate Fahrverbot",
+"3-month driving ban"
+],
+"المسافة والتجاوز": [
+"Abstand und Überholen",
+"Distance and overtaking"
+],
+"أقل من 50 متراً خلف المركبة على الطريق السريع، والسرعة فوق 50 كم/س": [
+"Unter 50 m Abstand auf der Autobahn bei mehr als 50 km/h",
+"Less than 50 m gap on the motorway at over 50 km/h"
+],
+"للشاحنة فوق 3.5 طن": [
+"für LKW über 3,5 t",
+"for trucks over 3.5 t"
+],
+"التجاوز رغم لافتة منع تجاوز الشاحنات": [
+"Überholen trotz LKW-Überholverbot",
+"Overtaking despite the truck overtaking ban"
+],
+"مع خطر: 85 €، مع حادث: 105": [
+"mit Gefährdung: 85 €, mit Unfall: 105",
+"with danger: 85 €, with accident: 105"
+],
+"التجاوز رغم المنع والطريق غير واضح": [
+"Überholverbot missachtet bei unklarer Verkehrslage",
+"Overtaking ban ignored in an unclear traffic situation"
+],
+"مع خطر أو حادث: من 250 € + نقطتان + منع شهر": [
+"mit Gefährdung oder Unfall: ab 250 € + 2 Punkte + 1 Monat Fahrverbot",
+"with danger or accident: from 250 € + 2 points + 1-month ban"
+],
+"التجاوز بدون أن تكون أسرع بكثير («سباق الفيلة»)": [
+"Überholen ohne wesentlich höhere Geschwindigkeit („Elefantenrennen“)",
+"Overtaking without being much faster (“elephant race”)"
+],
+"شاحنة فوق 7.5 طن تتجاوز والرؤية أقل من 50 متراً": [
+"LKW über 7,5 t überholt bei Sicht unter 50 m",
+"Truck over 7.5 t overtakes with visibility under 50 m"
+],
+"مع خطر: 200 € + منع شهر": [
+"mit Gefährdung: 200 € + 1 Monat Fahrverbot",
+"with danger: 200 € + 1-month ban"
+],
+"شاحنة فوق 7.5 طن في أقصى المسار الأيسر عند الجليد أو الرؤية 50 متراً أو أقل": [
+"LKW über 7,5 t auf dem äußersten linken Fahrstreifen bei Glätte oder Sicht bis 50 m",
+"Truck over 7.5 t in the far left lane on ice or with visibility of 50 m or less"
+],
+"الإشارات والطريق": [
+"Ampel und Straße",
+"Lights and road"
+],
+"تجاوز الإشارة الحمراء": [
+"Rotlichtverstoß",
+"Running a red light"
+],
+"الإشارة حمراء أكثر من ثانية": [
+"Rot länger als 1 Sekunde",
+"Red for more than 1 second"
+],
+"مع خطر: 320": [
+"mit Gefährdung: 320",
+"with danger: 320"
+],
+"الانعطاف يميناً داخل المدينة بأسرع من سرعة المشي": [
+"Rechtsabbiegen innerorts schneller als Schrittgeschwindigkeit",
+"Turning right in town faster than walking pace"
+],
+"لكل مركبة فوق 3.5 طن": [
+"für Kfz über 3,5 t",
+"for vehicles over 3.5 t"
+],
+"عدم فتح ممر الطوارئ في الزحام": [
+"Keine Rettungsgasse gebildet",
+"No emergency corridor formed in a jam"
+],
+"مع خطر أو ضرر: حتى 320": [
+"mit Gefährdung oder Sachschaden: bis 320",
+"with danger or damage: up to 320"
+],
+"السير في ممر الطوارئ": [
+"Rettungsgasse unerlaubt benutzt",
+"Driving in the emergency corridor"
+],
+"حتى 320": [
+"bis 320",
+"up to 320"
+],
+"التوقف على الطريق السريع": [
+"Halten auf der Autobahn",
+"Stopping on the motorway"
+],
+"الوقوف (الركن): 70": [
+"Parken: 70",
+"Parking: 70"
+],
+"عدم تأمين شاحنة متعطلة، مع خطر": [
+"Liegengebliebenes Fahrzeug nicht gesichert, mit Gefährdung",
+"Broken-down truck not secured, with danger"
+],
+"مثلث التحذير وأضواء الطوارئ": [
+"Warndreieck und Warnblinklicht",
+"Warning triangle and hazard lights"
+],
+"عدم ربط حزام الأمان": [
+"Sicherheitsgurt nicht angelegt",
+"Seat belt not worn"
+],
+"الحمولة والوزن": [
+"Ladung und Abmessungen",
+"Load and dimensions"
+],
+"حمولة غير مثبتة جيداً": [
+"Ladung nicht ausreichend gesichert",
+"Load not properly secured"
+],
+"مع خطر: 75": [
+"mit Gefährdung: 75",
+"with danger: 75"
+],
+"من أمر بالرحلة والحمولة خطيرة": [
+"Fahrt angeordnet, Ladung beeinträchtigt die Verkehrssicherheit",
+"Trip ordered although the load is unsafe"
+],
+"الشركة: 270": [
+"Unternehmen: 270",
+"Company: 270"
+],
+"أدوات التثبيت ناقصة أو مركّبة خطأ": [
+"Sicherungsmittel fehlen oder falsch angebracht",
+"Securing equipment missing or wrongly fitted"
+],
+"الارتفاع مع الحمولة أكثر من 4 أمتار و20 سنتيمتراً": [
+"Höhe mit Ladung über 4,20 m",
+"Height with load over 4.20 m"
+],
+"السائق 30": [
+"Fahrer 30",
+"Driver 30"
+],
+"الشركة 35": [
+"Halter 35",
+"Company 35"
+],
+"السائق 80 € + نقطة": [
+"Fahrer 80 € + 1 Punkt",
+"Driver 80 € + 1 point"
+],
+"الشركة 140": [
+"Halter 140",
+"Company 140"
+],
+"السائق 110 € + نقطة": [
+"Fahrer 110 € + 1 Punkt",
+"Driver 110 € + 1 point"
+],
+"الشركة 235": [
+"Halter 235",
+"Company 235"
+],
+"السائق 140 € + نقطة": [
+"Fahrer 140 € + 1 Punkt",
+"Driver 140 € + 1 point"
+],
+"الشركة 285": [
+"Halter 285",
+"Company 285"
+],
+"السائق 190 € + نقطة": [
+"Fahrer 190 € + 1 Punkt",
+"Driver 190 € + 1 point"
+],
+"الشركة 380": [
+"Halter 380",
+"Company 380"
+],
+"السائق 285 € + نقطة": [
+"Fahrer 285 € + 1 Punkt",
+"Driver 285 € + 1 point"
+],
+"الشركة 425": [
+"Halter 425",
+"Company 425"
+],
+"السائق 380 € + نقطة": [
+"Fahrer 380 € + 1 Punkt",
+"Driver 380 € + 1 point"
+],
+"الحظر والطرق الممنوعة": [
+"Fahrverbote und gesperrte Straßen",
+"Bans and closed roads"
+],
+"القيادة يوم الأحد أو العطلة الرسمية": [
+"Fahren am Sonn- oder Feiertag",
+"Driving on a Sunday or public holiday"
+],
+"طريق ممنوع على البضائع الخطرة": [
+"Straße für Gefahrgut gesperrt",
+"Road closed to dangerous goods"
+],
+"عند التكرار: 250 € + منع شهر": [
+"bei Wiederholung: 250 € + 1 Monat Fahrverbot",
+"if repeated: 250 € + 1-month ban"
+],
+"طريق ممنوع بسبب الوزن أو الارتفاع أو العرض أو الطول": [
+"Verbot wegen Gewicht, Höhe, Breite oder Länge missachtet",
+"Ignoring a weight, height, width or length restriction"
+],
+"دخول منطقة بيئية بدون إذن": [
+"Umweltzone ohne Berechtigung befahren",
+"Entering a low-emission zone without permission"
+],
+"الشاحنة والإطارات": [
+"Fahrzeug und Reifen",
+"Truck and tyres"
+],
+"إطارات غير مناسبة للشتاء عند الثلج أو الجليد": [
+"Keine Winterreifen bei Schnee oder Glätte",
+"No winter tyres in snow or ice"
+],
+"مع عرقلة: 80 €، مع خطر: 100 €، مع حادث: 120": [
+"mit Behinderung: 80 €, mit Gefährdung: 100 €, mit Unfall: 120",
+"with obstruction: 80 €, with danger: 100 €, with accident: 120"
+],
+"الشركة سمحت بذلك": [
+"Halter hat es zugelassen",
+"The company allowed it"
+],
+"الشركة: 75 € + نقطة": [
+"Halter: 75 € + 1 Punkt",
+"Company: 75 € + 1 point"
+],
+"عمق نقشة الإطارات غير كافٍ": [
+"Profiltiefe nicht ausreichend",
+"Tyre tread too shallow"
+],
+"الشركة: 75": [
+"Halter: 75",
+"Company: 75"
+],
+"عيب خطير في الفرامل أو التوجيه": [
+"Erheblicher Mangel an Bremsen oder Lenkung",
+"Serious defect in brakes or steering"
+],
+"ترك المحرك يعمل بدون حاجة (ضجيج أو دخان)": [
+"Unnötiger Lärm oder Abgas, z. B. Motor laufen lassen",
+"Engine left running without need (noise or fumes)"
+],
+"رخصة القيادة أو أوراق الشاحنة ليست معك": [
+"Führerschein oder Fahrzeugschein nicht dabei",
+"Driving licence or vehicle papers not with you"
+],
+"لكل ورقة": [
+"je Dokument",
+"per document"
+],
+"الكحول والمخدرات": [
+"Alkohol und Drogen",
+"Alcohol and drugs"
+],
+"في الألف أو أكثر، أو مادة THC من 3.5 نانوغرام": [
+"Promille oder mehr, oder ab 3,5 ng THC",
+"per mille or more, or THC from 3.5 ng"
+],
+"المرة الأولى": [
+"erstmals",
+"first time"
+],
+"المرة الثانية": [
+"zweites Mal",
+"second time"
+],
+"المرة الثالثة: 1500": [
+"drittes Mal: 1500",
+"third time: 1500"
+],
+"مع كحول": [
+"mit Alkohol",
+"with alcohol"
+],
+"تحت 21 سنة أو في فترة التجربة: أي كحول أو": [
+"Unter 21 oder in der Probezeit: jeder Alkohol oder",
+"Under 21 or on probation: any alcohol or"
+],
+"في الألف أو أكثر، أو أي خطأ في القيادة من 0.3": [
+"Promille oder mehr, oder Fahrfehler ab 0,3",
+"per mille or more, or any driving error from 0.3"
+],
+"جريمة جنائية": [
+"Straftat",
+"Criminal offence"
+],
+"سحب الرخصة وغرامة أو سجن": [
+"Entzug der Fahrerlaubnis, Geld- oder Freiheitsstrafe",
+"Licence withdrawn, fine or prison"
+],
+"التاكوغراف والرسوم": [
+"Fahrtenschreiber und Maut",
+"Tachograph and toll"
+],
+"عدم دفع رسوم الطرق السريعة للشاحنات": [
+"LKW-Maut nicht bezahlt",
+"Truck toll not paid"
+],
+"حتى 20,000": [
+"bis 20.000",
+"up to 20,000"
+],
+"وتُحصَّل الرسوم غير المدفوعة أيضاً": [
+"Die Maut wird außerdem nacherhoben",
+"The unpaid toll is also collected"
+],
+"الغرامات الحالية في ألمانيا حسب كتالوج الغرامات الرسمي. «منع» يعني المنع من القيادة. تُضاف رسوم إدارية، وتزيد الغرامة عند الخطر أو الحادث أو التكرار. النقاط تُسجَّل في سجل فلنسبورغ، ومن 8 نقاط تُسحب الرخصة.": [
+"Aktuelle Bußgelder in Deutschland nach dem amtlichen Bußgeldkatalog. Dazu kommen Gebühren; bei Gefährdung, Unfall oder Wiederholung wird es teurer. Punkte kommen ins Fahreignungsregister in Flensburg; ab 8 Punkten wird die Fahrerlaubnis entzogen.",
+"Current fines in Germany according to the official fine catalogue. “Ban” means a driving ban. Fees are added, and fines rise with danger, accidents or repeat offences. Points go to the Flensburg register; at 8 points the licence is withdrawn."
+],
+"النص الرسمي)": [
+"amtlicher Text)",
+"official text)"
+],
+"آخر مراجعة: 16.12.2026.": [
+"Zuletzt geprüft: 16.12.2026.",
+"Last checked: 16.12.2026."
 ]
 }
