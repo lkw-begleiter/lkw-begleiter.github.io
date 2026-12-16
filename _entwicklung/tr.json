@@ -15550,5 +15550,89 @@
 "خارج المدن: 900 € + نقطتان + منع 3 أشهر": [
 "außerorts: 900 € + 2 Punkte + 3 Monate Fahrverbot",
 "outside towns: 900 € + 2 points + 3-month ban"
+],
+"منع شهر إذا تكررت زيادة 26 كم/س أو أكثر خلال سنة من صيرورة الغرامة الأولى نهائية": [
+"1 Monat Fahrverbot, wenn innerhalb eines Jahres ab Rechtskraft des ersten Bescheids erneut 26 km/h oder mehr",
+"1-month ban if 26 km/h or more is repeated within a year of the first fine becoming final"
+],
+"تكرار مخالفة السرعة": [
+"Wiederholte Geschwindigkeitsverstöße",
+"Repeated speeding"
+],
+"زيادة السرعة 26 كم/س أو أكثر مرة ثانية خلال سنة": [
+"Zum zweiten Mal 26 km/h oder mehr zu schnell innerhalb eines Jahres",
+"26 km/h or more over the limit a second time within a year"
+],
+"منع شهر في العادة": [
+"in der Regel 1 Monat Fahrverbot",
+"usually a 1-month driving ban"
+],
+"السنة تبدأ من يوم صيرورة الغرامة الأولى نهائية، لا من يوم المخالفة": [
+"Das Jahr beginnt mit der Rechtskraft des ersten Bescheids, nicht am Tag des Verstoßes",
+"The year starts when the first fine becomes final, not on the day of the offence"
+],
+"مخالفة ثانية بعد أيام، قبل أن تصبح الأولى نهائية": [
+"Zweiter Verstoß nach wenigen Tagen, bevor der erste rechtskräftig ist",
+"Second offence a few days later, before the first is final"
+],
+"غرامتان منفصلتان، والنقاط تُسجَّل للاثنتين": [
+"Zwei getrennte Bußgelder, Punkte für beide",
+"Two separate fines, points for both"
+],
+"قد تحكم المحكمة بالمنع إذا رأت إصراراً على المخالفة": [
+"Ein Gericht kann bei Beharrlichkeit trotzdem ein Fahrverbot verhängen",
+"A court may still impose a ban for persistent violations"
+],
+"مخالفات سابقة مسجلة في فلنسبورغ": [
+"Voreintragungen in Flensburg",
+"Previous entries in the Flensburg register"
+],
+"قد ترتفع الغرامة": [
+"Bußgeld kann erhöht werden",
+"The fine may be increased"
+],
+"حسب تقدير مكتب الغرامات": [
+"nach Ermessen der Bußgeldstelle",
+"at the fine office's discretion"
+],
+"تجمّع النقاط": [
+"Punkte sammeln sich",
+"Points add up"
+],
+"من 8 نقاط تُسحب الرخصة": [
+"ab 8 Punkten wird die Fahrerlaubnis entzogen",
+"at 8 points the licence is withdrawn"
+],
+"من 4 إلى 5 نقاط تنبيه، ومن 6 إلى 7 إنذار": [
+"4 bis 5 Punkte: Ermahnung, 6 bis 7: Verwarnung",
+"4 to 5 points: reminder, 6 to 7: warning"
+],
+"كتالوج الغرامات الرسمي:": [
+"Amtlicher Bußgeldkatalog:",
+"Official fine catalogue:"
+],
+"المنع عند التكرار:": [
+"Fahrverbot bei Wiederholung:",
+"Ban for repeat offences:"
+],
+"النقاط الرسمية:": [
+"Amtliche Punktebewertung:",
+"Official points:"
+],
+"وزارة النقل:": [
+"Bundesverkehrsministerium:",
+"Transport ministry:"
+],
+"الكحول والمخدرات:": [
+"Alkohol und Drogen:",
+"Alcohol and drugs:"
+],
+"سرعة الشاحنات:": [
+"LKW-Geschwindigkeit:",
+"Truck speeding:"
+],
+"رسوم الطرق:": [
+"Maut:",
+"Toll:"
 ]
 }
