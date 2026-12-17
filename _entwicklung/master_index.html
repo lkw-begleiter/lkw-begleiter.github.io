@@ -105,6 +105,8 @@ figcaption{margin-bottom:8px}
 .tile b{display:block;font-size:16px;line-height:1.3}
 .tile span{font-size:13px;color:var(--mut)}
 .tile.sos svg{color:var(--red)}
+.lands details{border:1px solid var(--line);border-radius:10px;padding:0 12px;margin:6px 0 4px}.lands summary{padding:12px 0;cursor:pointer;font-weight:600}.lgrid{max-height:320px;overflow:auto}.wpsel{min-height:40px;font-size:15px}
+td.bad{color:var(--red,#c62828);font-weight:800}.wpw{border-top:1px solid var(--line);padding:6px 0}.wpw table{margin:4px 0}
 .rule{margin-top:10px}.rule p{margin:6px 0}.rule .fl{margin:12px 0 4px}
 .fq{direction:ltr;unicode-bidi:isolate;text-align:left;display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--soft,#eef2f7);border-radius:10px;padding:10px 12px;margin:6px 0;font-size:18px;white-space:nowrap}.fq sub{font-size:.7em}.fq .pc{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.3}.fr>span{padding:0 4px;white-space:nowrap}.fr>span:first-child{border-bottom:1.5px solid currentColor}
@@ -1038,7 +1040,7 @@ function timerHTML(){const L=lims(),{c,d,b,wc,wd}=L;
 /* ===================== VIEWS ===================== */
 const IC={wplan:'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4M8 15l2 2 4-4',sources:'M4 4h10l6 6v10H4zM14 4v6h6M8 13h8M8 17h6',log:'M8 3h8v3H8zM6 5H5v16h14V5h-1M8 11h8M8 15h8M8 19h5',help:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01',feedback:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',signs:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM5 5l14 14',check:'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9',rights:'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z',safety:'M12 3a6 6 0 0 0-6 6v3l-2 4h16l-2-4V9a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0',work:'M12 7v5l3 2M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0M9 2h6',fuel:'M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M7 8h4M14 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V9l-3-3',quiz:'M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14M12 17.5v.01M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z',home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',docs:'M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8',laws:'M12 3v18M5 7h14M7 7l-3 7h6zM17 7l-3 7h6z',truck:'M2 6h11v10H2zM13 9h5l3 4v3h-8zM6 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1',news:'M4 5h13v14H4zM17 8h3v10a1 1 0 0 1-2 0M7 9h7M7 13h7',tools:'M14 7a4 4 0 0 0-5 5l-6 6 3 3 6-6a4 4 0 0 0 5-5l-3 3-3-3z',trip:'M5 21V4M5 4h11l-2 4 2 4H5',drive:'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',load:'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10',sos:'M12 3l10 18H2zM12 10v5M12 18v.1',calc:'M6 2h12v20H6zM9 6h6M9 11h.1M12 11h.1M15 11h.1M9 15h.1M12 15h.1M15 15h.1M9 18h6',ai:'M5 8h14v10H5zM12 4v4M9 13h.1M15 13h.1M2 12v3M22 12v3',park:'M5 3h14v18H5zM10 17V7h3a3 3 0 0 1 0 6h-3',ramp:'M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6',mytruck:'M2 6h11v10H2zM13 9h5l3 4v3h-8zM6 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1M5 9h5',money:'M3 7h18v12H3zM3 11h18M7 15h3M16 15h1',adr:'M12 2l10 10-10 10L2 12zM12 8v5M12 16v.1',fines:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',week:'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4M8 14h3M13 14h3M8 17h3',tacho:'M3 6h18v12H3zM7 10h4M7 14h10M15 10h2',countries:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',bans:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM5.6 5.6l12.8 12.8'};
 const TABS=[['home','الرئيسية'],['drive','القيادة'],['docs','الأوراق'],['laws','القوانين'],['sos','الطوارئ'],['tools','أدوات']];
-const TILES=[['mytruck','شاحنتي','الأبعاد والأوزان والمواعيد'],['trip','تجهيز الرحلة','أوراق وقواعد رحلتك'],['docs','الوثائق والأوراق','النماذج وطريقة تعبئتها'],['laws','القوانين والأنظمة','ألمانيا وأوروبا'],['truck','تقنيات الشاحنة','الفرامل والمحرك والأنظمة'],['drive','القيادة والراحة','ساعة القيادة وخطة الرحلة'],['week','حساب الأسبوع','56 و90 ساعة والراحة الأسبوعية'],['wplan','خطة الأسبوع','أيام القيادة والاستراحات لأسبوع أو أسبوعين'],['log','السجل اليومي','أيام العمل والتصدير للشركة'],['sources','مصادر المعلومات','الأساس القانوني وتاريخ المراجعة'],['tacho','دليل التاكوغراف','الرموز والإدخال اليدوي والطباعة'],['countries','الدول','السرعات والرسوم والطوارئ'],['park','المواقف','ابحث عن موقف في الوقت المناسب'],['money','البدلات اليومية','بدل الطعام والمبيت للضرائب'],['adr','المواد الخطرة ADR','اللوحات والمعدات والأنفاق'],['fines','الغرامات','ألمانيا وأوروبا'],['bans','حظر القيادة','الأحد والأعياد ودول أوروبا'],['ramp','رصيف التحميل','عبارات بعدة لغات ومفكرة الانتظار'],['load','تأمين الحمولة','حاسبة الأحزمة والتعليمات'],['news','الأخبار والتحديثات','التغييرات القانونية'],['work','وقت العمل','ساعات العمل والاستراحات حسب القانون'],['fuel','الوقود والمصاريف','التعبئة والإيصالات والاستهلاك'],['signs','لافتات المرور','لافتات الشاحنات ومعناها'],['check','التفتيش على الطريق','الأوراق والواجبات وجمل جاهزة'],['rights','حقوق السائق','الراحة والأجر ومن يساعدك'],['safety','الأمن والتعب','السرقة والنعاس وحالة الطرق'],['help','دليل الاستخدام','كيف أستعمل التطبيق'],['feedback','ملاحظاتك','أرسل خطأً أو اقتراحاً'],['quiz','الاختبار التدريبي','أسئلة مع الشرح للتحضير للامتحان'],['sos','الأعطال والطوارئ','التصرف الصحيح والآمن'],['calc','الحاسبات والقواعد','المسافة والوقت والتوقف والكحول'],['ai','المساعد الذكي','اسأل واحصل على شرح'],['tools','أدوات','فحص يومي، قاموس، اختبار']];
+const TILES=[['mytruck','شاحنتي','الأبعاد والأوزان والمواعيد'],['trip','تجهيز الرحلة','أوراق وقواعد رحلتك'],['docs','الوثائق والأوراق','النماذج وطريقة تعبئتها'],['laws','القوانين والأنظمة','ألمانيا وأوروبا'],['truck','تقنيات الشاحنة','الفرامل والمحرك والأنظمة'],['drive','القيادة والراحة','ساعة القيادة وخطة الرحلة'],['week','حساب الأسبوع','56 و90 ساعة والراحة الأسبوعية'],['wplan','خطة الأسبوع','القيادة والراحات لثلاثة أسابيع'],['log','السجل اليومي','أيام العمل والتصدير للشركة'],['sources','مصادر المعلومات','الأساس القانوني وتاريخ المراجعة'],['tacho','دليل التاكوغراف','الرموز والإدخال اليدوي والطباعة'],['countries','الدول','السرعات والرسوم والطوارئ'],['park','المواقف','ابحث عن موقف في الوقت المناسب'],['money','البدلات اليومية','بدل الطعام والمبيت للضرائب'],['adr','المواد الخطرة ADR','اللوحات والمعدات والأنفاق'],['fines','الغرامات','ألمانيا وأوروبا'],['bans','حظر القيادة','الأحد والأعياد ودول أوروبا'],['ramp','رصيف التحميل','عبارات بعدة لغات ومفكرة الانتظار'],['load','تأمين الحمولة','حاسبة الأحزمة والتعليمات'],['news','الأخبار والتحديثات','التغييرات القانونية'],['work','وقت العمل','ساعات العمل والاستراحات حسب القانون'],['fuel','الوقود والمصاريف','التعبئة والإيصالات والاستهلاك'],['signs','لافتات المرور','لافتات الشاحنات ومعناها'],['check','التفتيش على الطريق','الأوراق والواجبات وجمل جاهزة'],['rights','حقوق السائق','الراحة والأجر ومن يساعدك'],['safety','الأمن والتعب','السرقة والنعاس وحالة الطرق'],['help','دليل الاستخدام','كيف أستعمل التطبيق'],['feedback','ملاحظاتك','أرسل خطأً أو اقتراحاً'],['quiz','الاختبار التدريبي','أسئلة مع الشرح للتحضير للامتحان'],['sos','الأعطال والطوارئ','التصرف الصحيح والآمن'],['calc','الحاسبات والقواعد','المسافة والوقت والتوقف والكحول'],['ai','المساعد الذكي','اسأل واحصل على شرح'],['tools','أدوات','فحص يومي، قاموس، اختبار']];
 const NAMES=Object.fromEntries(TILES.map(t=>[t[0],t[1]]));
 const GROUPS=[['قبل الرحلة',['trip','docs','mytruck','countries','bans']],['أثناء القيادة',['drive','wplan','week','log','work','park','ramp','tacho','safety']],['عند المشكلة',['sos','check','rights'].concat(SITE?[]:['ai'])],['المعرفة',['laws','signs','truck','load','adr','fines','quiz','news']],['الحسابات والأدوات',['fuel','calc','money','tools','sources','help','feedback']]];
 let FAV=store.get('lkw-fav',['drive','ramp','park']).filter(k=>!(SITE&&k==='ai')),favEdit=false;
@@ -1118,10 +1120,10 @@ RO:'F01-01:ny F01-02:ny2 F01-06:epi F01-07:joh F01-24:nat O-2:ogf O0:oes O1:oem 
 /* German holidays that count for the truck ban only in some states (§ 30 Abs. 4 StVO) */
 /*KEEP*/const LANDS=[['BW','Baden-Württemberg'],['BY','Bayern'],['BE','Berlin'],['BB','Brandenburg'],['HB','Bremen'],['HH','Hamburg'],['HE','Hessen'],['MV','Mecklenburg-Vorpommern'],['NI','Niedersachsen'],['NW','Nordrhein-Westfalen'],['RP','Rheinland-Pfalz'],['SL','Saarland'],['SN','Sachsen'],['ST','Sachsen-Anhalt'],['SH','Schleswig-Holstein'],['TH','Thüringen']];
 const SATBAN=[['A 1','Erfttal – Lotte/Osnabrück; Bremen-Brinkum – Bremer Kreuz'],['A 2','Oberhausen – Bad Oeynhausen'],['A 3','Oberhausen – Köln-Ost; Mönchhof – Frankfurter Kreuz – Nürnberg'],['A 4','Kirchheimer Dreieck – Landesgrenze Thüringen (Herleshausen)'],['A 5','Hattenbacher Dreieck – Bad Homburger Kreuz; Darmstädter Kreuz – Karlsruhe-Süd; Offenburg – Neuenburg'],['A 6','Schwetzingen-Hockenheim – Nürnberg-Süd'],['A 7','Schleswig/Jagel – Bordesholm; Soltau-Süd – Hannover-Ost; Schweinfurt/Werneck – Ulm/Elchingen – Füssen (Grenze)'],['A 8','Karlsruhe – München-Obermenzing; München-Ramersdorf – Bad Reichenhall'],['A 9','Berliner Ring (Leipzig/Potsdam) – München-Schwabing'],['A 10','Werder – Potsdam-Nord – Berlin-Spandau'],['A 45','Dortmund-Süd – Seligenstädter Dreieck'],['A 61','Meckenheim – Koblenz – Hockenheim'],['A 67','Darmstädter Kreuz – Viernheimer Dreieck'],['A 81','Stuttgart-Zuffenhausen – Gärtringen'],['A 92','München-Feldmoching – Oberschleißheim; Neufahrn – Erding'],['A 93','Inntal – Reischenhart'],['A 99','München Süd-West – München/Eschenried'],['A 113','Schönefeld – Neukölln (nur Richtung Hamburg)'],['A 115','Zehlendorf – Funkturm'],['A 831','Stuttgart-Vaihingen – Stuttgart'],['A 980','Allgäu – Waltenhofen'],['A 995','Sauerlach – München-Süd'],['B 31','Stockach-Ost – Sigmarszell'],['B 96','Berlin (Landesgrenze) – Neubrandenburg']];/*/KEEP*/
-let LAND=store.get('lkw-land','');
-const landSel=id=>`<label class="f">الولاية التي تقود فيها<select id="${id}" data-land><option value="">لا أعرف أو عدة ولايات</option>${LANDS.map(l=>`<option value="${l[0]}" ${LAND===l[0]?'selected':''}>${l[1]} (${l[0]})</option>`).join('')}</select></label>`;
+let LAND=(v=>Array.isArray(v)?v.filter(x=>typeof x==='string'&&x):v?[v]:[])(store.get('lkw-land',[])),LANDO='';
+const landSel=id=>`<div class="f lands"><span>الولايات التي تقود فيها</span><details data-lando="${id}" ${LANDO===id?'open':''}><summary>${LAND.length?`<bdi dir="ltr">${LAND.map(c=>(LANDS.find(l=>l[0]===c)||[c,c])[1]).join(', ')}</bdi>`:'لا أعرف: كل الولايات'}</summary><div class="lgrid"><label class="chk"><input type="checkbox" data-landc="" ${LAND.length?'':'checked'}><span>لا أعرف، أو لا أريد الاختيار</span></label>${LANDS.map(l=>`<label class="chk"><input type="checkbox" data-landc="${l[0]}" ${LAND.includes(l[0])?'checked':''}><span><bdi dir="ltr">${l[1]} (${l[0]})</bdi></span></label>`).join('')}</div></details><span class="mut" style="font-size:13px">يمكنك اختيار ولاية واحدة أو عدة ولايات.</span></div>`;
 /* German Sunday/holiday ban days (§30(4) StVO) between now and n days. Each: [Date, code, states or '', applies] where applies = true/false/'some' for the chosen state */
-function deBanHol(days){return holidays('DE',days).map(h=>[h[0],h[1],h[2]||'',!h[2]?true:LAND?h[2].split(', ').includes(LAND):'some'])}
+function deBanHol(days){return holidays('DE',days).map(h=>{const st=h[2]?h[2].split(', '):[],hit=st.filter(x=>LAND.includes(x));return[h[0],h[1],h[2]||'',!h[2]?true:LAND.length?hit.length>0:'some',hit.join(', ')]})}
 /*KEEP*/const HOLR={DE:[['E60:cc','BW, BY, HE, NW, RP, SL'],['F10-31:ref','BB, HB, HH, MV, NI, SN, ST, SH, TH'],['F11-01:as','BW, BY, NW, RP, SL']]};/*/KEEP*/
 const HN={bank:'عطلة بنكية',ny:'رأس السنة',ny2:'اليوم الثاني من السنة',epi:'عيد الغطاس',mth:'خميس العهد',gf:'الجمعة العظيمة',es:'عيد الفصح',em:'اثنين الفصح',lab:'عيد العمال',lab2:'اليوم الثاني لعيد العمال',asc:'عيد الصعود',ws:'أحد العنصرة',wm:'اثنين العنصرة',cc:'عيد الجسد',ass:'عيد انتقال العذراء',as:'عيد جميع القديسين',imm:'عيد الحبل بلا دنس',xe:'ليلة عيد الميلاد',x1:'عيد الميلاد',x2:'اليوم الثاني لعيد الميلاد',nat:'عيد وطني',mem:'يوم ذكرى وطني',eu:'يوم أوروبا',cul:'يوم الثقافة',ref:'يوم الإصلاح الديني',mid:'عيد منتصف الصيف',kid:'يوم الطفل',and:'عيد القديس أندراوس',joh:'عيد القديس يوحنا',ogf:'الجمعة العظيمة الأرثوذكسية',oes:'عيد الفصح الأرثوذكسي',oem:'اثنين الفصح الأرثوذكسي',ows:'أحد العنصرة الأرثوذكسي',owm:'اثنين العنصرة الأرثوذكسي'};
 function easterG(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31);return new Date(y,mo-1,(h+l-7*m+114)%31+1)}
@@ -1223,78 +1225,138 @@ function vDrive(){return`<h2>القيادة والراحة</h2>${timerHTML()}
 /* ===================== WEEK PLANNER =====================
    Plans driving days, breaks, daily and weekly rests for 1 or 2 weeks (Reg. 561/2006 Art. 6–8).
    Times are minutes from epoch/60000 inside the engine. */
-let WPH=null,WPHL=null;const wpHolAll=()=>{if(!WPH||WPHL!==LAND){WPHL=LAND;WPH=new Map(deBanHol(400).map(h=>[ymd(h[0]),h]))}return WPH};const wpHol=()=>{const m=wpHolAll();return{has:k=>!!(m.get(k)&&m.get(k)[3]===true)}};
-let WP=store.get('lkw-wplan',{date:'',tod:'06:00',weeks:1,dpw:5,h:9,rest:11,hrs:{},act:false,now:false,best:false});
-const WP0={date:'',tod:'06:00',weeks:1,dpw:5,h:9,rest:11,hrs:{},act:false,now:false,best:false};
+let WPH=null,WPHL=null;const wpHolAll=()=>{if(!WPH||WPHL!==LAND.join()){WPHL=LAND.join();WPH=new Map(deBanHol(400).map(h=>[ymd(h[0]),h]))}return WPH};const wpHol=()=>{const m=wpHolAll();return{has:k=>!!(m.get(k)&&m.get(k)[3]===true)}};
+const WP0={date:'',tod:'06:00',dpw:5,h:9,oth:1,rest:'11',hrs:{},rd:{},wr:{},act:false,now:false,best:false};
+let WP={...WP0,...store.get('lkw-wplan',{})};WP.rest=String(WP.rest);['hrs','rd','wr'].forEach(k=>{if(!WP[k]||typeof WP[k]!=='object')WP[k]={}});if(!isFinite(+WP.oth))WP.oth=1;
+const WPW=3;
 const wpDefDate=()=>{const d=new Date();d.setDate(d.getDate()+((8-d.getDay())%7||7));return ymd(d)};
 const wpTod=()=>{const m=/^(\d{1,2}):(\d{2})$/.exec(WP.tod||'');return m?Math.min(23,+m[1])*60+Math.min(59,+m[2]):360};
 /* next planned start: the daily start time on the same calendar day as ms, or on the next day if that time has passed */
 function wpNext(ms){const d=new Date(ms),m=wpTod();d.setHours(Math.floor(m/60),m%60,0,0);if(d.getTime()<ms)d.setDate(d.getDate()+1);return d.getTime()}
-function wpBuild(){const MIN=60000,R=[],W={},rows=[];let t,lwEnd=null,first=null;
+function wpBuild(){const MIN=60000,H=60*MIN,W={},rows=[],comp=[];let t,lwEnd=null,first=null,red=0;
  const wk=ms=>ymd(monday(new Date(ms)));
- const wkGet=k=>W[k]||(W[k]={k,sum:0,ext:0,days:0});
+ const wkGet=k=>W[k]||(W[k]={k,sum:0,ext:0,days:0,work:0,wr:[]});
+ const OTH=Math.round(Math.max(0,Math.min(6,+WP.oth||0))*60);
+ const hrsOf=i=>WP.hrs[i]!=null&&WP.hrs[i]!==''?+WP.hrs[i]:+WP.h;
+ const restOf=i=>WP.best?'auto':WP.rest==='mix'?String(WP.rd[i]||'11'):WP.rest;
+ const dueOf=a=>{const m=monday(new Date(a));m.setDate(m.getDate()+28);return m.getTime()};
  if(WP.now){t=Date.now();const c=cur(),s=weekStats(),k=wk(t),w=wkGet(k);
   if(T.start&&(ISW(T.mode)||T.mode==='break'||T.mode==='avail')){first={start:T.start,done:Math.round(c.d/MIN),cont:Math.round(c.c/MIN)}}
-  w.sum=Math.max(0,s.thisW-(first?first.done:0));w.ext=Math.max(0,s.ext-(first&&first.done>540?1:0));w.prev=s.prevW;w.red0=s.red;
+  w.sum=Math.max(0,s.thisW-(first?first.done:0));w.ext=Math.max(0,s.ext-(first&&first.done>540?1:0));w.prev=s.prevW;red=s.red||0;
   if(WK.lw.end)lwEnd=new Date(WK.lw.end).getTime()}
  else{const d=new Date((WP.date||wpDefDate())+'T00:00');t=isFinite(d)?wpNext(d.getTime()):wpNext(new Date(wpDefDate()+'T00:00').getTime())}
- const end=t+WP.weeks*7*24*60*MIN;let i=0,wc=0,red=(W[wk(t)]&&W[wk(t)].red0)||0,guard=0;
- while(t<end&&guard++<60){
-  const est=t+(WP.best?600+90:(+(WP.hrs[i]!=null&&WP.hrs[i]!==''?WP.hrs[i]:WP.h)*60)+Math.floor(((WP.hrs[i]!=null&&WP.hrs[i]!==''?WP.hrs[i]:WP.h)*60-1)/270)*45)*MIN;
-  if(wc>=WP.dpw||(lwEnd&&(wc>0||WP.now)&&est>lwEnd+144*60*MIN)){const pr=rows.length&&rows[rows.length-1].type==='day'?rows[rows.length-1]:null;if(pr){pr.wr=1;pr.rw=[]}const a=pr?pr.dEnd:t;t=a+45*60*MIN;rows.push({type:'wr',a,b:t,late:lwEnd&&a>lwEnd+144*60*MIN});lwEnd=t;wc=0;red=0;{const d=new Date(t),m=wpTod(),x=new Date(t);x.setHours(Math.floor(m/60),m%60,0,0);t=x.getTime()>=t?x.getTime():d.getDay()===0?wpNext(t):t}continue}
+ const t0=t,end=t+WPW*7*24*H;let i=0,wc=0,guard=0,wrN=0,lastRed=null;
+ const nextStart=b=>{let y=wpNext(b);while(new Date(y).getDay()===0)y=wpNext(y+60000);return y};
+ /* a weekly rest from a. Pending compensation is attached to it, en bloc (Art. 8(6b) 561/2006) */
+ const addWr=(a,b0,implicit)=>{const j=wrN++,late=lwEnd&&a>lwEnd+144*H,redD=red;
+  const hSel=Math.max(24,Math.min(45,+WP.wr[j]||45)),att=[],miss=[];let hP=implicit?Math.round((b0-a)/H*100)/100:hSel;
+  for(let q=comp.length-1;q>=0;q--)if(comp[q].due<=a){miss.push(comp[q]);comp.splice(q,1)}
+  let extra=0;if(implicit){let room=hP-45;comp.slice().forEach(c=>{if(c.h<=room+1e-9){room-=c.h;extra+=c.h;att.push(c);comp.splice(comp.indexOf(c),1)}})}
+  else comp.splice(0).forEach(c=>{att.push(c);extra+=c.h});
+  const b=implicit?b0:nextStart(a+(hP+extra)*H),warn=[];if(!implicit)hP=Math.round(((b-a)/H-extra)*100)/100;const reduced=!implicit&&hP<45;
+  if(reduced&&lastRed===true)warn.push('راحتان أسبوعيتان مختصرتان متتاليتان. في كل أسبوعين متتاليين يجب أن تأخذ راحة أسبوعية عادية واحدة على الأقل. الاستثناء: في نقل البضائع الدولي، خارج البلد الذي فيه مقر شركتك، إذا أخذت في كل 4 أسابيع متتالية 4 راحات أسبوعية، منها راحتان عاديتان على الأقل. التطبيق لا يحسب هذا الاستثناء.');
+  miss.forEach(c=>warn.push(`لم تأخذ تعويض <bdi dir="ltr">${wpHrs(c.h)}</bdi> ساعة عن الراحة المختصرة التي بدأت <bdi>${dmy(new Date(c.from))}</bdi>. كان آخر موعد له نهاية يوم <bdi>${dmy(new Date(c.due-1))}</bdi>.`));
+  if(reduced)comp.push({h:45-hP,due:dueOf(a),from:a});
+  lastRed=reduced;wkGet(wk(a)).wr.push({red:reduced,h:hP});
+  rows.push({type:'wr',j,a,b,hP,hSel,reduced,implicit,att,extra,warn,late,redD});lwEnd=b;wc=0;red=0;return b};
+ while(t<end&&guard++<80){
+  const est=t+(OTH+(WP.best?600+90:hrsOf(i)*60+Math.floor((hrsOf(i)*60-1)/270)*45))*MIN;
+  if(wc>=WP.dpw||(lwEnd&&(wc>0||WP.now)&&est>lwEnd+144*H)){const pr=rows.length&&rows[rows.length-1].type==='day'?rows[rows.length-1]:null;if(pr){pr.wr=1;pr.rw=[];if(pr.reduced){pr.reduced=false;red=Math.max(0,red-1)}}const a=pr?pr.dEnd:t;t=addWr(a,0,false);continue}
   const k=wk(t),w=wkGet(k),pw=W[ymd(new Date(new Date(k).getTime()-7*864e5))],prev=pw?pw.sum:(w.prev||0);
-  let target;
   if(WP.best&&!(i===0&&first)){const d=new Date(t);if(d.getDay()===0||wpHol().has(ymd(d))){d.setHours(24,0,0,0);t=wpNext(d.getTime());continue}}
-  {const pr=rows.length?rows[rows.length-1]:null;if(pr&&pr.type==='day'&&t-pr.dEnd>=45*60*MIN){pr.wr=1;pr.rw=[];rows.push({type:'wr',a:pr.dEnd,b:t,late:lwEnd&&pr.dEnd>lwEnd+144*60*MIN});lwEnd=t;wc=0;red=0}}
-  if(WP.best){const budget=Math.min(56*60-w.sum,90*60-prev-w.sum);target=Math.max(0,Math.min(budget,w.ext<2?600:540));if(i===0&&first)target=Math.max(0,Math.min(budget+first.done,w.ext<2?600:540)-first.done);
-   if(target<15&&!(i===0&&first)){if(wc>0){wc=WP.dpw;continue}const nx=new Date(monday(new Date(t)));nx.setDate(nx.getDate()+7);t=wpNext(Math.max(t+60*MIN,nx.getTime()));continue}}
-  else{const hh=WP.hrs[i]!=null&&WP.hrs[i]!==''?+WP.hrs[i]:+WP.h;target=Math.max(0,Math.round(hh*60));if(i===0&&first)target=Math.max(0,target-first.done)}
-  if(WP.best){const d=new Date(t);d.setHours(24,0,0,0);if(d.getDay()===0||wpHol().has(ymd(d))){const room=(d.getTime()-t)/MIN;let c0=i===0&&first?first.cont:0;while(target>0&&target+Math.max(0,Math.ceil((target+c0)/270)-1)*45>room)target-=15}}
-  const dayStart=i===0&&first?first.start:t,breaks=[];let rem=target,cont=i===0&&first?first.cont:0;const drv0=t;
-  while(rem>0){const ch=Math.min(rem,270-cont);t+=ch*MIN;rem-=ch;cont+=ch;if(rem>0&&cont>=270){breaks.push(t);t+=45*MIN;cont=0}}
-  const tot=target+(i===0&&first?first.done:0),restH=WP.rest,dEnd=t,rEnd=t+restH*60*MIN;
-  const warn=[],info=[];{const hs=wpHolAll(),d=new Date(drv0);d.setHours(0,0,0,0);while(d.getTime()<dEnd){const k=ymd(d),h=hs.get(k),de=d.getTime(),from=Math.max(drv0,de),to=Math.min(dEnd,de+864e5);
-   if(d.getDay()===0||(h&&h[3]===true)){if(from<de+22*36e5){warn.push(`${d.getDay()===0?'يوم أحد':h[2]?`${HN[h[1]]} في ولايتك`:`${HN[h[1]]}: عطلة في كل ألمانيا`} (<bdi>${dmy(d)}</bdi>): يُمنع سير الشاحنات فوق 7.5 طن والشاحنات مع مقطورة من 0 إلى 22.`);break}}
-   else if(h&&h[3]==='some'){info.push(`${HN[h[1]]} (<bdi>${dmy(d)}</bdi>): حظر سير من 0 إلى 22 فقط في الولايات <bdi dir="ltr">${h[2]}</bdi>. اختر ولايتك في الأعلى.`)}
+  {const pr=rows.length?rows[rows.length-1]:null;if(pr&&pr.type==='day'&&t-pr.dEnd>=45*H){pr.wr=1;pr.rw=[];if(pr.reduced){pr.reduced=false;red=Math.max(0,red-1)}addWr(pr.dEnd,t,true)}}
+  const own=!(i===0&&first),oth=own?OTH:0,drv0=t+oth*MIN;let target;
+  if(WP.best){const budget=Math.min(56*60-w.sum,90*60-prev-w.sum);target=Math.max(0,Math.min(budget,w.ext<2?600:540,600-oth));if(!own)target=Math.max(0,Math.min(budget+first.done,w.ext<2?600:540)-first.done);
+   if(target<15&&own){if(wc>0){wc=WP.dpw;continue}const nx=new Date(monday(new Date(t)));nx.setDate(nx.getDate()+7);t=wpNext(Math.max(t+60*MIN,nx.getTime()));continue}}
+  else{target=Math.max(0,Math.round(hrsOf(i)*60));if(!own)target=Math.max(0,target-first.done)}
+  const rm=restOf(i);
+  /* drive with breaks: 45 min after 4.5 h driving (Art. 7) and a break before 6 h of work (§4 ArbZG); in a split rest the first break is the 3-hour part */
+  const drive=(tg)=>{let tt=drv0,rem=tg,cont=own?0:first.cont,wcnt=oth;const br=[];let sp=null;
+   while(rem>0){if(cont>=270||wcnt>=360){if(rm==='split'&&sp==null){sp=tt;tt+=180*MIN}else{br.push(tt);tt+=45*MIN}cont=0;wcnt=0}
+    const ch=Math.min(rem,270-cont,360-wcnt);tt+=ch*MIN;rem-=ch;cont+=ch;wcnt+=ch}
+   return{tt,br,sp}};
+  if(WP.best){const d=new Date(t);d.setHours(24,0,0,0);if(d.getDay()===0||wpHol().has(ymd(d))){while(target>0&&drive(target).tt>d.getTime())target-=15}}
+  const dayStart=own?t:first.start,{tt:dEnd,br:breaks,sp:splitAt}=drive(target);
+  const tot=target+(own?0:first.done),nx=(()=>{const d=new Date(dayStart),m=wpTod();d.setDate(d.getDate()+1);d.setHours(Math.floor(m/60),m%60,0,0);return d.getTime()})();
+  let restH;if(rm==='auto')restH=dEnd+11*H<=nx||red>=3?11:9;else restH=rm==='9'?9:rm==='split'?(splitAt!=null?9:12):11;
+  const reduced=restH===9&&rm!=='split',rEnd=dEnd+restH*H;
+  const warn=[],info=[];{const hs=wpHolAll(),d=new Date(drv0);d.setHours(0,0,0,0);while(d.getTime()<dEnd){const kk=ymd(d),h=hs.get(kk),de=d.getTime(),from=Math.max(drv0,de),to=Math.min(dEnd,de+864e5);
+   if(d.getDay()===0||(h&&h[3]===true)){if(from<de+22*36e5){warn.push(`${d.getDay()===0?'يوم أحد':h[2]?`${HN[h[1]]} (عطلة في: <bdi dir="ltr">${h[4]}</bdi>)`:`${HN[h[1]]}: عطلة في كل ألمانيا`} (<bdi>${dmy(d)}</bdi>): يُمنع سير الشاحنات فوق 7.5 طن والشاحنات مع مقطورة من 0 إلى 22.`);break}}
+   else if(h&&h[3]==='some'){info.push(`${HN[h[1]]} (<bdi>${dmy(d)}</bdi>): حظر سير من 0 إلى 22 فقط في الولايات <bdi dir="ltr">${h[2]}</bdi>. اختر ولاياتك في الأعلى.`)}
    else if(d.getDay()===6&&(d.getMonth()===6||d.getMonth()===7)&&from<de+20*36e5&&to>de+7*36e5){info.push(`سبت في الصيف (<bdi>${dmy(d)}</bdi>): من 7 إلى 20 يُمنع سير الشاحنات على طرق سريعة محددة. <a href="#bans">انظر قائمة الطرق ←</a>`)}
    d.setDate(d.getDate()+1)}}
   if(tot>600)warn.push('أكثر من 10 ساعات قيادة في يوم واحد.');
   if(tot>540){w.ext++;if(w.ext>2)warn.push('أكثر من يومَي 10 ساعات في هذا الأسبوع.')}
-  const rw=[];if(restH===9){red++;if(red>3)rw.push('أكثر من 3 راحات يومية مختصرة بين راحتين أسبوعيتين.')}
-  if(rEnd-dayStart>24*60*MIN)rw.push('الراحة اليومية لا تنتهي خلال 24 ساعة من بداية اليوم.');
+  const rw=[];if(reduced){red++;if(red>3)rw.push('أكثر من 3 راحات يومية مختصرة بين راحتين أسبوعيتين.')}
+  if(rEnd-dayStart>24*H)rw.push('الراحة اليومية لا تنتهي خلال 24 ساعة من بداية اليوم.');
+  const work=tot+oth;w.work+=work;
+  if(work>600)warn.push('وقت العمل في هذا اليوم أكثر من 10 ساعات.');
   w.sum+=tot;w.days++;if(w.sum>56*60)warn.push('مجموع الأسبوع أكثر من 56 ساعة.');if(prev+w.sum>90*60)warn.push('مجموع أسبوعين متتاليين أكثر من 90 ساعة.');
-  rows.push({type:'day',i,dayStart,drv0,drive:tot,breaks,dEnd,rEnd,restH,ext:tot>540,warn,rw,info,cont:i===0&&!!first});
-  {const d=new Date(dayStart),m=wpTod();d.setDate(d.getDate()+1);d.setHours(Math.floor(m/60),m%60,0,0);t=Math.max(rEnd,d.getTime())}wc++;i++}
- const weeks=Object.values(W).sort((a,b)=>a.k.localeCompare(b.k));weeks.forEach((w,j)=>{const p=W[ymd(new Date(new Date(w.k).getTime()-7*864e5))];w.two=w.sum+(p?p.sum:(w.prev||0))});
- return{rows,weeks}}
+  if(w.work>60*60&&!w.w60){w.w60=1;warn.push('وقت العمل في هذا الأسبوع أكثر من 60 ساعة.')}
+  rows.push({type:'day',i,dayStart,drv0,oth,drive:tot,breaks,splitAt,dEnd,rEnd,restH,rm,reduced,redN:reduced?red:0,ext:tot>540,warn,rw,info,cont:!own,work});
+  t=Math.max(rEnd,nx);wc++;i++}
+ const weeks=Object.values(W).filter(w=>new Date(w.k).getTime()<end).sort((a,b)=>a.k.localeCompare(b.k));weeks.forEach(w=>{const p=W[ymd(new Date(new Date(w.k).getTime()-7*864e5))];w.two=w.sum+(p?p.sum:(w.prev||0))});
+ return{rows,weeks,pend:comp,t0,end}}
 const wpDay=ms=>{const d=new Date(ms);return`${DAYS[d.getDay()]} <bdi>${dmy(d)}</bdi>`};
 const wpT=ms=>`<bdi dir="ltr">${hm(ms)}</bdi>`;
-function wpHTML(){const P=wpBuild(),bad=P.rows.some(r=>r.warn&&(r.warn.length||r.rw.length)||r.late);
- const rows=P.rows.map(r=>r.type==='wr'?`<div class="res" style="margin:8px 0"><b>راحة أسبوعية 45 ساعة أو أكثر</b><br>تبدأ: ${wpDay(r.a)} ${wpT(r.a)}<br>تنتهي: ${wpDay(r.b)} ${wpT(r.b)}${r.late?'<p class="tip warn">تبدأ متأخرة: يجب أن تبدأ قبل انتهاء 6 فترات من 24 ساعة بعد آخر راحة أسبوعية.</p>':''}</div>`
+const wpHrs=x=>Math.abs(x-Math.round(x))<1e-6?String(Math.round(x)):h2(Math.round(x*60));
+function wpHTML(){const P=wpBuild(),bad=P.rows.some(r=>(r.warn&&r.warn.length)||(r.rw&&r.rw.length)||r.late)||P.pend.some(c=>c.due<=P.end);
+ const WRO=[45].concat(Array.from({length:21},(_,k)=>44-k));
+ const rows=P.rows.map(r=>r.type==='wr'?`<div class="res ${r.warn.length||r.late?'bad':''}" style="margin:8px 0"><b>${r.implicit?'راحة أسبوعية عادية':r.reduced?'راحة أسبوعية مختصرة':'راحة أسبوعية عادية'}: <bdi dir="ltr">${h2(Math.round((r.b-r.a)/6e4))}</bdi> ساعة</b>
+  ${r.implicit?'':`<label class="f" style="margin-top:6px">مدة الراحة الأسبوعية<select class="wpsel" data-wpwr="${r.j}">${WRO.map(v=>`<option value="${v}" ${r.hSel===v?'selected':''}>${v===45?'45 ساعة (عادية)':`${v} ساعة (مختصرة)`}</option>`).join('')}</select></label>`}
+  <p>تبدأ: ${wpDay(r.a)} ${wpT(r.a)}<br>تنتهي: ${wpDay(r.b)} ${wpT(r.b)}</p>
+  ${!r.implicit&&r.hSel<45&&!r.reduced?'<p class="tip">اخترت راحة مختصرة، لكن يوم العمل التالي يبدأ بعد 45 ساعة أو أكثر، فهي راحة عادية ولا تحتاج تعويضاً. الراحة المختصرة تفيدك فقط إذا عملت في اليوم التالي لنهايتها.</p>':''}
+  ${r.att.length?`<p>منها <bdi dir="ltr">${wpHrs(r.extra)}</bdi> ساعة تعويض عن الراحة المختصرة التي بدأت ${r.att.map(c=>`<bdi>${dmy(new Date(c.from))}</bdi>`).join('، ')}.</p>`:''}
+  ${r.reduced?`<p class="tip">يجب أن تعوّض <bdi dir="ltr">${wpHrs(45-r.hP)}</bdi> ساعة دفعة واحدة، ملاصقة لراحة من 9 ساعات أو أكثر، قبل نهاية يوم <bdi>${dmy(new Date((()=>{const m=monday(new Date(r.a));m.setDate(m.getDate()+27);return m})()))}</bdi>. التطبيق يضيفها إلى الراحة الأسبوعية التالية.</p>`:''}
+  <p class="mut">الراحات اليومية المختصرة قبلها: ${r.redD} من 3</p>
+  ${!r.reduced||r.extra?'<p class="mut">الراحة الأسبوعية العادية وراحة التعويض لا يجوز قضاؤهما في الشاحنة. تحتاج مكان نوم مناسباً.</p>':''}
+  ${r.late?'<p class="tip warn">تبدأ متأخرة: يجب أن تبدأ قبل انتهاء 6 فترات من 24 ساعة بعد آخر راحة أسبوعية.</p>':''}${r.warn.map(x=>`<p class="tip warn">${x}</p>`).join('')}</div>`
   :`<div class="wpd ${r.warn.length||r.rw.length?'bad':''}"><div class="wph"><b>${wpDay(r.dayStart)}</b>${WP.best||r.cont?`<b class="num">${h2(r.drive)}</b>`:`<label>ساعات القيادة<input type="number" inputmode="decimal" step="0.25" min="0" max="10" data-wph="${r.i}" value="${WP.hrs[r.i]!=null&&WP.hrs[r.i]!==''?WP.hrs[r.i]:WP.h}"></label>`}</div>
+  ${r.oth?`<p><b>عمل آخر:</b> <bdi dir="ltr">${hm(r.dayStart)} – ${hm(r.drv0)}</bdi></p>`:''}
   <p><b>القيادة:</b> ${r.cont?`من الآن حتى ${wpT(r.dEnd)}`:`<bdi dir="ltr">${hm(r.drv0)} – ${hm(r.dEnd)}</bdi>`}${r.ext?' · <b>يوم 10 ساعات</b>':''}</p>
   ${r.breaks.length?`<p><b>استراحة 45 دقيقة:</b> ${r.breaks.map(wpT).join('، ')}</p>`:''}
-  ${r.wr?'':`<p><b>راحة يومية ${r.restH} ${r.restH===11?'ساعة':'ساعات'}:</b> حتى ${wpDay(r.rEnd)} ${wpT(r.rEnd)}</p>`}
+  ${r.splitAt!=null?`<p><b>الجزء الأول من الراحة المقسّمة، 3 ساعات:</b> ${wpT(r.splitAt)}</p>`:''}
+  ${WP.rest==='mix'&&!WP.best&&!r.wr?`<label class="f">الراحة اليومية بعد هذا اليوم<select class="wpsel" data-wprd="${r.i}"><option value="11" ${r.rm==='11'?'selected':''}>11 ساعة (عادية)</option><option value="9" ${r.rm==='9'?'selected':''}>9 ساعات (مختصرة)</option><option value="split" ${r.rm==='split'?'selected':''}>مقسّمة: 3 ثم 9 ساعات</option></select></label>`:''}
+  ${r.wr?'':`<p><b>${r.rm==='split'&&r.splitAt!=null?'الجزء الثاني من الراحة المقسّمة، 9 ساعات':r.reduced?`راحة يومية مختصرة، 9 ساعات (رقم ${r.redN} من 3)`:`راحة يومية ${r.restH} ساعة`}:</b> حتى ${wpDay(r.rEnd)} ${wpT(r.rEnd)}</p>`}
   ${r.warn.concat(r.rw).map(x=>`<p class="tip warn">${x}</p>`).join('')}${r.info.map(x=>`<p class="tip">${x}</p>`).join('')}</div>`).join('');
- const wk=P.weeks.map(w=>`<tr><td>${dmy(new Date(w.k))}</td><td class="num ${w.sum>56*60?'bad':''}"><bdi>${h2(w.sum)}</bdi> / 56</td><td class="num ${w.two>90*60?'bad':''}"><bdi>${h2(w.two)}</bdi> / 90</td><td class="num ${w.ext>2?'bad':''}">${w.ext} / 2</td></tr>`).join('');
- return`<div class="card"><h3>ملخص الأسابيع</h3><table><thead><tr><th>الأسبوع من</th><th>القيادة</th><th>مع الأسبوع السابق</th><th>أيام 10 س</th></tr></thead><tbody>${wk}</tbody></table>
+ const left=(a,b)=>Math.max(0,b-a);
+ const wk=P.weeks.map((w,n)=>`<div class="wpw"><p class="fl"><b>الأسبوع ${n+1}</b> <span class="mut">من <bdi>${dmy(new Date(w.k))}</bdi></span></p><table><tbody>
+  <tr><td>القيادة في الأسبوع</td><td class="num ${w.sum>56*60?'bad':''}"><bdi dir="ltr">${h2(w.sum)}</bdi> من 56</td></tr>
+  <tr><td>باقي حتى 56 ساعة</td><td class="num"><bdi dir="ltr">${h2(left(w.sum,56*60))}</bdi></td></tr>
+  <tr><td>مع الأسبوع السابق</td><td class="num ${w.two>90*60?'bad':''}"><bdi dir="ltr">${h2(w.two)}</bdi> من 90</td></tr>
+  <tr><td>باقي حتى 90 ساعة</td><td class="num"><bdi dir="ltr">${h2(left(w.two,90*60))}</bdi></td></tr>
+  <tr><td>أيام 10 ساعات</td><td class="num ${w.ext>2?'bad':''}">${w.ext} من 2</td></tr>
+  <tr><td>وقت العمل مع القيادة</td><td class="num ${w.work>60*60?'bad':''}"><bdi dir="ltr">${h2(w.work)}</bdi> من 60</td></tr>
+  <tr><td>الراحة الأسبوعية</td><td>${w.wr.length?w.wr.map(x=>x.red?`مختصرة <bdi dir="ltr">${x.h}</bdi> ساعة`:'عادية').join('، '):'لا توجد في هذا الأسبوع'}</td></tr></tbody></table></div>`).join('');
+ const pend=P.pend.map(c=>`<p class="tip ${c.due<=P.end?'warn':''}">باقي تعويض <bdi dir="ltr">${wpHrs(c.h)}</bdi> ساعة عن الراحة المختصرة التي بدأت <bdi>${dmy(new Date(c.from))}</bdi>. خذه دفعة واحدة مع راحة من 9 ساعات أو أكثر، قبل نهاية يوم <bdi>${dmy(new Date(c.due-1))}</bdi>.</p>`).join('');
+ return`<div class="card"><h3>ملخص الأسابيع الثلاثة</h3>${wk}${pend}
  <p class="${bad?'tip warn':'tip'}">${bad?'في الخطة مخالفات. انظر الأيام المعلّمة بالأحمر.':'الخطة ضمن الحدود القانونية.'}</p></div>
  <div class="card"><h3>يوماً بيوم</h3>${rows}</div>`}
-function vWplan(){const st=WP.date||wpDefDate();return`<h2>خطة الأسبوع</h2><p class="mut">خطط قيادتك لأسبوع أو أسبوعين. التطبيق يحسب الاستراحات والراحات اليومية والأسبوعية، ويحذرك من أي مخالفة.</p>
+function vWplan(){const st=WP.date||wpDefDate();return`<h2>خطة الأسبوع</h2><p class="mut">خطط قيادتك لثلاثة أسابيع. التطبيق يحسب الاستراحات والراحات اليومية والأسبوعية وتعويض الراحة الأسبوعية المختصرة، ويحذرك من أي مخالفة.</p>
  <div class="card" id="wpf"><h3>الخطة</h3>
  <div class="seg"><button data-wpm="0" aria-pressed="${!WP.now}">من تاريخ أختاره</button><button data-wpm="1" aria-pressed="${!!WP.now}">من وضعي الآن</button></div>
  ${WP.now?'<p class="mut">تبدأ الخطة من الآن، وتأخذ ما سجّلته ساعة القيادة هذا الأسبوع: ساعات القيادة وأيام الـ10 ساعات والراحات المختصرة.</p>':''}
  <div class="two">${WP.now?'':`<label class="f">اليوم الأول<input type="date" id="wpst" data-noclr value="${esc(st)}"></label>`}<label class="f">${WP.now?'وقت البدء في الأيام التالية':'وقت البدء كل يوم'}<input type="time" id="wptod" data-noclr value="${esc(WP.tod||'06:00')}"></label></div>
  ${landSel('wpland')}
- <div class="two"><label class="f">المدة<select id="wpw"><option value="1" ${WP.weeks==1?'selected':''}>أسبوع</option><option value="2" ${WP.weeks==2?'selected':''}>أسبوعان</option></select></label>
- <label class="f">أيام العمل قبل الراحة الأسبوعية<select id="wpd">${[4,5,6].map(n=>`<option value="${n}" ${WP.dpw==n?'selected':''}>${n}</option>`).join('')}</select></label></div>
+ <div class="two"><label class="f">أيام العمل قبل الراحة الأسبوعية<select id="wpd">${[4,5,6].map(n=>`<option value="${n}" ${WP.dpw==n?'selected':''}>${n}</option>`).join('')}</select></label>
+ <label class="f">عمل آخر كل يوم بالساعات<input type="number" inputmode="decimal" step="0.25" min="0" max="6" id="wpoth" value="${WP.oth}"></label></div>
+ <p class="mut" style="font-size:13px">العمل الآخر: التحميل والتفريغ والفحص والانتظار. يضعه التطبيق في بداية اليوم.</p>
  <div class="two"><label class="f">ساعات القيادة يومياً<input type="number" inputmode="decimal" step="0.25" min="0" max="10" id="wph" value="${WP.h}" ${WP.best?'disabled':''}></label>
- <label class="f">الراحة اليومية<select id="wpr"><option value="11" ${WP.rest==11?'selected':''}>11 ساعة (عادية)</option><option value="9" ${WP.rest==9?'selected':''}>9 ساعات (مختصرة)</option></select></label></div>
+ <label class="f">الراحة اليومية<select id="wpr" ${WP.best?'disabled':''}><option value="11" ${WP.rest==='11'?'selected':''}>11 ساعة (عادية)</option><option value="9" ${WP.rest==='9'?'selected':''}>9 ساعات (مختصرة)</option><option value="split" ${WP.rest==='split'?'selected':''}>مقسّمة: 3 ثم 9 ساعات</option><option value="mix" ${WP.rest==='mix'?'selected':''}>مختلطة</option></select></label></div>
+ ${WP.best?'<p class="mut" style="font-size:13px">في أفضل خطة يختار التطبيق الراحة اليومية بنفسه: 11 ساعة، أو 9 ساعات إذا كانت تسمح لك بالبدء في الوقت، بحد أقصى 3 مرات بين راحتين أسبوعيتين.</p>':WP.rest==='mix'?'<p class="mut" style="font-size:13px">اختر الراحة لكل يوم في قائمة «يوماً بيوم» في الأسفل.</p>':''}
  <label class="chk"><input type="checkbox" id="wpb" ${WP.best?'checked':''}><span>أعطني أفضل خطة: أكبر وقت قيادة مسموح</span></label>
  <label class="chk"><input type="checkbox" id="wpa" ${WP.act?'checked':''}><span>هذه خطتي الحالية: اربطها بساعة القيادة</span></label>
  ${srBtn('wplan','الرجوع إلى القيم الأولية')}</div>
  <div id="wpo">${wpHTML()}</div>
- <p class="mut">الخطة تفترض قيادة متواصلة مع الاستراحات فقط، بدون تحميل أو انتظار. حظر الأحد والأعياد وحظر السبت في الصيف محسوبان لألمانيا فقط. الحظر يسري حسب الولاية التي تكون فيها على الطريق. للتخطيط فقط: المرجع القانوني هو التاكوغراف.</p>`}
+ <details class="rule"><summary>القواعد التي تحسبها الخطة</summary><div>
+ <p><b>القيادة:</b> 9 ساعات في اليوم، ومرتين في الأسبوع 10 ساعات. 56 ساعة في الأسبوع، و90 ساعة في أسبوعين متتاليين.</p>
+ <p><b>الاستراحة:</b> 45 دقيقة بعد 4.5 ساعات قيادة. ولا تعمل أكثر من 6 ساعات بدون استراحة.</p>
+ <p><b>الراحة اليومية:</b> 11 ساعة، أو مقسّمة 3 ثم 9 ساعات، أو مختصرة 9 ساعات بحد أقصى 3 مرات بين راحتين أسبوعيتين. يجب أن تنتهي خلال 24 ساعة من بداية يوم العمل.</p>
+ <p><b>الراحة الأسبوعية:</b> عادية 45 ساعة، أو مختصرة 24 ساعة على الأقل. تبدأ قبل انتهاء 6 فترات من 24 ساعة بعد الراحة الأسبوعية السابقة. في كل أسبوعين متتاليين راحة عادية واحدة على الأقل.</p>
+ <p><b>التعويض:</b> الساعات الناقصة من الراحة الأسبوعية المختصرة تُعوَّض دفعة واحدة، ملاصقة لراحة من 9 ساعات أو أكثر، قبل نهاية الأسبوع الثالث بعد أسبوع الراحة المختصرة.</p>
+ <p><b>وقت العمل:</b> القيادة مع العمل الآخر 10 ساعات في اليوم على الأكثر، و60 ساعة في الأسبوع، و48 ساعة في المتوسط. لذلك في أفضل خطة يقلّ وقت القيادة بقدر العمل الآخر.</p>
+ <p class="mut">المصادر: اللائحة الأوروبية 561/2006، المواد 6 و7 و8. قانون وقت العمل الألماني ArbZG، المواد 3 و4 و21a.</p></div></details>
+ <p class="mut">حظر الأحد والأعياد وحظر السبت في الصيف محسوبان لألمانيا فقط. الحظر يسري حسب الولاية التي تكون فيها على الطريق. المتوسط 48 ساعة على عدة أشهر لا تحسبه الخطة. للتخطيط فقط: المرجع القانوني هو التاكوغراف.</p>`}
 /* the plan for today, measured against what the clock recorded */
 function wpToday(){if(!WP.act)return null;const P=wpBuild(),k=ymd(new Date(T.start||Date.now()));const r=P.rows.find(x=>x.type==='day'&&ymd(new Date(x.dayStart))===k);if(!r)return null;
  const d=Math.round(cur().d/60000),c=Math.round(cur().c/60000),rem=Math.max(0,r.drive-(r.cont?0:0)-d);return{r,rem,d,c}}
@@ -1448,7 +1510,7 @@ function undoDo(){if(!UNDO)return;UKEYS.forEach(k=>{try{const v=UNDO.snap[k];if(
 const UNDOL='↶ تراجع',UNDONE='تم التراجع. كل شيء كما كان.';
 const srBtn=(id,l)=>`<button class="btn ${srArmed(id)?'yel':''}" data-sreset="${id}" data-l="${esc(l)}" style="width:100%;margin:10px 0 2px">${srArmed(id)?SRCONF:'↺ '+l}</button>`;
 const SR={
- wplan:()=>{WP={...WP0,hrs:{}};store.set('lkw-wplan',WP)},
+ wplan:()=>{WP={...WP0,hrs:{},rd:{},wr:{}};store.set('lkw-wplan',WP)},
  mtv:()=>{const n=MT_NEW();['plate','type','h','w','l','axles','zgg','leer','cool'].forEach(k=>MT[k]=n[k]);saveTrucks();mtApply()},
  mtd:()=>{DATES.forEach(([k])=>MT[k]='');saveTrucks()},
  drvd:()=>{DDATES.forEach(([k])=>DRV[k]='');store.set('lkw-driver',DRV)},
@@ -1794,14 +1856,14 @@ const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 function deBanDays(n){const out=[],d=new Date();d.setHours(12,0,0,0);const H2=new Map(deBanHol(130).map(h=>[ymd(h[0]),h]));
  for(let i=0;i<120&&out.length<n;i++){const k=ymd(d),m=d.getMonth()+1,w=d.getDay(),h=H2.get(k);
-  if(h&&h[3]===true)out.push([k,w,HN[h[1]]+(h[2]?` <span class="mut">(في ولايتك)</span>`:''),'00–22']);
+  if(h&&h[3]===true)out.push([k,w,HN[h[1]]+(h[2]?` <span class="mut">(عطلة في: <bdi dir="ltr">${h[4]}</bdi>)</span>`:''),'00–22']);
   else if(h&&h[3]==='some')out.push([k,w,`${HN[h[1]]}<br><span class="mut">فقط في <bdi dir="ltr">${h[2]}</bdi></span>`,'00–22']);
   else if(w===0)out.push([k,w,'يوم الأحد','00–22']);else if(w===6&&(m===7||m===8))out.push([k,w,'سبت الصيف (طرق محددة)','07–20']);
   d.setDate(d.getDate()+1)}return out}
 function banNow(){const n=new Date(),k=ymd(n),h=n.getHours(),w=n.getDay(),m=n.getMonth()+1,hol=deBanHol(2).find(x=>ymd(x[0])===k&&x[3]===true);
  if((w===0||hol)&&h<22)return`<div class="res bad"><b>الآن يوجد حظر قيادة في ألمانيا</b><br>حتى الساعة 22:00 للشاحنات فوق 7.5 طن، إلا البضائع المستثناة.</div>`;
  if(w===6&&(m===7||m===8)&&h>=7&&h<20)return`<div class="res bad"><b>الآن يوجد حظر السبت في الصيف</b><br>حتى الساعة 20:00 على الطرق المذكورة في الأسفل.</div>`;
- return`<div class="res"><b>الآن لا يوجد حظر عام في ألمانيا</b>${LAND?'':'<br><span class="mut">عطل الولايات غير محسوبة. اختر ولايتك.</span>'}</div>`}
+ return`<div class="res"><b>الآن لا يوجد حظر عام في ألمانيا</b>${LAND.length?'':'<br><span class="mut">عطل الولايات غير محسوبة. اختر ولاياتك.</span>'}</div>`}
 function vBans(){const L=deBanDays(8);return`<h2>حظر القيادة</h2>${banNow()}${banForMe()}
  <div class="card"><h3>أيام الحظر القادمة في ألمانيا</h3>${landSel('bnland')}<table><tbody>${L.map(x=>`<tr><td class="num">${x[0].slice(8)}.${x[0].slice(5,7)}</td><td>${DAYS[x[1]]}</td><td>${x[2]}</td><td class="num">${x[3]}</td></tr>`).join('')}</tbody></table>
  <details><summary>اختصارات الولايات</summary><div dir="ltr" lang="de" style="display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:8px">${LANDS.map(l=>`<b>${l[0]}</b><span>${l[1]}</span>`).join('')}</div></details></div>
@@ -2530,12 +2592,15 @@ document.addEventListener('change',e=>{const t=e.target;
 
 /* week planner inputs */
 const wpSave=(full)=>{store.set('lkw-wplan',WP);if(full){const y=window.scrollY;lastRoute=null;render();window.scrollTo(0,y)}else{const o=$('#wpo');if(o){o.innerHTML=wpHTML();if(LANG!=='ar')polish(o);natWatch();nobr(o);fitWords(o)}}};
-document.addEventListener('change',e=>{const t=e.target,id=t.id;if(!id&&!(t.dataset&&t.dataset.wph!==undefined))return;
- if(id==='wpst'){WP.date=t.value;wpSave()}else if(id==='wptod'){if(t.value)WP.tod=t.value;wpSave()}else if(id==='wpw'){WP.weeks=+t.value;WP.hrs={};wpSave()}else if(id==='wpd'){WP.dpw=+t.value;WP.hrs={};wpSave()}
- else if(id==='wpr'){WP.rest=+t.value;wpSave()}else if(id==='wpb'){WP.best=t.checked;wpSave(true)}else if(id==='wpa'){WP.act=t.checked;wpSave()}
+document.addEventListener('change',e=>{const t=e.target,id=t.id;if(t.dataset&&t.dataset.wprd!==undefined){WP.rd[t.dataset.wprd]=t.value;wpSave();return}if(t.dataset&&t.dataset.wpwr!==undefined){const v=+t.value;if(v>=45)delete WP.wr[t.dataset.wpwr];else WP.wr[t.dataset.wpwr]=v;wpSave();return}
+ if(id==='wpoth'){const v=parseFloat(String(t.value).replace(',','.'));WP.oth=isFinite(v)?Math.max(0,Math.min(6,v)):0;wpSave();return}
+ if(!id&&!(t.dataset&&t.dataset.wph!==undefined))return;
+ if(id==='wpst'){WP.date=t.value;wpSave()}else if(id==='wptod'){if(t.value)WP.tod=t.value;wpSave()}else if(id==='wpd'){WP.dpw=+t.value;WP.hrs={};wpSave()}
+ else if(id==='wpr'){WP.rest=t.value;wpSave(true)}else if(id==='wpb'){WP.best=t.checked;wpSave(true)}else if(id==='wpa'){WP.act=t.checked;wpSave()}
  else if(id==='wph'){const v=parseFloat(String(t.value).replace(',','.'));if(isFinite(v)){WP.h=Math.max(0,Math.min(10,v));WP.hrs={}}wpSave()}
  else if(t.dataset&&t.dataset.wph!==undefined){const v=parseFloat(String(t.value).replace(',','.'));if(isFinite(v))WP.hrs[t.dataset.wph]=Math.max(0,Math.min(10,v));else delete WP.hrs[t.dataset.wph];wpSave()}});
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.land!==undefined){LAND=t.value;store.set('lkw-land',LAND);const y=window.scrollY;lastRoute=null;render();window.scrollTo(0,y)}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.landc!==undefined){const c=t.dataset.landc;LAND=c===''?[]:t.checked?[...new Set(LAND.concat([c]))]:LAND.filter(x=>x!==c);store.set('lkw-land',LAND);const d=t.closest('[data-lando]');LANDO=d?d.dataset.lando:'';const y=window.scrollY;lastRoute=null;render();window.scrollTo(0,y)}});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.lando!==undefined)LANDO=d.open?d.dataset.lando:(LANDO===d.dataset.lando?'':LANDO)},true);
 document.addEventListener('click',e=>{const im=e.target.closest&&e.target.closest('.realdoc img,.realdoc svg');if(im)im.classList.toggle('zm')});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sex]');if(!b)return;FX.sex=b.dataset.sex;store.set('lkw-fx',FX);document.querySelectorAll('[data-sex]').forEach(x=>x.setAttribute('aria-pressed',x===b));fxRefresh();rsSync()});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-wpm]');if(!b)return;WP.now=b.dataset.wpm==='1';WP.hrs={};wpSave(true)});

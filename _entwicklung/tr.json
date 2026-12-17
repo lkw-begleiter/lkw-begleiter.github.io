@@ -15846,5 +15846,289 @@
 "النتيجة 25.2 تعني زيادة خفيفة في الوزن.": [
 "Das Ergebnis 25,2 bedeutet leichtes Übergewicht.",
 "The result 25.2 means slightly overweight."
+],
+"القيادة والراحات لثلاثة أسابيع": [
+"Lenk- und Ruhezeiten für 3 Wochen",
+"Driving and rest for 3 weeks"
+],
+"الولايات التي تقود فيها": [
+"Bundesländer, in denen du fährst",
+"States you drive in"
+],
+"لا أعرف: كل الولايات": [
+"Weiß nicht: alle Bundesländer",
+"Not sure: all states"
+],
+"لا أعرف، أو لا أريد الاختيار": [
+"Weiß nicht oder keine Auswahl",
+"Not sure, or no selection"
+],
+"يمكنك اختيار ولاية واحدة أو عدة ولايات.": [
+"Du kannst ein oder mehrere Bundesländer wählen.",
+"You can choose one or several states."
+],
+"راحتان أسبوعيتان مختصرتان متتاليتان. في كل أسبوعين متتاليين يجب أن تأخذ راحة أسبوعية عادية واحدة على الأقل.": [
+"Zwei verkürzte wöchentliche Ruhezeiten hintereinander. In zwei aufeinanderfolgenden Wochen brauchst du mindestens eine regelmäßige wöchentliche Ruhezeit.",
+"Two reduced weekly rests in a row. In any two consecutive weeks you need at least one regular weekly rest."
+],
+"لم تأخذ تعويض": [
+"Ausgleich nicht genommen:",
+"Compensation not taken:"
+],
+"ساعة عن الراحة المختصرة التي بدأت": [
+"Std. für die verkürzte Ruhezeit ab",
+"h for the reduced rest starting"
+],
+"كان آخر موعد له نهاية يوم": [
+"Frist war das Ende von",
+"The deadline was the end of"
+],
+"عطلة في:": [
+"Feiertag in:",
+"holiday in:"
+],
+"اختر ولاياتك في الأعلى.": [
+"Wähle oben deine Bundesländer.",
+"Choose your states above."
+],
+"عمل في الليل بين 0 و4: يجب ألا يزيد وقت العمل في هذا اليوم على 10 ساعات.": [
+"Nachtarbeit zwischen 0 und 4 Uhr: Die Arbeitszeit an diesem Tag darf 10 Stunden nicht überschreiten.",
+"Night work between 0:00 and 4:00: working time that day must not exceed 10 hours."
+],
+"وقت العمل في هذا الأسبوع أكثر من 60 ساعة.": [
+"Arbeitszeit in dieser Woche über 60 Stunden.",
+"Working time this week over 60 hours."
+],
+"راحة أسبوعية عادية": [
+"Regelmäßige wöchentliche Ruhezeit",
+"Regular weekly rest"
+],
+"راحة أسبوعية مختصرة": [
+"Verkürzte wöchentliche Ruhezeit",
+"Reduced weekly rest"
+],
+"مدة الراحة الأسبوعية": [
+"Dauer der wöchentlichen Ruhezeit",
+"Length of weekly rest"
+],
+"ساعة (مختصرة)": [
+"Stunden (verkürzt)",
+"hours (reduced)"
+],
+"منها": [
+"Davon",
+"Of which"
+],
+"ساعة تعويض عن الراحة المختصرة التي بدأت": [
+"Std. Ausgleich für die verkürzte Ruhezeit ab",
+"h compensation for the reduced rest starting"
+],
+"يجب أن تعوّض": [
+"Du musst",
+"You must make up"
+],
+"ساعة دفعة واحدة، ملاصقة لراحة من 9 ساعات أو أكثر، قبل نهاية يوم": [
+"Std. am Stück ausgleichen, angehängt an eine Ruhezeit von mindestens 9 Stunden, bis zum Ende von",
+"h in one block, attached to a rest of at least 9 hours, before the end of"
+],
+"التطبيق يضيفها إلى الراحة الأسبوعية التالية.": [
+"Die App hängt sie an die nächste wöchentliche Ruhezeit an.",
+"The app adds it to the next weekly rest."
+],
+"الراحات اليومية المختصرة قبلها:": [
+"Verkürzte Tagesruhezeiten davor:",
+"Reduced daily rests before it:"
+],
+"من 3": [
+"von 3",
+"of 3"
+],
+"الجزء الأول من الراحة المقسّمة، 3 ساعات:": [
+"Erster Teil der geteilten Ruhezeit, 3 Stunden:",
+"First part of the split rest, 3 hours:"
+],
+"الراحة اليومية بعد هذا اليوم": [
+"Tagesruhezeit nach diesem Tag",
+"Daily rest after this day"
+],
+"مقسّمة: 3 ثم 9 ساعات": [
+"Geteilt: 3 + 9 Stunden",
+"Split: 3 then 9 hours"
+],
+"الجزء الثاني من الراحة المقسّمة، 9 ساعات": [
+"Zweiter Teil der geteilten Ruhezeit, 9 Stunden",
+"Second part of the split rest, 9 hours"
+],
+"راحة يومية مختصرة، 9 ساعات (رقم": [
+"Verkürzte Tagesruhezeit, 9 Stunden (Nr.",
+"Reduced daily rest, 9 hours (no."
+],
+"من 3)": [
+"von 3)",
+"of 3)"
+],
+"القيادة في الأسبوع": [
+"Lenkzeit in der Woche",
+"Driving this week"
+],
+"من 56": [
+"von 56",
+"of 56"
+],
+"باقي حتى 56 ساعة": [
+"Rest bis 56 Stunden",
+"Left until 56 hours"
+],
+"من 90": [
+"von 90",
+"of 90"
+],
+"باقي حتى 90 ساعة": [
+"Rest bis 90 Stunden",
+"Left until 90 hours"
+],
+"أيام 10 ساعات": [
+"Tage mit 10 Stunden",
+"10-hour days"
+],
+"من 2": [
+"von 2",
+"of 2"
+],
+"وقت العمل مع القيادة": [
+"Arbeitszeit mit Lenkzeit",
+"Working time incl. driving"
+],
+"من 60": [
+"von 60",
+"of 60"
+],
+"مختصرة": [
+"verkürzt",
+"reduced"
+],
+"عادية": [
+"regelmäßig",
+"regular"
+],
+"لا توجد في هذا الأسبوع": [
+"keine in dieser Woche",
+"none this week"
+],
+"باقي تعويض": [
+"Offener Ausgleich:",
+"Compensation still due:"
+],
+"خذه دفعة واحدة مع راحة من 9 ساعات أو أكثر، قبل نهاية يوم": [
+"Nimm ihn am Stück mit einer Ruhezeit von mindestens 9 Stunden, bis zum Ende von",
+"Take it in one block with a rest of at least 9 hours, before the end of"
+],
+"ملخص الأسابيع الثلاثة": [
+"Übersicht der 3 Wochen",
+"Summary of the 3 weeks"
+],
+"خطط قيادتك لثلاثة أسابيع. التطبيق يحسب الاستراحات والراحات اليومية والأسبوعية وتعويض الراحة الأسبوعية المختصرة، ويحذرك من أي مخالفة.": [
+"Plane deine Fahrten für 3 Wochen. Die App berechnet Pausen, Tages- und Wochenruhezeiten und den Ausgleich verkürzter Wochenruhezeiten und warnt dich vor jedem Verstoß.",
+"Plan your driving for 3 weeks. The app works out breaks, daily and weekly rests and compensation for reduced weekly rests, and warns you about any violation."
+],
+"عمل آخر كل يوم بالساعات": [
+"Andere Arbeit pro Tag (Stunden)",
+"Other work per day (hours)"
+],
+"العمل الآخر: التحميل والتفريغ والفحص والانتظار. يضعه التطبيق في بداية اليوم.": [
+"Andere Arbeit: Laden, Entladen, Abfahrtkontrolle, Warten. Die App setzt sie an den Tagesbeginn.",
+"Other work: loading, unloading, checks and waiting. The app puts it at the start of the day."
+],
+"مختلطة: أختار لكل يوم": [
+"Gemischt: ich wähle pro Tag",
+"Mixed: I choose for each day"
+],
+"في أفضل خطة يختار التطبيق الراحة اليومية بنفسه: 11 ساعة، أو 9 ساعات إذا كانت تسمح لك بالبدء في الوقت، بحد أقصى 3 مرات بين راحتين أسبوعيتين.": [
+"Beim besten Plan wählt die App die Tagesruhezeit selbst: 11 Stunden, oder 9 Stunden, wenn du sonst nicht pünktlich starten kannst, höchstens 3-mal zwischen zwei Wochenruhezeiten.",
+"In the best plan the app chooses the daily rest itself: 11 hours, or 9 hours if that lets you start on time, at most 3 times between two weekly rests."
+],
+"اختر الراحة لكل يوم في قائمة «يوماً بيوم» في الأسفل.": [
+"Wähle die Ruhezeit für jeden Tag unten unter „Tag für Tag“.",
+"Choose the rest for each day below under “Day by day”."
+],
+"القواعد التي تحسبها الخطة": [
+"Regeln, die der Plan berechnet",
+"Rules the plan checks"
+],
+"ساعات في اليوم، ومرتين في الأسبوع 10 ساعات. 56 ساعة في الأسبوع، و90 ساعة في أسبوعين متتاليين.": [
+"Stunden pro Tag, zweimal pro Woche 10 Stunden. 56 Stunden pro Woche, 90 Stunden in zwei aufeinanderfolgenden Wochen.",
+"hours a day, twice a week 10 hours. 56 hours a week and 90 hours in two consecutive weeks."
+],
+"الاستراحة:": [
+"Pause:",
+"Break:"
+],
+"دقيقة بعد 4.5 ساعات قيادة. ولا تعمل أكثر من 6 ساعات بدون استراحة.": [
+"Minuten nach 4,5 Stunden Lenkzeit. Und nicht mehr als 6 Stunden Arbeit ohne Pause.",
+"minutes after 4.5 hours of driving. And no more than 6 hours of work without a break."
+],
+"الراحة اليومية:": [
+"Tagesruhezeit:",
+"Daily rest:"
+],
+"ساعة، أو مقسّمة 3 ثم 9 ساعات، أو مختصرة 9 ساعات بحد أقصى 3 مرات بين راحتين أسبوعيتين. يجب أن تنتهي خلال 24 ساعة من بداية يوم العمل.": [
+"Stunden, oder geteilt 3 + 9 Stunden, oder verkürzt 9 Stunden höchstens 3-mal zwischen zwei Wochenruhezeiten. Sie muss innerhalb von 24 Stunden ab Arbeitsbeginn enden.",
+"hours, or split 3 then 9 hours, or reduced 9 hours at most 3 times between two weekly rests. It must end within 24 hours of the start of the working day."
+],
+"الراحة الأسبوعية:": [
+"Wöchentliche Ruhezeit:",
+"Weekly rest:"
+],
+"عادية 45 ساعة، أو مختصرة 24 ساعة على الأقل. تبدأ قبل انتهاء 6 فترات من 24 ساعة بعد الراحة الأسبوعية السابقة. في كل أسبوعين متتاليين راحة عادية واحدة على الأقل.": [
+"regelmäßig 45 Stunden oder verkürzt mindestens 24 Stunden. Sie beginnt spätestens nach 6 × 24 Stunden seit der vorherigen Wochenruhezeit. In zwei aufeinanderfolgenden Wochen mindestens eine regelmäßige.",
+"regular 45 hours, or reduced at least 24 hours. It starts before 6 × 24 hours have passed since the previous weekly rest. In any two consecutive weeks at least one regular one."
+],
+"الساعات الناقصة من الراحة الأسبوعية المختصرة تُعوَّض دفعة واحدة، ملاصقة لراحة من 9 ساعات أو أكثر، قبل نهاية الأسبوع الثالث بعد أسبوع الراحة المختصرة.": [
+"Die fehlenden Stunden einer verkürzten Wochenruhezeit werden am Stück ausgeglichen, angehängt an eine Ruhezeit von mindestens 9 Stunden, bis zum Ende der dritten Woche nach der Woche der Verkürzung.",
+"The missing hours of a reduced weekly rest are made up in one block, attached to a rest of at least 9 hours, before the end of the third week after the week of the reduction."
+],
+"ساعة في الأسبوع على الأكثر، و48 ساعة في المتوسط. إذا عملت بين 0 و4 ليلاً فلا يزيد العمل في ذلك اليوم على 10 ساعات.": [
+"Stunden pro Woche höchstens, 48 Stunden im Durchschnitt. Bei Nachtarbeit zwischen 0 und 4 Uhr höchstens 10 Stunden Arbeit an diesem Tag.",
+"hours a week at most and 48 hours on average. If you work between 0:00 and 4:00, no more than 10 hours of work that day."
+],
+"المصادر: اللائحة الأوروبية 561/2006، المواد 6 و7 و8. قانون وقت العمل الألماني ArbZG، المواد 3 و4 و21a.": [
+"Quellen: EU-Verordnung 561/2006, Art. 6, 7 und 8. Arbeitszeitgesetz (ArbZG), §§ 3, 4 und 21a.",
+"Sources: EU Regulation 561/2006, Articles 6, 7 and 8. German Working Hours Act (ArbZG), sections 3, 4 and 21a."
+],
+"حظر الأحد والأعياد وحظر السبت في الصيف محسوبان لألمانيا فقط. الحظر يسري حسب الولاية التي تكون فيها على الطريق. المتوسط 48 ساعة على عدة أشهر لا تحسبه الخطة. للتخطيط فقط: المرجع القانوني هو التاكوغراف.": [
+"Sonn- und Feiertagsfahrverbot und Ferienreiseverordnung gelten nur für Deutschland. Das Verbot hängt vom Bundesland ab, in dem du gerade fährst. Den Durchschnitt von 48 Stunden über mehrere Monate berechnet der Plan nicht. Nur zur Planung: Rechtlich maßgeblich ist der Fahrtenschreiber.",
+"The Sunday/holiday ban and the summer Saturday ban are calculated for Germany only. The ban depends on the state you are driving in. The plan does not calculate the 48-hour average over several months. For planning only: the tachograph is the legal reference."
+],
+"عطل الولايات غير محسوبة. اختر ولاياتك.": [
+"Feiertage der Länder nicht berücksichtigt. Wähle deine Bundesländer.",
+"State holidays not included. Choose your states."
+],
+"راحتان أسبوعيتان مختصرتان متتاليتان. في كل أسبوعين متتاليين يجب أن تأخذ راحة أسبوعية عادية واحدة على الأقل. الاستثناء: في نقل البضائع الدولي، خارج البلد الذي فيه مقر شركتك، إذا أخذت في كل 4 أسابيع متتالية 4 راحات أسبوعية، منها راحتان عاديتان على الأقل. التطبيق لا يحسب هذا الاستثناء.": [
+"Zwei verkürzte wöchentliche Ruhezeiten hintereinander. In zwei aufeinanderfolgenden Wochen brauchst du mindestens eine regelmäßige wöchentliche Ruhezeit. Ausnahme: im grenzüberschreitenden Güterverkehr außerhalb des Niederlassungsstaats deines Unternehmens, wenn du in 4 aufeinanderfolgenden Wochen 4 wöchentliche Ruhezeiten nimmst, davon mindestens 2 regelmäßige. Diese Ausnahme berechnet die App nicht.",
+"Two reduced weekly rests in a row. In any two consecutive weeks you need at least one regular weekly rest. Exception: in international goods transport, outside the country where your company is based, if in any 4 consecutive weeks you take 4 weekly rests, at least 2 of them regular. The app does not calculate this exception."
+],
+"الراحة الأسبوعية العادية وراحة التعويض لا يجوز قضاؤهما في الشاحنة. تحتاج مكان نوم مناسباً.": [
+"Die regelmäßige Wochenruhezeit und Ausgleichsruhezeiten darfst du nicht im Fahrzeug verbringen. Du brauchst eine geeignete Unterkunft.",
+"Regular weekly rest and compensation rest must not be taken in the vehicle. You need suitable accommodation."
+],
+"مختلطة: لكل يوم": [
+"Gemischt: pro Tag",
+"Mixed: per day"
+],
+"اخترت راحة مختصرة، لكن يوم العمل التالي يبدأ بعد 45 ساعة أو أكثر، فهي راحة عادية ولا تحتاج تعويضاً. الراحة المختصرة تفيدك فقط إذا عملت في اليوم التالي لنهايتها.": [
+"Du hast eine verkürzte Ruhezeit gewählt, aber der nächste Arbeitstag beginnt erst nach 45 Stunden oder mehr. Damit ist sie regelmäßig und braucht keinen Ausgleich. Eine verkürzte Ruhezeit nützt dir nur, wenn du am Tag nach ihrem Ende arbeitest.",
+"You chose a reduced rest, but the next working day starts 45 hours or more later, so it is a regular rest and needs no compensation. A reduced rest only helps if you work on the day after it ends."
+],
+"وقت العمل في هذا اليوم أكثر من 10 ساعات.": [
+"Arbeitszeit an diesem Tag über 10 Stunden.",
+"Working time this day over 10 hours."
+],
+"القيادة مع العمل الآخر 10 ساعات في اليوم على الأكثر، و60 ساعة في الأسبوع، و48 ساعة في المتوسط. لذلك في أفضل خطة يقلّ وقت القيادة بقدر العمل الآخر.": [
+"Lenkzeit und andere Arbeit zusammen höchstens 10 Stunden pro Tag, 60 Stunden pro Woche und 48 Stunden im Durchschnitt. Deshalb sinkt beim besten Plan die Lenkzeit um die andere Arbeit.",
+"Driving plus other work at most 10 hours a day, 60 hours a week and 48 hours on average. So in the best plan driving time drops by the amount of other work."
+],
+"مختلطة": [
+"Gemischt",
+"Mixed"
 ]
 }

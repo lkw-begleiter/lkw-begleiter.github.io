@@ -1,7 +1,7 @@
 /* LKW Begleiter – offline cache. VERSION is set by the build.
    Pages (HTML): newest from the network first; the saved copy only when offline or the network is too slow.
    Other files (icons, manifest): saved copy first, refreshed in the background. */
-const VERSION='4fba5e41d1';
+const VERSION='580cb893a3';
 const CACHE='lkw-'+VERSION;
 const FILES=['./','index.html','de.html','en.html','impressum.html','datenschutz.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
