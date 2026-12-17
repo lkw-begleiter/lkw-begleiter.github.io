@@ -15674,5 +15674,177 @@
 "والتي وزنها حتى 4.25 طن معفاة دائماً": [
 "bis 4,25 t dauerhaft befreit",
 "up to 4.25 t permanently exempt"
+],
+"الوقت": [
+"Zeit",
+"Time"
+],
+"معنى الرموز": [
+"Bedeutung der Zeichen",
+"What the symbols mean"
+],
+"المسافة بالكيلومتر (km)": [
+"Strecke in Kilometern (km)",
+"Distance in kilometres (km)"
+],
+"متوسط السرعة بالكيلومتر في الساعة (km/h)": [
+"Durchschnittsgeschwindigkeit in km/h",
+"Average speed in km/h"
+],
+"وقت القيادة بالساعات (h)": [
+"Lenkzeit in Stunden (h)",
+"Driving time in hours (h)"
+],
+"مثال خطوة بخطوة": [
+"Beispiel Schritt für Schritt",
+"Step-by-step example"
+],
+"كم بسرعة 70 كم/س:": [
+"km mit 70 km/h:",
+"km at 70 km/h:"
+],
+"بعد 4.5 ساعات قيادة تجب استراحة 45 دقيقة:": [
+"Nach 4,5 Stunden Lenkzeit sind 45 Minuten Pause Pflicht:",
+"After 4.5 hours of driving a 45-minute break is required:"
+],
+"مسافة الفرملة الطارئة": [
+"Bremsweg bei Gefahrenbremsung",
+"Braking distance in an emergency stop"
+],
+"السرعة بالكيلومتر في الساعة (km/h)": [
+"Geschwindigkeit in km/h",
+"Speed in km/h"
+],
+"مسافة رد الفعل بالمتر (m)": [
+"Reaktionsweg in Metern (m)",
+"Reaction distance in metres (m)"
+],
+"مسافة الفرملة بالمتر (m)": [
+"Bremsweg in Metern (m)",
+"Braking distance in metres (m)"
+],
+"مسافة التوقف بالمتر (m)": [
+"Anhalteweg in Metern (m)",
+"Stopping distance in metres (m)"
+],
+"على سرعة 80 كم/س:": [
+"Bei 80 km/h:",
+"At 80 km/h:"
+],
+"المسافة بالمتر (m)": [
+"Abstand in Metern (m)",
+"Distance in metres (m)"
+],
+"لتحويل السرعة إلى متر في الثانية": [
+"rechnet km/h in Meter pro Sekunde um",
+"converts km/h to metres per second"
+],
+"ثانيتان": [
+"2 Sekunden",
+"2 seconds"
+],
+"عدّ الثانيتين على الطريق:": [
+"Zwei Sekunden auf der Straße zählen:",
+"Counting two seconds on the road:"
+],
+"الكحول الصافي بالغرام": [
+"Reiner Alkohol in Gramm",
+"Pure alcohol in grams"
+],
+"النسبة في الدم (معادلة Widmark)": [
+"Promille im Blut (Widmark-Formel)",
+"Blood alcohol (Widmark formula)"
+],
+"بعد مرور الوقت": [
+"Nach einiger Zeit",
+"After some time"
+],
+"كمية المشروب بالمليلتر (ml)": [
+"Getränkemenge in Millilitern (ml)",
+"Amount of drink in millilitres (ml)"
+],
+"نسبة الكحول في المشروب بالمئة (%)": [
+"Alkoholgehalt des Getränks in Prozent (%)",
+"Alcohol content of the drink in percent (%)"
+],
+"وزن المليلتر الواحد من الكحول بالغرام": [
+"Gewicht von 1 ml Alkohol in Gramm",
+"Weight of 1 ml of alcohol in grams"
+],
+"الكحول الصافي بالغرام (g)": [
+"Reiner Alkohol in Gramm (g)",
+"Pure alcohol in grams (g)"
+],
+"لأن حوالي 10٪ من الكحول لا يصل إلى الدم": [
+"weil etwa 10 % des Alkohols nicht ins Blut gelangen",
+"because about 10% of the alcohol does not reach the blood"
+],
+"وزن الجسم بالكيلوغرام (kg)": [
+"Körpergewicht in Kilogramm (kg)",
+"Body weight in kilograms (kg)"
+],
+"معامل التوزيع: 0.7 للرجل و0.6 للمرأة": [
+"Verteilungsfaktor: 0,7 für Männer, 0,6 für Frauen",
+"Distribution factor: 0.7 for men, 0.6 for women"
+],
+"النسبة في الدم بالألف (‰)": [
+"Blutalkohol in Promille (‰)",
+"Blood alcohol in per mille (‰)"
+],
+"ما يتخلص منه الجسم في كل ساعة بالألف": [
+"Abbau pro Stunde in Promille",
+"What the body breaks down per hour, in per mille"
+],
+"الساعات منذ الشرب (h)": [
+"Stunden seit dem Trinken (h)",
+"Hours since drinking (h)"
+],
+"رجل وزنه 80 كغ شرب بيرتين، كل واحدة 500 مل ونسبتها 5٪:": [
+"Ein Mann mit 80 kg trinkt 2 Bier, je 500 ml mit 5 %:",
+"A man weighing 80 kg drinks 2 beers, 500 ml each at 5%:"
+],
+"بعد ساعتين تبقى النسبة 0.44 في الألف. وحتى تصل إلى صفر يحتاج:": [
+"Nach 2 Stunden sind noch 0,44 Promille übrig. Bis 0 braucht er:",
+"After 2 hours 0.44 per mille remains. To reach zero he needs:"
+],
+"الطول والعمر (معادلة Watson)": [
+"Größe und Alter (Watson-Formel)",
+"Height and age (Watson formula)"
+],
+"إذا أدخلتهما تحسب الحاسبة معامل التوزيع بدقة أكبر، لأنها تقدّر كمية الماء في الجسم:": [
+"Wenn du beides eingibst, berechnet der Rechner den Verteilungsfaktor genauer, weil er das Körperwasser schätzt:",
+"If you enter both, the calculator works out the distribution factor more accurately by estimating body water:"
+],
+"للرجل:": [
+"Männer:",
+"Men:"
+],
+"للمرأة:": [
+"Frauen:",
+"Women:"
+],
+"كمية الماء في الجسم باللتر": [
+"Körperwasser in Litern",
+"Body water in litres"
+],
+"العمر بالسنوات": [
+"Alter in Jahren",
+"Age in years"
+],
+"الطول بالسنتيمتر (cm)": [
+"Größe in Zentimetern (cm)",
+"Height in centimetres (cm)"
+],
+"الطول بالمتر (m)": [
+"Größe in Metern (m)",
+"Height in metres (m)"
+],
+"الوزن 80 كغ والطول 1.78 متر:": [
+"Gewicht 80 kg, Größe 1,78 m:",
+"Weight 80 kg, height 1.78 m:"
+],
+"النتيجة 25.2 تعني زيادة خفيفة في الوزن.": [
+"Das Ergebnis 25,2 bedeutet leichtes Übergewicht.",
+"The result 25.2 means slightly overweight."
 ]
 }
