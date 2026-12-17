@@ -15642,5 +15642,37 @@
 "السنة تبدأ من اليوم الذي أصبحت فيه الغرامة الأولى نهائية، لا من يوم المخالفة. تصبح نهائية بعد أسبوعين من وصول القرار إذا لم تعترض": [
 "Das Jahr beginnt mit der Rechtskraft des ersten Bescheids, nicht am Tag des Verstoßes. Rechtskräftig wird er 2 Wochen nach Zustellung, wenn du keinen Einspruch einlegst",
 "The year starts when the first fine becomes final, not on the day of the offence. It becomes final 2 weeks after you receive the notice if you do not object"
+],
+"على الطرق السريعة والطرق الاتحادية. الوزن المقصود هو الكتلة الكلية التقنية المسموحة في الحقل F.1 من أوراق المركبة": [
+"Auf Autobahnen und Bundesstraßen. Maßgeblich ist die technisch zulässige Gesamtmasse (Feld F.1 im Fahrzeugschein)",
+"On motorways and federal roads. What counts is the technically permissible maximum mass (field F.1 in the vehicle registration)"
+],
+"مركبة مع مقطورة": [
+"Fahrzeug mit Anhänger",
+"Vehicle with trailer"
+],
+"تدفع إذا كانت المركبة التي تجر المقطورة فوق 3.5 طن": [
+"mautpflichtig, wenn das Zugfahrzeug über 3,5 t hat",
+"Toll applies if the towing vehicle is over 3.5 t"
+],
+"إذا كانت هي 3.5 طن أو أقل فلا رسوم، حتى مع مقطورة ثقيلة": [
+"Hat das Zugfahrzeug höchstens 3,5 t, keine Maut, auch mit schwerem Anhänger",
+"If the towing vehicle is 3.5 t or less, no toll, even with a heavy trailer"
+],
+"استثناء الحِرفيين": [
+"Handwerkerausnahme",
+"Craftsmen exemption (Handwerkerausnahme)"
+],
+"من 3.5 إلى أقل من 7.5 طن: بدون رسوم": [
+"über 3,5 bis unter 7,5 t: mautfrei",
+"over 3.5 to under 7.5 t: no toll"
+],
+"للحِرفي الذي ينقل أدواته ومواده لعمله، مثل الكهربائي والسبّاك. لا يشمل شركات النقل": [
+"Für Handwerker, die Material und Werkzeug für ihre eigene Arbeit fahren, z. B. Elektriker oder Installateur. Gilt nicht für Transportunternehmen",
+"For craftsmen carrying tools and materials for their own work, e.g. electricians or plumbers. Not for haulage companies"
+],
+"والتي وزنها حتى 4.25 طن معفاة دائماً": [
+"bis 4,25 t dauerhaft befreit",
+"up to 4.25 t permanently exempt"
 ]
 }
