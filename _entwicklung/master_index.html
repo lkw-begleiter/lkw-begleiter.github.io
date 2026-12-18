@@ -1510,7 +1510,7 @@ function undoDo(){if(!UNDO)return;UKEYS.forEach(k=>{try{const v=UNDO.snap[k];if(
 const UNDOL='↶ تراجع',UNDONE='تم التراجع. كل شيء كما كان.';
 const srBtn=(id,l)=>`<button class="btn ${srArmed(id)?'yel':''}" data-sreset="${id}" data-l="${esc(l)}" style="width:100%;margin:10px 0 2px">${srArmed(id)?SRCONF:'↺ '+l}</button>`;
 const SR={
- wplan:()=>{WP={...WP0,hrs:{},rd:{},wr:{}};store.set('lkw-wplan',WP)},
+ wplan:()=>{WP={...WP0,hrs:{},rd:{},wr:{}};LAND=[];LANDO='';store.set('lkw-land',LAND);store.set('lkw-wplan',WP)},
  mtv:()=>{const n=MT_NEW();['plate','type','h','w','l','axles','zgg','leer','cool'].forEach(k=>MT[k]=n[k]);saveTrucks();mtApply()},
  mtd:()=>{DATES.forEach(([k])=>MT[k]='');saveTrucks()},
  drvd:()=>{DDATES.forEach(([k])=>DRV[k]='');store.set('lkw-driver',DRV)},
