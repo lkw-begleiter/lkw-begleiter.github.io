@@ -1976,25 +1976,28 @@ function itCard(){const A=itAll(),nx=itNext(4),y=(nx[0]||A[A.length-1])[0].slice
  <p class="mut">المصدر: ${D('Decreto MIT n. 282, 11.12.2026')}، حسب <a href="https://www.faiferrara.it/2026/12/22/divieti-di-circolazione-in-italia-anno-2027/" target="_blank" rel="noopener">FAI Conftrasporto</a> · <a href="https://www.sicurauto.it/news/traffico-e-viabilita/divieto-mezzi-pesanti-calendario/" target="_blank" rel="noopener">SicurAUTO</a></p></div>`}
 function itTrip(){if(TR.veh==='l'||!tRoute().includes('IT'))return'';const nx=itNext(4);if(!nx.length)return'';
  return`أيام الحظر القادمة في إيطاليا فوق 7.5 طن: ${nx.map(x=>`${dosiDay(x[0])} <bdi dir="ltr">${x[1]}</bdi>`).join('، ')}. <a href="#bans">كل الأيام ←</a>`}
-/* Lueg bridge (A13): truck bans over 7.5 t, read cell by cell from the ASFINAG Fahrkalender 2027 (v03, December 2026).
-   S = towards Italy, N = towards Innsbruck, X = night ban over 3.5 t both ways. The calendar gives no hours. Add a new year here. */
-const LUEG={2027:{S:'01-09 01-16 01-23 01-30 02-06 02-13 02-20 02-27 03-13 03-20 03-25 03-26 03-27 05-05 05-14 05-15 05-22 05-26 05-29 06-02 06-19 07-03 07-10 07-17 07-24 07-31 08-07 08-14 08-21 08-28 09-04 09-11 09-18 09-25 10-02 10-04',N:'01-09 01-16 01-23 01-30 02-06 02-13 02-20 02-27 03-06 03-13 03-26 03-27 04-02 04-03 04-24 05-22 05-28 05-29 07-03 07-10 07-17 07-24 07-31 08-07 08-14 08-21 08-28',X:'04-26 04-27 04-28 04-29 10-11 10-12 10-13 10-14 10-18 10-19 10-20 10-21'}};
-const luegAll=c=>Object.keys(LUEG).flatMap(y=>LUEG[y][c].split(' ').map(d=>y+'-'+d));
-const luegNext=(c,n)=>{const k=ymd(new Date());return luegAll(c).filter(d=>d>=k).slice(0,n)};
+/* Lueg bridge (A13): truck bans over 7.5 t. Hours: Austrian regulation BGBl. II 385 of 23.12.2026 (33 days south, 26 north).
+   '?' = days that only the ASFINAG calendar shows (holidays in Italy or Germany): that regulation is not published yet, so no hours.
+   S = towards Italy, N = towards Innsbruck, X = night ban over 3.5 t both ways. Add a new year here. */
+const LUEG={2027:{S:{'07–15':'01-09 01-16 01-23 01-30 02-06 02-13 02-20 02-27 03-13 03-20 05-15 05-22 05-29 06-19 07-03 07-10 07-17 07-24 07-31 08-07 08-14 08-21 08-28 09-04 09-11 09-18 09-25 10-02','07–22':'03-25 03-26 05-05 05-14 05-26','?':'03-27 06-02 10-04'},N:{'07–15':'01-09 01-16 01-23 01-30 02-06 02-13 02-20 02-27 03-06 03-13 03-27 04-03 04-24 05-22 05-29 07-03 07-10 07-17 07-24 07-31 08-07 08-14 08-21 08-28','07–22':'04-02 05-28','?':'03-26'},X:'04-26 04-27 04-28 04-29 10-11 10-12 10-13 10-14 10-18 10-19 10-20 10-21'}};
+const luegAll=c=>Object.keys(LUEG).flatMap(y=>c==='X'?LUEG[y].X.split(' ').map(d=>[y+'-'+d,'']):Object.entries(LUEG[y][c]).flatMap(([q,l])=>l.split(' ').map(d=>[y+'-'+d,q]))).sort((a,b)=>a[0].localeCompare(b[0]));
+const luegNext=(c,n)=>{const k=ymd(new Date());return luegAll(c).filter(x=>x[0]>=k).slice(0,n)};
+const luegH=q=>q==='?'?'<span class="mut">(الساعات لم تُعلن بعد)</span>':`<bdi dir="ltr">${q}</bdi>`;
 const LPDF='https://media.asfinag.at/media/dxffl5cd/005_0226021_luegbrucke-fahrkalenderpkw_sperrplan_a4_2027_v03_de-1.pdf';
 const LDIR={S:'باتجاه الجنوب إلى إيطاليا',N:'باتجاه الشمال إلى إنسبروك وألمانيا'};
-function luegCard(){const now=new Date(),k=ymd(now),t=new Date(now);t.setDate(t.getDate()+1);const k2=ymd(t),A=luegAll('S'),y=(luegNext('S',1)[0]||luegNext('N',1)[0]||A[A.length-1]).slice(0,4);
+function luegCard(){const now=new Date(),k=ymd(now),t=new Date(now);t.setDate(t.getDate()+1);const k2=ymd(t),A=luegAll('S'),y=(luegNext('S',1)[0]||luegNext('N',1)[0]||A[A.length-1])[0].slice(0,4);
  const mon=L=>`<table class="kv"><tbody>${DOSM.map((m,i)=>{const q=L.filter(d=>+d.slice(5,7)===i+1);return q.length?`<tr><td>${m}</td><td>${q.map(d=>`<bdi class="${d<k?'mut':''}">${+d.slice(8)}</bdi>`).join('، ')}</td></tr>`:''}).join('')}</tbody></table>`;
- const X=luegAll('X').filter(d=>d.startsWith(y));
+ const X=luegAll('X').map(x=>x[0]).filter(d=>d.startsWith(y));
  return`<div class="card" id="lueg"><h3>جسر لويغ: أيام منع الشاحنات في ${y}</h3><p class="mut">على الطريق A13 قرب الحدود بين النمسا وإيطاليا، للشاحنات فوق 7.5 طن.</p>
- ${['S','N'].map(c=>{const L=luegAll(c).filter(d=>d.startsWith(y)),nx=luegNext(c,3);return`<h3 style="margin-top:14px;font-size:1em">${LDIR[c]}</h3>${L.includes(k)?'<p class="tip warn"><b>اليوم يوم منع في هذا الاتجاه.</b></p>':L.includes(k2)?'<p class="tip warn"><b>غداً يوم منع في هذا الاتجاه.</b></p>':''}${nx.length?`<p><b>الأيام القادمة:</b> ${nx.map(dosiDay).join('، ')}</p>`:'<p class="mut">لا توجد أيام أخرى في هذه السنة.</p>'}<details><summary>كل الأيام في ${y} (${L.length})</summary>${mon(L)}</details>`}).join('')}
- <h3 style="margin-top:14px;font-size:1em">منع ليلي في الاتجاهين فوق 3.5 طن</h3><p class="mut">بسبب أعمال على الجسر، في هذه الأيام:</p>${mon(X)}
- <p class="tip"><b>الساعات:</b> التقويم لا يذكرها. في 2026 كان المنع في أيام محددة من الساعة 7 إلى 15، والمنع الليلي من 21 إلى 5. تأكد من ساعات 2027 قبل الرحلة.</p>
- <p class="mut">التقويم يعرض 27 يوماً باتجاه الشمال، وبيان ASFINAG يذكر 30. قد تتغير الأيام، لذلك راجع التقويم الرسمي. حظر نهاية الأسبوع والعطل والليل في النمسا يبقى سارياً أيضاً.</p>
- <p class="mut">المصدر: <a href="${LPDF}" target="_blank" rel="noopener">ASFINAG: Fahrkalender 2027 (PDF)</a></p></div>`}
+ ${['S','N'].map(c=>{const L=luegAll(c).filter(x=>x[0].startsWith(y)),nx=luegNext(c,3),a=L.find(x=>x[0]===k),b=L.find(x=>x[0]===k2);return`<h3 style="margin-top:14px;font-size:1em">${LDIR[c]}</h3>${a?`<p class="tip warn"><b>اليوم يوم منع في هذا الاتجاه.</b> ${luegH(a[1])}</p>`:b?`<p class="tip warn"><b>غداً يوم منع في هذا الاتجاه.</b> ${luegH(b[1])}</p>`:''}${nx.length?`<p><b>الأيام القادمة:</b></p><ul>${nx.map(x=>`<li>${dosiDay(x[0])}: ${luegH(x[1])}</li>`).join('')}</ul>`:'<p class="mut">لا توجد أيام أخرى في هذه السنة.</p>'}<details><summary>كل الأيام في ${y} (${L.length})</summary>${[['07–15','من الساعة 7 إلى 15'],['07–22','من الساعة 7 إلى 22'],['?','الساعات لم تُعلن بعد']].map(g=>`<p style="margin:12px 10px 2px"><b>${g[1]}</b></p>${mon(L.filter(x=>x[1]===g[0]).map(x=>x[0]))}`).join('')}</details>`}).join('')}
+ <p class="tip"><b>انتبه يوم السبت:</b> بعد الساعة 15 يبدأ حظر نهاية الأسبوع في النمسا حتى يوم الأحد الساعة 22. فالمنع متواصل من السبت الساعة 7 إلى الأحد الساعة 22.</p>
+ <p class="tip"><b>المنع يشمل أيضاً الطريقين A12 وA14</b> إذا كنت مسافراً إلى إيطاليا عبر الجسر. توجد استثناءات، مثل الحيوانات والبريد والنقل المشترك مع القطار.</p>
+ <h3 style="margin-top:14px;font-size:1em">منع ليلي في الاتجاهين فوق 3.5 طن</h3><p class="mut">بسبب أعمال على الجسر، في هذه الأيام:</p>${mon(X)}<p class="mut">ساعات 2027 لم تُعلن بعد. في 2026 كان المنع الليلي من الساعة 21 إلى 5.</p>
+ <p class="mut">الأيام التي بدون ساعات مرتبطة بعطل إيطاليا وألمانيا، ولها عادةً لائحة ثانية. حتى 28.12.2026 لم نجدها منشورة. في 2026 صدرت في 31 مارس.</p>
+ <p class="mut">المصادر: ${D('BGBl. II Nr. 385/2026')}، حسب <a href="https://www.uominietrasporti.it/professione/ufficio-traffico/brennero-nuovi-divieti-camion-nel-2027-39-ore-consecutive-di-stop-in-diversi-weekend/" target="_blank" rel="noopener">Uomini e Trasporti</a> · <a href="${LPDF}" target="_blank" rel="noopener">ASFINAG: Fahrkalender 2027 (PDF)</a></p></div>`}
 /* trip: direction from the order of the countries on the route */
 function luegTrip(){if(TR.veh==='l')return'';const R=tRoute(),i=R.indexOf('AT'),c=i>=0&&R[i+1]==='IT'?'S':i>0&&R[i-1]==='IT'?'N':'';if(!c)return'';const nx=luegNext(c,4);if(!nx.length)return'';
- return`جسر لويغ على طريق برينر، ${LDIR[c]}: منع الشاحنات فوق 7.5 طن في الأيام القادمة: ${nx.map(dosiDay).join('، ')}. <a href="#bans">كل الأيام ←</a>`}
+ return`جسر لويغ على طريق برينر، ${LDIR[c]}: منع الشاحنات فوق 7.5 طن في الأيام القادمة: ${nx.map(x=>dosiDay(x[0])+' '+luegH(x[1])).join('، ')}. <a href="#bans">كل الأيام ←</a>`}
 function vBans(){const L=deBanDays(8);return`<h2>حظر القيادة</h2>${banNow()}${banForMe()}
  <div class="card"><h3>أيام الحظر القادمة في ألمانيا</h3>${landSel('bnland')}<table><tbody>${L.map(x=>`<tr><td class="num">${x[0].slice(8)}.${x[0].slice(5,7)}</td><td>${DAYS[x[1]]}</td><td>${x[2]}</td><td class="num">${x[3]}</td></tr>`).join('')}</tbody></table>
  <details><summary>اختصارات الولايات</summary><div dir="ltr" lang="de" style="display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:8px">${LANDS.map(l=>`<b>${l[0]}</b><span>${l[1]}</span>`).join('')}</div></details></div>
