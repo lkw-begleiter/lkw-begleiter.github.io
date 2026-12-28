@@ -110,7 +110,8 @@ figcaption{margin-bottom:8px}
 .tile span{font-size:13px;color:var(--mut)}
 .tile.sos svg{color:var(--red)}
 .lands details{border:1px solid var(--line);border-radius:10px;padding:0 12px;margin:6px 0 4px}.lands summary{padding:12px 0;cursor:pointer;font-weight:600}.lgrid{max-height:320px;overflow:auto}.wpsel{min-height:40px;font-size:15px}
-td.bad{color:var(--red,#c62828);font-weight:800}.wpw{border-top:1px solid var(--line);padding:6px 0}.wpw table{margin:4px 0}
+td.bad{color:var(--red);font-weight:800}.wpw{border-top:1px solid var(--line);padding:6px 0}.wpw table{margin:4px 0}
+.xhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}.xt b{font-variant-numeric:tabular-nums}.xt.low{color:var(--red)}.btn.xo.sel{border-color:var(--blue);background:var(--blue);color:#fff}.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin-top:8px}.xgrid button{text-align:center;padding:0;min-height:44px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit;font:inherit;white-space:nowrap}.xgrid .a{background:light-dark(#dfe9f6,#1f3a57)}.xgrid .f{border-color:#c98a00;border-width:2px}.xgrid .c{outline:3px solid var(--blue)}
 .rule{margin-top:10px}.rule p{margin:6px 0}.rule .fl{margin:12px 0 4px}
 .fq{direction:ltr;unicode-bidi:isolate;text-align:left;display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--soft,#eef2f7);border-radius:10px;padding:10px 12px;margin:6px 0;font-size:18px;white-space:nowrap}.fq sub{font-size:.7em}.fq .pc{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.3}.fr>span{padding:0 4px;white-space:nowrap}.fr>span:first-child{border-bottom:1.5px solid currentColor}
@@ -470,7 +471,7 @@ const LAWS=[
   ['Mitzuführende Aufzeichnungen','heute + 56 Tage','Karte, Ausdrucke und handschriftliche Aufzeichnungen'],
   ['Download der Fahrerkarte','alle 28 Tage','macht das Unternehmen'],
   ['Download des Massenspeichers','alle 90 Tage',''],
-  ['Defekte Karte','innerhalb von 7 Tagen melden','Beginn und Ende jeder Schicht ausdrucken und unterschreiben'],
+  ['Karte verloren oder defekt','Ersatz innerhalb von 7 Tagen beantragen','Höchstens 15 Tage ohne Karte fahren, mit Ausdruck zu Beginn und am Ende der Fahrt. <a href="#tacho">Die Schritte →</a>'],
   ['Klasse 2,5–3,5 t','seit 1.7.2026','Smart-Tachograph V2 im internationalen Verkehr und bei Kabotage']]},
  {t:'Geschwindigkeit und Abstand in Deutschland',s:D('StVO §3, §4, §9'),rows:[
   ['Autobahn (über 3,5 t)','80 km/h',''],
@@ -700,7 +701,7 @@ const NEWS=[
  {d:'2027-01-01',t:'Mautänderungen in Europa 2027',b:'Österreich: Die GO-Maut steigt um etwa 3 bis 3,6 Prozent. Niederlande: Die befristete Senkung endet, die Sätze steigen. Belgien und Polen: neue Tarife. Litauen: Maut nach Strecke statt Vignette. Frankreich: R-Pass im Elsass ab 1. Januar, ein ähnliches System in der Region Grand Est ab 1. April. Kroatien: System ohne Mautstationen ab 1. März. Für Deutschland ist keine allgemeine Erhöhung bekannt.',src:[['VerkehrsRundschau','https://www.verkehrsrundschau.de/nachrichten/transport-logistik/neue-maut-ab-zum-obu-check-3944408'],['UTA','https://web.uta.com/news/maut-news-2026-2027-das-aendert-sich-in-europa'],['routecalc','https://routecalc.eu/blog/lkw-maut-aenderungen-2027-europa/']]},
  {d:'2027-01-01',t:'Slowakei: neues Mautsystem, alte Geräte reichen nicht mehr',b:'Ab 1. Januar 2027 betreibt die staatliche Autobahngesellschaft NDS die Maut statt SkyToll. Wer ein SkyToll-Gerät hat, braucht eine neue Registrierung und eine neue OBU, oder ein europäisches EETS-Gerät, das die Slowakei abdeckt. Frag deine Firma vor der Fahrt. Tarife und mautpflichtige Straßen bleiben gleich.',src:[['VerkehrsRundschau','https://www.verkehrsrundschau.de/nachrichten/transport-logistik/slowakei-stellt-lkw-maut-zum-jahreswechsel-um-3967489'],['DerTransporteur','https://www.dertransporteur.at/news/slowakei-neue-obu/']]},
  {d:'2027-01-05',t:'Dänemark: Maut gilt für Lkw über 3,5 Tonnen',b:'Laut der offiziellen dänischen Mautseite zahlen Lkw über 3,5 Tonnen ab 5. Januar 2027 Maut nach Strecke. Bis dahin gilt sie nur für Lkw ab 12 Tonnen. Wer ein Bußgeld nicht bezahlt hat, dem kann die Fahrt über die Storebælt-Brücke verweigert werden.',src:[['vejafgifter.dk','https://vejafgifter.dk/de/'],['SVG','https://www.svg.de/svg-wiki/artikel/daenemark-laenderinformationen']]},
- {d:'2027-01-07',t:'Brenner 2027: mehr Tage mit Blockabfertigung und Fahrverbot',b:'An 36 Tagen im Jahr 2027 lässt Tirol Lkw über 7,5 Tonnen bei Kufstein Richtung Süden nur blockweise einfahren, Beginn 5 Uhr. Termine im Januar: 7., 11., 18. und 25. Im Februar: 1., 8., 15. und 22. Auf der Luegbrücke (A13) gilt für Lkw über 7,5 Tonnen an 36 Tagen Richtung Süden und an 30 Tagen Richtung Norden ein Fahrverbot. Sieh vor der Fahrt in den Kalender der ASFINAG.',src:[['trans.info','https://trans.info/de/brenner-2027-mehr-lkw-sperrtage-auf-der-luegbruecke-36-blockabfertigungen-519003'],['VerkehrsRundschau','https://www.verkehrsrundschau.de/nachrichten/transport-logistik/luegbruecke-2027-neuer-fahrkalender-mit-aenderungen-fuer-lkw-3945422']]},
+ {d:'2027-01-07',t:'Brenner 2027: mehr Tage mit Blockabfertigung und Fahrverbot',b:'An 36 Tagen im Jahr 2027 lässt Österreich Lkw bei Kufstein in Richtung Süden nur blockweise einfahren, ab 5 Uhr. Januar: 7., 11., 18. und 25. Februar: 1., 8., 15. und 22. Auf der Luegbrücke (A13) gilt an 36 Tagen Richtung Süden und an 30 Tagen Richtung Norden ein Fahrverbot über 7,5 t. Schau vor der Fahrt in den Fahrkalender der ASFINAG.',src:[['trans.info','https://trans.info/de/brenner-2027-mehr-lkw-sperrtage-auf-der-luegbruecke-36-blockabfertigungen-519003'],['VerkehrsRundschau','https://www.verkehrsrundschau.de/nachrichten/transport-logistik/luegbruecke-2027-neuer-fahrkalender-mit-aenderungen-fuer-lkw-3945422']]},
  {d:'2027-03-01',t:'Deutschland: Beim Rechtsabbiegen auch auf E-Scooter achten',b:'Ab 1. März 2027 wird die Regel für das Rechtsabbiegen innerorts für Lkw über 3,5 Tonnen erweitert. Du musst auch dann mit Schrittgeschwindigkeit abbiegen, wenn mit geradeaus fahrenden E-Scootern zu rechnen ist, nicht nur bei Radfahrern und Fußgängern. Die allgemeinen Bußgelder für Tempo, Abstand und Überladung steigen damit nicht.',src:[['Christians Blog (BKF)','https://christiansblog.eu/post/bkf/was2027neuesbringt/'],['bussgeldportal.de','https://www.bussgeldportal.de/bussgeldkatalog/bussgeld-novelle/']]},
  {d:'2026-12-16',t:'Vorläufige EU-Einigung: 44 Tonnen über Grenzen',b:'Die EU-Unterhändler haben sich geeinigt, Lkw bis 44 Tonnen zwischen Ländern zu erlauben, die dieses Gewicht im Inland zulassen. Die Richtlinie ist noch nicht endgültig beschlossen, und im Moment ändert sich nichts. Grenzüberschreitend bleibt es allgemein bei 40 Tonnen.',src:[['VerkehrsRundschau','https://www.verkehrsrundschau.de/nachrichten/recht-geld/eu-reform-bringt-neue-gewichtsgrenzen-fuer-lkw-3967721'],['trans.info','https://trans.info/en/eu-44-tonne-trucks-cross-border-diesel-521170']]},
  {d:'2026-12-16',t:'A4 bei Köln: Schranke kontrolliert Lkw vor der Wiehltalbrücke',b:'Vor der Wiehltalbrücke erkennt eine Schrankenanlage Lkw über 44 Tonnen und leitet sie von der Autobahn ab. Genehmigungspflichtiger Schwerverkehr ist auf der Brücke verboten. Halte mindestens 50 Meter Abstand zum Lkw vor dir.',src:[['Autobahn GmbH','https://www.autobahn.de/betrieb-verkehr/verkehrsmeldung/reminder-a4-einrichtung-einer-schrankenanlage-auf-der-wiehltalbruecke']]},
@@ -745,6 +746,7 @@ const QUIZ=[
  ['tacho','Wie oft muss die Firma die Fahrerkarte herunterladen?',['alle 28 Tage','Alle 56 Tage','alle 90 Tage'],0,'Fahrerkarte alle 28 Tage, Massenspeicher alle 90 Tage.'],
  ['tacho','Wie oft wird der Massenspeicher des Fahrtenschreibers heruntergeladen?',['28','60','90'],2,'90 Tage höchstens.'],
  ['tacho','Fahrerkarte beschädigt oder verloren. Innerhalb wie vieler Tage beantragst du eine Ersatzkarte?',['3 Tage','7 Tage','30 Tage'],1,'Innerhalb von 7 Kalendertagen. Bis dahin druckst du zu Beginn und Ende der Fahrt aus und unterschreibst.'],
+ ['tacho','Die Fahrerkarte ist verloren. Wie lange darfst du höchstens ohne sie fahren?',['7 Tage','15 Tage','28 Tage'],1,'15 Kalendertage höchstens, mit Ausdruck zu Beginn und am Ende jeder Fahrt. Die Ersatzkarte beantragst du innerhalb von 7 Tagen.'],
  ['tacho','Was bedeutet das Symbol mit den gekreuzten Hämmern?',['Ruhezeit','Andere Arbeit','Bereitschaft'],1,'Andere Arbeit als Fahren, z. B. Beladen oder Lagerarbeit.'],
  ['tacho','Was bedeutet das Bett-Symbol?',['Ruhezeit oder Pause','Wartezeit','Nachtfahrt'],0,'Ruhezeit oder Pause.'],
  ['tacho','Du hast vor der Fahrt im Lager gearbeitet. Was tust du?',['Nichts','Beim Einstecken der Karte manuell als «andere Arbeit» nachtragen','Nur auf Papier notieren'],1,'Tätigkeiten außerhalb des Fahrzeugs trägst du beim Einstecken der Karte manuell nach.'],
@@ -905,7 +907,7 @@ const QUIZ=[
  ['eco','Tempomat auf ebener Strecke:',['Erhöht den Verbrauch','Hilft gleichmäßig und sparsam zu fahren','Für Lkw verboten'],1,'Gleichmäßiges Tempo spart Kraftstoff. Im Gebirge und im Stau besonders aufpassen.'],
  ['eco','Lockere Plane oder nicht gespannte Abdeckung:',['Haben keinen Einfluss','Erhöhen Luftwiderstand und Verbrauch','Senken den Verbrauch'],1,'Gespannte Planen und Abdeckungen verringern den Luftwiderstand und sind auch sicherer.'],
  ['eco','Überladung:',['Erhöht den Verbrauch, schadet Bremsen und Straße und ist verboten','Hat keinen Einfluss','Senkt den Verbrauch'],0,'Über dem zulässigen Gewicht gibt es ein Bußgeld, und die Weiterfahrt kann untersagt werden.'],
- ['market','In Deutschland braucht gewerblicher Güterkraftverkehr eine Erlaubnis für Fahrzeuge:',['Über 2,5 t','über 3,5 t','über 7,5 t'],1,'Über 3,5 t. Im grenzüberschreitenden Verkehr brauchen auch Fahrzeuge von 2,5 bis 3,5 t eine EU-Lizenz.'],
+ ['market','In Deutschland braucht der gewerbliche Güterkraftverkehr eine Genehmigung für Fahrzeuge:',['Über 2,5 t','über 3,5 t','über 7,5 t'],1,'Über 3,5 t. Seit 27.02.2026 stellt Deutschland nur noch die Gemeinschaftslizenz aus, die alte nationale Erlaubnis gilt bis zu ihrem Ablauf weiter. Im internationalen Verkehr brauchen auch Fahrzeuge von 2,5 bis 3,5 t diese Lizenz.'],
  ['market','Nach 3 Kabotagefahrten in 7 Tagen: Wann ist neue Kabotage im selben Land mit demselben Lkw erlaubt?',['Nach einem Tag','Nach 4 Tagen','Nach zwei Wochen'],1,'4 Tage nach der letzten Kabotagefahrt in diesem Land.'],
  ['market','Die Haftung des Frachtführers nach CMR bei Verlust der Ware ist begrenzt auf:',['8.33 Sonderziehungsrechte je Kilogramm','100 Euro je Packstück','Unbegrenzt'],0,'Das Sonderziehungsrecht (SZR) ist eine internationale Rechnungseinheit. Die Grenze kann erhöht werden, wenn ein Warenwert im Frachtbrief eingetragen wird.'],
  ['market','Eine Firma befördert ihre eigenen Waren mit eigenen Lkw (Werkverkehr):',['Braucht eine Güterkraftverkehrserlaubnis','Braucht keine Erlaubnis, muss sich aber für Fahrzeuge über 3,5 t beim BALM anmelden','Braucht gar nichts'],1,'Werkverkehr ist erlaubnisfrei, mit Anmeldung beim BALM.']
@@ -913,16 +915,63 @@ const QUIZ=[
 let QZ=store.get('lkw-quiz',{best:{},cat:'all'});
 let QR=null;
 function qStart(cat,ids){QZ.cat=cat;store.set('lkw-quiz',QZ);let pool=ids||QUIZ.map((q,i)=>i).filter(i=>cat==='all'||QUIZ[i][0]===cat);
- pool=pool.slice().sort(()=>Math.random()-.5).slice(0,ids?pool.length:(QZ.n||10));QR={cat,list:pool,i:0,a:null,ok:0,wrong:[]}}
+ pool=pool.slice().sort(()=>Math.random()-.5).slice(0,ids?pool.length:(QZ.n||10));QR={cat,list:pool,ord:pool.map(id=>xMix(QUIZ[id][2].map((o,i)=>i))),i:0,a:null,ok:0,wrong:[]}}
 function quizBox(){if(!QR)return'';const n=QR.list.length;
  if(QR.i>=n){const c=QR.cat;if(!QZ.best[c]||QR.ok/n>QZ.best[c])QZ.best[c]=QR.ok/n;store.set('lkw-quiz',QZ);
   return`<h3>Ergebnis: ${QR.ok} von ${n}</h3>${QR.wrong.length?`<p class="mut">Wiederhole diese Fragen:</p><ul>${QR.wrong.map(i=>`<li><b>${QUIZ[i][1]}</b><br>${QUIZ[i][2][QUIZ[i][3]]} — <span class="mut">${QUIZ[i][4]}</span></li>`).join('')}</ul><button class="btn" id="qwrong">Nur falsche Fragen wiederholen</button>`:'<p>Super! Alle Antworten richtig.</p>'}<button class="btn pri" id="qagain" style="margin-top:8px">Neue Runde</button>`}
  const k=QR.list[QR.i],q=QUIZ[k],a=QR.a;
  return`<div class="row" style="justify-content:space-between"><span class="pill">${QCAT.find(c=>c[0]===q[0])[1]}</span><span class="pill">${QR.i+1}/${n}</span></div><p style="font-weight:600">${q[1]}</p>
- ${q[2].map((o,i)=>`<button class="btn ${a!==null?(i===q[3]?'r':i===a?'w':''):''}" data-qa="${i}" ${a!==null?'disabled':''}>${o}</button>`).join('')}
+ ${QR.ord[QR.i].map(i=>[q[2][i],i]).map(([o,i])=>`<button class="btn ${a!==null?(i===q[3]?'r':i===a?'w':''):''}" data-qa="${i}" ${a!==null?'disabled':''}>${o}</button>`).join('')}
  ${a!==null?`<p class="tip" style="margin-top:8px">${a===q[3]?'✓ Richtig. ':'✗ Falsch. '}${q[4]}</p><button class="btn pri" id="qnext" style="margin-top:8px">${QR.i+1<n?'Weiter':'Ergebnis'}</button>`:''}`}
+/* ===================== MOCK EXAM (timed, answers shown only at the end) ===================== */
+/* real accelerated qualification exam (IHK): 90 minutes, 60 points, pass from 50 % */
+const XSET={full:[60,90],half:[30,45],mini:[20,30]};
+let QX=store.get('lkw-exam',null),XH=store.get('lkw-exam-h',[]),XARM=0;
+const xSave=()=>store.set('lkw-exam',QX);
+const xArea=c=>QAREA.findIndex(a=>a[1].includes(c));
+const xLeft=()=>Math.max(0,QX.start+QX.min*60000-Date.now());
+const xFmt=ms=>{const t=Math.ceil(ms/1000);return`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`};
+const xMix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function xStart(k){const[n,min]=XSET[k];const P=[0,1,2].map(a=>xMix(QUIZ.map((q,i)=>i).filter(i=>xArea(QUIZ[i][0])===a)));const w=[Math.round(n*.4),Math.round(n*.35)];w.push(n-w[0]-w[1]);
+ QX={k,list:xMix(P.flatMap((p,a)=>p.slice(0,w[a]))),ord:{},ans:{},flag:{},i:0,start:Date.now(),min,done:0};QX.list.forEach(id=>{QX.ord[id]=xMix(QUIZ[id][2].map((o,i)=>i))});XARM=0;xSave()}
+function xScore(){const A=[[0,0],[0,0],[0,0]],bad=[];let ok=0;QX.list.forEach(id=>{const q=QUIZ[id],a=xArea(q[0]);A[a][1]++;if(QX.ans[id]===q[3]){ok++;A[a][0]++}else bad.push(id)});return{ok,n:QX.list.length,A,bad}}
+function xFinish(){if(!QX||QX.done)return;QX.done=Math.min(Date.now(),QX.start+QX.min*60000);const r=xScore();XH.unshift({d:ymd(new Date()),ok:r.ok,n:r.n});XH=XH.slice(0,5);store.set('lkw-exam-h',XH);xSave()}
+function examHTML(){if(QX&&!QX.done&&xLeft()<=0)xFinish();
+ if(!QX)return`<h3>Probeprüfung mit Zeitlimit</h3><p>Wie in der echten Prüfung: Die Zeit läuft, und die richtigen Antworten siehst du erst am Ende.</p>
+ <div class="seg" style="flex-direction:column;align-items:stretch;gap:8px">${[['full','Ganze Prüfung'],['half','Halbe Prüfung'],['mini','Kurze Prüfung']].map(x=>`<button class="btn${x[0]==='full'?' pri':''}" data-xgo="${x[0]}">${x[1]}: ${XSET[x[0]][0]} Fragen in ${XSET[x[0]][1]} Minuten</button>`).join('')}</div>
+ ${XH.length?`<p style="margin:12px 0 4px"><b>Deine letzten Ergebnisse</b></p><table class="kv"><tbody>${XH.map(h=>`<tr><td><bdi>${fdate(h.d)}</bdi></td><td>${h.ok} von ${h.n} · <bdi dir="ltr">${Math.round(h.ok/h.n*100)}%</bdi> ${h.ok/h.n>=.5?'bestanden':'nicht bestanden'}</td></tr>`).join('')}</tbody></table>`:''}
+ <p class="tip">Die IHK-Prüfung der beschleunigten Grundqualifikation dauert 90 Minuten und hat 60 Punkte. Bestanden ist ab 50 Prozent. Es kann auch Fragen geben, deren Antwort du selbst schreibst.</p><p class="mut" style="font-size:13px">Die Fragen der App sind zum Üben und keine offiziellen IHK-Fragen. Die Prüfung der TQ1 kann anders sein, frag deinen Bildungsträger. Stell die App auf DE, um die deutschen Fachwörter zu üben.</p>`;
+ if(QX.done){const r=xScore(),pc=Math.round(r.ok/r.n*100),pass=r.ok/r.n>=.5,used=QX.done-QX.start;
+  return`<h3>Prüfungsergebnis</h3><div class="res ${pass?'':'bad'}"><b>${pass?'bestanden':'Diesmal nicht bestanden'}</b><div class="big"><bdi dir="ltr">${pc}%</bdi></div>${r.ok} von ${r.n} Antworten richtig. Benötigte Zeit: <bdi>${xFmt(used)}</bdi> Minuten.</div>
+  <table class="kv" style="margin-top:10px"><tbody>${QAREA.map((a,i)=>`<tr><td>${a[0]}</td><td class="num">${r.A[i][0]} von ${r.A[i][1]}</td></tr>`).join('')}</tbody></table>
+  ${r.bad.length?`<details><summary>Falsche oder leere Fragen ansehen (${r.bad.length})</summary><div>${r.bad.map(id=>{const q=QUIZ[id],a=QX.ans[id];return`<div style="border-bottom:1px solid var(--line);padding:10px 0"><p style="margin:0 0 6px"><b>${q[1]}</b></p><p style="margin:0">Deine Antwort: ${a===undefined?'ohne Antwort':q[2][a]}</p><p style="margin:0">Richtig: <b>${q[2][q[3]]}</b></p><p class="mut" style="margin:4px 0 0">${q[4]}</p></div>`}).join('')}</div></details>`:'<p>Super! Alle Antworten richtig.</p>'}
+  <button class="btn pri" id="xnew" style="margin-top:10px">Neue Prüfung</button>`}
+ const n=QX.list.length,id=QX.list[QX.i],q=QUIZ[id],an=Object.keys(QX.ans).length,lf=xLeft(),arm=XARM&&Date.now()-XARM<5000;
+ return`<div class="xhead"><span>Frage <b>${QX.i+1}</b> von ${n}</span><span class="xt ${lf<600000?'low':''}">Restzeit <b id="xtime">${xFmt(lf)}</b></span></div>
+ <p style="font-weight:600">${q[1]}</p>${(QX.ord[id]||q[2].map((o,i)=>i)).map(i=>[q[2][i],i]).map(([o,i])=>`<button class="btn xo ${QX.ans[id]===i?'sel':''}" data-xa="${i}" aria-pressed="${QX.ans[id]===i}">${o}</button>`).join('')}
+ <div class="two" style="margin-top:12px"><button class="btn" id="xprev" ${QX.i?'':'disabled'}>Zurück</button><button class="btn pri" id="xnext" ${QX.i<n-1?'':'disabled'}>Weiter</button></div>
+ <button class="btn" id="xflag" aria-pressed="${!!QX.flag[id]}" style="margin-top:8px">${QX.flag[id]?'★ Markierung entfernen':'☆ Markieren, um später zurückzukommen'}</button>
+ <details style="margin-top:10px" ${QX.open?'open':''} id="xgridd"><summary>Alle Fragen: beantwortet ${an} von ${n}</summary><div class="xgrid">${QX.list.map((x,i)=>`<button data-xi="${i}" class="${QX.ans[x]!==undefined?'a':''} ${QX.flag[x]?'f':''} ${i===QX.i?'c':''}">${i+1}${QX.flag[x]?'★':''}</button>`).join('')}</div></details>
+ <button class="btn" id="xend" style="margin-top:10px">${arm?(an<n?`${n-an} ohne Antwort. Zum Abgeben noch einmal tippen`:'Zum Abgeben noch einmal tippen'):'Prüfung abgeben'}</button>`}
+function xDraw(top){const b=$('#xbox');if(!b)return;b.innerHTML=examHTML();if(LANG!=='ar')polish(b);if(top)b.scrollIntoView({block:'start'})}
+setInterval(()=>{if(!QX||QX.done)return;if(xLeft()<=0){xFinish();xDraw(1);return}const e=$('#xtime');if(e){e.textContent=xFmt(xLeft());if(xLeft()<600000)e.parentElement.classList.add('low')}},1000);
+document.addEventListener('toggle',e=>{if(e.target.id==='xgridd'&&QX&&QX.open!==e.target.open){QX.open=e.target.open;xSave()}},true);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#xbox button');if(!b)return;const d=b.dataset;
+ if(d.xgo){xStart(d.xgo);xDraw(1);return}
+ if(b.id==='xnew'){QX=null;xSave();xDraw(1);return}
+ if(!QX||QX.done)return;if(xLeft()<=0){xFinish();xDraw(1);return}
+ const id=QX.list[QX.i];if(b.id!=='xend')XARM=0;
+ if(d.xa!==undefined){if(QX.ans[id]===+d.xa)delete QX.ans[id];else QX.ans[id]=+d.xa}
+ else if(d.xi!==undefined)QX.i=+d.xi;
+ else if(b.id==='xprev')QX.i=Math.max(0,QX.i-1);
+ else if(b.id==='xnext')QX.i=Math.min(QX.list.length-1,QX.i+1);
+ else if(b.id==='xflag'){if(QX.flag[id])delete QX.flag[id];else QX.flag[id]=1}
+ else if(b.id==='xend'){if(XARM&&Date.now()-XARM<5000){XARM=0;xFinish();xDraw(1);return}XARM=Date.now();xDraw();return}
+ xSave();xDraw(b.id==='xprev'||b.id==='xnext'||d.xi!==undefined)});
 function vQuiz(){const pc=c=>QZ.best[c]!=null?` ${Math.round(QZ.best[c]*100)}%`:'';
  return`<h2>Übungstest</h2><p class="mut">${QUIZ.length} Fragen zu Lenk- und Ruhezeiten, Arbeitszeit, Fahrtenschreiber, Verkehr, Verkehrszeichen, Ladung, Papieren, Gefahrgut, Notfall, Gesundheit, Sicherheit, wirtschaftliches Fahren und Transportrecht. Wähle Thema und Anzahl der Fragen; die Fragen kommen zufällig mit Erklärung. Hilfreich zur Vorbereitung auf die Berufskraftfahrer-Prüfung.</p>
+ <div class="card q" id="xbox">${examHTML()}</div>
+ <h3 style="margin:18px 4px 8px">Üben ohne Zeitlimit</h3>
  <div class="card"><h3>Thema wählen</h3><p class="mut" style="font-size:13px">Die Themen sind nach den drei Bereichen der IHK-Prüfung geordnet.</p><div class="seg" style="flex-wrap:wrap"><button data-qcat="all" aria-pressed="${QZ.cat==='all'}">Alle Themen<span class="mut">${pc('all')}</span></button></div>${QAREA.map(a=>`<p style="margin:10px 0 4px;font-weight:600">${a[0]}</p><div class="seg" style="flex-wrap:wrap">${a[1].map(k=>QCAT.find(c=>c[0]===k)).map(c=>`<button data-qcat="${c[0]}" aria-pressed="${QZ.cat===c[0]}">${c[1]} <span class="mut">(${QUIZ.filter(q=>q[0]===c[0]).length})</span><span class="mut">${pc(c[0])}</span></button>`).join('')}</div>`).join('')}
  <h3 style="margin-top:12px">Anzahl der Fragen</h3><div class="seg">${[10,20,30].map(n=>`<button data-qn="${n}" aria-pressed="${(QZ.n||10)===n}">${n}</button>`).join('')}</div>
  <button class="btn pri" id="qgo" style="margin-top:10px">Runde starten</button><p class="mut" style="font-size:13px">Die Prozentzahl neben dem Thema ist dein bestes Ergebnis.</p></div>
@@ -1110,7 +1159,7 @@ function vHome(){return`${roadHTML()}
  ${timerHTML()}
  ${mtSummary()}
  <div id="hometiles">${homeTiles()}</div>
- <div class="card"><h3>Wichtigste Änderung</h3><p><span class="pill">${fdate(NEWS[0].d)}</span> ${NEWS[0].t}</p><a href="#news">Alle Nachrichten →</a></div>`}
+ <div class="card"><h3>${newsUp().length?'Nächste Änderung':'Wichtigste Änderung'}</h3><p><span class="pill">${fdate(newsTop().d)}</span> ${newsTop().t}</p><a href="#news">Alle Nachrichten →</a></div>`}
 
 /* ---------- trip prep ---------- */
 let TR=store.get('lkw-trip',{});TR={co:'DE',from:'DE',to:'DE',via:[],drv:'eu',veh:'h',adr:false,cool:false,cust:false,sun:false,...TR};if(TR.ctry&&!TR.via.length){TR.via=TR.ctry;delete TR.ctry}
@@ -1167,7 +1216,7 @@ const dmy=d=>String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padS
 function tripDocs(){const k=tKind(),R=tRoute(),intl=k!=='nat',L=[];const P=(a,g)=>L.push([a,g]);
  P('Führerschein Klasse C oder CE','Führerschein Klasse C/CE');P('Fahrerqualifizierungsnachweis (früher Schlüsselzahl 95)','Fahrerqualifizierungsnachweis (FQN)');P('Fahrerkarte','Fahrerkarte');P('Personalausweis oder Reisepass','Personalausweis oder Reisepass');
  P('Zulassungsbescheinigung von Lkw und Anhänger','Zulassungsbescheinigung Teil I (Lkw und Anhänger)');P('Aufzeichnungen von heute und den 56 Tagen davor','Aufzeichnungen von heute und den letzten 56 Tagen');
- P(intl?'Beglaubigte Kopie der Gemeinschaftslizenz':'Beglaubigte Kopie der Transporterlaubnis',intl?'beglaubigte Kopie der Gemeinschaftslizenz':'beglaubigte Abschrift der Erlaubnis nach GüKG');
+ if(intl)P('Beglaubigte Kopie der Gemeinschaftslizenz','beglaubigte Kopie der Gemeinschaftslizenz');else if(TR.co==='DE')P('Beglaubigte Kopie der Gemeinschaftslizenz oder der alten nationalen Erlaubnis, wenn sie noch gültig ist','beglaubigte Kopie der Gemeinschaftslizenz (oder der noch gültigen Erlaubnis nach GüKG)');else P('Beglaubigte Kopie der Transportlizenz','beglaubigte Kopie der Gemeinschaftslizenz oder der nationalen Genehmigung');
  if(k==='nat'&&TR.co==='DE')P('Begleitpapier oder Lieferschein','Begleitpapier / Lieferschein');else P('Frachtbrief CMR','CMR-Frachtbrief');
  if(TR.drv==='non'){P('Fahrerbescheinigung (Fahrer aus einem Nicht-EU-Land)','Fahrerbescheinigung');P('Aufenthalts- und Arbeitserlaubnis','Aufenthaltstitel mit Arbeitserlaubnis')}
  if(intl)P('Sozialversicherungsnachweis A1','A1-Bescheinigung');
@@ -1190,6 +1239,7 @@ function tripRules(){const k=tKind(),R=tRoute(),X=[];
  if(TR.drv==='non'&&k==='world')X.push('An der Schengen-Grenze: Fingerabdrücke und Foto im EES. Wartezeit einplanen.');
  if(TR.adr)X.push('ADR-Tunnelbeschränkungen und Parkregeln für Gefahrgut.');
  if(TR.sun)X.push('Du fährst an einem Sonn- oder Feiertag: Siehe Fahrverbote und Feiertage für jedes Land unten.');
+ {const z=dosiTrip();if(z)X.push(z)}
  X.push('Pausen planen: 45 Minuten nach 4,5 Stunden, höchstens 9 Stunden Lenkzeit am Tag.');return X}
 function tripCountry(k,i,n){if(k==='XX')return`<div class="card"><h3>${i+1}. ${cName(k)}</h3><p class="mut">Dieses Land ist noch nicht in der App. Prüfe seine Regeln und Zollpapiere vor der Fahrt bei offiziellen Stellen.</p></div>`;
  const c=CTRY.find(x=>x[1]===k);if(!c)return'';const role=i===0?'Start':i===n-1?'Ziel':'Transit';
@@ -1514,6 +1564,7 @@ function vSos(){return`<h2>Pannen und Notfälle</h2>
  <div class="row" style="margin-bottom:12px"><div class="card" style="flex:1;margin:0;text-align:center"><span class="mut">Rettungsdienst und Feuerwehr</span><div class="big" style="text-align:center">112</div></div><div class="card" style="flex:1;margin:0;text-align:center"><span class="mut">Polizei in Deutschland</span><div class="big" style="text-align:center">110</div></div></div>
  <div class="card"><label class="f">Nummer der Firma / des Disponenten<input type="tel" id="disp" value="${esc(disp)}" placeholder="Nummer einmal eintragen"></label></div>
  ${iceCard()}
+ <a class="card" href="#tacho" style="display:block;text-decoration:none;color:inherit"><h3>Fahrerkarte verloren oder defekt?</h3><p class="mut">Schritte und Fristen stehen in der Tachograph-Anleitung.</p></a>
  <p class="mut" id="sosinfo">Tippe auf «Anhören», um die Schritte zu hören, ohne auf den Bildschirm zu schauen.</p>${SOS.map((x,i)=>`<details ${i===0?'open':''}><summary>${x.t} ${D(x.de)}</summary><div><button class="btn pri" data-sos="${i}" style="margin-bottom:6px">Anhören</button>${x.s.map((s,j)=>`<div class="step"><span class="n">${j+1}</span><span>${s}</span></div>`).join('')}</div></details>`).join('')}`}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -1659,8 +1710,14 @@ function vLaws(){return`<h2>Grundlegende Gesetze</h2><p class="mut">Zusammenfass
 function vTruck(){return`<h2>Kenne deinen Lkw</h2>${TECH.map((x,i)=>`<details ${i===0?'open':''}><summary>${x.t} ${D(x.de)}</summary><div>${PICS[x.t]||''}${x.b}</div></details>`).join('')}`}
 
 const fdate=d=>String(d).split('-').reverse().join('.');
-function vNews(){const s=[...NEWS].sort((a,b)=>b.d.localeCompare(a.d));return`<h2>Nachrichten und Änderungen</h2><p class="mut">Stand: 27.12.2026</p>
- ${s.map(n=>`<div class="card news"><span class="d">${fdate(n.d)}${n.d>ymd(new Date())?' · bald':''}</span><h3>${n.t}</h3><p>${n.b}</p><p class="mut">Quelle: ${n.src.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join(' · ')}</p></div>`).join('')}
+/* nearest future date first, then the latest past ones */
+const newsUp=()=>{const k=ymd(new Date());return NEWS.filter(n=>n.d>k).sort((a,b)=>a.d.localeCompare(b.d))};
+const newsPast=()=>{const k=ymd(new Date());return NEWS.filter(n=>n.d<=k).sort((a,b)=>b.d.localeCompare(a.d))};
+const newsTop=()=>newsUp()[0]||newsPast()[0];
+const newsCard=(n,up)=>`<div class="card news"><span class="d">${fdate(n.d)}${up?' · bald':''}</span><h3>${n.t}</h3><p>${n.b}</p><p class="mut">Quelle: ${n.src.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join(' · ')}</p></div>`;
+function vNews(){const U=newsUp(),P=newsPast();return`<h2>Nachrichten und Änderungen</h2><p class="mut">Stand: 27.12.2026</p>
+ ${U.length?`<h3 style="margin:16px 4px 8px">Kommende Termine: der nächste zuerst</h3>${U.map(n=>newsCard(n,1)).join('')}`:''}
+ <h3 style="margin:16px 4px 8px">In Kraft oder gemeldet: das Neueste zuerst</h3>${P.map(n=>newsCard(n,0)).join('')}
  <div class="card"><h3>Neuigkeiten aus offiziellen Quellen verfolgen</h3><ul>${FEEDS.map(f=>`<li><a href="${f[1]}" target="_blank" rel="noopener">${f[0]}</a></li>`).join('')}</ul></div>`}
 
 let chk=store.get('lkw-chk',{});
@@ -1880,6 +1937,7 @@ const DAYS=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Sam
 function deBanDays(n){const out=[],d=new Date();d.setHours(12,0,0,0);const H2=new Map(deBanHol(130).map(h=>[ymd(h[0]),h]));
  for(let i=0;i<120&&out.length<n;i++){const k=ymd(d),m=d.getMonth()+1,w=d.getDay(),h=H2.get(k);
   if(h&&h[3]===true)out.push([k,w,HN[h[1]]+(h[2]?` <span class="mut">(Feiertag in: <bdi dir="ltr">${h[4]}</bdi>)</span>`:''),'00–22']);
+  else if(h&&h[3]==='some'&&w===0)out.push([k,w,`Sonntag: in ganz Deutschland<br><span class="mut">außerdem ${HN[h[1]]} in <bdi dir="ltr">${h[2]}</bdi></span>`,'00–22']);
   else if(h&&h[3]==='some')out.push([k,w,`${HN[h[1]]}<br><span class="mut">nur in <bdi dir="ltr">${h[2]}</bdi></span>`,'00–22']);
   else if(w===0)out.push([k,w,'regulärer Sonntag','00–22']);else if(w===6&&(m===7||m===8))out.push([k,w,'Sommersamstag (bestimmte Strecken)','07–20']);
   d.setDate(d.getDate()+1)}return out}
@@ -1887,9 +1945,27 @@ function banNow(){const n=new Date(),k=ymd(n),h=n.getHours(),w=n.getDay(),m=n.ge
  if((w===0||hol)&&h<22)return`<div class="res bad"><b>Jetzt gilt in Deutschland ein Fahrverbot</b><br>bis 22:00 Uhr für Lkw über 7,5 t, außer ausgenommene Ware.</div>`;
  if(w===6&&(m===7||m===8)&&h>=7&&h<20)return`<div class="res bad"><b>Jetzt gilt das Sommer-Samstagsfahrverbot</b><br>Bis 20:00 Uhr auf den unten genannten Strecken.</div>`;
  return`<div class="res"><b>Jetzt kein allgemeines Fahrverbot in Deutschland</b>${LAND.length?'':'<br><span class="mut">Feiertage der Länder nicht berücksichtigt. Wähle deine Bundesländer.</span>'}</div>`}
+/* Tyrol truck metering at Kufstein-Nord, southbound, from 5:00 (Land Tirol / ÖAMTC / trans.info). Add a new year here. */
+const DOSI={2027:'01-07 01-11 01-18 01-25 02-01 02-08 02-15 02-22 03-01 03-08 03-15 05-03 05-07 05-18 05-19 05-20 05-24 05-28 05-31 06-03 07-05 07-12 07-19 07-26 09-06 09-13 09-20 09-27 10-05 10-25 10-27 11-02 11-10 11-17 11-24 12-09'};
+const dosiAll=()=>Object.keys(DOSI).flatMap(y=>DOSI[y].split(' ').map(d=>y+'-'+d));
+const dosiNext=n=>{const k=ymd(new Date());return dosiAll().filter(d=>d>=k).slice(0,n)};
+const dosiDay=k=>{const d=new Date(k+'T12:00');return`${DAYS[d.getDay()]} <bdi>${dmy(d)}</bdi>`};
+const DOSM=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+function dosiCard(){const now=new Date(),k=ymd(now),t=new Date(now);t.setDate(t.getDate()+1);const k2=ymd(t),A=dosiAll(),nx=dosiNext(3),y=(nx[0]||A[A.length-1]).slice(0,4),L=A.filter(d=>d.startsWith(y));
+ return`<div class="card" id="dosi"><h3>Kufstein und Brenner-Route: Tage mit Lkw-Blockabfertigung ${y}</h3><p class="mut">Bei Kufstein auf der A12, von Deutschland Richtung Innsbruck und Italien, ab 5 Uhr. An diesen Tagen fahren die Lkw nur langsam ein, auf der A93 in Deutschland wartest du lange.</p>
+ ${A.includes(k)?'<p class="tip warn"><b>Heute ist Blockabfertigung.</b> Plane eine lange Wartezeit ein.</p>':A.includes(k2)?'<p class="tip warn"><b>Morgen ist Blockabfertigung</b> ab 5 Uhr.</p>':''}
+ ${nx.length?`<p><b>Die nächsten Tage:</b></p><ul>${nx.map(d=>`<li>${dosiDay(d)}</li>`).join('')}</ul>`:'<p class="tip">Für dieses Jahr sind alle Tage vorbei. Die Termine für das nächste Jahr sind noch nicht in der App.</p>'}
+ <details><summary>Alle Tage ${y} (${L.length})</summary><table class="kv"><tbody>${DOSM.map((m,i)=>{const q=L.filter(d=>+d.slice(5,7)===i+1);return q.length?`<tr><td>${m}</td><td>${q.map(d=>`<bdi class="${d<k?'mut':''}">${+d.slice(8)}</bdi>`).join(', ')}</td></tr>`:''}).join('')}</tbody></table></details>
+ <p class="tip">Die Polizei kann bei Unfällen, Schnee oder starkem Verkehr weitere Tage anordnen.</p>
+ <p><b>Luegbrücke auf der A13:</b> 2027 gilt zusätzlich ein Fahrverbot über 7,5 t an 36 Tagen Richtung Süden und an 30 Tagen Richtung Norden. Die Termine stehen im Kalender der <a href="https://www.asfinag.at/luegbruecke" target="_blank" rel="noopener">ASFINAG</a>.</p>
+ <p class="mut">Quellen: <a href="https://www.oeamtc.at/news/tirol/a12-automatisierte-lkw-blockabfertigungen-bei-kufstein-nord-33503486" target="_blank" rel="noopener">ÖAMTC</a> · <a href="https://trans.info/de/brenner-2027-mehr-lkw-sperrtage-auf-der-luegbruecke-36-blockabfertigungen-519003" target="_blank" rel="noopener">trans.info</a> · <a href="https://www.adac.de/news/aktuelle-blockabfertigung/" target="_blank" rel="noopener">ADAC</a></p></div>`}
+/* trip: only when the route enters Austria from Germany */
+function dosiTrip(){if(TR.veh==='l')return'';const R=tRoute(),i=R.indexOf('AT');if(i<1||R[i-1]!=='DE')return'';const nx=dosiNext(4);if(!nx.length)return'';
+ return`Brenner-Route über Kufstein: An bestimmten Tagen gibt es ab 5 Uhr Blockabfertigung mit langer Wartezeit. Die nächsten Tage: ${nx.map(dosiDay).join(', ')}. <a href="#bans">Alle Tage →</a>`}
 function vBans(){const L=deBanDays(8);return`<h2>Fahrverbot</h2>${banNow()}${banForMe()}
  <div class="card"><h3>Nächste Verbotstage in Deutschland</h3>${landSel('bnland')}<table><tbody>${L.map(x=>`<tr><td class="num">${x[0].slice(8)}.${x[0].slice(5,7)}</td><td>${DAYS[x[1]]}</td><td>${x[2]}</td><td class="num">${x[3]}</td></tr>`).join('')}</tbody></table>
  <details><summary>Abkürzungen der Bundesländer</summary><div dir="ltr" lang="de" style="display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:8px">${LANDS.map(l=>`<b>${l[0]}</b><span>${l[1]}</span>`).join('')}</div></details></div>
+ ${dosiCard()}
  <div class="card"><h3>Feiertage mit Fahrverbot nach Bundesland</h3><p class="mut">Nach ${D('§30 Abs. 4 StVO')}. Von 0 bis 22 Uhr für LKW über 7,5 t und alle LKW mit Anhänger.</p>
  <table class="kv"><tbody><tr><td>In ganz Deutschland</td><td>Neujahr, Karfreitag, Ostermontag, 1. Mai, Christi Himmelfahrt, Pfingstmontag, Tag der Deutschen Einheit (3. Oktober), 1. und 2. Weihnachtstag</td></tr>
  <tr><td>Fronleichnam</td><td><bdi dir="ltr">BW, BY, HE, NW, RP, SL</bdi></td></tr><tr><td>Reformationstag (31. Oktober)</td><td><bdi dir="ltr">BB, HB, HH, MV, NI, SN, ST, SH, TH</bdi></td></tr><tr><td>Allerheiligen (1. November)</td><td><bdi dir="ltr">BW, BY, NW, RP, SL</bdi></td></tr></tbody></table>
@@ -2017,14 +2093,31 @@ const TGUIDE=[
  ['Fähre und Zug',['Vor dem Auffahren das Symbol Fähre/Zug im Gerät wählen '+D('Fähre/Zug')+' .','Die regelmäßige Tagesruhezeit oder die reduzierte Wochenruhezeit darf höchstens zweimal für Ein- und Ausschiffen unterbrochen werden, insgesamt höchstens 1 Stunde.','Du musst eine Schlafkabine oder einen Liegeplatz haben.']],
  ['Modus OUT',['Nur für Fahrten, die vom Gesetz ausgenommen sind, z. B. leere Überführung in die Werkstatt, wenn die Regeln das erlauben.','Nicht benutzen, um Lenkzeit zu verbergen: das ist ein schwerer Verstoß.']],
  ['Häufige Fehler',['„Andere Arbeit“ nach dem Anhalten nicht auf Ruhe umstellen, dann geht die Pause verloren.','Länderkennzeichen bei Beginn oder Ende vergessen.','Fahren ohne Karte oder mit der Karte eines anderen Fahrers: sehr schwerer Verstoß.','Vergangene Tage nach dem Urlaub nicht manuell nachtragen.','Vergessen, die Karte alle 28 Tage herunterzuladen.']]];
+/* lost, stolen or broken driver card: Reg. (EU) 165/2014 Art. 29 and 35. Cautious count: the day itself is day 1 */
+let KL=store.get('lkw-cardlost','');
+function cardLostRes(){if(!KL)return'<p class="mut">Wähle das Datum, dann rechnet die App die Antragsfrist und den letzten Tag ohne Karte aus.</p>';const p=n=>{const d=new Date(KL+'T12:00');d.setDate(d.getDate()+n);return d},f=d=>`${DAYS[d.getDay()]} <bdi>${dmy(d)}.${d.getFullYear()}</bdi>`;if(isNaN(p(0)))return'';const over=ymd(new Date())>ymd(p(14));
+ return`<table class="kv"><tbody><tr><td>Letzter Tag für den Antrag auf Ersatz</td><td><b>${f(p(6))}</b></td></tr><tr><td>Letzter Fahrtag ohne Karte</td><td><b>${f(p(14))}</b></td></tr></tbody></table>${over?'<p class="tip warn">Die 15 Tage sind vorbei. Fahr nicht ohne Karte.</p>':''}<p class="mut" style="font-size:13px">Vorsichtig gerechnet: Der Tag des Verlusts oder Defekts zählt als erster Tag.</p>`}
+function cardLost(){const st=(n,t)=>`<div class="step"><span class="n" style="background:var(--blue)">${n}</span><span>${t}</span></div>`;
+ return`<div class="card" id="cardlost"><h3>Karte verloren, gestohlen oder defekt</h3><p class="mut">Was du Schritt für Schritt tust und wie lange du ohne Fahrerkarte fahren darfst ${D('Fahrerkarte')}.</p>
+ ${st(1,'<b>Informiere sofort deine Firma.</b>')}
+ ${st(2,'<b>Gestohlen:</b> Melde es der Polizei in dem Land, in dem es passiert ist, und bewahre die Anzeige auf.<br><b>Verloren:</b> Melde es der Behörde, die die Karte ausgestellt hat. Wohnst du in einem anderen Land, melde es auch der Behörde dort.<br><b>Defekt oder beschädigt:</b> Gib sie der zuständigen Behörde in deinem Wohnsitzland zurück.')}
+ ${st(3,'<b>Beantrage innerhalb von 7 Tagen eine Ersatzkarte</b> in deinem Wohnsitzland '+D('Ersatzkarte')+'. In Deutschland ist je nach Bundesland eine andere Stelle zuständig, frag die Führerscheinstelle deiner Stadt. Sind die Unterlagen vollständig, muss die Karte innerhalb von 8 Arbeitstagen ausgestellt werden.')}
+ ${st(4,'<b>Zu Beginn jeder Fahrt:</b> Druck die Fahrzeugdaten am Tachographen aus. Schreib deinen Namen und die Nummer deiner Karte oder deines Führerscheins darauf und unterschreib.')}
+ ${st(5,'<b>Am Ende jeder Fahrt:</b> Druck die aufgezeichneten Zeiten aus. Ergänze von Hand, was das Gerät nicht erfasst hat, zum Beispiel andere Arbeiten und Pausen. Schreib dann Namen und Nummer darauf und unterschreib.')}
+ ${st(6,'<b>Bewahre im Lkw auf:</b> alle Ausdrucke, die Anzeige und den Nachweis über den Antrag auf die Ersatzkarte. Du brauchst sie bei einer Kontrolle.')}
+ <p class="tip warn"><b>15 Tage höchstens.</b> Die Frist beginnt nicht mit jeder Fahrt neu. Danach darfst du nur noch das Fahrzeug zum Standort der Firma zurückbringen, wenn du nachweist, dass du die Karte nicht benutzen konntest.</p>
+ <label class="f">Tag des Verlusts, Diebstahls oder Defekts<input type="date" id="cardlostd" value="${esc(KL)}"></label><div id="cardlosto">${cardLostRes()}</div>
+ <p class="tip"><b>Karte zu Hause vergessen?</b> Die 15-Tage-Regel gilt für verlorene, gestohlene oder defekte Karten, nicht für vergessene. Hol sie, bevor du losfährst.</p>
+ <p class="mut">Quelle: ${D('VO (EU) 165/2014')}, Artikel 29 und 35.</p></div>`}
 function vTacho(){return`<h2>Fahrtenschreiber-Leitfaden</h2><p class="mut">Allgemeine Schritte. Die Menünamen weichen je nach Gerät (VDO, Stoneridge oder andere) etwas ab.</p>
  <div class="card"><h3>Die vier Symbole</h3>${TSYM.map(s=>`<div class="step" style="grid-template-columns:48px minmax(0,1fr);align-items:center"><span style="color:var(--blue2)">${TI[s[0]]}</span><span><b>${s[1]}</b><br><span class="mut">${s[2]}</span></span></div>`).join('')}</div>
+ ${cardLost()}
  ${TGUIDE.map((g,i)=>`<details ${i===0?'open':''}><summary>${g[0]}</summary><div>${g[1].map((s,j)=>`<div class="step"><span class="n" style="background:var(--blue)">${j+1}</span><span>${s}</span></div>`).join('')}</div></details>`).join('')}`}
 
 /* ===================== COUNTRIES ===================== */
 const CTRY=[
  ['Deutschland','DE',['50','60 (Lkw bis 7,5 t: 80 km/h)','80'],'Toll Collect: OBU, App oder TollNow, für Lkw über 3,5 t auf Autobahnen und Bundesstraßen.','112 · Polizei 110',['Sonn- und Feiertagsfahrverbot 00–22 über 7,5 t.','Rechtsabbiegen innerorts in Schrittgeschwindigkeit.','50 m Abstand auf der Autobahn über 50 km/h.']],
- ['Österreich','AT',['50','70','80'],'GO-Maut: GO-Box für Lkw über 3,5 t auf Autobahnen und Schnellstraßen.','112 · Polizei 133',['Nachtfahrverbot 22–05 über 7,5 t, außer lärmarme Lkw (L-Tafel) mit höchstens 60 km/h.','Fahrverbot Samstag 15:00 bis Sonntag 22:00.','Besondere Beschränkungen in Tirol und auf der Brennerroute, an manchen Tagen Blockabfertigung.','Umwelt-Tempolimits IG-L auf manchen Strecken.']],
+ ['Österreich','AT',['50','70','80'],'GO-Maut: GO-Box für Lkw über 3,5 t auf Autobahnen und Schnellstraßen.','112 · Polizei 133',['Nachtfahrverbot 22–05 über 7,5 t, außer lärmarme Lkw (L-Tafel) mit höchstens 60 km/h.','Fahrverbot Samstag 15:00 bis Sonntag 22:00.','Besondere Beschränkungen in Tirol und auf der Brennerroute, an manchen Tagen Blockabfertigung für Lkw. <a href="#bans">Zum Kalender →</a>','Umwelt-Tempolimits IG-L auf manchen Strecken.']],
  ['Schweiz','CH',['50','80','80'],'LSVA: Abgabe auf allen Straßen für Lkw über 3,5 t, erfasst per Gerät oder an der Grenze.','112 · Polizei 117',['Sonn- und Feiertagsfahrverbot ganztägig, Nachtfahrverbot 22–05.','Höchstgewicht 40 t.','Waren brauchen eine Zollanmeldung, weil die Schweiz nicht in der EU ist.']],
  ['Frankreich','FR',['50','80 (Sattelzug oder Lastzug über 12 t: 60)','90'],'Maut auf Autobahnen an Mautstellen oder per Télépéage-Box. Ab 2027 R-Pass ohne Mautstellen im Elsass.','112 · Polizei 17',['Fahrverbot Samstag 22:00 bis Sonntag 22:00 über 7,5 t.','Aufkleber «Toter Winkel» '+D('Angles morts')+' Pflicht an Lkw über 3,5 t.','Umweltzonen in Städten verlangen die Plakette '+D("Crit'Air")+'.']],
  ['Italien','IT',['50','80 (über 12 t: 70)','100 (über 12 t: 80)'],'Maut auf Autobahnen an Mautstellen oder mit Telepass.','112',['Sonn- und Feiertagsfahrverbot nach Jahreskalender.','Winterregeln: Winterreifen oder Ketten auf bestimmten Strecken.']],
@@ -2033,11 +2126,11 @@ const CTRY=[
  ['Polen','PL',['50','70 (Straße mit zwei Fahrstreifen je Richtung: 80)','80'],'e-TOLL: App oder OBU für Lkw über 3,5 t.','112',['Feiertagsfahrverbot über 12 t, zusätzliche Verbote im Sommer.']],
  ['Tschechien','CZ',['50','80','80'],'Myto CZ: Elektronische Maut mit OBU für Lkw über 3,5 t.','112 · Polizei 158',['Sonn- und Feiertagsfahrverbot 13–22 über 7,5 t.']],
  ['Spanien','ES',['50','80','90'],'Maut auf manchen Autobahnen an Mautstellen oder mit Via-T.','112',['Beschränkungen in manchen Regionen und an Feiertagen.']],
- ['Dänemark','DK',['50','80','80'],'Seit 1.1.2025 streckenabhängige Maut für Lkw ab 12 t, mit digitalem Ticket oder OBU. Ab 5.1.2027 (voraussichtlich) auch für Lkw über 3,5 t. Dazu Brückenmaut Storebælt.','112',['Kein generelles Wochenendfahrverbot.']], ['Luxemburg','LU',['50','75','90'],'Eurovignette: für Lkw ab 12 t auf Autobahnen. Ab 26. März 2027 auch für Lkw über 3,5 t.','112 · Polizei 113',['Überholverbot für Lkw über 3,5 t auf den meisten Autobahnen, rund um die Uhr.','Promillegrenze für Berufskraftfahrer 0,2.','Transitverbot für Lkw über 7,5 t Richtung Frankreich von Samstag 21:30 bis Sonntag 21:45.']],
+ ['Dänemark','DK',['50','80','80'],'Entfernungsabhängige Maut mit digitalem Ticket oder OBU: für Lkw ab 12 t, ab 5.1.2027 für alle Lkw über 3,5 t. Dazu die Maut für die Storebælt-Brücke.','112',['Kein generelles Wochenendfahrverbot.']], ['Luxemburg','LU',['50','75','90'],'Eurovignette: für Lkw ab 12 t auf Autobahnen. Ab 26. März 2027 auch für Lkw über 3,5 t.','112 · Polizei 113',['Überholverbot für Lkw über 3,5 t auf den meisten Autobahnen, rund um die Uhr.','Promillegrenze für Berufskraftfahrer 0,2.','Transitverbot für Lkw über 7,5 t Richtung Frankreich von Samstag 21:30 bis Sonntag 21:45.']],
  ['Ungarn','HU',['50','70','80'],'HU-GO: streckenabhängige Maut für Lkw über 3,5 t, mit OBU oder vorher gekauftem Streckenticket.','112 · Polizei 107',['Fahrverbot für Lkw über 7,5 t von Samstag 22:00 bis Sonntag 22:00 und vom Vorabend eines Feiertags 22:00 bis zum Feiertag 22:00.','Im Sommer beginnt das Wochenendfahrverbot früher.']],
  ['Slowenien','SI',['50','80','80'],'DarsGo: streckenabhängige Maut für Lkw über 3,5 t auf Autobahnen. Du brauchst ein DarsGo-Gerät und eine Registrierung vor der Fahrt.','112 · Polizei 113',['Fahrverbot für Lkw über 7,5 t an Sonn- und Feiertagen 08–22 und im Sommer samstags 08–13.','Seit 1. August 2026: Überholverbot für Lkw über 7,5 t den größten Teil des Tages auf den verkehrsreichsten Abschnitten der A1 und H4.','Im Winter: Winterreifen mindestens auf der Antriebsachse für Lkw über 3,5 t.']],
  ['Schweden','SE',['50','70','90 (mit Anhänger: 80)'],'Eurovignette: für Lkw ab 12 t auf Autobahnen und einigen wichtigen Straßen. Ab 26. März 2027 auch für Lkw über 3,5 t. Zusätzliche Gebühren in Stockholm, Göteborg und auf einigen Brücken.','112 · Polizei 114 14',['Die Geschwindigkeit wird meist durch Schilder festgelegt und ist von Straße zu Straße sehr unterschiedlich.','Promillegrenze 0,2.','Im Winter: Winterreifen für Lkw bei winterlichen Verhältnissen Pflicht.']],
- ['Slowakei','SK',['50','90','90 (Stadtautobahnen: 80)'],'Elektronische streckenabhängige Maut für Lkw über 3,5 t auf Autobahnen und einigen Straßen, mit OBU. Neues Mautsystem des staatlichen Autobahnbetreibers NDS.','112 · Polizei 158',['Sonn- und Feiertagsfahrverbot 06–22 über 7,5 t (seit 1. September 2026).','Überholverbot für Lkw über 7,5 t auf Autobahnen und Schnellstraßen.','Vom 15. November bis 31. März: Winterreifenpflicht über 3,5 t und Schneeketten an Bord über 12 t.','Promillegrenze 0,0.']],
+ ['Slowakei','SK',['50','90','90 (Stadtautobahnen: 80)'],'Elektronische, entfernungsabhängige Maut für Lkw über 3,5 t auf Autobahnen und einigen Straßen, mit OBU. Ab 1.1.2027 gilt ein neues System der staatlichen Autobahngesellschaft NDS: Das alte SkyToll-Gerät reicht nicht mehr, du brauchst eine neue Registrierung und ein neues Gerät oder ein EETS-Gerät, das die Slowakei abdeckt.','112 · Polizei 158',['Sonn- und Feiertagsfahrverbot 06–22 über 7,5 t (seit 1. September 2026).','Überholverbot für Lkw über 7,5 t auf Autobahnen und Schnellstraßen.','Vom 15. November bis 31. März: Winterreifenpflicht über 3,5 t und Schneeketten an Bord über 12 t.','Promillegrenze 0,0.']],
  ['Kroatien','HR',['50','80 (Schnellstraßen: 80)','90'],'Maut auf Autobahnen an Mautstationen oder mit ENC-Gerät. Ab März 2027 (geplant) digitales System ohne Schranken.','112 · Polizei 192',['Im Sommer vom 15. Juni bis 15. September Fahrverbot auf bestimmten Straßen in Istrien und an der Küste für Lkw über 7,5 t oder länger als 14 m: Samstag 04–14, Sonn- und Feiertage 12–23. Autobahnen ausgenommen.','Promillegrenze 0,0 für Fahrer von Fahrzeugen über 3,5 t.']],
  ['Großbritannien','GB',['48','80 (auf Straßen mit Mitteltrennung: 96 km/h, in Schottland weniger)','96 (Geschwindigkeitsbegrenzer im Lkw 90 km/h)'],'Straßenbenutzungsabgabe '+D('HGV Road User Levy')+' für Lkw ab 12 t, vor der Fahrt zu bezahlen. Dazu die Gebühr für die Querung Dartford '+D('Dart Charge')+'.','999 oder 112',['Linksverkehr.','Geschwindigkeitsschilder in Großbritannien zeigen Meilen pro Stunde: 30 mph sind 48 km/h, 50 mph sind 80 km/h, 60 mph sind 96 km/h.','Außerhalb der EU: Zoll, und eine Goods Movement Reference (GMR) aus dem GVMS vor der Ankunft am Hafen.','Seit 25. Februar 2026: Elektronische Reisegenehmigung ETA für Fahrer aus der EU Pflicht.','Prüfe den Lkw auf versteckte Personen und füll die Checkliste aus. Strafe bis 10.000 £ pro Person.','Kein allgemeines Wochenendfahrverbot.','Die angezeigten Feiertage sind die Bankfeiertage in England und Wales; in Schottland weichen sie etwas ab.']],
  ['Rumänien','RO',['50','80 (E-Straßen: 90)','110'],'TollRo: seit 1. Oktober 2026 streckenabhängige Maut für Lkw über 3,5 t statt der zeitbezogenen Gebühr. Zusätzliche Gebühr auf der Brücke Fetești–Cernavodă.','112',['Auf Schnellstraßen (drum expres): bis 100 km/h für Lkw.','Zufahrtsbeschränkungen für schwere Lkw in Bukarest.','Tagfahrlicht auf National- und Schnellstraßen Pflicht.']]
@@ -2074,7 +2167,7 @@ function vMoney(){return`<h2>Spesen und Pauschalen</h2><p class="mut">In Deutsch
  <div class="card"><div class="two"><label class="f">Monat<input type="month" id="mnmonth" data-noclr value="${mnMonth}"></label><label class="f">Vom Arbeitgeber diesen Monat gezahlt €<input type="number" inputmode="decimal" id="mnsp" value="${esc(MN.sp[mnMonth]||'')}" placeholder="0"></label></div>
  <table style="table-layout:fixed"><colgroup><col style="width:24%"><col style="width:52%"><col style="width:24%"></colgroup><thead><tr><th>Tag</th><th>Art des Tages</th><th>Nacht im Lkw</th></tr></thead><tbody id="mnrows">${mnRows()}</tbody></table>
  <button class="btn pri" id="mncopy" style="margin-top:10px">Bericht für den Steuerberater kopieren</button>${srBtn('mnm','Tage dieses Monats löschen')}</div>
- <div class="card"><h3>Beträge 2026</h3><ul><li>Abwesenheit über 8 Stunden oder An-/Abreisetag einer mehrtägigen Tour: ${eur(14)}</li><li>Voller Tag 24 Stunden außer Haus: ${eur(28)}</li><li>Übernachtung im Lkw für Berufskraftfahrer: ${eur(9)}, nur an einem Tag mit Verpflegungspauschale (voller Tag oder An-/Abreisetag).</li></ul>
+ <div class="card"><h3>Beträge 2026 und 2027</h3><ul><li>Abwesenheit über 8 Stunden oder An-/Abreisetag einer mehrtägigen Tour: ${eur(14)}</li><li>Voller Tag 24 Stunden außer Haus: ${eur(28)}</li><li>Übernachtung im Lkw für Berufskraftfahrer: ${eur(9)}, nur an einem Tag mit Verpflegungspauschale (voller Tag oder An-/Abreisetag).</li></ul>
  <p class="mut">Ob auch An- und Abreisetage ohne Übernachtung im Lkw zählen, ist beim Bundesfinanzhof noch offen ${D('BFH VI R 6/25')}. Die App zählt nur Tage, an denen du wirklich im Lkw übernachtet hast.</p>
  <p class="mut">Im Ausland gelten je nach Land andere Beträge nach der Tabelle des Bundesfinanzministeriums ${D('BMF')}; du kannst die Beträge unten ändern.</p>
  <div class="two"><label class="f">Voller Tag €<input type="number" inputmode="decimal" data-rate="f" value="${MN.rate.f}"></label><label class="f">mehr als 8 Std. €<input type="number" inputmode="decimal" data-rate="h" value="${MN.rate.h}"></label></div><label class="f">Nacht im Lkw €<input type="number" inputmode="decimal" data-rate="n" value="${MN.rate.n}"></label>${rsBtn('rate')}
@@ -2597,7 +2690,7 @@ function mautCard(){const w=MZ.w==null?mwAuto():+MZ.w;return`<div class="card" i
  <div class="two"><label class="f">Schadstoffklasse<select id="mz_e">${[['e6','Euro 6'],['e5','Euro 5 / EEV 1'],['e4','Euro 4'],['e3','Euro 3'],['e2','Euro 2'],['e1','Euro 1 / 0']].map(o=>`<option value="${o[0]}" ${MZ.e===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label>
  <label class="f">Klasse CO₂<select id="mz_c" ${MZ.e!=='e6'?'disabled':''}>${['1','2','3','4','5'].map(c=>`<option value="${c}" ${MZ.c===c?'selected':''}>${c}${c==='1'?' (am häufigsten)':c==='5'?' (emissionsfrei)':''}</option>`).join('')}</select></label></div>
  ${nin2('mz_km','Strecke auf Autobahnen und Bundesstraßen km',MZ.km)}<div id="mz_o">${mautOut()}</div>
- <p class="mut" style="font-size:13px">Offizielle Sätze von Toll Collect seit 1. Juli 2024 (2026 weiter gültig). Die Gewichtsklasse richtet sich nach der technisch zulässigen Gesamtmasse des Lkw mit Anhänger. Lkw mit Erstzulassung vor 1. Juli 2019 sind automatisch in CO₂-Klasse 1. Die voreingestellte Gewichtsklasse kommt aus «Mein Lkw».</p></div>`}
+ <p class="mut" style="font-size:13px">Offizielle Tarife von Toll Collect seit 1. Juli 2024 (weiterhin gültig, für 2027 ist keine allgemeine Erhöhung bekannt). Die Gewichtsklasse richtet sich nach dem zulässigen Gesamtgewicht von Lkw und Anhänger. Lkw mit Erstzulassung vor dem 1. Juli 2019 sind automatisch in CO₂-Klasse 1. Die voreingestellte Gewichtsklasse kommt aus „Mein Lkw“.</p></div>`}
 const nin2=(id,l,v)=>`<label class="f">${l}<input type="number" inputmode="decimal" id="${id}" value="${esc(v)}"></label>`;
 
 /* handlers */
@@ -2615,6 +2708,7 @@ document.addEventListener('change',e=>{const t=e.target;
 
 /* week planner inputs */
 const wpSave=(full)=>{store.set('lkw-wplan',WP);if(full){const y=window.scrollY;lastRoute=null;render();window.scrollTo(0,y)}else{const o=$('#wpo');if(o){o.innerHTML=wpHTML();if(LANG!=='ar')polish(o);natWatch();nobr(o);fitWords(o)}}};
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='cardlostd'){KL=t.value;store.set('lkw-cardlost',KL);$('#cardlosto').innerHTML=cardLostRes();if(LANG!=='ar')polish($('#cardlosto'))}});
 document.addEventListener('change',e=>{const t=e.target,id=t.id;if(t.dataset&&t.dataset.wprd!==undefined){WP.rd[t.dataset.wprd]=t.value;wpSave();return}if(t.dataset&&t.dataset.wpwr!==undefined){const v=+t.value;if(v>=45)delete WP.wr[t.dataset.wpwr];else WP.wr[t.dataset.wpwr]=v;wpSave();return}
  if(id==='wpoth'){const v=parseFloat(String(t.value).replace(',','.'));WP.oth=isFinite(v)?Math.max(0,Math.min(6,v)):0;wpSave();return}
  if(!id&&!(t.dataset&&t.dataset.wph!==undefined))return;

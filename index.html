@@ -110,7 +110,8 @@ figcaption{margin-bottom:8px}
 .tile span{font-size:13px;color:var(--mut)}
 .tile.sos svg{color:var(--red)}
 .lands details{border:1px solid var(--line);border-radius:10px;padding:0 12px;margin:6px 0 4px}.lands summary{padding:12px 0;cursor:pointer;font-weight:600}.lgrid{max-height:320px;overflow:auto}.wpsel{min-height:40px;font-size:15px}
-td.bad{color:var(--red,#c62828);font-weight:800}.wpw{border-top:1px solid var(--line);padding:6px 0}.wpw table{margin:4px 0}
+td.bad{color:var(--red);font-weight:800}.wpw{border-top:1px solid var(--line);padding:6px 0}.wpw table{margin:4px 0}
+.xhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}.xt b{font-variant-numeric:tabular-nums}.xt.low{color:var(--red)}.btn.xo.sel{border-color:var(--blue);background:var(--blue);color:#fff}.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin-top:8px}.xgrid button{text-align:center;padding:0;min-height:44px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit;font:inherit;white-space:nowrap}.xgrid .a{background:light-dark(#dfe9f6,#1f3a57)}.xgrid .f{border-color:#c98a00;border-width:2px}.xgrid .c{outline:3px solid var(--blue)}
 .rule{margin-top:10px}.rule p{margin:6px 0}.rule .fl{margin:12px 0 4px}
 .fq{direction:ltr;unicode-bidi:isolate;text-align:left;display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--soft,#eef2f7);border-radius:10px;padding:10px 12px;margin:6px 0;font-size:18px;white-space:nowrap}.fq sub{font-size:.7em}.fq .pc{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.3}.fr>span{padding:0 4px;white-space:nowrap}.fr>span:first-child{border-bottom:1.5px solid currentColor}
@@ -470,7 +471,7 @@ const LAWS=[
   ['السجلات المحمولة','اليوم + 56 يوماً','البطاقة ومطبوعات وأوراق يدوية'],
   ['تنزيل بطاقة السائق','كل 28 يوماً','تقوم به الشركة'],
   ['تنزيل ذاكرة المركبة','كل 90 يوماً',''],
-  ['عطل البطاقة','بلّغ خلال 7 أيام','اطبع بداية ونهاية كل وردية ووقّع عليها'],
+  ['ضياع البطاقة أو عطلها','اطلب بدلاً خلال 7 أيام','بدون بطاقة 15 يوماً على الأكثر، مع طباعة في بداية الرحلة ونهايتها. <a href="#tacho">الخطوات ←</a>'],
   ['الفئة 2.5–3.5 طن','منذ 1.7.2026','تاكوغراف ذكي V2 في النقل الدولي والكابوتاج']]},
  {t:'السرعة والمسافات في ألمانيا',s:D('StVO §3, §4, §9'),rows:[
   ['طريق سريع (أكثر من 3.5 طن)','80 كم/س',''],
@@ -700,7 +701,7 @@ const NEWS=[
  {d:'2027-01-01',t:'رسوم الطرق في أوروبا: ما يتغير في 2027',b:'النمسا: ترتفع رسوم GO-Maut حوالي 3 إلى 3.6 بالمئة. هولندا: ينتهي التخفيض المؤقت وترتفع الرسوم. بلجيكا وبولندا: أسعار جديدة. ليتوانيا: رسوم حسب المسافة بدل الملصق. فرنسا: نظام R-Pass في الألزاس من 1 يناير، ونظام مشابه في منطقة Grand Est من 1 أبريل. كرواتيا: نظام بدون محطات دفع من 1 مارس. في ألمانيا لم يُعلن عن رفع عام للأسعار.',src:[['VerkehrsRundschau','https://www.verkehrsrundschau.de/nachrichten/transport-logistik/neue-maut-ab-zum-obu-check-3944408'],['UTA','https://web.uta.com/news/maut-news-2026-2027-das-aendert-sich-in-europa'],['routecalc','https://routecalc.eu/blog/lkw-maut-aenderungen-2027-europa/']]},
  {d:'2027-01-01',t:'سلوفاكيا: نظام رسوم جديد، والأجهزة القديمة لا تكفي',b:'من 1 يناير 2027 تدير شركة الطرق الحكومية NDS نظام الرسوم بدلاً من SkyToll. من كان عنده جهاز SkyToll يحتاج تسجيلاً جديداً وجهاز OBU جديداً، أو جهازاً أوروبياً EETS يشمل سلوفاكيا. اسأل شركتك قبل الرحلة. الأسعار والطرق المشمولة بالرسوم تبقى كما هي.',src:[['VerkehrsRundschau','https://www.verkehrsrundschau.de/nachrichten/transport-logistik/slowakei-stellt-lkw-maut-zum-jahreswechsel-um-3967489'],['DerTransporteur','https://www.dertransporteur.at/news/slowakei-neue-obu/']]},
  {d:'2027-01-05',t:'الدنمارك: رسوم الطرق تشمل الشاحنات فوق 3.5 طن',b:'حسب موقع الرسوم الدنماركي الرسمي تدفع الشاحنات فوق 3.5 طن رسوماً حسب المسافة من 5 يناير 2027. حتى ذلك اليوم تدفع فقط الشاحنات من 12 طن. من لم يدفع غرامته قد يُمنع من عبور جسر ستوربيلت.',src:[['vejafgifter.dk','https://vejafgifter.dk/de/'],['SVG','https://www.svg.de/svg-wiki/artikel/daenemark-laenderinformationen']]},
- {d:'2027-01-07',t:'طريق برينر 2027: أيام انتظار ومنع أكثر',b:'في 36 يوماً من 2027 تُدخل النمسا الشاحنات فوق 7.5 طن على دفعات عند كوفشتاين باتجاه الجنوب، وتبدأ العملية الساعة 5 صباحاً. أيام يناير: 7 و11 و18 و25. أيام فبراير: 1 و8 و15 و22. وعلى جسر لويغ في الطريق A13 يُمنع سير الشاحنات فوق 7.5 طن في 36 يوماً باتجاه الجنوب و30 يوماً باتجاه الشمال. انظر تقويم ASFINAG قبل الرحلة.',src:[['trans.info','https://trans.info/de/brenner-2027-mehr-lkw-sperrtage-auf-der-luegbruecke-36-blockabfertigungen-519003'],['VerkehrsRundschau','https://www.verkehrsrundschau.de/nachrichten/transport-logistik/luegbruecke-2027-neuer-fahrkalender-mit-aenderungen-fuer-lkw-3945422']]},
+ {d:'2027-01-07',t:'طريق برينر 2027: أيام انتظار ومنع أكثر',b:'في 36 يوماً من 2027 تُدخل النمسا الشاحنات على دفعات عند كوفشتاين باتجاه الجنوب، وتبدأ العملية الساعة 5 صباحاً. أيام يناير: 7 و11 و18 و25. أيام فبراير: 1 و8 و15 و22. وعلى جسر لويغ في الطريق A13 يُمنع سير الشاحنات فوق 7.5 طن في 36 يوماً باتجاه الجنوب و30 يوماً باتجاه الشمال. انظر تقويم ASFINAG قبل الرحلة.',src:[['trans.info','https://trans.info/de/brenner-2027-mehr-lkw-sperrtage-auf-der-luegbruecke-36-blockabfertigungen-519003'],['VerkehrsRundschau','https://www.verkehrsrundschau.de/nachrichten/transport-logistik/luegbruecke-2027-neuer-fahrkalender-mit-aenderungen-fuer-lkw-3945422']]},
  {d:'2027-03-01',t:'ألمانيا: انتبه إلى السكوتر الكهربائي عند الانعطاف يميناً',b:'من 1 مارس 2027 تتوسع قاعدة الانعطاف يميناً داخل المدن للشاحنات فوق 3.5 طن. يجب أن تنعطف بسرعة المشي أيضاً إذا كان من المتوقع مرور سكوتر كهربائي بشكل مستقيم، وليس فقط الدراجات والمشاة. الغرامات العامة للسرعة والمسافة والوزن الزائد لا ترتفع بهذا التعديل.',src:[['Christians Blog (BKF)','https://christiansblog.eu/post/bkf/was2027neuesbringt/'],['bussgeldportal.de','https://www.bussgeldportal.de/bussgeldkatalog/bussgeld-novelle/']]},
  {d:'2026-12-16',t:'اتفاق أوروبي أولي: 44 طناً عبر الحدود',b:'اتفق مفاوضو الاتحاد الأوروبي على السماح بشاحنات حتى 44 طناً بين الدول التي تسمح بهذا الوزن داخلها. القانون لم يُعتمد نهائياً بعد، ولم يتغير شيء الآن. الحد العام بين الدول يبقى 40 طناً.',src:[['VerkehrsRundschau','https://www.verkehrsrundschau.de/nachrichten/recht-geld/eu-reform-bringt-neue-gewichtsgrenzen-fuer-lkw-3967721'],['trans.info','https://trans.info/en/eu-44-tonne-trucks-cross-border-diesel-521170']]},
  {d:'2026-12-16',t:'الطريق السريع A4: حاجز يفحص الشاحنات عند جسر Wiehltal قرب كولن',b:'قبل جسر Wiehltal حاجز يكشف الشاحنات الأثقل من 44 طناً ويخرجها من الطريق السريع. النقل الثقيل الذي يحتاج تصريحاً ممنوع على الجسر. واترك 50 متراً على الأقل بينك وبين الشاحنة التي أمامك.',src:[['Autobahn GmbH','https://www.autobahn.de/betrieb-verkehr/verkehrsmeldung/reminder-a4-einrichtung-einer-schrankenanlage-auf-der-wiehltalbruecke']]},
@@ -745,6 +746,7 @@ const QUIZ=[
  ['tacho','كل كم يوماً يجب أن تُنزَّل بيانات بطاقة السائق في الشركة؟',['كل 28 يوماً','كل 56 يوماً','كل 90 يوماً'],0,'بطاقة السائق كل 28 يوماً، وذاكرة الجهاز كل 90 يوماً.'],
  ['tacho','كل كم يوماً تُنزَّل بيانات ذاكرة جهاز التاكوغراف في الشاحنة؟',['28','60','90'],2,'90 يوماً على الأكثر.'],
  ['tacho','تلفت بطاقة السائق أو ضاعت. خلال كم يوماً تطلب بطاقة بديلة؟',['3 أيام','7 أيام','30 يوماً'],1,'خلال 7 أيام تقويمية. وحتى ذلك تطبع ورقة في بداية الرحلة ونهايتها وتوقّعها.'],
+ ['tacho','ضاعت بطاقة السائق. كم يوماً يُسمح لك بالقيادة بدونها على الأكثر؟',['7 أيام','15 يوماً','28 يوماً'],1,'15 يوماً تقويمياً على الأكثر، مع طباعة في بداية كل رحلة ونهايتها. وتطلب البطاقة البديلة خلال 7 أيام.'],
  ['tacho','ماذا يعني رمز المطرقتين المتقاطعتين؟',['راحة','عمل آخر','استعداد'],1,'عمل آخر غير القيادة، مثل التحميل أو العمل في المستودع.'],
  ['tacho','ماذا يعني رمز السرير؟',['راحة أو استراحة','وقت انتظار','قيادة ليلية'],0,'راحة أو استراحة.'],
  ['tacho','عملت في المستودع قبل أن تركب الشاحنة. ماذا تفعل؟',['لا شيء','تدخلها يدوياً كـ«عمل آخر» عند إدخال البطاقة','تكتبها على ورقة فقط'],1,'تدخل الأنشطة التي حدثت بعيداً عن الشاحنة يدوياً عند إدخال البطاقة.'],
@@ -905,7 +907,7 @@ const QUIZ=[
  ['eco','مثبت السرعة على طريق مستوٍ:',['يزيد الاستهلاك','يساعد على قيادة منتظمة وتوفير الوقود','ممنوع للشاحنات'],1,'السرعة المنتظمة توفر الوقود. في الطرق الجبلية والزحام انتبه أكثر.'],
  ['eco','ستارة مرتخية أو غطاء غير مشدود:',['لا تأثير لهما','يزيدان مقاومة الهواء والاستهلاك','يقللان الاستهلاك'],1,'شد الستائر والأغطية يقلل مقاومة الهواء، وهو أيضاً أكثر أماناً.'],
  ['eco','الحمولة الزائدة:',['تزيد الاستهلاك وتضر الفرامل والطريق، وهي ممنوعة','لا تؤثر','تقلل الاستهلاك'],0,'فوق الوزن المسموح غرامة، وقد يُمنع متابعة السير.'],
- ['market','في ألمانيا، النقل التجاري للبضائع يحتاج ترخيصاً (Erlaubnis) للمركبات:',['فوق 2.5 طن','فوق 3.5 طن','فوق 7.5 طن'],1,'فوق 3.5 طن. وفي النقل الدولي تحتاج المركبات من 2.5 إلى 3.5 طن أيضاً رخصة الاتحاد الأوروبي.'],
+ ['market','في ألمانيا، النقل التجاري للبضائع يحتاج رخصة نقل للمركبات:',['فوق 2.5 طن','فوق 3.5 طن','فوق 7.5 طن'],1,'فوق 3.5 طن. منذ 27.02.2026 تصدر ألمانيا رخصة الاتحاد الأوروبي فقط، والإذن الوطني القديم يبقى صالحاً حتى نهاية مدته. وفي النقل الدولي تحتاج المركبات من 2.5 إلى 3.5 طن أيضاً هذه الرخصة.'],
  ['market','بعد 3 عمليات كابوتاج خلال 7 أيام، متى يُسمح بكابوتاج جديد في نفس البلد بنفس الشاحنة؟',['بعد يوم','بعد 4 أيام','بعد أسبوعين'],1,'4 أيام بعد آخر عملية كابوتاج في هذا البلد.'],
  ['market','مسؤولية الناقل حسب CMR عند فقدان البضاعة محدودة بـ:',['8.33 وحدة حقوق سحب خاصة لكل كيلوغرام','100 يورو لكل طرد','بدون حد'],0,'وحدة حقوق السحب الخاصة (SZR) وحدة حساب دولية. ويمكن رفع الحد إذا كُتبت قيمة البضاعة في البوليصة.'],
  ['market','شركة تنقل بضائعها الخاصة بشاحناتها (Werkverkehr):',['تحتاج ترخيص النقل التجاري','لا تحتاج ترخيصاً، لكن يجب تسجيلها لدى المكتب الاتحادي BALM للمركبات فوق 3.5 طن','لا تحتاج أي شيء'],1,'النقل للحساب الخاص بدون ترخيص، مع تسجيل لدى BALM.']
@@ -913,16 +915,63 @@ const QUIZ=[
 let QZ=store.get('lkw-quiz',{best:{},cat:'all'});
 let QR=null;
 function qStart(cat,ids){QZ.cat=cat;store.set('lkw-quiz',QZ);let pool=ids||QUIZ.map((q,i)=>i).filter(i=>cat==='all'||QUIZ[i][0]===cat);
- pool=pool.slice().sort(()=>Math.random()-.5).slice(0,ids?pool.length:(QZ.n||10));QR={cat,list:pool,i:0,a:null,ok:0,wrong:[]}}
+ pool=pool.slice().sort(()=>Math.random()-.5).slice(0,ids?pool.length:(QZ.n||10));QR={cat,list:pool,ord:pool.map(id=>xMix(QUIZ[id][2].map((o,i)=>i))),i:0,a:null,ok:0,wrong:[]}}
 function quizBox(){if(!QR)return'';const n=QR.list.length;
  if(QR.i>=n){const c=QR.cat;if(!QZ.best[c]||QR.ok/n>QZ.best[c])QZ.best[c]=QR.ok/n;store.set('lkw-quiz',QZ);
   return`<h3>النتيجة: ${QR.ok} من ${n}</h3>${QR.wrong.length?`<p class="mut">راجع هذه الأسئلة:</p><ul>${QR.wrong.map(i=>`<li><b>${QUIZ[i][1]}</b><br>${QUIZ[i][2][QUIZ[i][3]]} — <span class="mut">${QUIZ[i][4]}</span></li>`).join('')}</ul><button class="btn" id="qwrong">أعد الأسئلة الخاطئة فقط</button>`:'<p>ممتاز! كل الإجابات صحيحة.</p>'}<button class="btn pri" id="qagain" style="margin-top:8px">جولة جديدة</button>`}
  const k=QR.list[QR.i],q=QUIZ[k],a=QR.a;
  return`<div class="row" style="justify-content:space-between"><span class="pill">${QCAT.find(c=>c[0]===q[0])[1]}</span><span class="pill">${QR.i+1}/${n}</span></div><p style="font-weight:600">${q[1]}</p>
- ${q[2].map((o,i)=>`<button class="btn ${a!==null?(i===q[3]?'r':i===a?'w':''):''}" data-qa="${i}" ${a!==null?'disabled':''}>${o}</button>`).join('')}
+ ${QR.ord[QR.i].map(i=>[q[2][i],i]).map(([o,i])=>`<button class="btn ${a!==null?(i===q[3]?'r':i===a?'w':''):''}" data-qa="${i}" ${a!==null?'disabled':''}>${o}</button>`).join('')}
  ${a!==null?`<p class="tip" style="margin-top:8px">${a===q[3]?'✓ صحيح. ':'✗ خطأ. '}${q[4]}</p><button class="btn pri" id="qnext" style="margin-top:8px">${QR.i+1<n?'التالي':'النتيجة'}</button>`:''}`}
+/* ===================== MOCK EXAM (timed, answers shown only at the end) ===================== */
+/* real accelerated qualification exam (IHK): 90 minutes, 60 points, pass from 50 % */
+const XSET={full:[60,90],half:[30,45],mini:[20,30]};
+let QX=store.get('lkw-exam',null),XH=store.get('lkw-exam-h',[]),XARM=0;
+const xSave=()=>store.set('lkw-exam',QX);
+const xArea=c=>QAREA.findIndex(a=>a[1].includes(c));
+const xLeft=()=>Math.max(0,QX.start+QX.min*60000-Date.now());
+const xFmt=ms=>{const t=Math.ceil(ms/1000);return`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`};
+const xMix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function xStart(k){const[n,min]=XSET[k];const P=[0,1,2].map(a=>xMix(QUIZ.map((q,i)=>i).filter(i=>xArea(QUIZ[i][0])===a)));const w=[Math.round(n*.4),Math.round(n*.35)];w.push(n-w[0]-w[1]);
+ QX={k,list:xMix(P.flatMap((p,a)=>p.slice(0,w[a]))),ord:{},ans:{},flag:{},i:0,start:Date.now(),min,done:0};QX.list.forEach(id=>{QX.ord[id]=xMix(QUIZ[id][2].map((o,i)=>i))});XARM=0;xSave()}
+function xScore(){const A=[[0,0],[0,0],[0,0]],bad=[];let ok=0;QX.list.forEach(id=>{const q=QUIZ[id],a=xArea(q[0]);A[a][1]++;if(QX.ans[id]===q[3]){ok++;A[a][0]++}else bad.push(id)});return{ok,n:QX.list.length,A,bad}}
+function xFinish(){if(!QX||QX.done)return;QX.done=Math.min(Date.now(),QX.start+QX.min*60000);const r=xScore();XH.unshift({d:ymd(new Date()),ok:r.ok,n:r.n});XH=XH.slice(0,5);store.set('lkw-exam-h',XH);xSave()}
+function examHTML(){if(QX&&!QX.done&&xLeft()<=0)xFinish();
+ if(!QX)return`<h3>امتحان تجريبي بوقت محدد</h3><p>مثل الامتحان الحقيقي: الوقت يجري، ولا ترى الجواب الصحيح إلا في النهاية.</p>
+ <div class="seg" style="flex-direction:column;align-items:stretch;gap:8px">${[['full','امتحان كامل'],['half','نصف امتحان'],['mini','امتحان قصير']].map(x=>`<button class="btn${x[0]==='full'?' pri':''}" data-xgo="${x[0]}">${x[1]}: ${XSET[x[0]][0]} سؤالاً في ${XSET[x[0]][1]} دقيقة</button>`).join('')}</div>
+ ${XH.length?`<p style="margin:12px 0 4px"><b>آخر نتائجك</b></p><table class="kv"><tbody>${XH.map(h=>`<tr><td><bdi>${fdate(h.d)}</bdi></td><td>${h.ok} من ${h.n} · <bdi dir="ltr">${Math.round(h.ok/h.n*100)}%</bdi> ${h.ok/h.n>=.5?'ناجح':'لم تنجح'}</td></tr>`).join('')}</tbody></table>`:''}
+ <p class="tip">امتحان IHK للتأهيل السريع مدته 90 دقيقة وفيه 60 نقطة، والنجاح من 50 بالمئة. قد تكون فيه أسئلة تكتب جوابها بنفسك.</p><p class="mut" style="font-size:13px">أسئلة التطبيق للتدريب وليست أسئلة IHK الرسمية. وامتحان TQ1 قد يكون مختلفاً، فاسأل مركز التدريب. للتدرّب على الكلمات الألمانية غيّر لغة التطبيق إلى DE.</p>`;
+ if(QX.done){const r=xScore(),pc=Math.round(r.ok/r.n*100),pass=r.ok/r.n>=.5,used=QX.done-QX.start;
+  return`<h3>نتيجة الامتحان</h3><div class="res ${pass?'':'bad'}"><b>${pass?'ناجح':'لم تنجح هذه المرة'}</b><div class="big"><bdi dir="ltr">${pc}%</bdi></div>${r.ok} من ${r.n} إجابة صحيحة. الوقت المستعمل: <bdi>${xFmt(used)}</bdi> دقيقة.</div>
+  <table class="kv" style="margin-top:10px"><tbody>${QAREA.map((a,i)=>`<tr><td>${a[0]}</td><td class="num">${r.A[i][0]} من ${r.A[i][1]}</td></tr>`).join('')}</tbody></table>
+  ${r.bad.length?`<details><summary>راجع الأسئلة الخاطئة أو الفارغة (${r.bad.length})</summary><div>${r.bad.map(id=>{const q=QUIZ[id],a=QX.ans[id];return`<div style="border-bottom:1px solid var(--line);padding:10px 0"><p style="margin:0 0 6px"><b>${q[1]}</b></p><p style="margin:0">جوابك: ${a===undefined?'بدون جواب':q[2][a]}</p><p style="margin:0">الصحيح: <b>${q[2][q[3]]}</b></p><p class="mut" style="margin:4px 0 0">${q[4]}</p></div>`}).join('')}</div></details>`:'<p>ممتاز! كل الإجابات صحيحة.</p>'}
+  <button class="btn pri" id="xnew" style="margin-top:10px">امتحان جديد</button>`}
+ const n=QX.list.length,id=QX.list[QX.i],q=QUIZ[id],an=Object.keys(QX.ans).length,lf=xLeft(),arm=XARM&&Date.now()-XARM<5000;
+ return`<div class="xhead"><span>السؤال <b>${QX.i+1}</b> من ${n}</span><span class="xt ${lf<600000?'low':''}">الوقت الباقي <b id="xtime">${xFmt(lf)}</b></span></div>
+ <p style="font-weight:600">${q[1]}</p>${(QX.ord[id]||q[2].map((o,i)=>i)).map(i=>[q[2][i],i]).map(([o,i])=>`<button class="btn xo ${QX.ans[id]===i?'sel':''}" data-xa="${i}" aria-pressed="${QX.ans[id]===i}">${o}</button>`).join('')}
+ <div class="two" style="margin-top:12px"><button class="btn" id="xprev" ${QX.i?'':'disabled'}>السابق</button><button class="btn pri" id="xnext" ${QX.i<n-1?'':'disabled'}>التالي</button></div>
+ <button class="btn" id="xflag" aria-pressed="${!!QX.flag[id]}" style="margin-top:8px">${QX.flag[id]?'★ إزالة العلامة':'☆ ضع علامة لأرجع إليه'}</button>
+ <details style="margin-top:10px" ${QX.open?'open':''} id="xgridd"><summary>كل الأسئلة: أجبت عن ${an} من ${n}</summary><div class="xgrid">${QX.list.map((x,i)=>`<button data-xi="${i}" class="${QX.ans[x]!==undefined?'a':''} ${QX.flag[x]?'f':''} ${i===QX.i?'c':''}">${i+1}${QX.flag[x]?'★':''}</button>`).join('')}</div></details>
+ <button class="btn" id="xend" style="margin-top:10px">${arm?(an<n?`${n-an} بدون جواب. اضغط مرة ثانية للتسليم`:'اضغط مرة ثانية للتسليم'):'تسليم الامتحان'}</button>`}
+function xDraw(top){const b=$('#xbox');if(!b)return;b.innerHTML=examHTML();if(LANG!=='ar')polish(b);if(top)b.scrollIntoView({block:'start'})}
+setInterval(()=>{if(!QX||QX.done)return;if(xLeft()<=0){xFinish();xDraw(1);return}const e=$('#xtime');if(e){e.textContent=xFmt(xLeft());if(xLeft()<600000)e.parentElement.classList.add('low')}},1000);
+document.addEventListener('toggle',e=>{if(e.target.id==='xgridd'&&QX&&QX.open!==e.target.open){QX.open=e.target.open;xSave()}},true);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#xbox button');if(!b)return;const d=b.dataset;
+ if(d.xgo){xStart(d.xgo);xDraw(1);return}
+ if(b.id==='xnew'){QX=null;xSave();xDraw(1);return}
+ if(!QX||QX.done)return;if(xLeft()<=0){xFinish();xDraw(1);return}
+ const id=QX.list[QX.i];if(b.id!=='xend')XARM=0;
+ if(d.xa!==undefined){if(QX.ans[id]===+d.xa)delete QX.ans[id];else QX.ans[id]=+d.xa}
+ else if(d.xi!==undefined)QX.i=+d.xi;
+ else if(b.id==='xprev')QX.i=Math.max(0,QX.i-1);
+ else if(b.id==='xnext')QX.i=Math.min(QX.list.length-1,QX.i+1);
+ else if(b.id==='xflag'){if(QX.flag[id])delete QX.flag[id];else QX.flag[id]=1}
+ else if(b.id==='xend'){if(XARM&&Date.now()-XARM<5000){XARM=0;xFinish();xDraw(1);return}XARM=Date.now();xDraw();return}
+ xSave();xDraw(b.id==='xprev'||b.id==='xnext'||d.xi!==undefined)});
 function vQuiz(){const pc=c=>QZ.best[c]!=null?` ${Math.round(QZ.best[c]*100)}%`:'';
  return`<h2>الاختبار التدريبي</h2><p class="mut">${QUIZ.length} سؤالاً عن القيادة والراحة ووقت العمل والتاكوغراف والمرور واللافتات والحمولة والأوراق والمواد الخطرة والطوارئ والصحة والأمن والقيادة الاقتصادية وقوانين النقل. اختر الموضوع وعدد الأسئلة، والأسئلة عشوائية مع الشرح. مفيد للتحضير لامتحان السائق المهني.</p>
+ <div class="card q" id="xbox">${examHTML()}</div>
+ <h3 style="margin:18px 4px 8px">تدريب بدون وقت</h3>
  <div class="card"><h3>اختر الموضوع</h3><p class="mut" style="font-size:13px">المواضيع مرتبة حسب أبواب امتحان IHK الثلاثة.</p><div class="seg" style="flex-wrap:wrap"><button data-qcat="all" aria-pressed="${QZ.cat==='all'}">كل المواضيع<span class="mut">${pc('all')}</span></button></div>${QAREA.map(a=>`<p style="margin:10px 0 4px;font-weight:600">${a[0]}</p><div class="seg" style="flex-wrap:wrap">${a[1].map(k=>QCAT.find(c=>c[0]===k)).map(c=>`<button data-qcat="${c[0]}" aria-pressed="${QZ.cat===c[0]}">${c[1]} <span class="mut">(${QUIZ.filter(q=>q[0]===c[0]).length})</span><span class="mut">${pc(c[0])}</span></button>`).join('')}</div>`).join('')}
  <h3 style="margin-top:12px">عدد الأسئلة</h3><div class="seg">${[10,20,30].map(n=>`<button data-qn="${n}" aria-pressed="${(QZ.n||10)===n}">${n}</button>`).join('')}</div>
  <button class="btn pri" id="qgo" style="margin-top:10px">ابدأ جولة</button><p class="mut" style="font-size:13px">النسبة بجانب الموضوع هي أفضل نتيجة لك.</p></div>
@@ -1110,7 +1159,7 @@ function vHome(){return`${roadHTML()}
  ${timerHTML()}
  ${mtSummary()}
  <div id="hometiles">${homeTiles()}</div>
- <div class="card"><h3>آخر تغيير مهم</h3><p><span class="pill">${fdate(NEWS[0].d)}</span> ${NEWS[0].t}</p><a href="#news">كل الأخبار ←</a></div>`}
+ <div class="card"><h3>${newsUp().length?'أقرب تغيير قادم':'آخر تغيير مهم'}</h3><p><span class="pill">${fdate(newsTop().d)}</span> ${newsTop().t}</p><a href="#news">كل الأخبار ←</a></div>`}
 
 /* ---------- trip prep ---------- */
 let TR=store.get('lkw-trip',{});TR={co:'DE',from:'DE',to:'DE',via:[],drv:'eu',veh:'h',adr:false,cool:false,cust:false,sun:false,...TR};if(TR.ctry&&!TR.via.length){TR.via=TR.ctry;delete TR.ctry}
@@ -1167,7 +1216,7 @@ const dmy=d=>String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padS
 function tripDocs(){const k=tKind(),R=tRoute(),intl=k!=='nat',L=[];const P=(a,g)=>L.push([a,g]);
  P('رخصة القيادة C أو CE','Führerschein Klasse C/CE');P('بطاقة تأهيل السائق المهني (أو الرمز 95 قديماً)','Fahrerqualifizierungsnachweis (FQN)');P('بطاقة السائق','Fahrerkarte');P('بطاقة الهوية أو جواز السفر','Personalausweis oder Reisepass');
  P('شهادة تسجيل الشاحنة والمقطورة','Zulassungsbescheinigung Teil I (Lkw und Anhänger)');P('سجلات اليوم و56 يوماً قبله','Aufzeichnungen von heute und den letzten 56 Tagen');
- P(intl?'نسخة مصدّقة من رخصة الجماعة الأوروبية':'نسخة مصدّقة من ترخيص النقل',intl?'beglaubigte Kopie der Gemeinschaftslizenz':'beglaubigte Abschrift der Erlaubnis nach GüKG');
+ if(intl)P('نسخة مصدّقة من رخصة الجماعة الأوروبية','beglaubigte Kopie der Gemeinschaftslizenz');else if(TR.co==='DE')P('نسخة مصدّقة من رخصة الجماعة الأوروبية، أو من الإذن الوطني القديم إذا كان ما زال صالحاً','beglaubigte Kopie der Gemeinschaftslizenz (oder der noch gültigen Erlaubnis nach GüKG)');else P('نسخة مصدّقة من رخصة النقل','beglaubigte Kopie der Gemeinschaftslizenz oder der nationalen Genehmigung');
  if(k==='nat'&&TR.co==='DE')P('ورقة مرافقة أو سند تسليم','Begleitpapier / Lieferschein');else P('بوليصة الشحن CMR','CMR-Frachtbrief');
  if(TR.drv==='non'){P('شهادة السائق (سائق من خارج الاتحاد)','Fahrerbescheinigung');P('تصريح الإقامة والعمل','Aufenthaltstitel mit Arbeitserlaubnis')}
  if(intl)P('شهادة الضمان الاجتماعي A1','A1-Bescheinigung');
@@ -1190,6 +1239,7 @@ function tripRules(){const k=tKind(),R=tRoute(),X=[];
  if(TR.drv==='non'&&k==='world')X.push('عند حدود شنغن: تسجيل البصمات والصورة في نظام EES. خطط لوقت انتظار.');
  if(TR.adr)X.push('قيود الأنفاق ADR وقواعد الوقوف للمواد الخطرة.');
  if(TR.sun)X.push('تقود يوم أحد أو عطلة: انظر الحظر والعطل لكل دولة في الأسفل.');
+ {const z=dosiTrip();if(z)X.push(z)}
  X.push('خطط الاستراحات: 45 دقيقة بعد 4.5 ساعة، وحد يومي 9 ساعات.');return X}
 function tripCountry(k,i,n){if(k==='XX')return`<div class="card"><h3>${i+1}. ${cName(k)}</h3><p class="mut">هذه الدولة ليست في التطبيق بعد. تحقق من قواعدها وأوراقها الجمركية من مصادر رسمية قبل الرحلة.</p></div>`;
  const c=CTRY.find(x=>x[1]===k);if(!c)return'';const role=i===0?'الانطلاق':i===n-1?'الوجهة':'عبور';
@@ -1514,6 +1564,7 @@ function vSos(){return`<h2>الأعطال والطوارئ</h2>
  <div class="row" style="margin-bottom:12px"><div class="card" style="flex:1;margin:0;text-align:center"><span class="mut">إسعاف وإطفاء</span><div class="big" style="text-align:center">112</div></div><div class="card" style="flex:1;margin:0;text-align:center"><span class="mut">الشرطة في ألمانيا</span><div class="big" style="text-align:center">110</div></div></div>
  <div class="card"><label class="f">رقم الشركة / منسّق الرحلات<input type="tel" id="disp" value="${esc(disp)}" placeholder="اكتب الرقم مرة واحدة"></label></div>
  ${iceCard()}
+ <a class="card" href="#tacho" style="display:block;text-decoration:none;color:inherit"><h3>بطاقة السائق ضاعت أو تعطلت؟</h3><p class="mut">الخطوات والمواعيد في دليل التاكوغراف.</p></a>
  <p class="mut" id="sosinfo">اضغط «استمع» لتسمع الخطوات بالعربية دون النظر إلى الشاشة.</p>${SOS.map((x,i)=>`<details ${i===0?'open':''}><summary>${x.t} ${D(x.de)}</summary><div><button class="btn pri" data-sos="${i}" style="margin-bottom:6px">استمع</button>${x.s.map((s,j)=>`<div class="step"><span class="n">${j+1}</span><span>${s}</span></div>`).join('')}</div></details>`).join('')}`}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -1659,8 +1710,14 @@ function vLaws(){return`<h2>القوانين الأساسية</h2><p class="mut"
 function vTruck(){return`<h2>اعرف شاحنتك</h2>${TECH.map((x,i)=>`<details ${i===0?'open':''}><summary>${x.t} ${D(x.de)}</summary><div>${PICS[x.t]||''}${x.b}</div></details>`).join('')}`}
 
 const fdate=d=>String(d).split('-').reverse().join('.');
-function vNews(){const s=[...NEWS].sort((a,b)=>b.d.localeCompare(a.d));return`<h2>الأخبار والتغييرات</h2><p class="mut">آخر تحديث: 27.12.2026</p>
- ${s.map(n=>`<div class="card news"><span class="d">${fdate(n.d)}${n.d>ymd(new Date())?' · قادم':''}</span><h3>${n.t}</h3><p>${n.b}</p><p class="mut">المصدر: ${n.src.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join(' · ')}</p></div>`).join('')}
+/* nearest future date first, then the latest past ones */
+const newsUp=()=>{const k=ymd(new Date());return NEWS.filter(n=>n.d>k).sort((a,b)=>a.d.localeCompare(b.d))};
+const newsPast=()=>{const k=ymd(new Date());return NEWS.filter(n=>n.d<=k).sort((a,b)=>b.d.localeCompare(a.d))};
+const newsTop=()=>newsUp()[0]||newsPast()[0];
+const newsCard=(n,up)=>`<div class="card news"><span class="d">${fdate(n.d)}${up?' · قادم':''}</span><h3>${n.t}</h3><p>${n.b}</p><p class="mut">المصدر: ${n.src.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join(' · ')}</p></div>`;
+function vNews(){const U=newsUp(),P=newsPast();return`<h2>الأخبار والتغييرات</h2><p class="mut">آخر تحديث: 27.12.2026</p>
+ ${U.length?`<h3 style="margin:16px 4px 8px">مواعيد قادمة: الأقرب أولاً</h3>${U.map(n=>newsCard(n,1)).join('')}`:''}
+ <h3 style="margin:16px 4px 8px">ساري المفعول أو أُعلن عنه: الأحدث أولاً</h3>${P.map(n=>newsCard(n,0)).join('')}
  <div class="card"><h3>تابع الجديد من المصادر الرسمية</h3><ul>${FEEDS.map(f=>`<li><a href="${f[1]}" target="_blank" rel="noopener">${f[0]}</a></li>`).join('')}</ul></div>`}
 
 let chk=store.get('lkw-chk',{});
@@ -1880,6 +1937,7 @@ const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء',
 function deBanDays(n){const out=[],d=new Date();d.setHours(12,0,0,0);const H2=new Map(deBanHol(130).map(h=>[ymd(h[0]),h]));
  for(let i=0;i<120&&out.length<n;i++){const k=ymd(d),m=d.getMonth()+1,w=d.getDay(),h=H2.get(k);
   if(h&&h[3]===true)out.push([k,w,HN[h[1]]+(h[2]?` <span class="mut">(عطلة في: <bdi dir="ltr">${h[4]}</bdi>)</span>`:''),'00–22']);
+  else if(h&&h[3]==='some'&&w===0)out.push([k,w,`يوم الأحد: في كل ألمانيا<br><span class="mut">وهو أيضاً ${HN[h[1]]} في <bdi dir="ltr">${h[2]}</bdi></span>`,'00–22']);
   else if(h&&h[3]==='some')out.push([k,w,`${HN[h[1]]}<br><span class="mut">فقط في <bdi dir="ltr">${h[2]}</bdi></span>`,'00–22']);
   else if(w===0)out.push([k,w,'يوم الأحد','00–22']);else if(w===6&&(m===7||m===8))out.push([k,w,'سبت الصيف (طرق محددة)','07–20']);
   d.setDate(d.getDate()+1)}return out}
@@ -1887,9 +1945,27 @@ function banNow(){const n=new Date(),k=ymd(n),h=n.getHours(),w=n.getDay(),m=n.ge
  if((w===0||hol)&&h<22)return`<div class="res bad"><b>الآن يوجد حظر قيادة في ألمانيا</b><br>حتى الساعة 22:00 للشاحنات فوق 7.5 طن، إلا البضائع المستثناة.</div>`;
  if(w===6&&(m===7||m===8)&&h>=7&&h<20)return`<div class="res bad"><b>الآن يوجد حظر السبت في الصيف</b><br>حتى الساعة 20:00 على الطرق المذكورة في الأسفل.</div>`;
  return`<div class="res"><b>الآن لا يوجد حظر عام في ألمانيا</b>${LAND.length?'':'<br><span class="mut">عطل الولايات غير محسوبة. اختر ولاياتك.</span>'}</div>`}
+/* Tyrol truck metering at Kufstein-Nord, southbound, from 5:00 (Land Tirol / ÖAMTC / trans.info). Add a new year here. */
+const DOSI={2027:'01-07 01-11 01-18 01-25 02-01 02-08 02-15 02-22 03-01 03-08 03-15 05-03 05-07 05-18 05-19 05-20 05-24 05-28 05-31 06-03 07-05 07-12 07-19 07-26 09-06 09-13 09-20 09-27 10-05 10-25 10-27 11-02 11-10 11-17 11-24 12-09'};
+const dosiAll=()=>Object.keys(DOSI).flatMap(y=>DOSI[y].split(' ').map(d=>y+'-'+d));
+const dosiNext=n=>{const k=ymd(new Date());return dosiAll().filter(d=>d>=k).slice(0,n)};
+const dosiDay=k=>{const d=new Date(k+'T12:00');return`${DAYS[d.getDay()]} <bdi>${dmy(d)}</bdi>`};
+const DOSM=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function dosiCard(){const now=new Date(),k=ymd(now),t=new Date(now);t.setDate(t.getDate()+1);const k2=ymd(t),A=dosiAll(),nx=dosiNext(3),y=(nx[0]||A[A.length-1]).slice(0,4),L=A.filter(d=>d.startsWith(y));
+ return`<div class="card" id="dosi"><h3>كوفشتاين وطريق برينر: أيام إدخال الشاحنات على دفعات في ${y}</h3><p class="mut">عند كوفشتاين على الطريق A12، من ألمانيا باتجاه إنسبروك وإيطاليا، من الساعة 5 صباحاً. في هذه الأيام تدخل الشاحنات ببطء، فيتكوّن انتظار طويل على الطريق A93 في ألمانيا.</p>
+ ${A.includes(k)?'<p class="tip warn"><b>اليوم يوم إدخال على دفعات.</b> خطط لوقت انتظار طويل.</p>':A.includes(k2)?'<p class="tip warn"><b>غداً يوم إدخال على دفعات</b> من الساعة 5 صباحاً.</p>':''}
+ ${nx.length?`<p><b>الأيام القادمة:</b></p><ul>${nx.map(d=>`<li>${dosiDay(d)}</li>`).join('')}</ul>`:'<p class="tip">انتهت أيام هذه السنة. تواريخ السنة القادمة ليست في التطبيق بعد.</p>'}
+ <details><summary>كل الأيام في ${y} (${L.length})</summary><table class="kv"><tbody>${DOSM.map((m,i)=>{const q=L.filter(d=>+d.slice(5,7)===i+1);return q.length?`<tr><td>${m}</td><td>${q.map(d=>`<bdi class="${d<k?'mut':''}">${+d.slice(8)}</bdi>`).join('، ')}</td></tr>`:''}).join('')}</tbody></table></details>
+ <p class="tip">الشرطة قد تضيف أياماً أخرى عند الحوادث أو الثلج أو الزحام.</p>
+ <p><b>جسر لويغ على الطريق A13:</b> في 2027 يُمنع أيضاً سير الشاحنات فوق 7.5 طن في 36 يوماً باتجاه الجنوب و30 يوماً باتجاه الشمال. التواريخ في تقويم <a href="https://www.asfinag.at/luegbruecke" target="_blank" rel="noopener">ASFINAG</a>.</p>
+ <p class="mut">المصادر: <a href="https://www.oeamtc.at/news/tirol/a12-automatisierte-lkw-blockabfertigungen-bei-kufstein-nord-33503486" target="_blank" rel="noopener">ÖAMTC</a> · <a href="https://trans.info/de/brenner-2027-mehr-lkw-sperrtage-auf-der-luegbruecke-36-blockabfertigungen-519003" target="_blank" rel="noopener">trans.info</a> · <a href="https://www.adac.de/news/aktuelle-blockabfertigung/" target="_blank" rel="noopener">ADAC</a></p></div>`}
+/* trip: only when the route enters Austria from Germany */
+function dosiTrip(){if(TR.veh==='l')return'';const R=tRoute(),i=R.indexOf('AT');if(i<1||R[i-1]!=='DE')return'';const nx=dosiNext(4);if(!nx.length)return'';
+ return`طريق برينر عبر كوفشتاين: في أيام محددة تدخل الشاحنات على دفعات من الساعة 5 صباحاً، والانتظار طويل. الأيام القادمة: ${nx.map(dosiDay).join('، ')}. <a href="#bans">كل الأيام ←</a>`}
 function vBans(){const L=deBanDays(8);return`<h2>حظر القيادة</h2>${banNow()}${banForMe()}
  <div class="card"><h3>أيام الحظر القادمة في ألمانيا</h3>${landSel('bnland')}<table><tbody>${L.map(x=>`<tr><td class="num">${x[0].slice(8)}.${x[0].slice(5,7)}</td><td>${DAYS[x[1]]}</td><td>${x[2]}</td><td class="num">${x[3]}</td></tr>`).join('')}</tbody></table>
  <details><summary>اختصارات الولايات</summary><div dir="ltr" lang="de" style="display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:8px">${LANDS.map(l=>`<b>${l[0]}</b><span>${l[1]}</span>`).join('')}</div></details></div>
+ ${dosiCard()}
  <div class="card"><h3>الأعياد التي يُمنع فيها السير، حسب الولاية</h3><p class="mut">حسب ${D('§30 Abs. 4 StVO')}. من 0 إلى 22 للشاحنات فوق 7.5 طن وكل شاحنة مع مقطورة.</p>
  <table class="kv"><tbody><tr><td>في كل ألمانيا</td><td>رأس السنة، الجمعة العظيمة، اثنين الفصح، 1 مايو، عيد الصعود، اثنين العنصرة، يوم الوحدة الألمانية 3 أكتوبر، عيدا الميلاد 25 و26 ديسمبر</td></tr>
  <tr><td>عيد الجسد</td><td><bdi dir="ltr">BW, BY, HE, NW, RP, SL</bdi></td></tr><tr><td>يوم الإصلاح الديني 31 أكتوبر</td><td><bdi dir="ltr">BB, HB, HH, MV, NI, SN, ST, SH, TH</bdi></td></tr><tr><td>عيد جميع القديسين 1 نوفمبر</td><td><bdi dir="ltr">BW, BY, NW, RP, SL</bdi></td></tr></tbody></table>
@@ -2017,14 +2093,31 @@ const TGUIDE=[
  ['العبّارة والقطار',['قبل الصعود اختر رمز العبّارة أو القطار '+D('Fähre/Zug')+' في الجهاز.','يُسمح بقطع الراحة اليومية العادية أو الراحة الأسبوعية المختصرة مرتين فقط للصعود والنزول، بمجموع ساعة واحدة كحد أقصى.','يجب أن يتوفر لك سرير أو كابينة نوم.']],
  ['وضع OUT',['يُستخدم فقط للرحلات المستثناة من القانون، مثل نقل الشاحنة إلى الورشة بدون حمولة إذا سمحت بذلك القواعد.','لا تستخدمه لإخفاء القيادة: هذه مخالفة كبيرة.']],
  ['أخطاء شائعة',['نسيان تبديل «عمل آخر» إلى الراحة بعد التوقف، فتضيع الاستراحة.','نسيان رمز الدولة عند البدء أو الانتهاء.','القيادة بدون بطاقة أو ببطاقة سائق آخر: مخالفة خطيرة جداً.','عدم إدخال الأيام الماضية يدوياً بعد الإجازة.','نسيان تنزيل البطاقة كل 28 يوماً.']]];
+/* lost, stolen or broken driver card: Reg. (EU) 165/2014 Art. 29 and 35. Cautious count: the day itself is day 1 */
+let KL=store.get('lkw-cardlost','');
+function cardLostRes(){if(!KL)return'<p class="mut">اختر التاريخ، فيحسب التطبيق آخر موعد للطلب وآخر يوم بدون بطاقة.</p>';const p=n=>{const d=new Date(KL+'T12:00');d.setDate(d.getDate()+n);return d},f=d=>`${DAYS[d.getDay()]} <bdi>${dmy(d)}.${d.getFullYear()}</bdi>`;if(isNaN(p(0)))return'';const over=ymd(new Date())>ymd(p(14));
+ return`<table class="kv"><tbody><tr><td>آخر موعد لطلب بطاقة بديلة</td><td><b>${f(p(6))}</b></td></tr><tr><td>آخر يوم للقيادة بدون بطاقة</td><td><b>${f(p(14))}</b></td></tr></tbody></table>${over?'<p class="tip warn">انتهت مدة 15 يوماً. لا تقد بدون بطاقة.</p>':''}<p class="mut" style="font-size:13px">حساب حذر: يوم الضياع أو العطل هو اليوم الأول.</p>`}
+function cardLost(){const st=(n,t)=>`<div class="step"><span class="n" style="background:var(--blue)">${n}</span><span>${t}</span></div>`;
+ return`<div class="card" id="cardlost"><h3>البطاقة ضاعت أو سُرقت أو تعطلت</h3><p class="mut">ماذا تفعل خطوة بخطوة، وكم يوماً يُسمح لك بالقيادة بدون بطاقة السائق ${D('Fahrerkarte')}.</p>
+ ${st(1,'<b>أخبر شركتك فوراً.</b>')}
+ ${st(2,'<b>سُرقت:</b> بلّغ الشرطة في البلد الذي سُرقت فيه، واحتفظ بورقة البلاغ.<br><b>ضاعت:</b> بلّغ الجهة التي أصدرت البطاقة. إذا كنت تقيم في بلد آخر فبلّغ الجهة هناك أيضاً.<br><b>تعطلت أو تلفت:</b> أعدها إلى الجهة المختصة في بلد إقامتك.')}
+ ${st(3,'<b>اطلب بطاقة بديلة خلال 7 أيام</b> في بلد إقامتك '+D('Ersatzkarte')+'. في ألمانيا تختلف الجهة حسب الولاية، فاسأل مكتب الرخص في مدينتك. بعد اكتمال الأوراق يجب أن تصدر البطاقة خلال 8 أيام عمل.')}
+ ${st(4,'<b>في بداية كل رحلة:</b> اطبع بيانات الشاحنة من التاكوغراف. اكتب على الورقة اسمك ورقم بطاقتك أو رخصتك، ثم وقّع.')}
+ ${st(5,'<b>في نهاية كل رحلة:</b> اطبع الأوقات المسجلة. أضف بيدك ما لم يسجله الجهاز، مثل العمل الآخر والاستراحات. ثم اكتب اسمك ورقمك ووقّع.')}
+ ${st(6,'<b>احتفظ في الشاحنة</b> بكل المطبوعات، وورقة البلاغ، وإثبات طلب البطاقة البديلة. تحتاجها عند التفتيش.')}
+ <p class="tip warn"><b>15 يوماً على الأكثر.</b> المدة لا تبدأ من جديد مع كل رحلة. بعدها يُسمح لك فقط بإعادة الشاحنة إلى مقر الشركة، إذا أثبتّ أنك لم تستطع استعمال البطاقة.</p>
+ <label class="f">يوم الضياع أو السرقة أو العطل<input type="date" id="cardlostd" value="${esc(KL)}"></label><div id="cardlosto">${cardLostRes()}</div>
+ <p class="tip"><b>نسيت البطاقة في البيت؟</b> قاعدة 15 يوماً مكتوبة للبطاقة الضائعة أو المسروقة أو المعطلة، وليس للبطاقة المنسية. أحضرها قبل أن تنطلق.</p>
+ <p class="mut">المصدر: ${D('VO (EU) 165/2014')}، المادتان 29 و35.</p></div>`}
 function vTacho(){return`<h2>دليل التاكوغراف</h2><p class="mut">الخطوات العامة. أسماء القوائم تختلف قليلاً حسب الجهاز (VDO أو Stoneridge أو غيرهما).</p>
  <div class="card"><h3>الرموز الأربعة</h3>${TSYM.map(s=>`<div class="step" style="grid-template-columns:48px minmax(0,1fr);align-items:center"><span style="color:var(--blue2)">${TI[s[0]]}</span><span><b>${s[1]}</b><br><span class="mut">${s[2]}</span></span></div>`).join('')}</div>
+ ${cardLost()}
  ${TGUIDE.map((g,i)=>`<details ${i===0?'open':''}><summary>${g[0]}</summary><div>${g[1].map((s,j)=>`<div class="step"><span class="n" style="background:var(--blue)">${j+1}</span><span>${s}</span></div>`).join('')}</div></details>`).join('')}`}
 
 /* ===================== COUNTRIES ===================== */
 const CTRY=[
  ['ألمانيا','DE',['50','60 (الشاحنات حتى 7.5 طن: 80 كم/س)','80'],'Toll Collect: جهاز OBU أو تطبيق أو TollNow، للشاحنات فوق 3.5 طن على الطرق السريعة والاتحادية.','112 · الشرطة 110',['حظر الأحد والأعياد 00–22 فوق 7.5 طن.','الانعطاف يميناً داخل المدينة بسرعة المشي.','مسافة 50 م على الطريق السريع فوق 50 كم/س.']],
- ['النمسا','AT',['50','70','80'],'GO-Maut: جهاز GO-Box للشاحنات فوق 3.5 طن على الطرق السريعة.','112 · الشرطة 133',['حظر ليلي 22–05 فوق 7.5 طن، إلا الشاحنات منخفضة الضجيج (لوحة L) وبحد أقصى 60 كم/س.','حظر السبت 15:00 حتى الأحد 22:00.','قيود خاصة في تيرول وعلى طريق برينر، وتنظيم دخول الشاحنات في بعض الأيام.','حدود سرعة بيئية IG-L على بعض الطرق.']],
+ ['النمسا','AT',['50','70','80'],'GO-Maut: جهاز GO-Box للشاحنات فوق 3.5 طن على الطرق السريعة.','112 · الشرطة 133',['حظر ليلي 22–05 فوق 7.5 طن، إلا الشاحنات منخفضة الضجيج (لوحة L) وبحد أقصى 60 كم/س.','حظر السبت 15:00 حتى الأحد 22:00.','قيود خاصة في تيرول وعلى طريق برينر، وإدخال الشاحنات على دفعات في بعض الأيام. <a href="#bans">انظر التقويم ←</a>','حدود سرعة بيئية IG-L على بعض الطرق.']],
  ['سويسرا','CH',['50','80','80'],'LSVA: رسوم على كل الطرق للشاحنات فوق 3.5 طن، تُسجل بجهاز أو عند الحدود.','112 · الشرطة 117',['حظر الأحد والأعياد طوال اليوم، وحظر ليلي 22–05.','الوزن الأقصى 40 طن.','البضائع تحتاج تصريحاً جمركياً لأنها خارج الاتحاد.']],
  ['فرنسا','FR',['50','80 (شاحنة مفصلية أو بمقطورة فوق 12 طن: 60)','90'],'رسوم على الطرق السريعة عند المحطات أو بجهاز Télépéage. من 2027 نظام R-Pass بدون محطات في الألزاس.','112 · الشرطة 17',['حظر من السبت 22:00 حتى الأحد 22:00 فوق 7.5 طن.','ملصق «النقاط العمياء» '+D('Angles morts')+' إلزامي على الشاحنات فوق 3.5 طن.','مناطق بيئية في المدن تحتاج ملصق '+D("Crit'Air")+'.']],
  ['إيطاليا','IT',['50','80 (فوق 12 طن: 70)','100 (فوق 12 طن: 80)'],'رسوم على الطرق السريعة عند المحطات أو بجهاز Telepass.','112',['حظر الأحد والأعياد حسب التقويم السنوي.','قيود الشتاء: إطارات شتوية أو سلاسل على طرق محددة.']],
@@ -2033,11 +2126,11 @@ const CTRY=[
  ['بولندا','PL',['50','70 (طريق بمسارين في كل اتجاه: 80)','80'],'e-TOLL: تطبيق أو جهاز OBU للشاحنات فوق 3.5 طن.','112',['حظر الأعياد فوق 12 طن، وقيود إضافية في الصيف.']],
  ['التشيك','CZ',['50','80','80'],'Myto CZ: رسوم إلكترونية بجهاز OBU للشاحنات فوق 3.5 طن.','112 · الشرطة 158',['حظر الأحد والأعياد 13–22 فوق 7.5 طن.']],
  ['إسبانيا','ES',['50','80','90'],'رسوم على بعض الطرق السريعة عند المحطات أو بجهاز Via-T.','112',['قيود في بعض المناطق والعطل.']],
- ['الدنمارك','DK',['50','80','80'],'منذ 1.1.2025 رسوم حسب المسافة للشاحنات من 12 طن، بتذكرة رقمية أو جهاز OBU. ومن 5.1.2027 (متوقع) تشمل الشاحنات فوق 3.5 طن. ورسوم جسر ستوربيلت.','112',['لا حظر عام في نهاية الأسبوع.']], ['لوكسمبورغ','LU',['50','75','90'],'Eurovignette: للشاحنات من 12 طن على الطرق السريعة. من 26 مارس 2027 تشمل الشاحنات فوق 3.5 طن.','112 · الشرطة 113',['منع التجاوز للشاحنات فوق 3.5 طن على أغلب الطرق السريعة، طوال اليوم.','حد الكحول للسائق المهني 0.2 في الألف.','حظر عبور الشاحنات فوق 7.5 طن نحو فرنسا من السبت 21:30 حتى الأحد 21:45.']],
+ ['الدنمارك','DK',['50','80','80'],'رسوم حسب المسافة، بتذكرة رقمية أو جهاز OBU: للشاحنات من 12 طن، ومن 5.1.2027 لكل الشاحنات فوق 3.5 طن. ورسوم جسر ستوربيلت.','112',['لا حظر عام في نهاية الأسبوع.']], ['لوكسمبورغ','LU',['50','75','90'],'Eurovignette: للشاحنات من 12 طن على الطرق السريعة. من 26 مارس 2027 تشمل الشاحنات فوق 3.5 طن.','112 · الشرطة 113',['منع التجاوز للشاحنات فوق 3.5 طن على أغلب الطرق السريعة، طوال اليوم.','حد الكحول للسائق المهني 0.2 في الألف.','حظر عبور الشاحنات فوق 7.5 طن نحو فرنسا من السبت 21:30 حتى الأحد 21:45.']],
  ['المجر','HU',['50','70','80'],'HU-GO: رسوم حسب المسافة للشاحنات فوق 3.5 طن، بجهاز OBU أو بتذكرة مسار تشتريها قبل الرحلة.','112 · الشرطة 107',['حظر الشاحنات فوق 7.5 طن من السبت 22:00 حتى الأحد 22:00، ومن مساء اليوم الذي قبل العيد 22:00 حتى العيد 22:00.','في الصيف يبدأ حظر نهاية الأسبوع أبكر.']],
  ['سلوفينيا','SI',['50','80','80'],'DarsGo: رسوم حسب المسافة للشاحنات فوق 3.5 طن على الطرق السريعة. تحتاج جهاز DarsGo وتسجيلاً قبل الرحلة.','112 · الشرطة 113',['حظر الشاحنات فوق 7.5 طن في الأحد والأعياد 08–22، وأيام السبت في الصيف 08–13.','منذ 1 أغسطس 2026: منع تجاوز للشاحنات فوق 7.5 طن معظم ساعات اليوم على أكثر المقاطع ازدحاماً في A1 وH4.','في الشتاء: إطارات شتوية على محور الدفع على الأقل للشاحنات فوق 3.5 طن.']],
  ['السويد','SE',['50','70','90 (مع مقطورة: 80)'],'Eurovignette: للشاحنات من 12 طن على الطرق السريعة وبعض الطرق المهمة. من 26 مارس 2027 تشمل الشاحنات فوق 3.5 طن. ورسوم إضافية في ستوكهولم وغوتنبرغ وبعض الجسور.','112 · الشرطة 114 14',['السرعة تحددها اللافتات غالباً، وتختلف كثيراً من طريق لآخر.','حد الكحول 0.2 في الألف.','في الشتاء: إطارات شتوية إلزامية للشاحنات في ظروف الشتاء.']],
- ['سلوفاكيا','SK',['50','90','90 (طرق سريعة داخل المدن: 80)'],'رسوم إلكترونية حسب المسافة للشاحنات فوق 3.5 طن على الطرق السريعة وبعض الطرق، بجهاز OBU. نظام رسوم جديد تديره شركة الطرق السريعة الحكومية NDS.','112 · الشرطة 158',['حظر الأحد والأعياد 06–22 فوق 7.5 طن (منذ 1 سبتمبر 2026).','منع التجاوز للشاحنات فوق 7.5 طن على الطرق السريعة والسريعة الجديدة.','من 15 نوفمبر إلى 31 مارس: إطارات شتوية إلزامية فوق 3.5 طن، وسلاسل ثلج في الشاحنة فوق 12 طن.','حد الكحول 0.0 في الألف.']],
+ ['سلوفاكيا','SK',['50','90','90 (طرق سريعة داخل المدن: 80)'],'رسوم إلكترونية حسب المسافة للشاحنات فوق 3.5 طن على الطرق السريعة وبعض الطرق، بجهاز OBU. من 1.1.2027 نظام جديد تديره شركة الطرق السريعة الحكومية NDS: جهاز SkyToll القديم لا يكفي، وتحتاج تسجيلاً وجهازاً جديدين، أو جهاز EETS يشمل سلوفاكيا.','112 · الشرطة 158',['حظر الأحد والأعياد 06–22 فوق 7.5 طن (منذ 1 سبتمبر 2026).','منع التجاوز للشاحنات فوق 7.5 طن على الطرق السريعة والسريعة الجديدة.','من 15 نوفمبر إلى 31 مارس: إطارات شتوية إلزامية فوق 3.5 طن، وسلاسل ثلج في الشاحنة فوق 12 طن.','حد الكحول 0.0 في الألف.']],
  ['كرواتيا','HR',['50','80 (طرق سريعة: 80)','90'],'رسوم على الطرق السريعة عند محطات الدفع أو بجهاز ENC. من مارس 2027 (مخطط) نظام رقمي بدون حواجز.','112 · الشرطة 192',['صيفاً من 15 يونيو حتى 15 سبتمبر حظر على طرق محددة في إستريا والساحل للشاحنات فوق 7.5 طن أو أطول من 14 م: السبت 04–14، الأحد والأعياد 12–23. الطرق السريعة مستثناة.','حد الكحول 0.0 في الألف لسائقي المركبات فوق 3.5 طن.']],
  ['بريطانيا','GB',['48','80 (على الطريق المزدوج: 96 كم/س، وفي اسكتلندا أقل)','96 (محدد السرعة في الشاحنة 90 كم/س)'],'ضريبة استخدام الطرق '+D('HGV Road User Levy')+' للشاحنات من 12 طن، تُدفع قبل الرحلة. ورسوم عبور Dartford '+D('Dart Charge')+'.','999 أو 112',['القيادة على اليسار.','لافتات السرعة في بريطانيا بالميل في الساعة: 30 ميلاً تعني 48 كم/س، و50 ميلاً تعني 80 كم/س، و60 ميلاً تعني 96 كم/س.','خارج الاتحاد الأوروبي: الجمارك، ومرجع الحمولة GMR من نظام GVMS قبل الوصول إلى الميناء.','منذ 25 فبراير 2026: تصريح السفر الإلكتروني ETA إلزامي للسائقين من الاتحاد الأوروبي.','افحص الشاحنة ضد المهاجرين المختبئين واملأ قائمة الفحص، الغرامة حتى 10,000 £ عن كل شخص.','لا يوجد حظر عام في نهاية الأسبوع.','العطل المعروضة هي العطل البنكية في إنجلترا وويلز، وتختلف قليلاً في اسكتلندا.']],
  ['رومانيا','RO',['50','80 (طرق E: 90)','110'],'TollRo: منذ 1 أكتوبر 2026 رسوم حسب المسافة للشاحنات فوق 3.5 طن، بدلاً من الرسوم الزمنية. ورسوم إضافية على جسر Fetești–Cernavodă.','112',['على الطرق السريعة من نوع drum expres: حتى 100 كم/س للشاحنات.','قيود دخول للشاحنات الثقيلة في بوخارست.','أضواء النهار إلزامية على الطرق الوطنية والسريعة.']]
@@ -2074,7 +2167,7 @@ function vMoney(){return`<h2>البدلات اليومية</h2><p class="mut">ف
  <div class="card"><div class="two"><label class="f">الشهر<input type="month" id="mnmonth" data-noclr value="${mnMonth}"></label><label class="f">ما دفعته الشركة هذا الشهر €<input type="number" inputmode="decimal" id="mnsp" value="${esc(MN.sp[mnMonth]||'')}" placeholder="0"></label></div>
  <table style="table-layout:fixed"><colgroup><col style="width:24%"><col style="width:52%"><col style="width:24%"></colgroup><thead><tr><th>اليوم</th><th>نوع اليوم</th><th>نوم في الكابينة</th></tr></thead><tbody id="mnrows">${mnRows()}</tbody></table>
  <button class="btn pri" id="mncopy" style="margin-top:10px">نسخ التقرير للمستشار الضريبي</button>${srBtn('mnm','مسح أيام هذا الشهر')}</div>
- <div class="card"><h3>المبالغ في 2026</h3><ul><li>غياب أكثر من 8 ساعات، أو يوم السفر أو العودة في رحلة عدة أيام: ${eur(14)}</li><li>يوم كامل 24 ساعة خارج البيت: ${eur(28)}</li><li>ليلة النوم في الشاحنة للسائق المهني: ${eur(9)}، فقط في يوم له بدل وجبات (يوم كامل أو يوم سفر).</li></ul>
+ <div class="card"><h3>المبالغ في 2026 و2027</h3><ul><li>غياب أكثر من 8 ساعات، أو يوم السفر أو العودة في رحلة عدة أيام: ${eur(14)}</li><li>يوم كامل 24 ساعة خارج البيت: ${eur(28)}</li><li>ليلة النوم في الشاحنة للسائق المهني: ${eur(9)}، فقط في يوم له بدل وجبات (يوم كامل أو يوم سفر).</li></ul>
  <p class="mut">هل تُحسب أيضاً أيام السفر والعودة دون نوم في الشاحنة؟ هذا لم يُحسم بعد أمام المحكمة المالية الاتحادية ${D('BFH VI R 6/25')}. التطبيق يحسب فقط الأيام التي نمت فيها فعلاً في الشاحنة.</p>
  <p class="mut">في الخارج تختلف المبالغ حسب الدولة حسب جدول وزارة المالية ${D('BMF')}، ويمكنك تغيير المبالغ أدناه.</p>
  <div class="two"><label class="f">يوم كامل €<input type="number" inputmode="decimal" data-rate="f" value="${MN.rate.f}"></label><label class="f">أكثر من 8 س €<input type="number" inputmode="decimal" data-rate="h" value="${MN.rate.h}"></label></div><label class="f">ليلة في الكابينة €<input type="number" inputmode="decimal" data-rate="n" value="${MN.rate.n}"></label>${rsBtn('rate')}
@@ -2597,7 +2690,7 @@ function mautCard(){const w=MZ.w==null?mwAuto():+MZ.w;return`<div class="card" i
  <div class="two"><label class="f">فئة العادم<select id="mz_e">${[['e6','Euro 6'],['e5','Euro 5 / EEV 1'],['e4','Euro 4'],['e3','Euro 3'],['e2','Euro 2'],['e1','Euro 1 / 0']].map(o=>`<option value="${o[0]}" ${MZ.e===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label>
  <label class="f">فئة CO₂<select id="mz_c" ${MZ.e!=='e6'?'disabled':''}>${['1','2','3','4','5'].map(c=>`<option value="${c}" ${MZ.c===c?'selected':''}>${c}${c==='1'?' (الأكثر شيوعاً)':c==='5'?' (عديمة الانبعاث)':''}</option>`).join('')}</select></label></div>
  ${nin2('mz_km','المسافة على الطرق السريعة والاتحادية كم',MZ.km)}<div id="mz_o">${mautOut()}</div>
- <p class="mut" style="font-size:13px">الأسعار الرسمية من Toll Collect منذ 1 يوليو 2024 (ما زالت سارية في 2026). فئة الوزن حسب الوزن الإجمالي المسموح للشاحنة مع المقطورة. الشاحنات المسجلة قبل 1 يوليو 2019 في فئة CO₂ رقم 1 تلقائياً. فئة الوزن الافتراضية مأخوذة من «شاحنتي».</p></div>`}
+ <p class="mut" style="font-size:13px">الأسعار الرسمية من Toll Collect منذ 1 يوليو 2024 (ما زالت سارية، ولم يُعلن عن رفع عام في 2027). فئة الوزن حسب الوزن الإجمالي المسموح للشاحنة مع المقطورة. الشاحنات المسجلة قبل 1 يوليو 2019 في فئة CO₂ رقم 1 تلقائياً. فئة الوزن الافتراضية مأخوذة من «شاحنتي».</p></div>`}
 const nin2=(id,l,v)=>`<label class="f">${l}<input type="number" inputmode="decimal" id="${id}" value="${esc(v)}"></label>`;
 
 /* handlers */
@@ -2615,6 +2708,7 @@ document.addEventListener('change',e=>{const t=e.target;
 
 /* week planner inputs */
 const wpSave=(full)=>{store.set('lkw-wplan',WP);if(full){const y=window.scrollY;lastRoute=null;render();window.scrollTo(0,y)}else{const o=$('#wpo');if(o){o.innerHTML=wpHTML();if(LANG!=='ar')polish(o);natWatch();nobr(o);fitWords(o)}}};
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='cardlostd'){KL=t.value;store.set('lkw-cardlost',KL);$('#cardlosto').innerHTML=cardLostRes();if(LANG!=='ar')polish($('#cardlosto'))}});
 document.addEventListener('change',e=>{const t=e.target,id=t.id;if(t.dataset&&t.dataset.wprd!==undefined){WP.rd[t.dataset.wprd]=t.value;wpSave();return}if(t.dataset&&t.dataset.wpwr!==undefined){const v=+t.value;if(v>=45)delete WP.wr[t.dataset.wpwr];else WP.wr[t.dataset.wpwr]=v;wpSave();return}
  if(id==='wpoth'){const v=parseFloat(String(t.value).replace(',','.'));WP.oth=isFinite(v)?Math.max(0,Math.min(6,v)):0;wpSave();return}
  if(!id&&!(t.dataset&&t.dataset.wph!==undefined))return;

@@ -16234,5 +16234,433 @@
 "كولن": [
 "Köln",
 "Köln"
+],
+"ضياع البطاقة أو عطلها": [
+"Karte verloren oder defekt",
+"Card lost or defective"
+],
+"اطلب بدلاً خلال 7 أيام": [
+"Ersatz innerhalb von 7 Tagen beantragen",
+"Apply for a replacement within 7 days"
+],
+"بدون بطاقة 15 يوماً على الأكثر، مع طباعة في بداية الرحلة ونهايتها.": [
+"Höchstens 15 Tage ohne Karte fahren, mit Ausdruck zu Beginn und am Ende der Fahrt.",
+"At most 15 days without the card, with a printout at the start and end of the journey."
+],
+"الخطوات": [
+"Die Schritte",
+"The steps"
+],
+"في 36 يوماً من 2027 تُدخل النمسا الشاحنات على دفعات عند كوفشتاين باتجاه الجنوب، وتبدأ العملية الساعة 5 صباحاً. أيام يناير: 7 و11 و18 و25. أيام فبراير: 1 و8 و15 و22. وعلى جسر لويغ في الطريق A13 يُمنع سير الشاحنات فوق 7.5 طن في 36 يوماً باتجاه الجنوب و30 يوماً باتجاه الشمال. انظر تقويم ASFINAG قبل الرحلة.": [
+"An 36 Tagen im Jahr 2027 lässt Österreich Lkw bei Kufstein in Richtung Süden nur blockweise einfahren, ab 5 Uhr. Januar: 7., 11., 18. und 25. Februar: 1., 8., 15. und 22. Auf der Luegbrücke (A13) gilt an 36 Tagen Richtung Süden und an 30 Tagen Richtung Norden ein Fahrverbot über 7,5 t. Schau vor der Fahrt in den Fahrkalender der ASFINAG.",
+"On 36 days in 2027 Austria lets trucks in only in blocks at Kufstein southbound, from 5 a.m. January: 7, 11, 18 and 25. February: 1, 8, 15 and 22. On the Lueg bridge (A13) trucks over 7.5 t are banned on 36 days southbound and 30 days northbound. Check the ASFINAG calendar before the trip."
+],
+"ضاعت بطاقة السائق. كم يوماً يُسمح لك بالقيادة بدونها على الأكثر؟": [
+"Die Fahrerkarte ist verloren. Wie lange darfst du höchstens ohne sie fahren?",
+"Your driver card is lost. For how long may you drive without it at most?"
+],
+"يوماً تقويمياً على الأكثر، مع طباعة في بداية كل رحلة ونهايتها. وتطلب البطاقة البديلة خلال 7 أيام.": [
+"Kalendertage höchstens, mit Ausdruck zu Beginn und am Ende jeder Fahrt. Die Ersatzkarte beantragst du innerhalb von 7 Tagen.",
+"calendar days at most, with a printout at the start and end of each journey. You apply for the replacement card within 7 days."
+],
+"في ألمانيا، النقل التجاري للبضائع يحتاج رخصة نقل للمركبات:": [
+"In Deutschland braucht der gewerbliche Güterkraftverkehr eine Genehmigung für Fahrzeuge:",
+"In Germany, commercial goods transport needs a transport licence for vehicles:"
+],
+"فوق 3.5 طن. منذ 27.02.2026 تصدر ألمانيا رخصة الاتحاد الأوروبي فقط، والإذن الوطني القديم يبقى صالحاً حتى نهاية مدته. وفي النقل الدولي تحتاج المركبات من 2.5 إلى 3.5 طن أيضاً هذه الرخصة.": [
+"Über 3,5 t. Seit 27.02.2026 stellt Deutschland nur noch die Gemeinschaftslizenz aus, die alte nationale Erlaubnis gilt bis zu ihrem Ablauf weiter. Im internationalen Verkehr brauchen auch Fahrzeuge von 2,5 bis 3,5 t diese Lizenz.",
+"Over 3.5 t. Since 27.02.2026 Germany issues only the Community licence; an old national permit stays valid until it expires. In international transport, vehicles from 2.5 to 3.5 t also need this licence."
+],
+"امتحان تجريبي بوقت محدد": [
+"Probeprüfung mit Zeitlimit",
+"Timed mock exam"
+],
+"مثل الامتحان الحقيقي: الوقت يجري، ولا ترى الجواب الصحيح إلا في النهاية.": [
+"Wie in der echten Prüfung: Die Zeit läuft, und die richtigen Antworten siehst du erst am Ende.",
+"Like the real exam: the clock runs, and you see the correct answers only at the end."
+],
+"امتحان كامل": [
+"Ganze Prüfung",
+"Full exam"
+],
+"نصف امتحان": [
+"Halbe Prüfung",
+"Half exam"
+],
+"امتحان قصير": [
+"Kurze Prüfung",
+"Short exam"
+],
+"سؤالاً في": [
+"Fragen in",
+"questions in"
+],
+"آخر نتائجك": [
+"Deine letzten Ergebnisse",
+"Your latest results"
+],
+"ناجح": [
+"bestanden",
+"passed"
+],
+"لم تنجح": [
+"nicht bestanden",
+"not passed"
+],
+"امتحان IHK للتأهيل السريع مدته 90 دقيقة وفيه 60 نقطة، والنجاح من 50 بالمئة. قد تكون فيه أسئلة تكتب جوابها بنفسك.": [
+"Die IHK-Prüfung der beschleunigten Grundqualifikation dauert 90 Minuten und hat 60 Punkte. Bestanden ist ab 50 Prozent. Es kann auch Fragen geben, deren Antwort du selbst schreibst.",
+"The IHK exam for the accelerated basic qualification takes 90 minutes and has 60 points. You pass from 50 percent. There may also be questions where you write the answer yourself."
+],
+"أسئلة التطبيق للتدريب وليست أسئلة IHK الرسمية. وامتحان TQ1 قد يكون مختلفاً، فاسأل مركز التدريب. للتدرّب على الكلمات الألمانية غيّر لغة التطبيق إلى DE.": [
+"Die Fragen der App sind zum Üben und keine offiziellen IHK-Fragen. Die Prüfung der TQ1 kann anders sein, frag deinen Bildungsträger. Stell die App auf DE, um die deutschen Fachwörter zu üben.",
+"The app's questions are for practice and are not official IHK questions. The TQ1 exam may be different, so ask your training provider. Switch the app to DE to practise the German terms."
+],
+"نتيجة الامتحان": [
+"Prüfungsergebnis",
+"Exam result"
+],
+"لم تنجح هذه المرة": [
+"Diesmal nicht bestanden",
+"Not passed this time"
+],
+"إجابة صحيحة. الوقت المستعمل:": [
+"Antworten richtig. Benötigte Zeit:",
+"answers correct. Time used:"
+],
+"راجع الأسئلة الخاطئة أو الفارغة": [
+"Falsche oder leere Fragen ansehen",
+"Review wrong or empty questions"
+],
+"جوابك:": [
+"Deine Antwort:",
+"Your answer:"
+],
+"بدون جواب": [
+"ohne Antwort",
+"no answer"
+],
+"الصحيح:": [
+"Richtig:",
+"Correct:"
+],
+"امتحان جديد": [
+"Neue Prüfung",
+"New exam"
+],
+"السؤال": [
+"Frage",
+"Question"
+],
+"الوقت الباقي": [
+"Restzeit",
+"Time left"
+],
+"السابق": [
+"Zurück",
+"Back"
+],
+"إزالة العلامة": [
+"Markierung entfernen",
+"Remove mark"
+],
+"ضع علامة لأرجع إليه": [
+"Markieren, um später zurückzukommen",
+"Mark to come back later"
+],
+"كل الأسئلة: أجبت عن": [
+"Alle Fragen: beantwortet",
+"All questions: answered"
+],
+"بدون جواب. اضغط مرة ثانية للتسليم": [
+"ohne Antwort. Zum Abgeben noch einmal tippen",
+"without an answer. Tap again to hand in"
+],
+"اضغط مرة ثانية للتسليم": [
+"Zum Abgeben noch einmal tippen",
+"Tap again to hand in"
+],
+"تسليم الامتحان": [
+"Prüfung abgeben",
+"Hand in exam"
+],
+"تدريب بدون وقت": [
+"Üben ohne Zeitlimit",
+"Practise without a time limit"
+],
+"أقرب تغيير قادم": [
+"Nächste Änderung",
+"Next change"
+],
+"نسخة مصدّقة من رخصة الجماعة الأوروبية، أو من الإذن الوطني القديم إذا كان ما زال صالحاً": [
+"Beglaubigte Kopie der Gemeinschaftslizenz oder der alten nationalen Erlaubnis, wenn sie noch gültig ist",
+"Certified copy of the Community licence, or of the old national permit if it is still valid"
+],
+"نسخة مصدّقة من رخصة النقل": [
+"Beglaubigte Kopie der Transportlizenz",
+"Certified copy of the transport licence"
+],
+"بطاقة السائق ضاعت أو تعطلت؟": [
+"Fahrerkarte verloren oder defekt?",
+"Driver card lost or defective?"
+],
+"الخطوات والمواعيد في دليل التاكوغراف.": [
+"Schritte und Fristen stehen in der Tachograph-Anleitung.",
+"Steps and deadlines are in the tachograph guide."
+],
+"مواعيد قادمة: الأقرب أولاً": [
+"Kommende Termine: der nächste zuerst",
+"Upcoming dates: nearest first"
+],
+"ساري المفعول أو أُعلن عنه: الأحدث أولاً": [
+"In Kraft oder gemeldet: das Neueste zuerst",
+"In force or announced: newest first"
+],
+"يوم الأحد: في كل ألمانيا": [
+"Sonntag: in ganz Deutschland",
+"Sunday: in all of Germany"
+],
+"وهو أيضاً": [
+"außerdem",
+"also"
+],
+"في": [
+"in",
+"in"
+],
+"يناير": [
+"Januar",
+"January"
+],
+"فبراير": [
+"Februar",
+"February"
+],
+"مارس": [
+"März",
+"March"
+],
+"أبريل": [
+"April",
+"April"
+],
+"مايو": [
+"Mai",
+"May"
+],
+"يونيو": [
+"Juni",
+"June"
+],
+"يوليو": [
+"Juli",
+"July"
+],
+"أغسطس": [
+"August",
+"August"
+],
+"سبتمبر": [
+"September",
+"September"
+],
+"أكتوبر": [
+"Oktober",
+"October"
+],
+"نوفمبر": [
+"November",
+"November"
+],
+"ديسمبر": [
+"Dezember",
+"December"
+],
+"عند كوفشتاين على الطريق A12، من ألمانيا باتجاه إنسبروك وإيطاليا، من الساعة 5 صباحاً. في هذه الأيام تدخل الشاحنات ببطء، فيتكوّن انتظار طويل على الطريق A93 في ألمانيا.": [
+"Bei Kufstein auf der A12, von Deutschland Richtung Innsbruck und Italien, ab 5 Uhr. An diesen Tagen fahren die Lkw nur langsam ein, auf der A93 in Deutschland wartest du lange.",
+"At Kufstein on the A12, from Germany towards Innsbruck and Italy, from 5 a.m. On these days trucks enter slowly, so long waits build up on the A93 in Germany."
+],
+"اليوم يوم إدخال على دفعات.": [
+"Heute ist Blockabfertigung.",
+"Truck metering today."
+],
+"خطط لوقت انتظار طويل.": [
+"Plane eine lange Wartezeit ein.",
+"Plan for a long wait."
+],
+"غداً يوم إدخال على دفعات": [
+"Morgen ist Blockabfertigung",
+"Truck metering tomorrow"
+],
+"من الساعة 5 صباحاً.": [
+"ab 5 Uhr.",
+"from 5 a.m."
+],
+"الأيام القادمة:": [
+"Die nächsten Tage:",
+"Next days:"
+],
+"انتهت أيام هذه السنة. تواريخ السنة القادمة ليست في التطبيق بعد.": [
+"Für dieses Jahr sind alle Tage vorbei. Die Termine für das nächste Jahr sind noch nicht in der App.",
+"All days for this year are over. Next year's dates are not in the app yet."
+],
+"كل الأيام في": [
+"Alle Tage",
+"All days in"
+],
+"الشرطة قد تضيف أياماً أخرى عند الحوادث أو الثلج أو الزحام.": [
+"Die Polizei kann bei Unfällen, Schnee oder starkem Verkehr weitere Tage anordnen.",
+"The police may add more days because of accidents, snow or heavy traffic."
+],
+"جسر لويغ على الطريق A13:": [
+"Luegbrücke auf der A13:",
+"Lueg bridge on the A13:"
+],
+"في 2027 يُمنع أيضاً سير الشاحنات فوق 7.5 طن في 36 يوماً باتجاه الجنوب و30 يوماً باتجاه الشمال. التواريخ في تقويم": [
+"2027 gilt zusätzlich ein Fahrverbot über 7,5 t an 36 Tagen Richtung Süden und an 30 Tagen Richtung Norden. Die Termine stehen im Kalender der",
+"In 2027 trucks over 7.5 t are also banned on 36 days southbound and 30 days northbound. The dates are in the calendar of"
+],
+"طريق برينر عبر كوفشتاين: في أيام محددة تدخل الشاحنات على دفعات من الساعة 5 صباحاً، والانتظار طويل. الأيام القادمة:": [
+"Brenner-Route über Kufstein: An bestimmten Tagen gibt es ab 5 Uhr Blockabfertigung mit langer Wartezeit. Die nächsten Tage:",
+"Brenner route via Kufstein: on certain days trucks are metered from 5 a.m., with long waits. Next days:"
+],
+"كل الأيام": [
+"Alle Tage",
+"All days"
+],
+"اختر التاريخ، فيحسب التطبيق آخر موعد للطلب وآخر يوم بدون بطاقة.": [
+"Wähle das Datum, dann rechnet die App die Antragsfrist und den letzten Tag ohne Karte aus.",
+"Choose the date and the app works out the application deadline and the last day without a card."
+],
+"آخر موعد لطلب بطاقة بديلة": [
+"Letzter Tag für den Antrag auf Ersatz",
+"Last day to apply for a replacement"
+],
+"آخر يوم للقيادة بدون بطاقة": [
+"Letzter Fahrtag ohne Karte",
+"Last day driving without a card"
+],
+"انتهت مدة 15 يوماً. لا تقد بدون بطاقة.": [
+"Die 15 Tage sind vorbei. Fahr nicht ohne Karte.",
+"The 15 days are over. Do not drive without a card."
+],
+"حساب حذر: يوم الضياع أو العطل هو اليوم الأول.": [
+"Vorsichtig gerechnet: Der Tag des Verlusts oder Defekts zählt als erster Tag.",
+"Cautious count: the day of the loss or defect counts as day one."
+],
+"البطاقة ضاعت أو سُرقت أو تعطلت": [
+"Karte verloren, gestohlen oder defekt",
+"Card lost, stolen or defective"
+],
+"ماذا تفعل خطوة بخطوة، وكم يوماً يُسمح لك بالقيادة بدون بطاقة السائق": [
+"Was du Schritt für Schritt tust und wie lange du ohne Fahrerkarte fahren darfst",
+"What to do step by step, and how long you may drive without your driver card"
+],
+"سُرقت:": [
+"Gestohlen:",
+"Stolen:"
+],
+"بلّغ الشرطة في البلد الذي سُرقت فيه، واحتفظ بورقة البلاغ.": [
+"Melde es der Polizei in dem Land, in dem es passiert ist, und bewahre die Anzeige auf.",
+"Report it to the police in the country where it happened and keep the report."
+],
+"ضاعت:": [
+"Verloren:",
+"Lost:"
+],
+"بلّغ الجهة التي أصدرت البطاقة. إذا كنت تقيم في بلد آخر فبلّغ الجهة هناك أيضاً.": [
+"Melde es der Behörde, die die Karte ausgestellt hat. Wohnst du in einem anderen Land, melde es auch der Behörde dort.",
+"Report it to the authority that issued the card. If you live in another country, report it to the authority there too."
+],
+"تعطلت أو تلفت:": [
+"Defekt oder beschädigt:",
+"Defective or damaged:"
+],
+"أعدها إلى الجهة المختصة في بلد إقامتك.": [
+"Gib sie der zuständigen Behörde in deinem Wohnsitzland zurück.",
+"Return it to the authority in the country where you live."
+],
+"اطلب بطاقة بديلة خلال 7 أيام": [
+"Beantrage innerhalb von 7 Tagen eine Ersatzkarte",
+"Apply for a replacement card within 7 days"
+],
+"في بلد إقامتك": [
+"in deinem Wohnsitzland",
+"in the country where you live"
+],
+"في ألمانيا تختلف الجهة حسب الولاية، فاسأل مكتب الرخص في مدينتك. بعد اكتمال الأوراق يجب أن تصدر البطاقة خلال 8 أيام عمل.": [
+"In Deutschland ist je nach Bundesland eine andere Stelle zuständig, frag die Führerscheinstelle deiner Stadt. Sind die Unterlagen vollständig, muss die Karte innerhalb von 8 Arbeitstagen ausgestellt werden.",
+"In Germany the responsible office depends on the state, so ask the driving licence office in your city. Once your papers are complete, the card must be issued within 8 working days."
+],
+"في بداية كل رحلة:": [
+"Zu Beginn jeder Fahrt:",
+"At the start of each journey:"
+],
+"اطبع بيانات الشاحنة من التاكوغراف. اكتب على الورقة اسمك ورقم بطاقتك أو رخصتك، ثم وقّع.": [
+"Druck die Fahrzeugdaten am Tachographen aus. Schreib deinen Namen und die Nummer deiner Karte oder deines Führerscheins darauf und unterschreib.",
+"Print the vehicle details from the tachograph. Write your name and your card or licence number on it, then sign."
+],
+"في نهاية كل رحلة:": [
+"Am Ende jeder Fahrt:",
+"At the end of each journey:"
+],
+"اطبع الأوقات المسجلة. أضف بيدك ما لم يسجله الجهاز، مثل العمل الآخر والاستراحات. ثم اكتب اسمك ورقمك ووقّع.": [
+"Druck die aufgezeichneten Zeiten aus. Ergänze von Hand, was das Gerät nicht erfasst hat, zum Beispiel andere Arbeiten und Pausen. Schreib dann Namen und Nummer darauf und unterschreib.",
+"Print the recorded times. Add by hand what the device did not record, such as other work and breaks. Then write your name and number and sign."
+],
+"احتفظ في الشاحنة": [
+"Bewahre im Lkw auf:",
+"Keep in the truck:"
+],
+"بكل المطبوعات، وورقة البلاغ، وإثبات طلب البطاقة البديلة. تحتاجها عند التفتيش.": [
+"alle Ausdrucke, die Anzeige und den Nachweis über den Antrag auf die Ersatzkarte. Du brauchst sie bei einer Kontrolle.",
+"all printouts, the report and proof that you applied for the replacement. You need them at a check."
+],
+"المدة لا تبدأ من جديد مع كل رحلة. بعدها يُسمح لك فقط بإعادة الشاحنة إلى مقر الشركة، إذا أثبتّ أنك لم تستطع استعمال البطاقة.": [
+"Die Frist beginnt nicht mit jeder Fahrt neu. Danach darfst du nur noch das Fahrzeug zum Standort der Firma zurückbringen, wenn du nachweist, dass du die Karte nicht benutzen konntest.",
+"The period does not restart with each journey. After that you may only bring the vehicle back to the company site, if you can prove that you could not use the card."
+],
+"يوم الضياع أو السرقة أو العطل": [
+"Tag des Verlusts, Diebstahls oder Defekts",
+"Day of the loss, theft or defect"
+],
+"نسيت البطاقة في البيت؟": [
+"Karte zu Hause vergessen?",
+"Forgot your card at home?"
+],
+"قاعدة 15 يوماً مكتوبة للبطاقة الضائعة أو المسروقة أو المعطلة، وليس للبطاقة المنسية. أحضرها قبل أن تنطلق.": [
+"Die 15-Tage-Regel gilt für verlorene, gestohlene oder defekte Karten, nicht für vergessene. Hol sie, bevor du losfährst.",
+"The 15-day rule is for lost, stolen or defective cards, not for forgotten ones. Fetch it before you set off."
+],
+"، المادتان 29 و35.": [
+", Artikel 29 und 35.",
+", Articles 29 and 35."
+],
+"قيود خاصة في تيرول وعلى طريق برينر، وإدخال الشاحنات على دفعات في بعض الأيام.": [
+"Besondere Beschränkungen in Tirol und auf der Brennerroute, an manchen Tagen Blockabfertigung für Lkw.",
+"Special restrictions in Tyrol and on the Brenner route, with truck metering on some days."
+],
+"انظر التقويم": [
+"Zum Kalender",
+"See the calendar"
+],
+"رسوم حسب المسافة، بتذكرة رقمية أو جهاز OBU: للشاحنات من 12 طن، ومن 5.1.2027 لكل الشاحنات فوق 3.5 طن. ورسوم جسر ستوربيلت.": [
+"Entfernungsabhängige Maut mit digitalem Ticket oder OBU: für Lkw ab 12 t, ab 5.1.2027 für alle Lkw über 3,5 t. Dazu die Maut für die Storebælt-Brücke.",
+"Distance-based toll with a digital ticket or OBU: for trucks from 12 t, and from 5.1.2027 for all trucks over 3.5 t. Plus the toll for the Storebælt bridge."
+],
+"رسوم إلكترونية حسب المسافة للشاحنات فوق 3.5 طن على الطرق السريعة وبعض الطرق، بجهاز OBU. من 1.1.2027 نظام جديد تديره شركة الطرق السريعة الحكومية NDS: جهاز SkyToll القديم لا يكفي، وتحتاج تسجيلاً وجهازاً جديدين، أو جهاز EETS يشمل سلوفاكيا.": [
+"Elektronische, entfernungsabhängige Maut für Lkw über 3,5 t auf Autobahnen und einigen Straßen, mit OBU. Ab 1.1.2027 gilt ein neues System der staatlichen Autobahngesellschaft NDS: Das alte SkyToll-Gerät reicht nicht mehr, du brauchst eine neue Registrierung und ein neues Gerät oder ein EETS-Gerät, das die Slowakei abdeckt.",
+"Electronic distance-based toll for trucks over 3.5 t on motorways and some roads, with an OBU. From 1.1.2027 a new system run by the state motorway company NDS applies: the old SkyToll device is not enough; you need a new registration and device, or an EETS device that covers Slovakia."
+],
+"المبالغ في 2026 و2027": [
+"Beträge 2026 und 2027",
+"Amounts in 2026 and 2027"
+],
+"الأسعار الرسمية من Toll Collect منذ 1 يوليو 2024 (ما زالت سارية، ولم يُعلن عن رفع عام في 2027). فئة الوزن حسب الوزن الإجمالي المسموح للشاحنة مع المقطورة. الشاحنات المسجلة قبل 1 يوليو 2019 في فئة CO₂ رقم 1 تلقائياً. فئة الوزن الافتراضية مأخوذة من «شاحنتي».": [
+"Offizielle Tarife von Toll Collect seit 1. Juli 2024 (weiterhin gültig, für 2027 ist keine allgemeine Erhöhung bekannt). Die Gewichtsklasse richtet sich nach dem zulässigen Gesamtgewicht von Lkw und Anhänger. Lkw mit Erstzulassung vor dem 1. Juli 2019 sind automatisch in CO₂-Klasse 1. Die voreingestellte Gewichtsklasse kommt aus „Mein Lkw“.",
+"Official Toll Collect rates since 1 July 2024 (still valid, no general increase announced for 2027). The weight class depends on the permitted total weight of truck and trailer. Trucks first registered before 1 July 2019 are automatically in CO₂ class 1. The default weight class comes from “My truck”."
+],
+"كوفشتاين وطريق برينر: أيام إدخال الشاحنات على دفعات في": [
+"Kufstein und Brenner-Route: Tage mit Lkw-Blockabfertigung",
+"Kufstein and Brenner route: truck metering days in"
 ]
 }
