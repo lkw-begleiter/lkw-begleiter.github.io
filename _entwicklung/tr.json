@@ -1828,7 +1828,7 @@
 "Smart tachograph V2 for vehicles from 2.5 to 3.5 t"
 ],
 "كل مركبة تجارية فوق 2.5 طن (مع المقطورة) في النقل الدولي أو الكابوتاج يجب أن تحمل تاكوغراف ذكي من الجيل الثاني، حتى لو كانت الرحلات للخارج عرضية. الغرامة في ألمانيا للشركة قد تصل إلى 1500 يورو.": [
-"Jedes Nutzfahrzeug über 2,5 t (mit Anhänger) im internationalen Verkehr oder bei Kabotage braucht einen Smart-Tachographen der 2. Version, auch bei gelegentlichen Auslandsfahrten. Das Bußgeld für Unternehmen in Deutschland kann 1.500 € betragen.",
+"Jedes Nutzfahrzeug über 2,5 t (mit Anhänger) im internationalen Verkehr oder bei Kabotage braucht einen Smart-Tachographen der 2. Version, auch bei gelegentlichen Auslandsfahrten. Das Bußgeld für Unternehmen in Deutschland kann 1.500 € betragen.",
 "Every commercial vehicle over 2.5 t (with trailer) in international transport or cabotage needs a second-version smart tachograph, even for occasional trips abroad. The fine for companies in Germany can reach €1,500."
 ],
 "تشديد قانون المرور الألماني": [
@@ -1836,7 +1836,7 @@
 "Tougher German road traffic act"
 ],
 "المخالفات يمكن ملاحقتها 6 أشهر بدلاً من 3، وغرامات تصل إلى 30,000 يورو على تجارة النقاط. يشمل ذلك السائقين الأجانب في ألمانيا.": [
-"Verstöße können 6 statt 3 Monate verfolgt werden, Bußgelder bis 30.000 € für Punktehandel. Gilt auch für ausländische Fahrer in Deutschland.",
+"Verstöße können 6 statt 3 Monate verfolgt werden, Bußgelder bis 30.000 € für Punktehandel. Gilt auch für ausländische Fahrer in Deutschland.",
 "Offences can be pursued for 6 months instead of 3, with fines up to €30,000 for trading points. Applies to foreign drivers in Germany too."
 ],
 "هولندا تبدأ رسوم شاحنات حسب الكيلومتر": [
@@ -4712,7 +4712,7 @@
 "over 30%"
 ],
 "صاحب الشاحنة: 425 € + نقطة": [
-"Halter: 425 € + Punkt",
+"Halter: 425 € + Punkt",
 "Owner: €425 + point"
 ],
 "قيادة شاحنة بحمولة غير مثبتة جيداً": [
@@ -4720,7 +4720,7 @@
 "Driving a truck with insufficiently secured load"
 ],
 "من أمر بالرحلة: 270 € + نقطة": [
-"Wer die Fahrt anordnet: 270 € + Punkt",
+"Wer die Fahrt anordnet: 270 € + Punkt",
 "Whoever orders the trip: €270 + point"
 ],
 "سقوط الحمولة بسبب سوء التثبيت": [
@@ -4828,7 +4828,7 @@
 "Weekly driving from 60 hours (limit 56)"
 ],
 "من 65 ساعة: 300 €، ومن 70 ساعة: 400 € على الأقل": [
-"ab 65 Stunden: 300 €, ab 70 Stunden: mindestens 400 €",
+"ab 65 Stunden: 300 €, ab 70 Stunden: mindestens 400 €",
 "from 65 hours: €300, from 70 hours: at least €400"
 ],
 "الراحة والاستراحة": [
@@ -4852,7 +4852,7 @@
 "Driving 5 hours or more without a break"
 ],
 "من 6 ساعات: 300 € على الأقل": [
-"ab 6 Stunden: mindestens 300 €",
+"ab 6 Stunden: mindestens 300 €",
 "from 6 hours: at least €300"
 ],
 "القيادة بدون بطاقة أو ببطاقة غيرك أو ببطاقة مزوّرة": [
@@ -4872,7 +4872,7 @@
 "Daily driving exceeded by less than 2 hours, weekly by less than 14 hours, or continuous driving by less than 1:30"
 ],
 "مخالفة درجة 4: غرامة ثابتة 135 €، وحتى 750": [
-"Klasse 4: Pauschalstrafe 135 €, bis 750",
+"Klasse 4: Pauschalstrafe 135 €, bis 750",
 "Class 4: fixed fine €135, up to 750"
 ],
 "تجاوز أكبر من هذه الحدود": [
@@ -4944,7 +4944,7 @@
 "In France offences are graded in classes under the transport code"
 ],
 "الغرامة الثابتة للدرجة 4 هي 135 €.": [
-"Die Pauschalstrafe der Klasse 4 beträgt 135 €.",
+"Die Pauschalstrafe der Klasse 4 beträgt 135 €.",
 "The fixed fine for class 4 is €135."
 ],
 "المصادر:": [
@@ -7340,7 +7340,7 @@
 "Pay"
 ],
 "الحد الأدنى للأجر في ألمانيا: 13.90 € في الساعة منذ يناير 2026، و14.60 € من 1 يناير 2027 (إجمالي قبل الضرائب).": [
-"Mindestlohn in Deutschland: 13,90 € pro Stunde seit Januar 2026 und 14,60 € ab 1. Januar 2027 (brutto).",
+"Mindestlohn in Deutschland: 13,90 € pro Stunde seit Januar 2026 und 14,60 € ab 1. Januar 2027 (brutto).",
 "Minimum wage in Germany: €13.90 per hour since January 2026 and €14.60 from 1 January 2027 (gross)."
 ],
 "في الطرق الدولية يجب عادةً أن تدفع الشركة الحد الأدنى الأعلى من الدول التي تقود فيها.": [
@@ -12524,16 +12524,16 @@
 "exceeded by more than 2 hours"
 ],
 "60 € عن كل نصف ساعة بدأت": [
-"60 € je angefangene halbe Stunde",
-"60 € per started half hour"
+"60 € je angefangene halbe Stunde",
+"60 € per started half hour"
 ],
 "تقصير الاستراحة أكثر من 15 دقيقة": [
 "Fahrtunterbrechung mehr als 15 Minuten verkürzt",
 "Break shortened by more than 15 minutes"
 ],
 "60 € عن كل 15 دقيقة بدأت": [
-"60 € je angefangene 15 Minuten",
-"60 € per started 15 minutes"
+"60 € je angefangene 15 Minuten",
+"60 € per started 15 minutes"
 ],
 "حتى 7500": [
 "bis 7500",
@@ -12548,11 +12548,11 @@
 "Sundays and public holidays 06–22 (since 1 September 2026), extra bans in summer"
 ],
 "قادم: الحد الأدنى للأجور 14,60 € من 1 يناير 2027": [
-"Demnächst: Mindestlohn 14,60 € ab 1. Januar 2027",
+"Demnächst: Mindestlohn 14,60 € ab 1. Januar 2027",
 "Coming soon: minimum wage €14.60 from 1 January 2027"
 ],
 "يرتفع الحد الأدنى للأجور في ألمانيا من 13,90 € إلى 14,60 € إجمالي في الساعة. يشمل كل السائقين الذين يعملون في ألمانيا، وتعويضات المصاريف ليست جزءاً منه.": [
-"Der Mindestlohn in Deutschland steigt von 13,90 € auf 14,60 € brutto pro Stunde. Er gilt für alle Fahrer, die in Deutschland arbeiten; Spesen zählen nicht dazu.",
+"Der Mindestlohn in Deutschland steigt von 13,90 € auf 14,60 € brutto pro Stunde. Er gilt für alle Fahrer, die in Deutschland arbeiten; Spesen zählen nicht dazu.",
 "The minimum wage in Germany rises from €13.90 to €14.60 gross per hour. It applies to all drivers working in Germany; expense allowances do not count towards it."
 ],
 "سلوفاكيا: حظر الأحد يبدأ الآن الساعة 6 صباحاً": [
@@ -13792,7 +13792,7 @@
 "per mille or more: a criminal offence even without any driving error."
 ],
 "في الألف أو أكثر: مخالفة، غرامة 500 يورو ونقطتان ومنع من القيادة شهراً.": [
-"Promille oder mehr: Ordnungswidrigkeit, 500 €, 2 Punkte und 1 Monat Fahrverbot.",
+"Promille oder mehr: Ordnungswidrigkeit, 500 €, 2 Punkte und 1 Monat Fahrverbot.",
 "per mille or more: an offence, €500 fine, 2 points and a 1-month driving ban."
 ],
 "من 0.3 في الألف: إذا ظهر أي خطأ في القيادة فهي جريمة جنائية.": [
@@ -14056,7 +14056,7 @@
 "Offence"
 ],
 "أول مرة 500 يورو ونقطتان ومنع من القيادة شهراً.": [
-"Beim ersten Mal 500 €, 2 Punkte und 1 Monat Fahrverbot.",
+"Beim ersten Mal 500 €, 2 Punkte und 1 Monat Fahrverbot.",
 "First time: €500, 2 points and a 1-month driving ban."
 ],
 "جريمة جنائية دائماً، حتى بدون أي خطأ في القيادة.": [
@@ -15088,40 +15088,40 @@
 "Speeding with dangerous goods (ADR)"
 ],
 "داخل المدن 70 €، خارجها 60": [
-"innerorts 70 €, außerorts 60",
-"in town 70 €, outside 60"
+"innerorts 70 €, außerorts 60",
+"in town 70 €, outside 60"
 ],
 "داخل المدن 120 €، خارجها 70": [
-"innerorts 120 €, außerorts 70",
-"in town 120 €, outside 70"
+"innerorts 120 €, außerorts 70",
+"in town 120 €, outside 70"
 ],
 "داخل المدن 320 €، خارجها 240": [
-"innerorts 320 €, außerorts 240",
-"in town 320 €, outside 240"
+"innerorts 320 €, außerorts 240",
+"in town 320 €, outside 240"
 ],
 "داخل المدن 360 € + منع شهر، خارجها 280": [
-"innerorts 360 € + 1 Monat Fahrverbot, außerorts 280",
-"in town 360 € + 1-month ban, outside 280"
+"innerorts 360 € + 1 Monat Fahrverbot, außerorts 280",
+"in town 360 € + 1-month ban, outside 280"
 ],
 "داخل المدن 480 €، خارجها 400": [
-"innerorts 480 €, außerorts 400",
-"in town 480 €, outside 400"
+"innerorts 480 €, außerorts 400",
+"in town 480 €, outside 400"
 ],
 "منع شهر": [
 "1 Monat Fahrverbot",
 "1-month driving ban"
 ],
 "داخل المدن 640 €، خارجها 560": [
-"innerorts 640 €, außerorts 560",
-"in town 640 €, outside 560"
+"innerorts 640 €, außerorts 560",
+"in town 640 €, outside 560"
 ],
 "منع شهرين داخل المدن، وشهر خارجها": [
 "innerorts 2 Monate, außerorts 1 Monat Fahrverbot",
 "ban: 2 months in town, 1 month outside"
 ],
 "داخل المدن 950 €، خارجها 900": [
-"innerorts 950 €, außerorts 900",
-"in town 950 €, outside 900"
+"innerorts 950 €, außerorts 900",
+"in town 950 €, outside 900"
 ],
 "منع 3 أشهر": [
 "3 Monate Fahrverbot",
@@ -15144,16 +15144,16 @@
 "Overtaking despite the truck overtaking ban"
 ],
 "مع خطر: 85 €، مع حادث: 105": [
-"mit Gefährdung: 85 €, mit Unfall: 105",
-"with danger: 85 €, with accident: 105"
+"mit Gefährdung: 85 €, mit Unfall: 105",
+"with danger: 85 €, with accident: 105"
 ],
 "التجاوز رغم المنع والطريق غير واضح": [
 "Überholverbot missachtet bei unklarer Verkehrslage",
 "Overtaking ban ignored in an unclear traffic situation"
 ],
 "مع خطر أو حادث: من 250 € + نقطتان + منع شهر": [
-"mit Gefährdung oder Unfall: ab 250 € + 2 Punkte + 1 Monat Fahrverbot",
-"with danger or accident: from 250 € + 2 points + 1-month ban"
+"mit Gefährdung oder Unfall: ab 250 € + 2 Punkte + 1 Monat Fahrverbot",
+"with danger or accident: from 250 € + 2 points + 1-month ban"
 ],
 "التجاوز بدون أن تكون أسرع بكثير («سباق الفيلة»)": [
 "Überholen ohne wesentlich höhere Geschwindigkeit („Elefantenrennen“)",
@@ -15164,8 +15164,8 @@
 "Truck over 7.5 t overtakes with visibility under 50 m"
 ],
 "مع خطر: 200 € + منع شهر": [
-"mit Gefährdung: 200 € + 1 Monat Fahrverbot",
-"with danger: 200 € + 1-month ban"
+"mit Gefährdung: 200 € + 1 Monat Fahrverbot",
+"with danger: 200 € + 1-month ban"
 ],
 "شاحنة فوق 7.5 طن في أقصى المسار الأيسر عند الجليد أو الرؤية 50 متراً أو أقل": [
 "LKW über 7,5 t auf dem äußersten linken Fahrstreifen bei Glätte oder Sicht bis 50 m",
@@ -15268,48 +15268,48 @@
 "Company 35"
 ],
 "السائق 80 € + نقطة": [
-"Fahrer 80 € + 1 Punkt",
-"Driver 80 € + 1 point"
+"Fahrer 80 € + 1 Punkt",
+"Driver 80 € + 1 point"
 ],
 "الشركة 140": [
 "Halter 140",
 "Company 140"
 ],
 "السائق 110 € + نقطة": [
-"Fahrer 110 € + 1 Punkt",
-"Driver 110 € + 1 point"
+"Fahrer 110 € + 1 Punkt",
+"Driver 110 € + 1 point"
 ],
 "الشركة 235": [
 "Halter 235",
 "Company 235"
 ],
 "السائق 140 € + نقطة": [
-"Fahrer 140 € + 1 Punkt",
-"Driver 140 € + 1 point"
+"Fahrer 140 € + 1 Punkt",
+"Driver 140 € + 1 point"
 ],
 "الشركة 285": [
 "Halter 285",
 "Company 285"
 ],
 "السائق 190 € + نقطة": [
-"Fahrer 190 € + 1 Punkt",
-"Driver 190 € + 1 point"
+"Fahrer 190 € + 1 Punkt",
+"Driver 190 € + 1 point"
 ],
 "الشركة 380": [
 "Halter 380",
 "Company 380"
 ],
 "السائق 285 € + نقطة": [
-"Fahrer 285 € + 1 Punkt",
-"Driver 285 € + 1 point"
+"Fahrer 285 € + 1 Punkt",
+"Driver 285 € + 1 point"
 ],
 "الشركة 425": [
 "Halter 425",
 "Company 425"
 ],
 "السائق 380 € + نقطة": [
-"Fahrer 380 € + 1 Punkt",
-"Driver 380 € + 1 point"
+"Fahrer 380 € + 1 Punkt",
+"Driver 380 € + 1 point"
 ],
 "الحظر والطرق الممنوعة": [
 "Fahrverbote und gesperrte Straßen",
@@ -15324,8 +15324,8 @@
 "Road closed to dangerous goods"
 ],
 "عند التكرار: 250 € + منع شهر": [
-"bei Wiederholung: 250 € + 1 Monat Fahrverbot",
-"if repeated: 250 € + 1-month ban"
+"bei Wiederholung: 250 € + 1 Monat Fahrverbot",
+"if repeated: 250 € + 1-month ban"
 ],
 "طريق ممنوع بسبب الوزن أو الارتفاع أو العرض أو الطول": [
 "Verbot wegen Gewicht, Höhe, Breite oder Länge missachtet",
@@ -15344,16 +15344,16 @@
 "No winter tyres in snow or ice"
 ],
 "مع عرقلة: 80 €، مع خطر: 100 €، مع حادث: 120": [
-"mit Behinderung: 80 €, mit Gefährdung: 100 €, mit Unfall: 120",
-"with obstruction: 80 €, with danger: 100 €, with accident: 120"
+"mit Behinderung: 80 €, mit Gefährdung: 100 €, mit Unfall: 120",
+"with obstruction: 80 €, with danger: 100 €, with accident: 120"
 ],
 "الشركة سمحت بذلك": [
 "Halter hat es zugelassen",
 "The company allowed it"
 ],
 "الشركة: 75 € + نقطة": [
-"Halter: 75 € + 1 Punkt",
-"Company: 75 € + 1 point"
+"Halter: 75 € + 1 Punkt",
+"Company: 75 € + 1 point"
 ],
 "عمق نقشة الإطارات غير كافٍ": [
 "Profiltiefe nicht ausreichend",
@@ -15456,8 +15456,8 @@
 "outside towns: 60"
 ],
 "داخل المدن: 120 € + نقطة": [
-"innerorts: 120 € + 1 Punkt",
-"in town: 120 € + 1 point"
+"innerorts: 120 € + 1 Punkt",
+"in town: 120 € + 1 point"
 ],
 "خارج المدن: 70": [
 "außerorts: 70",
@@ -15468,60 +15468,60 @@
 "up to 15 km/h for more than 5 minutes, or more than twice in a trip"
 ],
 "داخل المدن: 320 € + نقطة": [
-"innerorts: 320 € + 1 Punkt",
-"in town: 320 € + 1 point"
+"innerorts: 320 € + 1 Punkt",
+"in town: 320 € + 1 point"
 ],
 "خارج المدن: 240 € + نقطة": [
-"außerorts: 240 € + 1 Punkt",
-"outside towns: 240 € + 1 point"
+"außerorts: 240 € + 1 Punkt",
+"outside towns: 240 € + 1 point"
 ],
 "داخل المدن: 360 € + نقطتان + منع شهر": [
-"innerorts: 360 € + 2 Punkte + 1 Monat Fahrverbot",
-"in town: 360 € + 2 points + 1-month ban"
+"innerorts: 360 € + 2 Punkte + 1 Monat Fahrverbot",
+"in town: 360 € + 2 points + 1-month ban"
 ],
 "خارج المدن: 280 € + نقطة": [
-"außerorts: 280 € + 1 Punkt",
-"outside towns: 280 € + 1 point"
+"außerorts: 280 € + 1 Punkt",
+"outside towns: 280 € + 1 point"
 ],
 "داخل المدن: 480 € + نقطتان + منع شهر": [
-"innerorts: 480 € + 2 Punkte + 1 Monat Fahrverbot",
-"in town: 480 € + 2 points + 1-month ban"
+"innerorts: 480 € + 2 Punkte + 1 Monat Fahrverbot",
+"in town: 480 € + 2 points + 1-month ban"
 ],
 "خارج المدن: 400 € + نقطتان + منع شهر": [
-"außerorts: 400 € + 2 Punkte + 1 Monat Fahrverbot",
-"outside towns: 400 € + 2 points + 1-month ban"
+"außerorts: 400 € + 2 Punkte + 1 Monat Fahrverbot",
+"outside towns: 400 € + 2 points + 1-month ban"
 ],
 "داخل المدن: 640 € + نقطتان + منع شهرين": [
-"innerorts: 640 € + 2 Punkte + 2 Monate Fahrverbot",
-"in town: 640 € + 2 points + 2-month ban"
+"innerorts: 640 € + 2 Punkte + 2 Monate Fahrverbot",
+"in town: 640 € + 2 points + 2-month ban"
 ],
 "خارج المدن: 560 € + نقطتان + منع شهر": [
-"außerorts: 560 € + 2 Punkte + 1 Monat Fahrverbot",
-"outside towns: 560 € + 2 points + 1-month ban"
+"außerorts: 560 € + 2 Punkte + 1 Monat Fahrverbot",
+"outside towns: 560 € + 2 points + 1-month ban"
 ],
 "داخل المدن: 800 € + نقطتان + منع 3 أشهر": [
-"innerorts: 800 € + 2 Punkte + 3 Monate Fahrverbot",
-"in town: 800 € + 2 points + 3-month ban"
+"innerorts: 800 € + 2 Punkte + 3 Monate Fahrverbot",
+"in town: 800 € + 2 points + 3-month ban"
 ],
 "خارج المدن: 700 € + نقطتان + منع شهرين": [
-"außerorts: 700 € + 2 Punkte + 2 Monate Fahrverbot",
-"outside towns: 700 € + 2 points + 2-month ban"
+"außerorts: 700 € + 2 Punkte + 2 Monate Fahrverbot",
+"outside towns: 700 € + 2 points + 2-month ban"
 ],
 "داخل المدن: 900 € + نقطتان + منع 3 أشهر": [
-"innerorts: 900 € + 2 Punkte + 3 Monate Fahrverbot",
-"in town: 900 € + 2 points + 3-month ban"
+"innerorts: 900 € + 2 Punkte + 3 Monate Fahrverbot",
+"in town: 900 € + 2 points + 3-month ban"
 ],
 "خارج المدن: 800 € + نقطتان + منع 3 أشهر": [
-"außerorts: 800 € + 2 Punkte + 3 Monate Fahrverbot",
-"outside towns: 800 € + 2 points + 3-month ban"
+"außerorts: 800 € + 2 Punkte + 3 Monate Fahrverbot",
+"outside towns: 800 € + 2 points + 3-month ban"
 ],
 "داخل المدن: 950 € + نقطتان + منع 3 أشهر": [
-"innerorts: 950 € + 2 Punkte + 3 Monate Fahrverbot",
-"in town: 950 € + 2 points + 3-month ban"
+"innerorts: 950 € + 2 Punkte + 3 Monate Fahrverbot",
+"in town: 950 € + 2 points + 3-month ban"
 ],
 "خارج المدن: 900 € + نقطتان + منع 3 أشهر": [
-"außerorts: 900 € + 2 Punkte + 3 Monate Fahrverbot",
-"outside towns: 900 € + 2 points + 3-month ban"
+"außerorts: 900 € + 2 Punkte + 3 Monate Fahrverbot",
+"outside towns: 900 € + 2 points + 3-month ban"
 ],
 "نقطتان + منع 3 أشهر": [
 "2 Punkte + 3 Monate Fahrverbot",
@@ -15532,24 +15532,24 @@
 "3-month driving ban"
 ],
 "داخل المدن: 800 € + نقطتان + منع 3 أشهر": [
-"innerorts: 800 € + 2 Punkte + 3 Monate Fahrverbot",
-"in town: 800 € + 2 points + 3-month ban"
+"innerorts: 800 € + 2 Punkte + 3 Monate Fahrverbot",
+"in town: 800 € + 2 points + 3-month ban"
 ],
 "داخل المدن: 900 € + نقطتان + منع 3 أشهر": [
-"innerorts: 900 € + 2 Punkte + 3 Monate Fahrverbot",
-"in town: 900 € + 2 points + 3-month ban"
+"innerorts: 900 € + 2 Punkte + 3 Monate Fahrverbot",
+"in town: 900 € + 2 points + 3-month ban"
 ],
 "خارج المدن: 800 € + نقطتان + منع 3 أشهر": [
-"außerorts: 800 € + 2 Punkte + 3 Monate Fahrverbot",
-"outside towns: 800 € + 2 points + 3-month ban"
+"außerorts: 800 € + 2 Punkte + 3 Monate Fahrverbot",
+"outside towns: 800 € + 2 points + 3-month ban"
 ],
 "داخل المدن: 950 € + نقطتان + منع 3 أشهر": [
-"innerorts: 950 € + 2 Punkte + 3 Monate Fahrverbot",
-"in town: 950 € + 2 points + 3-month ban"
+"innerorts: 950 € + 2 Punkte + 3 Monate Fahrverbot",
+"in town: 950 € + 2 points + 3-month ban"
 ],
 "خارج المدن: 900 € + نقطتان + منع 3 أشهر": [
-"außerorts: 900 € + 2 Punkte + 3 Monate Fahrverbot",
-"outside towns: 900 € + 2 points + 3-month ban"
+"außerorts: 900 € + 2 Punkte + 3 Monate Fahrverbot",
+"outside towns: 900 € + 2 points + 3-month ban"
 ],
 "منع شهر إذا تكررت زيادة 26 كم/س أو أكثر خلال سنة من صيرورة الغرامة الأولى نهائية": [
 "1 Monat Fahrverbot, wenn innerhalb eines Jahres ab Rechtskraft des ersten Bescheids erneut 26 km/h oder mehr",
@@ -16136,7 +16136,7 @@
 "ADR 2027 for dangerous goods"
 ],
 "الحد الأدنى للأجور 14,60 € من 1 يناير 2027": [
-"Mindestlohn 14,60 € ab 1. Januar 2027",
+"Mindestlohn 14,60 € ab 1. Januar 2027",
 "Minimum wage €14.60 from 1 January 2027"
 ],
 "تغييرات رسوم الطرق في أوروبا 2027": [
@@ -16810,5 +16810,85 @@
 "أوقات القيادة والراحة:": [
 "Lenk- und Ruhezeiten:",
 "Driving and rest times:"
+],
+"لا يحدد القانون رقماً ثابتاً لكل طريق: المهم مسافة كافية، ونحو 100 متر عند السير السريع. والنصيحة على الطريق السريع: 150 متراً على الأقل، ونحو 200 متر أفضل. في المدن نحو 50 متراً.": [
+"Das Gesetz nennt nicht für jede Straße eine feste Zahl: Der Abstand muss ausreichen, bei schnellem Verkehr etwa 100 m. Empfehlung auf der Autobahn: mindestens 150 m, besser etwa 200 m. In der Stadt etwa 50 m.",
+"The law gives no fixed number for every road: the distance must be sufficient, about 100 m in fast traffic. Advice for the motorway: at least 150 m, better about 200 m. In towns about 50 m."
+],
+"القيادة اليومية من 11 ساعة (الحد 9)": [
+"Tageslenkzeit ab 11 Stunden (Grenze 9)",
+"Daily driving from 11 hours (limit 9)"
+],
+"في يوم حدّه 10 ساعات: من 11 ساعة": [
+"An einem Tag mit Grenze 10 Stunden: ab 11 Stunden",
+"On a day with a 10-hour limit: from 11 hours"
+],
+"من 12 ساعة: 300 €، ومن 15 ساعة بدون راحة: 400 € على الأقل": [
+"Ab 12 Stunden mindestens 300 €, ab 15 Stunden ohne Ruhezeit mindestens 400 €",
+"From 12 hours at least 300 €, from 15 hours without rest at least 400 €"
+],
+"القيادة في أسبوعين من 100 ساعة (الحد 90)": [
+"Lenkzeit in zwei Wochen ab 100 Stunden (Grenze 90)",
+"Driving in two weeks from 100 hours (limit 90)"
+],
+"من 105 ساعات: 300 €، ومن 112.5 ساعة: 400 € على الأقل": [
+"Ab 105 Stunden mindestens 300 €, ab 112,5 Stunden mindestens 400 €",
+"From 105 hours at least 300 €, from 112.5 hours at least 400 €"
+],
+"القيادة من 5 ساعات بدون استراحة (الحد 4.5)": [
+"Ab 5 Stunden Lenkzeit ohne Pause (Grenze 4,5)",
+"From 5 hours driving without a break (limit 4.5)"
+],
+"الراحة اليومية والأسبوعية": [
+"Tages- und Wochenruhezeit",
+"Daily and weekly rest"
+],
+"الراحة اليومية العادية (11 ساعة) أقل من 10 ساعات": [
+"Regelmäßige Tagesruhezeit (11 Stunden) unter 10 Stunden",
+"Regular daily rest (11 hours) under 10 hours"
+],
+"من 10 حتى 11 ساعة: إنذار أو غرامة": [
+"Von 10 bis 11 Stunden: Abmahnung oder Strafe",
+"From 10 to 11 hours: warning or fine"
+],
+"الراحة اليومية العادية أقل من 8.5 ساعة": [
+"Regelmäßige Tagesruhezeit unter 8,5 Stunden",
+"Regular daily rest under 8.5 hours"
+],
+"الراحة اليومية المختصرة (9 ساعات) أقل من 8 ساعات": [
+"Reduzierte Tagesruhezeit (9 Stunden) unter 8 Stunden",
+"Reduced daily rest (9 hours) under 8 hours"
+],
+"أقل من 7 ساعات: 300 € على الأقل": [
+"Unter 7 Stunden mindestens 300 €",
+"Under 7 hours at least 300 €"
+],
+"الراحة الأسبوعية العادية (45 ساعة) أقل من 42 ساعة": [
+"Regelmäßige Wochenruhezeit (45 Stunden) unter 42 Stunden",
+"Regular weekly rest (45 hours) under 42 hours"
+],
+"أقل من 36 ساعة: 300 € على الأقل": [
+"Unter 36 Stunden mindestens 300 €",
+"Under 36 hours at least 300 €"
+],
+"الراحة الأسبوعية المختصرة (24 ساعة) أقل من 22 ساعة": [
+"Reduzierte Wochenruhezeit (24 Stunden) unter 22 Stunden",
+"Reduced weekly rest (24 hours) under 22 hours"
+],
+"أقل من 20 ساعة: 300 € على الأقل": [
+"Unter 20 Stunden mindestens 300 €",
+"Under 20 hours at least 300 €"
+],
+"القيادة ببطاقة غيرك أو ببطاقة مزوّرة": [
+"Fahren mit fremder oder gefälschter Fahrerkarte",
+"Driving with someone else's or a forged driver card"
+],
+"رفض التفتيش، أو عدم إظهار بطاقة السائق": [
+"Kontrolle verweigert oder Fahrerkarte nicht vorgelegt",
+"Refusing a check, or not presenting the driver card"
+],
+"، وتصنيف المخالفات الأوروبي. المبلغ يحدده الموظف داخل هذا النطاق، وقد يرتفع عند التكرار.": [
+" und der EU-Einstufung der Verstöße. Den Betrag legt der Beamte in diesem Rahmen fest, bei Wiederholung kann er steigen.",
+" and the EU classification of infringements. The officer sets the amount within this range; it can rise if repeated."
 ]
 }
