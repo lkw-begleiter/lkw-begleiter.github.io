@@ -112,6 +112,7 @@ figcaption{margin-bottom:8px}
 .lands details{border:1px solid var(--line);border-radius:10px;padding:0 12px;margin:6px 0 4px}.lands summary{padding:12px 0;cursor:pointer;font-weight:600}.lgrid{max-height:320px;overflow:auto}.wpsel{min-height:40px;font-size:15px}
 td.bad{color:var(--red);font-weight:800}.wpw{border-top:1px solid var(--line);padding:6px 0}.wpw table{margin:4px 0}
 .xhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}.xt b{font-variant-numeric:tabular-nums}.xt.low{color:var(--red)}.btn.xo.sel{border-color:var(--blue);background:var(--blue);color:#fff}.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin-top:8px}.xgrid button{text-align:center;padding:0;min-height:44px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit;font:inherit;white-space:nowrap}.xgrid .a{background:light-dark(#dfe9f6,#1f3a57)}.xgrid .f{border-color:#c98a00;border-width:2px}.xgrid .c{outline:3px solid var(--blue)}
+#lueg h3::first-letter{text-transform:uppercase}
 .rule{margin-top:10px}.rule p{margin:6px 0}.rule .fl{margin:12px 0 4px}
 .fq{direction:ltr;unicode-bidi:isolate;text-align:left;display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--soft,#eef2f7);border-radius:10px;padding:10px 12px;margin:6px 0;font-size:18px;white-space:nowrap}.fq sub{font-size:.7em}.fq .pc{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.3}.fr>span{padding:0 4px;white-space:nowrap}.fr>span:first-child{border-bottom:1.5px solid currentColor}
@@ -1240,7 +1241,7 @@ function tripRules(){const k=tKind(),R=tRoute(),X=[];
  if(TR.drv==='non'&&k==='world')X.push('An der Schengen-Grenze: Fingerabdrücke und Foto im EES. Wartezeit einplanen.');
  if(TR.adr)X.push('ADR-Tunnelbeschränkungen und Parkregeln für Gefahrgut.');
  if(TR.sun)X.push('Du fährst an einem Sonn- oder Feiertag: Siehe Fahrverbote und Feiertage für jedes Land unten.');
- {const z=dosiTrip();if(z)X.push(z);const w=itTrip();if(w)X.push(w)}
+ {const z=dosiTrip();if(z)X.push(z);const u=luegTrip();if(u)X.push(u);const w=itTrip();if(w)X.push(w)}
  X.push('Pausen planen: 45 Minuten nach 4,5 Stunden, höchstens 9 Stunden Lenkzeit am Tag.');return X}
 function tripCountry(k,i,n){if(k==='XX')return`<div class="card"><h3>${i+1}. ${cName(k)}</h3><p class="mut">Dieses Land ist noch nicht in der App. Prüfe seine Regeln und Zollpapiere vor der Fahrt bei offiziellen Stellen.</p></div>`;
  const c=CTRY.find(x=>x[1]===k);if(!c)return'';const role=i===0?'Start':i===n-1?'Ziel':'Transit';
@@ -1958,7 +1959,6 @@ function dosiCard(){const now=new Date(),k=ymd(now),t=new Date(now);t.setDate(t.
  ${nx.length?`<p><b>Die nächsten Tage:</b></p><ul>${nx.map(d=>`<li>${dosiDay(d)}</li>`).join('')}</ul>`:'<p class="tip">Für dieses Jahr sind alle Tage vorbei. Die Termine für das nächste Jahr sind noch nicht in der App.</p>'}
  <details><summary>Alle Tage ${y} (${L.length})</summary><table class="kv"><tbody>${DOSM.map((m,i)=>{const q=L.filter(d=>+d.slice(5,7)===i+1);return q.length?`<tr><td>${m}</td><td>${q.map(d=>`<bdi class="${d<k?'mut':''}">${+d.slice(8)}</bdi>`).join(', ')}</td></tr>`:''}).join('')}</tbody></table></details>
  <p class="tip">Die Polizei kann bei Unfällen, Schnee oder starkem Verkehr weitere Tage anordnen.</p>
- <p><b>Luegbrücke auf der A13:</b> 2027 gilt zusätzlich ein Fahrverbot über 7,5 t an 36 Tagen Richtung Süden und an 30 Tagen Richtung Norden. Die Termine stehen im Kalender der <a href="https://media.asfinag.at/media/dxffl5cd/005_0226021_luegbrucke-fahrkalenderpkw_sperrplan_a4_2027_v03_de-1.pdf" target="_blank" rel="noopener">ASFINAG (PDF)</a>.</p>
  <p class="mut">Quellen: <a href="https://www.oeamtc.at/news/tirol/a12-automatisierte-lkw-blockabfertigungen-bei-kufstein-nord-33503486" target="_blank" rel="noopener">ÖAMTC</a> · <a href="https://trans.info/de/brenner-2027-mehr-lkw-sperrtage-auf-der-luegbruecke-36-blockabfertigungen-519003" target="_blank" rel="noopener">trans.info</a> · <a href="https://www.adac.de/news/aktuelle-blockabfertigung/" target="_blank" rel="noopener">ADAC</a></p></div>`}
 /* trip: only when the route enters Austria from Germany */
 function dosiTrip(){if(TR.veh==='l')return'';const R=tRoute(),i=R.indexOf('AT');if(i<1||R[i-1]!=='DE')return'';const nx=dosiNext(4);if(!nx.length)return'';
@@ -1976,10 +1976,30 @@ function itCard(){const A=itAll(),nx=itNext(4),y=(nx[0]||A[A.length-1])[0].slice
  <p class="mut">Quelle: ${D('Decreto MIT n. 282, 11.12.2026')}, laut <a href="https://www.faiferrara.it/2026/12/22/divieti-di-circolazione-in-italia-anno-2027/" target="_blank" rel="noopener">FAI Conftrasporto</a> · <a href="https://www.sicurauto.it/news/traffico-e-viabilita/divieto-mezzi-pesanti-calendario/" target="_blank" rel="noopener">SicurAUTO</a></p></div>`}
 function itTrip(){if(TR.veh==='l'||!tRoute().includes('IT'))return'';const nx=itNext(4);if(!nx.length)return'';
  return`Nächste Fahrverbote in Italien über 7,5 t: ${nx.map(x=>`${dosiDay(x[0])} <bdi dir="ltr">${x[1]}</bdi>`).join(', ')}. <a href="#bans">Alle Tage →</a>`}
+/* Lueg bridge (A13): truck bans over 7.5 t, read cell by cell from the ASFINAG Fahrkalender 2027 (v03, December 2026).
+   S = towards Italy, N = towards Innsbruck, X = night ban over 3.5 t both ways. The calendar gives no hours. Add a new year here. */
+const LUEG={2027:{S:'01-09 01-16 01-23 01-30 02-06 02-13 02-20 02-27 03-13 03-20 03-25 03-26 03-27 05-05 05-14 05-15 05-22 05-26 05-29 06-02 06-19 07-03 07-10 07-17 07-24 07-31 08-07 08-14 08-21 08-28 09-04 09-11 09-18 09-25 10-02 10-04',N:'01-09 01-16 01-23 01-30 02-06 02-13 02-20 02-27 03-06 03-13 03-26 03-27 04-02 04-03 04-24 05-22 05-28 05-29 07-03 07-10 07-17 07-24 07-31 08-07 08-14 08-21 08-28',X:'04-26 04-27 04-28 04-29 10-11 10-12 10-13 10-14 10-18 10-19 10-20 10-21'}};
+const luegAll=c=>Object.keys(LUEG).flatMap(y=>LUEG[y][c].split(' ').map(d=>y+'-'+d));
+const luegNext=(c,n)=>{const k=ymd(new Date());return luegAll(c).filter(d=>d>=k).slice(0,n)};
+const LPDF='https://media.asfinag.at/media/dxffl5cd/005_0226021_luegbrucke-fahrkalenderpkw_sperrplan_a4_2027_v03_de-1.pdf';
+const LDIR={S:'Richtung Süden nach Italien',N:'Richtung Norden nach Innsbruck und Deutschland'};
+function luegCard(){const now=new Date(),k=ymd(now),t=new Date(now);t.setDate(t.getDate()+1);const k2=ymd(t),A=luegAll('S'),y=(luegNext('S',1)[0]||luegNext('N',1)[0]||A[A.length-1]).slice(0,4);
+ const mon=L=>`<table class="kv"><tbody>${DOSM.map((m,i)=>{const q=L.filter(d=>+d.slice(5,7)===i+1);return q.length?`<tr><td>${m}</td><td>${q.map(d=>`<bdi class="${d<k?'mut':''}">${+d.slice(8)}</bdi>`).join(', ')}</td></tr>`:''}).join('')}</tbody></table>`;
+ const X=luegAll('X').filter(d=>d.startsWith(y));
+ return`<div class="card" id="lueg"><h3>Luegbrücke: Lkw-Fahrverbotstage ${y}</h3><p class="mut">Auf der A13 nahe der Grenze zwischen Österreich und Italien, für Lkw über 7,5 t.</p>
+ ${['S','N'].map(c=>{const L=luegAll(c).filter(d=>d.startsWith(y)),nx=luegNext(c,3);return`<h3 style="margin-top:14px;font-size:1em">${LDIR[c]}</h3>${L.includes(k)?'<p class="tip warn"><b>Heute Fahrverbot in dieser Richtung.</b></p>':L.includes(k2)?'<p class="tip warn"><b>Morgen Fahrverbot in dieser Richtung.</b></p>':''}${nx.length?`<p><b>Die nächsten Tage:</b> ${nx.map(dosiDay).join(', ')}</p>`:'<p class="mut">In diesem Jahr gibt es keine weiteren Tage.</p>'}<details><summary>Alle Tage ${y} (${L.length})</summary>${mon(L)}</details>`}).join('')}
+ <h3 style="margin-top:14px;font-size:1em">Nachtfahrverbot in beiden Richtungen über 3,5 t</h3><p class="mut">Wegen Arbeiten an der Brücke an diesen Tagen:</p>${mon(X)}
+ <p class="tip"><b>Uhrzeiten:</b> Der Kalender nennt keine. 2026 galt das Verbot an ausgewählten Tagen von 7 bis 15 Uhr, das Nachtfahrverbot von 21 bis 5 Uhr. Prüfe die Zeiten für 2027 vor der Fahrt.</p>
+ <p class="mut">Der Kalender zeigt Richtung Norden 27 Tage, die Mitteilung der ASFINAG nennt 30. Tage können sich ändern, schau deshalb in den offiziellen Kalender. Wochenend-, Feiertags- und Nachtfahrverbote in Österreich gelten zusätzlich.</p>
+ <p class="mut">Quelle: <a href="${LPDF}" target="_blank" rel="noopener">ASFINAG: Fahrkalender 2027 (PDF)</a></p></div>`}
+/* trip: direction from the order of the countries on the route */
+function luegTrip(){if(TR.veh==='l')return'';const R=tRoute(),i=R.indexOf('AT'),c=i>=0&&R[i+1]==='IT'?'S':i>0&&R[i-1]==='IT'?'N':'';if(!c)return'';const nx=luegNext(c,4);if(!nx.length)return'';
+ return`Luegbrücke auf der Brenner-Route, ${LDIR[c]}: Fahrverbot über 7,5 t an den nächsten Tagen: ${nx.map(dosiDay).join(', ')}. <a href="#bans">Alle Tage →</a>`}
 function vBans(){const L=deBanDays(8);return`<h2>Fahrverbot</h2>${banNow()}${banForMe()}
  <div class="card"><h3>Nächste Verbotstage in Deutschland</h3>${landSel('bnland')}<table><tbody>${L.map(x=>`<tr><td class="num">${x[0].slice(8)}.${x[0].slice(5,7)}</td><td>${DAYS[x[1]]}</td><td>${x[2]}</td><td class="num">${x[3]}</td></tr>`).join('')}</tbody></table>
  <details><summary>Abkürzungen der Bundesländer</summary><div dir="ltr" lang="de" style="display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:8px">${LANDS.map(l=>`<b>${l[0]}</b><span>${l[1]}</span>`).join('')}</div></details></div>
  ${dosiCard()}
+ ${luegCard()}
  ${itCard()}
  <div class="card"><h3>Feiertage mit Fahrverbot nach Bundesland</h3><p class="mut">Nach ${D('§30 Abs. 4 StVO')}. Von 0 bis 22 Uhr für LKW über 7,5 t und alle LKW mit Anhänger.</p>
  <table class="kv"><tbody><tr><td>In ganz Deutschland</td><td>Neujahr, Karfreitag, Ostermontag, 1. Mai, Christi Himmelfahrt, Pfingstmontag, Tag der Deutschen Einheit (3. Oktober), 1. und 2. Weihnachtstag</td></tr>
